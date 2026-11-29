@@ -1,5 +1,6 @@
 add_library(flac_recorder SHARED
         src/flac_jni_interop.cpp
+        src/flac_file_encoder_jni.cpp
         src/flac_file_writer.cpp
 )
 
