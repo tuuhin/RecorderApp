@@ -1,5 +1,6 @@
 package com.eva.recorder_native
 
+import android.os.ParcelFileDescriptor
 import android.util.Log
 import com.eva.recorder_native.exception.InvalidHandleResultException
 import com.eva.recorder_native.exception.RecorderAlreadyInitiatedException
@@ -19,6 +20,8 @@ class WavAudioRecorder : CustomRecorder {
     private val _isInitialized = AtomicBoolean(false)
 
     private val _lock = Any()
+
+    private var _outputFile: File? = null
 
     @Volatile
     override var onError: ((Throwable) -> Unit)? = null
@@ -58,6 +61,8 @@ class WavAudioRecorder : CustomRecorder {
             }
             Log.i(TAG, "RECORDER INSTANCE RELEASED")
         }
+        // always clear the file ref
+        _outputFile = null
     }
 
     override val isRecording: Boolean
@@ -73,7 +78,17 @@ class WavAudioRecorder : CustomRecorder {
         }
     }
 
-    override fun setOutputFile(file: File) = withNativeHandle { setOutputFileConfig(it, file.absolutePath) }
+    override fun setOutputFile(file: File) = withNativeHandle { handle ->
+        ParcelFileDescriptor.open(
+            file,
+            ParcelFileDescriptor.MODE_READ_WRITE or
+                ParcelFileDescriptor.MODE_CREATE or
+                ParcelFileDescriptor.MODE_TRUNCATE,
+        ).use { descriptor -> setOutputFileDescriptor(handle, descriptor.fd) }
+
+        // sets the output file
+        _outputFile = file
+    }
 
     override fun setRecorderConfig(config: RecorderConfig) =
         withNativeHandle { setConfig(it, config.sampleRate, config.channel) }
@@ -84,13 +99,25 @@ class WavAudioRecorder : CustomRecorder {
 
     override fun stop() = withNativeHandle(::stopRecorder)
 
-    override fun cancel() = withNativeHandle(::cancelRecorder)
+    override fun cancel() = withNativeHandle { handle ->
+        cancelRecorder(handle)
+        _outputFile?.let { outputFile ->
+            if (outputFile.exists()) outputFile.delete()
+            Log.w(TAG, "Failed to delete canceled recording")
+        }
+        // clear the file
+        _outputFile = null
+    }
 
     override fun pause() = withNativeHandle(::pauseRecorder)
 
     override fun resume() = withNativeHandle(::resumeRecorder)
 
-    override fun reset() = withNativeHandle(::resetRecorder)
+    override fun reset() = withNativeHandle { handle ->
+        resetRecorder(handle)
+        // clear the output file
+        _outputFile = null
+    }
 
     private inline fun <T> withNativeHandle(block: (Long) -> T): T = synchronized(_lock) {
         if (!_isInitialized.load()) {
@@ -120,25 +147,15 @@ class WavAudioRecorder : CustomRecorder {
 
     // audio and file configuration
     private external fun setConfig(handle: Long, sampleRate: Int, channels: Int)
-    private external fun setOutputFileConfig(handle: Long, filePath: String)
+    private external fun setOutputFileDescriptor(handle: Long, fd: Int)
 
     // lifecycle
     private external fun prepareRecorder(handle: Long)
     private external fun startRecorder(handle: Long)
-
-    @FastNative
     private external fun stopRecorder(handle: Long)
-
-    @FastNative
     private external fun cancelRecorder(handle: Long)
-
-    @FastNative
     private external fun pauseRecorder(handle: Long)
-
-    @FastNative
     private external fun resumeRecorder(handle: Long)
-
-    @FastNative
     private external fun resetRecorder(handle: Long)
 
     // helpers

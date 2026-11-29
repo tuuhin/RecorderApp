@@ -113,15 +113,16 @@ interface CustomRecorder {
     fun getReadRecorderConfig(): RecorderConfig?
 
     /**
-     * Sets the path the next recording will be written to. Must be called
-     * before [prepare]; once prepared, the path is locked until [reset] or
-     * [release]. An existing file at the path is truncated when [prepare]
-     * opens it.
+     * Opens [file] for the next recording (truncating any existing content) and
+     * hands its file descriptor to the native recorder. Must be called before
+     * [prepare]; once prepared, the output file is locked until [cancel],
+     * [reset] or [release]. Only the descriptor crosses the JNI boundary; the
+     * file itself is never re-opened from a native path.
      *
      * @param file target file of the next recording.
      * @throws RecorderHandleException before [create] or after [release].
-     * @throws IllegalArgumentException if the path is empty.
      * @throws IllegalStateException after [prepare] has locked the output file.
+     * @throws RuntimeException if the file could not be opened.
      */
     fun setOutputFile(file: File)
 

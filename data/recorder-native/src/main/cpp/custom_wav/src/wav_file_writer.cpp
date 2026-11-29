@@ -1,11 +1,15 @@
+#ifndef FILE_OFFSET_BITS
+#define FILE_OFFSET_BITS 64
+#endif
+
+#include <fcntl.h>
+#include <unistd.h>
 #include <array>
-#include <bit>
-#include <cstddef>
+#include <cerrno>
+#include <cstdint>
 #include <limits>
 #include <stdexcept>
 #include <string>
-#include <system_error>
-#include <vector>
 
 #include "recorder_config.h"
 #include "wav_file_writer.h"
@@ -19,61 +23,72 @@ constexpr std::uint32_t WAV_HEADER_SIZE = 44;
 constexpr std::uint64_t MAX_RIFF_DATA_SIZE =
     std::numeric_limits<std::uint32_t>::max() - RIFF_HEADER_SIZE;
 
-void writeU16LE(std::ostream& stream, std::uint16_t value) {
-    const std::array<char, 2> bytes{static_cast<char>(value & 0xFF),
-                                    static_cast<char>((value >> 8) & 0xFF)};
-
-    stream.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+void write_all(int fd, const std::uint8_t* data, std::size_t bytes) {
+    while (bytes > 0) {
+        const ssize_t written = ::write(fd, data, bytes);
+        if (written < 0) {
+            if (errno == EINTR) continue;
+            throw std::runtime_error("Failed to write PCM data to the WAV file");
+        }
+        data += written;
+        bytes -= static_cast<std::size_t>(written);
+    }
 }
 
-void writeU32LE(std::ostream& stream, std::uint32_t value) {
-    const std::array<char, 4> bytes{static_cast<char>(value & 0xFF),
-                                    static_cast<char>((value >> 8) & 0xFF),
-                                    static_cast<char>((value >> 16) & 0xFF),
-                                    static_cast<char>((value >> 24) & 0xFF)};
-
-    stream.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+void put_u16_le(std::uint8_t* dst, std::uint16_t value) {
+    dst[0] = static_cast<std::uint8_t>(value & 0xFF);
+    dst[1] = static_cast<std::uint8_t>((value >> 8) & 0xFF);
 }
 
-void writeFourCC(std::ostream& stream, const char (&id)[5]) {
-    stream.write(id, 4);
+void put_u32_le(std::uint8_t* dst, std::uint32_t value) {
+    dst[0] = static_cast<std::uint8_t>(value & 0xFF);
+    dst[1] = static_cast<std::uint8_t>((value >> 8) & 0xFF);
+    dst[2] = static_cast<std::uint8_t>((value >> 16) & 0xFF);
+    dst[3] = static_cast<std::uint8_t>((value >> 24) & 0xFF);
 }
 
 }  // namespace
 
 wave_file_writer::~wave_file_writer() noexcept {
-    try {
-        abort();
-    } catch (...) {
-        if (is_open()) _file.close();
-    }
+    abort();
 }
 
 void wave_file_writer::open(const std::filesystem::path& outputPath,
                             const recorder_config& config) {
     if (is_open()) throw std::logic_error("WAV writer is already open");
-
-    config.validate();
-
-    if (config.bitsPerSample != 16)
-        throw std::invalid_argument("WavFileWriter currently supports only 16-bit PCM");
     if (outputPath.empty()) throw std::invalid_argument("Output path must not be empty");
 
-    config_ = config;
-    _output_path = outputPath;
+    const int fd = ::open(outputPath.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    if (fd < 0) throw std::runtime_error("Failed to open WAV output file: " + outputPath.string());
+
+    // open_descriptor takes ownership and closes the descriptor on failure.
+    open_descriptor(fd, config);
+}
+
+void wave_file_writer::open(int fd, const recorder_config& config) {
+    if (is_open()) throw std::logic_error("WAV writer is already open");
+    if (fd < 0) throw std::invalid_argument("Output file descriptor must be valid");
+
+    open_descriptor(fd, config);
+}
+
+void wave_file_writer::open_descriptor(int fd, const recorder_config& config) {
+    // Owns the descriptor from here on; every failure path closes it.
+    _fd = fd;
+    _config = config;
     _blockSize = 0;
     _finalized = false;
 
-    // Open for both reading and writing so the header can be updated.
-    _file.open(outputPath, std::ios::binary | std::ios::in | std::ios::out | std::ios::trunc);
-
-    if (!_file.is_open())
-        throw std::runtime_error("Failed to open WAV output file: " + outputPath.string());
-
     try {
+        config.validate();
+
+        if (config.bitsPerSample != 16)
+            throw std::invalid_argument("WavFileWriter currently supports only 16-bit PCM");
+
         write_header();
     } catch (...) {
-        _file.close();
+        ::close(_fd);
+        _fd = -1;
         throw;
     }
 }
@@ -85,98 +100,91 @@ std::size_t wave_file_writer::write(std::span<const std::int16_t> samples) {
     if (samples.empty()) return 0;
 
     // Do not allow an incomplete interleaved audio frame.
-    if (samples.size() % config_.channelCount != 0)
+    if (samples.size() % _config.channelCount != 0)
         throw std::invalid_argument("Sample count must contain complete audio frames");
 
-    constexpr std::uint64_t BYTES_PER_SAMPLE = sizeof(std::int16_t);
+    const auto bytesToWrite = static_cast<std::uint64_t>(samples.size()) * sizeof(std::int16_t);
 
-    const auto bytesToWrite = static_cast<std::uint64_t>(samples.size()) * BYTES_PER_SAMPLE;
-
-    if (bytesToWrite > MAX_RIFF_DATA_SIZE - _blockSize) {
+    if (bytesToWrite > MAX_RIFF_DATA_SIZE - _blockSize)
         throw std::length_error("WAV file exceeds the standard RIFF size limit");
-    }
 
-    _file.write(reinterpret_cast<const char*>(samples.data()),
-                static_cast<std::streamsize>(bytesToWrite));
-
-    if (!_file) throw std::runtime_error("Failed to write PCM data to WAV file");
+    write_all(_fd,
+              reinterpret_cast<const std::uint8_t*>(samples.data()),
+              static_cast<std::size_t>(bytesToWrite));
 
     _blockSize += bytesToWrite;
     return samples.size();
 }
 
 void wave_file_writer::finalize() {
+    if (_finalized) return;
     if (!is_open()) throw std::logic_error("WAV output file is not open");
 
-    if (_finalized) return;
-
     update_header();
-    _file.flush();
 
-    if (!_file) throw std::runtime_error("Failed to flush WAV output file");
-    _file.close();
-
-    if (_file.fail()) throw std::runtime_error("Failed to close WAV output file");
+    if (::close(_fd) != 0) {
+        _fd = -1;
+        throw std::runtime_error("Failed to close the WAV output file");
+    }
+    _fd = -1;
     _finalized = true;
 }
 
 void wave_file_writer::abort() {
-    const bool shouldRemoveOutput = !_finalized;
-    if (is_open()) _file.close();
+    if (_fd >= 0) {
+        ::close(_fd);
+        _fd = -1;
+    }
     _finalized = true;
-
-    // check the file is present if yes delete it
-    std::error_code err;
-    if (shouldRemoveOutput && !_output_path.empty()) std::filesystem::remove(_output_path, err);
-    _output_path.clear();
-
-    if (_file.fail()) throw std::runtime_error("Failed to close WAV output file");
-    if (err) throw std::system_error(err, "Failed to delete aborted WAV output file");
-}
-
-bool wave_file_writer::is_open() const noexcept {
-    return _file.is_open();
-}
-
-std::uint64_t wave_file_writer::data_size() const noexcept {
-    return _blockSize;
 }
 
 void wave_file_writer::write_header() {
-    _file.seekp(0, std::ios::beg);
+    std::array<std::uint8_t, WAV_HEADER_SIZE> header{};
 
-    writeFourCC(_file, "RIFF");
-    writeU32LE(_file, RIFF_HEADER_SIZE);
-    writeFourCC(_file, "WAVE");
+    header[0] = 'R';
+    header[1] = 'I';
+    header[2] = 'F';
+    header[3] = 'F';
+    put_u32_le(&header[4], RIFF_HEADER_SIZE);
+    header[8] = 'W';
+    header[9] = 'A';
+    header[10] = 'V';
+    header[11] = 'E';
 
-    writeFourCC(_file, "fmt ");
-    writeU32LE(_file, 16);  // PCM format chunk size.
-    writeU16LE(_file, 1);   // Audio format 1 = integer PCM.
-    writeU16LE(_file, config_.channelCount);
-    writeU32LE(_file, config_.sampleRate);
-    writeU32LE(_file, config_.byteRate());
-    writeU16LE(_file, config_.block_align());
-    writeU16LE(_file, config_.bitsPerSample);
+    header[12] = 'f';
+    header[13] = 'm';
+    header[14] = 't';
+    header[15] = ' ';
+    put_u32_le(&header[16], 16);  // PCM format chunk size.
+    put_u16_le(&header[20], 1);   // Audio format 1 = integer PCM.
+    put_u16_le(&header[22], _config.channelCount);
+    put_u32_le(&header[24], _config.sampleRate);
+    put_u32_le(&header[28], _config.byteRate());
+    put_u16_le(&header[32], _config.block_align());
+    put_u16_le(&header[34], _config.bitsPerSample);
 
-    writeFourCC(_file, "data");
-    writeU32LE(_file, 0);
+    header[36] = 'd';
+    header[37] = 'a';
+    header[38] = 't';
+    header[39] = 'a';
+    put_u32_le(&header[40], 0);
 
-    if (!_file) throw std::runtime_error("Failed to write WAV header");
-
-    _file.seekp(WAV_HEADER_SIZE, std::ios::beg);
-
-    if (!_file) throw std::runtime_error("Failed to position WAV data stream");
+    write_all(_fd, header.data(), WAV_HEADER_SIZE);
 }
 
 void wave_file_writer::update_header() {
     if (_blockSize > MAX_RIFF_DATA_SIZE)
         throw std::length_error("WAV data exceeds the RIFF size limit");
 
-    _file.seekp(4, std::ios::beg);
-    writeU32LE(_file, RIFF_HEADER_SIZE + static_cast<std::uint32_t>(_blockSize));
+    const auto updateField = [this](std::uint32_t value, off_t offset) {
+        std::array<std::uint8_t, 4> field{};
+        put_u32_le(field.data(), value);
 
-    _file.seekp(40, std::ios::beg);
-    writeU32LE(_file, static_cast<std::uint32_t>(_blockSize));
+        const ssize_t written = ::pwrite(_fd, field.data(), field.size(), offset);
+        if (written < 0 || static_cast<std::size_t>(written) != field.size())
+            throw std::runtime_error("Failed to finalize the WAV header");
+    };
 
-    if (!_file) throw std::runtime_error("Failed to finalize WAV header");
+    updateField(RIFF_HEADER_SIZE + static_cast<std::uint32_t>(_blockSize), 4);
+    updateField(static_cast<std::uint32_t>(_blockSize), 40);
 }

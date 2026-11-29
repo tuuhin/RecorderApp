@@ -1,5 +1,6 @@
 add_library(wav_recorder SHARED
         src/wav_jni_interop.cpp
+        src/wav_file_encoder_jni.cpp
         src/wav_file_writer.cpp
 )
 
