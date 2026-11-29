@@ -9,6 +9,7 @@ import androidx.core.net.toFile
 import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.ExperimentalApi
 import androidx.media3.common.util.Log
 import androidx.media3.common.util.UnstableApi
@@ -50,16 +51,11 @@ internal class AudioTransformerImpl(
 ) : AudioTransformer {
 
     private var _transformer: Transformer? = null
+    private var _transformerMime: String? = null
 
     private val _transformerDirectory: File
         get() = File(context.cacheDir, "transformers")
             .apply(File::mkdirs)
-
-    private val _transformerMimetypes = arrayOf(
-        MimeTypes.AUDIO_AAC,
-        MimeTypes.AUDIO_AMR_NB,
-        MimeTypes.AUDIO_AMR_WB,
-    )
 
     private val _notSeekableFormats = arrayOf(
         MimeTypes.AUDIO_AMR,
@@ -82,53 +78,53 @@ internal class AudioTransformerImpl(
             .onStart { emit(TransformationProgress.Idle) }
             .distinctUntilChanged()
 
-    private fun prepareTransformer(outputMimeType: String? = null): Result<Unit> {
-
-        val mimeType = _transformerMimetypes.find { it == outputMimeType } ?: MimeTypes.AUDIO_AAC
-
-        return try {
-            _transformer = Transformer.Builder(context)
-                .setAudioMimeType(mimeType)
-                .experimentalSetTrimOptimizationEnabled(true)
-                .build()
-
-            Log.d(TAG, "PREPARED TRANSFORMER, OUTPUT MIME TYPE:$mimeType")
-            Result.success(Unit)
-        } catch (_: IllegalStateException) {
-            Result.failure(TransformerWrongMimeTypeException())
-        } catch (e: Exception) {
-            Result.failure(e)
+    private fun prepareTransformer(outputMimeType: String) {
+        if (_transformer != null) {
+            Log.w(TAG, "TRANSFORMER SETUP WAS ALREADY PRESENT CANCELLING IT")
+            _transformer?.cancel()
         }
+        _transformer = Transformer.Builder(context)
+            .setAudioMimeType(outputMimeType)
+            .experimentalSetTrimOptimizationEnabled(true)
+            .build()
+        _transformerMime = outputMimeType
+        Log.d(TAG, "PREPARED TRANSFORMER, OUTPUT MIME TYPE:$outputMimeType")
     }
 
-    override suspend fun transformAudio(model: AudioFileModel, actions: AudioConfigToActionList)
-        : Result<File> {
+    override suspend fun transformAudio(model: AudioFileModel, actions: AudioConfigToActionList): Result<File> {
 
-        val outputMimetype = when (model.mimeType) {
-            MimeTypes.AUDIO_AMR_NB, MimeTypes.AUDIO_AMR -> MimeTypes.AUDIO_AMR_NB
-            MimeTypes.AUDIO_AMR_WB -> MimeTypes.AUDIO_AMR_WB
-            else -> MimeTypes.AUDIO_AAC
-        }
+        val isWav = model.mimeType.equals("audio/x-wav", ignoreCase = true) ||
+            model.mimeType.equals("audio/wav", ignoreCase = true) ||
+            model.mimeType.equals("audio/wave", ignoreCase = true)
 
-        if (_transformer == null) {
-            val result = prepareTransformer(outputMimetype)
-            if (result.isFailure) {
-                val exception = result.exceptionOrNull()!!
-                return Result.failure(exception)
-            }
-        }
+        val isFlac = model.mimeType.equals(MimeTypes.AUDIO_FLAC, ignoreCase = true)
+            || model.mimeType.equals("audio/x-flac", ignoreCase = true)
 
         if (isTransformationRunning.value) {
             Log.d(TAG, "TRANSFORMATION RUNNING CANNOT EDIT..")
             return Result.failure(TransformRunningException())
         }
 
+        val outputMimetype = when {
+            isWav || isFlac -> MimeTypes.AUDIO_RAW
+            model.mimeType == MimeTypes.AUDIO_AMR_NB || model.mimeType == MimeTypes.AUDIO_AMR -> MimeTypes.AUDIO_AMR_NB
+            model.mimeType == MimeTypes.AUDIO_AMR_WB -> MimeTypes.AUDIO_AMR_WB
+            else -> MimeTypes.AUDIO_AAC
+        }
+
         return try {
+            // create transformer if missing or output mime is different
+            if (_transformer == null || _transformerMime != outputMimetype)
+                prepareTransformer(outputMimetype)
+
             isTransformationRunning.update { true }
-            val seekable = model.mimeType !in _notSeekableFormats
-            Log.d(TAG, "IS MEDIA SEEKABLE :$seekable")
-            if (seekable) createFileAndTransform(model, actions)
-            else createFileAndTransformIntoAcc(model, actions)
+
+            when {
+                isFlac -> createFileAndTransformIntoTapProcessor(model, actions, "flac", ::FlacEncodeAudioProcessor)
+                isWav -> createFileAndTransformIntoTapProcessor(model, actions, "wav", ::WavEncodeAudioProcessor)
+                model.mimeType in _notSeekableFormats -> createFileAndTransformIntoAcc(model, actions)
+                else -> createFileAndTransform(model, actions)
+            }
         } catch (_: IllegalArgumentException) {
             Result.failure(TransformerWrongMimeTypeException())
         } catch (e: IllegalStateException) {
@@ -149,7 +145,7 @@ internal class AudioTransformerImpl(
                 val file = uri.toUri().toFile()
                 if (!file.exists())
                     return@withContext Result.failure(Exception("Wrong file provided"))
-                if (file.parentFile == _transformerDirectory)
+                if (file.parentFile != _transformerDirectory)
                     return@withContext Result.failure(Exception("Invalid file location"))
                 val delete = file.delete()
                 Log.d(TAG, "TEMP REMOVED :$delete")
@@ -162,11 +158,11 @@ internal class AudioTransformerImpl(
         }
     }
 
-
     private suspend fun createFileAndTransform(
         model: AudioFileModel,
         actions: AudioConfigToActionList,
     ): Result<File> {
+        Log.d(TAG, "WORKING WITH A SEEKABLE FILE FORMAT")
 
         val transformer = _transformer ?: return Result.failure(TransformerInvalidException())
 
@@ -176,7 +172,6 @@ internal class AudioTransformerImpl(
                 File.createTempFile("temp_", ".$extension", _transformerDirectory)
             }
             try {
-                // if not acc type
                 val composition = model.toComposition(actions)
                 transformer.awaitResults(composition, file.path)
                 if (file.exists() && BuildConfig.DEBUG) {
@@ -202,10 +197,70 @@ internal class AudioTransformerImpl(
         }
     }
 
+
+    private suspend inline fun createFileAndTransformIntoTapProcessor(
+        model: AudioFileModel,
+        actions: AudioConfigToActionList,
+        outputExtension: String,
+        processorFactory: (File) -> AudioProcessor,
+    ): Result<File> {
+
+        val transformer = _transformer ?: return Result.failure(TransformerInvalidException())
+
+        return try {
+            val outputFile = withContext(ioDispatcher) {
+                File.createTempFile("temp_", ".$outputExtension", _transformerDirectory)
+            }
+            val scratchFile = withContext(ioDispatcher) {
+                File.createTempFile("tap_scratch_", ".mp4", context.cacheDir)
+            }
+            val processor = processorFactory(outputFile)
+
+            try {
+                val composition = model.toComposition(
+                    actions = actions,
+                    audioProcessors = listOf(processor),
+                )
+                transformer.awaitResults(composition, scratchFile.path)
+                withContext(NonCancellable) { processor.reset() }
+
+                if (outputFile.exists() && BuildConfig.DEBUG) {
+                    val fileSize = Formatter.formatFileSize(context, outputFile.length())
+                    Log.d(TAG, "FILE CREATED :NAME ${outputFile.name} SIZE:$fileSize")
+                }
+
+                Result.success(outputFile)
+            } catch (e: CancellationException) {
+                withContext(NonCancellable) {
+                    processor.reset()
+                    outputFile.delete()
+                }
+                throw e
+            } catch (e: ExportException) {
+                withContext(NonCancellable) {
+                    processor.reset()
+                    outputFile.delete()
+                }
+                Result.failure(e)
+            } finally {
+                withContext(NonCancellable) {
+                    if (scratchFile.exists()) scratchFile.delete()
+                }
+            }
+        } catch (e: IOException) {
+            Log.e(TAG, "FAILED TO CREATE TEMP FILES", e)
+            Result.failure(ExportFileException())
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            Result.failure(e)
+        }
+    }
+
     private suspend fun createFileAndTransformIntoAcc(
         model: AudioFileModel,
         actions: AudioConfigToActionList,
     ): Result<File> {
+        Log.d(TAG, "WORKING WITH A NON SEEKABLE FILE")
 
         val transformer = _transformer ?: return Result.failure(TransformerInvalidException())
 
@@ -275,10 +330,10 @@ internal class AudioTransformerImpl(
         }
     }
 
-
     override fun cleanUp() {
         _transformer?.cancel()
         _transformer?.removeAllListeners()
         _transformer = null
+        _transformerMime = null
     }
 }

@@ -1,0 +1,5 @@
+# android-native-audit baseline: module<TAB>lib<TAB>abi<TAB>stripped-bytes
+# generated 2026-11-29 22:32
+:data:compression	liblz4_compression.so	arm64-v8a	147856
+:data:recorder-native	libflac_recorder.so	arm64-v8a	581728
+:data:recorder-native	libwav_recorder.so	arm64-v8a	442960

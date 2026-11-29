@@ -42,7 +42,7 @@ load their own shared library (`System.loadLibrary("wav_recorder")` /
 ```
 create()            allocate the native recorder, returns a handle
 release()           free the native recorder (idempotent, call-twice-safe)
-setOutputFile(File) set the output path (must precede prepare())
+setOutputFileDescriptor(File) set the output path (must precede prepare())
 setRecorderConfig(RecorderConfig(sampleRate, channel))
 prepare()           open the oboe stream and the output file
 start()             begin capturing (throws before prepare, when already recording)

@@ -1,15 +1,16 @@
 package com.eva.editor.data.transformer
 
 import android.content.Context
+import android.media.MediaFormat
 import android.media.MediaMetadataRetriever
 import androidx.core.net.toUri
-import androidx.media3.common.MimeTypes
 import androidx.test.core.app.ApplicationProvider
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import assertk.assertThat
 import assertk.assertions.bytes
 import assertk.assertions.exists
 import assertk.assertions.isEqualTo
+import assertk.assertions.isGreaterThan
+import assertk.assertions.isLessThan
 import assertk.assertions.isNotEmpty
 import assertk.assertions.isNotNull
 import assertk.assertions.isSuccess
@@ -26,6 +27,8 @@ import kotlin.test.BeforeTest
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.toKotlinLocalDateTime
@@ -33,10 +36,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
+import org.junit.runners.Parameterized
 
-@RunWith(AndroidJUnit4::class)
+@RunWith(Parameterized::class)
 @HiltAndroidTest
-class AudioTransformerFormatIntegrationTest {
+internal class AudioTransformerFormatIntegrationTest(val audioAsset: AudioAssetWithMimeType) {
 
     @get:Rule(order = 0)
     val hiltRule = HiltAndroidRule(this)
@@ -55,21 +59,9 @@ class AudioTransformerFormatIntegrationTest {
     }
 
     @Test
-    fun given_flac_when_cut_and_crop_then_exports_readable_edited_audio() =
-        performCutAndCrop("editor_flac.flac", "audio/flac", "flac")
+    fun given_audio_asset_when_cut_and_crop_then_exports_readable_edited_audio() =
+        performCutAndCrop(audioAsset.assetName, audioAsset.mimeType, audioAsset.extension)
 
-
-    @Test
-    fun given_custom_wav_when_cut_and_crop_then_exports_readable_edited_audio() =
-        performCutAndCrop("editor_wav.wav", "audio/x-wav", "wav")
-
-    @Test
-    fun given_mp3_when_cut_and_crop_then_exports_readable_edited_audio() =
-        performCutAndCrop("editor_mp3.mp3", MimeTypes.AUDIO_MPEG, "mp3")
-
-    @Test
-    fun given_ogg_when_cut_and_crop_then_exports_readable_edited_audio() =
-        performCutAndCrop("editor_ogg.ogg", MimeTypes.AUDIO_OGG, "oga")
 
     private fun performCutAndCrop(assetName: String, mimeType: String, expectedExtension: String) = runBlocking {
         val source = copyAssetToTemporaryFile(assetName)
@@ -107,8 +99,22 @@ class AudioTransformerFormatIntegrationTest {
                 val (outDuration, mime) = extractDurationAndMime(exportedFile)
 
                 assertThat(outDuration).isNotNull()
-                assertThat(mime).isNotNull()
-                    .isNotEmpty()
+                assertThat(mime).isNotNull().isNotEmpty()
+                assertThat(outDuration).isEqualTo(expectedDuration)
+
+                // the edited output must be shorter than the source recording
+                val editedDuration = checkNotNull(outDuration)
+                assertThat(editedDuration).isLessThan(FIXTURE_DURATION.inWholeSeconds)
+
+                // the output keeps the source's sample rate and channel count
+                val (sourceRate, sourceChannels) = extractAudioFormat(source)
+                val (outputRate, outputChannels) = extractAudioFormat(exportedFile)
+                assertThat(outputRate).isGreaterThan(0)
+                assertThat(outputChannels).isGreaterThan(0)
+                assertThat(outputRate).isEqualTo(sourceRate)
+                assertThat(outputChannels).isEqualTo(sourceChannels)
+
+                if (expectedExtension == "wav") assertWaveHeader(exportedFile)
 
             } finally {
                 withContext(NonCancellable) {
@@ -146,7 +152,51 @@ class AudioTransformerFormatIntegrationTest {
         }
     }
 
+    private suspend fun extractAudioFormat(file: File): Pair<Int, Int> =
+        withContext(Dispatchers.Default) {
+            val extractor = android.media.MediaExtractor()
+            try {
+                extractor.setDataSource(file.absolutePath)
+                var format: android.media.MediaFormat? = null
+                for (track in 0 until extractor.trackCount) {
+                    currentCoroutineContext().ensureActive()
+                    val trackFormat = extractor.getTrackFormat(track)
+                    val audioformat = trackFormat.getString(MediaFormat.KEY_MIME)
+                    if (audioformat?.startsWith("audio/") == true) {
+                        format = trackFormat
+                        break
+                    }
+                }
+                val audioFormat = checkNotNull(format) { "No audio track in ${file.name}" }
+                audioFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE) to
+                    audioFormat.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+            } finally {
+                extractor.release()
+            }
+        }
+
+    private suspend fun assertWaveHeader(file: File) = withContext(Dispatchers.IO) {
+        val header = ByteArray(12)
+        file.inputStream().use { input ->
+            check(input.read(header) == header.size) { "WAV output is shorter than its RIFF header" }
+        }
+        assertThat(String(header, 0, 4, Charsets.US_ASCII)).isEqualTo("RIFF")
+        assertThat(String(header, 8, 4, Charsets.US_ASCII)).isEqualTo("WAVE")
+        assertThat(file.length()).isGreaterThan(44L)
+    }
+
     companion object {
+
+        @JvmStatic
+        @Parameterized.Parameters(name = "{index}: {0}")
+        fun data() = listOf(
+            AudioAssetWithMimeType.AACAssetFile,
+            AudioAssetWithMimeType.OggAssetFile,
+            AudioAssetWithMimeType.WavAssetFile,
+            AudioAssetWithMimeType.FlacAssetFile,
+        )
+
+
         private val FIXTURE_DURATION = 12.seconds
     }
 }
