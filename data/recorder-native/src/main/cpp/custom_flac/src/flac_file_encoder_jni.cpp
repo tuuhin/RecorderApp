@@ -13,8 +13,6 @@
 extern "C" JNIEXPORT jlong JNICALL
 Java_com_eva_recorder_1native_encoders_FlacFileEncoder_nativeOpen(JNIEnv* env, jobject, jint fd,
                                                                   jint sample_rate, jint channels) {
-    std::unique_ptr<flac_file_writer> writer;
-
     try {
         if (fd < 0) throw std::invalid_argument("Output file descriptor must be valid");
 
@@ -28,14 +26,14 @@ Java_com_eva_recorder_1native_encoders_FlacFileEncoder_nativeOpen(JNIEnv* env, j
         config.bitsPerSample = 16;
         config.validate();
 
-        writer = std::make_unique<flac_file_writer>();
+        auto writer = std::make_shared<flac_file_writer>();
 
         const int owned_fd = ::dup(fd);
         if (owned_fd < 0) throw std::runtime_error("Failed to duplicate file descriptor");
 
         writer->open(owned_fd, config);
 
-        return static_cast<jlong>(reinterpret_cast<std::uintptr_t>(writer.release()));
+        return recorder_jni::make_recorder_handle<flac_file_writer>(std::move(writer));
     } catch (...) {
         recorder_jni::translateCurrentException(env);
         return 0;
@@ -57,7 +55,7 @@ Java_com_eva_recorder_1native_encoders_FlacFileEncoder_nativeWrite(JNIEnv* env, 
         if (capacity < 0 || static_cast<jlong>(length) * 2 > capacity)
             throw std::out_of_range("PCM byte buffer is smaller than the sample length");
 
-        auto* writer = recorder_jni::get_recorder<flac_file_writer>(handle);
+        auto writer = recorder_jni::get_recorder<flac_file_writer>(handle);
         writer->write(std::span<const std::int16_t>(pcm, static_cast<std::size_t>(length)));
     } catch (...) {
         recorder_jni::translateCurrentException(env);
@@ -87,10 +85,8 @@ Java_com_eva_recorder_1native_encoders_FlacFileEncoder_nativeAbort(JNIEnv* env, 
 extern "C" JNIEXPORT void JNICALL
 Java_com_eva_recorder_1native_encoders_FlacFileEncoder_nativeClose(JNIEnv* env, jobject,
                                                                    jlong handle) {
-    if (handle == 0) return;
     try {
-        std::unique_ptr<flac_file_writer> writer(
-            recorder_jni::get_recorder<flac_file_writer>(handle));
+        recorder_jni::destroy_recorder<flac_file_writer>(handle);
     } catch (...) {
         recorder_jni::translateCurrentException(env);
     }

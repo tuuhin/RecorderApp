@@ -12,8 +12,6 @@
 
 extern "C" JNIEXPORT jlong JNICALL Java_com_eva_recorder_1native_encoders_WavFileEncoder_nativeOpen(
     JNIEnv* env, jobject, jint fd, jint sample_rate, jint channels) {
-    std::unique_ptr<wave_file_writer> writer;
-
     try {
         if (fd < 0) throw std::invalid_argument("Output file descriptor must be valid");
 
@@ -27,7 +25,7 @@ extern "C" JNIEXPORT jlong JNICALL Java_com_eva_recorder_1native_encoders_WavFil
         config.bitsPerSample = 16;
         config.validate();
 
-        writer = std::make_unique<wave_file_writer>();
+        auto writer = std::make_shared<wave_file_writer>();
 
         const int owned_fd = ::dup(fd);
         if (owned_fd < 0)
@@ -35,7 +33,7 @@ extern "C" JNIEXPORT jlong JNICALL Java_com_eva_recorder_1native_encoders_WavFil
 
         writer->open(owned_fd, config);
 
-        return static_cast<jlong>(reinterpret_cast<std::uintptr_t>(writer.release()));
+        return recorder_jni::make_recorder_handle<wave_file_writer>(std::move(writer));
     } catch (...) {
         recorder_jni::translateCurrentException(env);
         return 0;
@@ -55,7 +53,7 @@ extern "C" JNIEXPORT void JNICALL Java_com_eva_recorder_1native_encoders_WavFile
         if (capacity < 0 || static_cast<jlong>(length) * 2 > capacity)
             throw std::out_of_range("PCM byte buffer is smaller than the sample length");
 
-        auto* writer = recorder_jni::get_recorder<wave_file_writer>(handle);
+        auto writer = recorder_jni::get_recorder<wave_file_writer>(handle);
         writer->write(std::span<const std::int16_t>(pcm, static_cast<std::size_t>(length)));
     } catch (...) {
         recorder_jni::translateCurrentException(env);
@@ -83,10 +81,8 @@ extern "C" JNIEXPORT void JNICALL Java_com_eva_recorder_1native_encoders_WavFile
 
 extern "C" JNIEXPORT void JNICALL Java_com_eva_recorder_1native_encoders_WavFileEncoder_nativeClose(
     JNIEnv* env, jobject, jlong handle) {
-    if (handle == 0) return;
     try {
-        std::unique_ptr<wave_file_writer> writer(
-            recorder_jni::get_recorder<wave_file_writer>(handle));
+        recorder_jni::destroy_recorder<wave_file_writer>(handle);
     } catch (...) {
         recorder_jni::translateCurrentException(env);
     }
