@@ -21,6 +21,7 @@ dependencies {
 
     implementation(project(":core:utils"))
     implementation(project(":data:player"))
+    implementation(project(":data:recorder-native"))
     implementation(project(":data:recordings"))
     implementation(project(":data:worker"))
     implementation(project(":data:datastore"))

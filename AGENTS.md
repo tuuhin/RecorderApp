@@ -77,8 +77,10 @@ Rules:
 
 ## Code style
 
-- **Tabs for indentation** (Kotlin official code style, set in `gradle.properties`). Match existing
-  files.
+- Follow the root `.editorconfig` for formatting all files. For Kotlin and Kotlin scripts, use the
+  configured Kotlin official code style and preserve its trailing-comma and import settings.
+- Format C++ and CMake files according to the root `.clang-format`.
+- In Kotlin, avoid extensive comments. Add a short, self-explanatory comment only when needed.
 - Follow the existing `domain/`-interface + `data/`-implementation + `di/`-binding pattern when
   adding repositories or providers.
 - New user-facing strings go in `src/main/res/values/`; localized copies exist for `bn`, `de`, `es`,

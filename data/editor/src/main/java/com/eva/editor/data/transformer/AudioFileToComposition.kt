@@ -21,60 +21,60 @@ private const val TAG = "AUDIO_COMPOSER"
 
 @OptIn(UnstableApi::class)
 internal fun AudioFileModel.toComposition(
-	actions: AudioConfigToActionList,
-	gap: Duration = Duration.ZERO,
+    actions: AudioConfigToActionList,
+    gap: Duration = Duration.ZERO,
+    audioProcessors: List<AudioProcessor> = emptyList(),
 ): Composition {
 
-	val composedConfigs = EditorComposer.applyLogicalEditSequence(duration, actions)
-	val ranges = mutableListOf<ClosedRange<Duration>>()
+    val composedConfigs = EditorComposer.applyLogicalEditSequence(duration, actions)
+    val ranges = mutableListOf<ClosedRange<Duration>>()
 
-	val editableItems = buildList {
+    val editableItems = buildList {
         for ((start, end) in composedConfigs) {
             val startMs = (start.inWholeMilliseconds / 10) * 10
             val endMs = (end.inWholeMilliseconds / 10) * 10
 
-			val duration = abs(endMs - startMs)
+            val duration = abs(endMs - startMs)
 
-			// duration should not be empty ensuring its least one millisecond
-			if (duration <= 0) continue
+            // duration should not be empty ensuring its least one millisecond
+            if (duration <= 0) continue
 
-			val clippingConfig = MediaItem.ClippingConfiguration.Builder()
-				.setStartPositionMs(startMs)
-				.setEndPositionMs(endMs)
-				.build()
+            val clippingConfig = MediaItem.ClippingConfiguration.Builder()
+                .setStartPositionMs(startMs)
+                .setEndPositionMs(endMs)
+                .build()
 
             ranges.add(start..end)
 
-			val mediaItem = MediaItem.Builder()
-				.setUri(fileUri)
-				.setClippingConfiguration(clippingConfig)
-				.build()
+            val mediaItem = MediaItem.Builder()
+                .setUri(fileUri)
+                .setClippingConfiguration(clippingConfig)
+                .build()
 
-			val videoEffects = emptyList<Effect>()
-			val audioEffect = listOf<AudioProcessor>()
+            val videoEffects = emptyList<Effect>()
 
-			val editableItem = EditedMediaItem.Builder(mediaItem)
-				.setEffects(Effects(audioEffect, videoEffects))
-				.build()
+            val editableItem = EditedMediaItem.Builder(mediaItem)
+                .setEffects(Effects(audioProcessors, videoEffects))
+                .build()
 
-			add(editableItem)
-		}
-	}
+            add(editableItem)
+        }
+    }
 
-	Log.d(TAG, "CLIPPING :${ranges.joinToString("|")}")
+    Log.d(TAG, "CLIPPING :${ranges.joinToString("|")}")
 
-	val itemSequence = EditedMediaItemSequence
-		.Builder(setOf(C.TRACK_TYPE_AUDIO))
-		.also { builder ->
-			editableItems.forEachIndexed { idx, item ->
-				builder.addItem(item)
-				if (gap > Duration.ZERO && idx + 1 < editableItems.size)
-					builder.addGap(gap.inWholeMicroseconds)
-			}
-		}
-		.build()
+    val itemSequence = EditedMediaItemSequence
+        .Builder(setOf(C.TRACK_TYPE_AUDIO))
+        .also { builder ->
+            editableItems.forEachIndexed { idx, item ->
+                builder.addItem(item)
+                if (gap > Duration.ZERO && idx + 1 < editableItems.size)
+                    builder.addGap(gap.inWholeMicroseconds)
+            }
+        }
+        .build()
 
-	return Composition.Builder(itemSequence)
-		.build()
+    return Composition.Builder(itemSequence)
+        .build()
 
 }
