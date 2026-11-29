@@ -7,7 +7,6 @@
 #include <android/log.h>
 
 #include <cstdint>
-#include <filesystem>
 #include <memory>
 #include <stdexcept>
 
@@ -54,16 +53,13 @@ extern "C" JNIEXPORT void JNICALL Java_com_eva_recorder_1native_FlacAudioRecorde
     recorder_jni::withRecorder<flac_recorder>(env, handle, [&](flac_recorder& recorder) {
         FLAC_LOG_D("setConfig: sampleRate=%d, channels=%d", sample_rate, channels);
 
-        if (sample_rate <= 0 || channels <= 0)
-            throw std::invalid_argument("Sample rate and channel count must be positive");
+        if (sample_rate <= 0 || channels <= 0 || channels > UINT16_MAX)
+            throw std::invalid_argument("Sample rate and channel count must be positive and valid");
 
         recorder_config config{};
         config.sampleRate = static_cast<std::uint32_t>(sample_rate);
         config.channelCount = static_cast<std::uint16_t>(channels);
         config.bitsPerSample = 16;
-
-        if (channels > UINT16_MAX)
-            throw std::invalid_argument("Channel count exceeds supported range");
 
         config.validate();
         recorder.setConfig(config);
@@ -72,19 +68,11 @@ extern "C" JNIEXPORT void JNICALL Java_com_eva_recorder_1native_FlacAudioRecorde
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_eva_recorder_1native_FlacAudioRecorder_setOutputFileConfig(JNIEnv* env, jobject,
-                                                                    jlong handle,
-                                                                    jstring file_path) {
-    try {
-        UtfChars path(env, file_path);
-
-        FLAC_LOG_D("setOutputFileConfig: path=%s", path.get());
-
-        recorder_jni::withRecorder<flac_recorder>(env, handle, [&](flac_recorder& recorder) {
-            recorder.setOutputFile(std::filesystem::path(path.get()));
-        });
-    } catch (...) {
-        recorder_jni::translateCurrentException(env);
-    }
+                                                                    jlong handle, jint fd) {
+    recorder_jni::withRecorder<flac_recorder>(env, handle, [&](flac_recorder& recorder) {
+        FLAC_LOG_D("setOutputFileConfig: fd=%d", fd);
+        recorder.setOutputFileDescriptor(fd);
+    });
 }
 
 extern "C" JNIEXPORT void JNICALL Java_com_eva_recorder_1native_FlacAudioRecorder_prepareRecorder(

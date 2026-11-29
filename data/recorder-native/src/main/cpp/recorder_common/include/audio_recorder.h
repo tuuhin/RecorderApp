@@ -5,6 +5,7 @@
 
 #include <android/log.h>
 #include <oboe/Oboe.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <atomic>
@@ -12,7 +13,6 @@
 #include <concepts>
 #include <cstdint>
 #include <exception>
-#include <filesystem>
 #include <limits>
 #include <memory>
 #include <mutex>
@@ -20,7 +20,6 @@
 #include <span>
 #include <stdexcept>
 #include <string>
-#include <system_error>
 #include <thread>
 #include <vector>
 
@@ -31,15 +30,14 @@
 // The contract every format-specific writer must satisfy so it can be
 // driven by audio_recorder.
 template <typename Writer>
-concept audio_file_writer =
-    requires(Writer writer, const std::filesystem::path& outputPath, const recorder_config& config,
-             std::span<const std::int16_t> samples) {
-        { writer.open(outputPath, config) };
-        { writer.write(samples) } -> std::same_as<std::size_t>;
-        { writer.finalize() };
-        { writer.abort() };
-        { writer.is_open() } -> std::same_as<bool>;
-    };
+concept audio_file_writer = requires(Writer writer, const int fd, const recorder_config& config,
+                                     std::span<const std::int16_t> samples) {
+    { writer.open(fd, config) };
+    { writer.write(samples) } -> std::same_as<std::size_t>;
+    { writer.finalize() };
+    { writer.abort() };
+    { writer.is_open() } -> std::same_as<bool>;
+};
 
 // Lifecycle and capture pipeline shared by every recording format:
 // Oboe input stream -> SPSC ring buffer -> worker thread -> Writer.
@@ -56,7 +54,7 @@ class audio_recorder final : public oboe::AudioStreamDataCallback, oboe::AudioSt
     audio_recorder(audio_recorder&&) = delete;
     audio_recorder& operator=(audio_recorder&&) = delete;
 
-    void setOutputFile(const std::filesystem::path& outputPath);
+    void setOutputFileDescriptor(int fd);
     void setConfig(const recorder_config& config);
 
     void prepare();
@@ -96,13 +94,14 @@ class audio_recorder final : public oboe::AudioStreamDataCallback, oboe::AudioSt
     void open_input_stream();
     void worker_loop() noexcept;
     void rethrow_worker_error();
+    void close_output_fd() noexcept;
 
     mutable std::mutex _lifecycle_lock;
     std::mutex _error_lock;
     mutable std::mutex _listener_lock;
 
     recorder_config _config{};
-    std::filesystem::path _output_path;
+    int _output_fd = -1;
 
     std::shared_ptr<oboe::AudioStream> _oboe_stream;
     std::unique_ptr<spsc_ring_buffer<std::int16_t>> _ring_buffer;
@@ -136,14 +135,17 @@ audio_recorder<Writer>::~audio_recorder() {
 }
 
 template <audio_file_writer Writer>
-void audio_recorder<Writer>::setOutputFile(const std::filesystem::path& outputPath) {
+void audio_recorder<Writer>::setOutputFileDescriptor(int fd) {
     std::scoped_lock lock(_lifecycle_lock);
 
     if (_is_prepared) throw std::logic_error("Cannot change output file after prepare");
+    if (fd < 0) throw std::invalid_argument("Output file descriptor must be valid");
 
-    if (outputPath.empty()) throw std::invalid_argument("Output file path must not be empty");
+    const int owned_fd = ::dup(fd);
+    if (owned_fd < 0) throw std::runtime_error("Failed to duplicate the output file descriptor");
 
-    _output_path = outputPath;
+    close_output_fd();
+    _output_fd = owned_fd;
 }
 
 template <audio_file_writer Writer>
@@ -161,8 +163,7 @@ void audio_recorder<Writer>::prepare() {
     std::scoped_lock lock(_lifecycle_lock);
 
     if (_is_prepared) throw std::logic_error("Recorder is already prepared");
-
-    if (_output_path.empty()) throw std::logic_error("Output file has not been configured");
+    if (_output_fd < 0) throw std::logic_error("Output file has not been configured");
 
     _config.validate();
 
@@ -203,7 +204,9 @@ void audio_recorder<Writer>::prepare() {
         _worker_buffer.resize(WORKER_CHUNK_FRAMES * channelCount);
 
         _writer = std::make_unique<Writer>();
-        _writer->open(_output_path, _config);
+        // The writer takes ownership of the descriptor; it closes it on failure.
+        _writer->open(_output_fd, _config);
+        _output_fd = -1;
 
         _dropped_frames.store(0, std::memory_order_relaxed);
         _callback_count.store(0, std::memory_order_relaxed);
@@ -227,6 +230,7 @@ void audio_recorder<Writer>::prepare() {
         _writer.reset();
         _ring_buffer.reset();
         _worker_buffer.clear();
+        _output_fd = -1;
 
         _is_closing_stream.store(true, std::memory_order_release);
         _oboe_stream->close();
@@ -358,18 +362,9 @@ void audio_recorder<Writer>::cancel() {
     _writer.reset();
     _ring_buffer.reset();
     _worker_buffer.clear();
+    close_output_fd();
     _is_prepared = false;
     _is_finalized = false;
-
-    // check if the output file path is present
-    if (!_output_path.empty()) {
-        std::error_code error;
-        std::filesystem::remove(_output_path, error);
-        if (error && !cleanupError) {
-            auto exception = std::system_error(error, "Failed to delete canceled recording");
-            cleanupError = std::make_exception_ptr(exception);
-        }
-    }
 
     _has_worker_failed.store(false, std::memory_order_release);
     {
@@ -384,6 +379,8 @@ void audio_recorder<Writer>::cancel() {
 template <audio_file_writer Writer>
 void audio_recorder<Writer>::release() {
     std::scoped_lock lock(_lifecycle_lock);
+
+    close_output_fd();
 
     if (!_is_prepared && !_oboe_stream && !_worker_th.joinable()) return;
 
@@ -559,8 +556,6 @@ void audio_recorder<Writer>::start_worker_th() {
 
 template <audio_file_writer Writer>
 void audio_recorder<Writer>::open_input_stream() {
-    oboe::Result oboeResults = oboe::Result::OK;
-
     oboe::AudioStreamBuilder builder;
     builder.setDirection(oboe::Direction::Input);
     builder.setFormat(oboe::AudioFormat::I16);
@@ -678,6 +673,14 @@ void audio_recorder<Writer>::rethrow_worker_error() {
 }
 
 template <audio_file_writer Writer>
+void audio_recorder<Writer>::close_output_fd() noexcept {
+    if (_output_fd >= 0) {
+        ::close(_output_fd);
+        _output_fd = -1;
+    }
+}
+
+template <audio_file_writer Writer>
 void audio_recorder<Writer>::pause() {
     std::scoped_lock lock(_lifecycle_lock);
 
@@ -740,7 +743,6 @@ void audio_recorder<Writer>::reset() {
     release();
 
     std::scoped_lock lock(_lifecycle_lock);
-    _output_path.clear();
     _config = recorder_config{};
     _is_finalized = false;
 
