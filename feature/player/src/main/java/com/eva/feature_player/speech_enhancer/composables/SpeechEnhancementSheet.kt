@@ -1,5 +1,8 @@
 package com.eva.feature_player.speech_enhancer.composables
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -14,6 +17,8 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
@@ -96,6 +101,24 @@ internal fun SpeechEnhancementSheetContent(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
+
+        AnimatedVisibility(
+            visible = state.isModelReady,
+            enter = slideInVertically(),
+            exit = slideOutVertically(),
+        ) {
+            ListItem(
+                onClick = { onEvent(SpeechEnhancerEvents.OnToggleEnhancement) },
+                trailingContent = {
+                    Switch(checked = state.settings.isEnabled, onCheckedChange = null)
+                },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                shapes = ListItemDefaults.shapes(shape = MaterialTheme.shapes.large),
+            ) {
+                Text(text = stringResource(R.string.option_enable))
+            }
+        }
+
         SpeechEnhancementFormatHint(
             audioSampleRate = audioSampleRate,
             audioChannelCount = audioChannelCount,
@@ -134,10 +157,16 @@ private fun SpeechEnhancementSheetHeader(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stringResource(id = R.string.speech_enhancement_sheet_title),
-            style = MaterialTheme.typography.titleLarge,
-        )
+        Column(
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+            modifier = Modifier.weight(1f),
+        ) {
+            ExperimentalBadge()
+            Text(
+                text = stringResource(id = R.string.speech_enhancement_sheet_title),
+                style = MaterialTheme.typography.titleLarge,
+            )
+        }
         if (state.isModelReady) {
             IconButton(onClick = { showModelInfo = true }) {
                 Icon(
@@ -145,14 +174,6 @@ private fun SpeechEnhancementSheetHeader(
                     contentDescription = stringResource(id = R.string.speech_enhancement_model_info_desc),
                 )
             }
-        }
-        ExperimentalBadge()
-        Spacer(modifier = Modifier.weight(1f))
-        if (state.isModelReady) {
-            Switch(
-                checked = state.settings.isEnabled,
-                onCheckedChange = { onEvent(SpeechEnhancerEvents.OnToggleEnhancement) },
-            )
         }
     }
 }
@@ -187,16 +208,16 @@ private fun SpeechEnhancementFormatHint(
 private fun ExperimentalBadge(modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.secondaryContainer,
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
     ) {
         Text(
             text = stringResource(id = R.string.speech_enhancement_experimental_label),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            style = MaterialTheme.typography.labelMediumEmphasized,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
         )
     }
 }

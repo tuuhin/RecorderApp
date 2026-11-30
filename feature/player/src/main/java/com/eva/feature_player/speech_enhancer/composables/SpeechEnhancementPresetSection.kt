@@ -124,7 +124,7 @@ private fun CustomPresetControls(
 
             Slider(
                 state = sliderState,
-                onValueChange = {},
+                onValueChange = { sliderState.value = it },
                 onValueChangeFinished = { onEvent(SpeechEnhancerEvents.OnCustomStrengthChange(sliderState.value)) },
             )
             Spacer(modifier = Modifier.height(8.dp))

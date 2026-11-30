@@ -139,7 +139,7 @@ private fun PlayerBookMarks(
                 },
                 icon = {
                     Icon(
-                        painter = painterResource(R.drawable.ic_check_plain),
+                        painter = painterResource(R.drawable.ic_speech_enhancer),
                         contentDescription = stringResource(id = R.string.speech_enhancement_active_desc),
                         modifier = Modifier.size(AssistChipDefaults.IconSize),
                     )
