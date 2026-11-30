@@ -155,5 +155,58 @@ TEST(Resampler, OutputLengthMatchesDeclaredEstimate) {
     }
 }
 
+TEST(Resampler, StandardRatesPreserveFrequencyAndAmplitude) {
+    const std::pair<int, int> rates[] = {
+        {8000, 48000},
+        {11025, 48000},
+        {12000, 48000},
+        {16000, 48000},
+        {22050, 48000},
+        {24000, 48000},
+        {32000, 48000},
+        {44100, 48000},
+        {88200, 48000},
+        {96000, 48000},
+    };
+    for (const auto& [in_rate, out_rate] : rates) {
+        const std::vector<float> input =
+            make_sine(in_rate, static_cast<double>(in_rate), 1000.0, 0.4f);
+        Resampler resampler(in_rate, out_rate);
+        const std::vector<float> output = resample_all(resampler, input, 480);
+
+        const auto trim = static_cast<std::size_t>(out_rate) / 10;  // 100 ms each side
+        ASSERT_GT(output.size(), 2 * trim + 1024) << "rate " << in_rate;
+        const std::vector<float> trimmed(output.begin() + trim, output.end() - trim);
+
+        EXPECT_NEAR(estimate_frequency(trimmed, static_cast<double>(out_rate)), 1000.0, 3.0)
+            << "rate " << in_rate;
+        EXPECT_NEAR(rms(trimmed), 0.4f / std::sqrt(2.0f), 0.02f) << "rate " << in_rate;
+        EXPECT_NEAR(static_cast<double>(output.size()), static_cast<double>(out_rate), 64.0)
+            << "rate " << in_rate;
+    }
+}
+
+TEST(Resampler, EverySupportedRateHasUnityDcGainAndTheDeclaredLength) {
+    for (int rate = 8000; rate <= 96000; rate += 250) {
+        Resampler resampler(rate, 48000);
+        const std::size_t count = static_cast<std::size_t>(rate) / 4;
+        const std::vector<float> input(count, 0.25f);
+
+        const std::vector<float> output = resample_all(resampler, input, 512);
+        ASSERT_EQ(output.size(), resampler.output_length(count)) << "rate " << rate;
+        for (const float value : output) {
+            ASSERT_TRUE(std::isfinite(value)) << "rate " << rate;
+        }
+
+        const std::size_t trim = 1024;
+        if (output.size() > 2 * trim + 256) {
+            double sum = 0.0;
+            for (std::size_t i = trim; i + trim < output.size(); ++i) sum += output[i];
+            const double mean = sum / static_cast<double>(output.size() - 2 * trim);
+            EXPECT_NEAR(mean, 0.25, 0.01) << "rate " << rate;
+        }
+    }
+}
+
 }  // namespace
 }  // namespace dfn::dsp

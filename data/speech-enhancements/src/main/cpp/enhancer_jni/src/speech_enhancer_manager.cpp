@@ -79,10 +79,11 @@ bool speech_enhancer_manager::prepare(int sample_rate) {
     loaded->validate();
     _model_config = std::move(loaded);
 
-    // A sample-rate change reconfigures the mirror and starts a new stream;
-    if (_sample_rate != sample_rate) {
-        _sample_rate = sample_rate;
-        // configure the resampler
+    // A sample-rate change reconfigures the mirror; every prepare starts a fresh stream so
+    // re-preparing is idempotent and cannot resume a finished or half-consumed stream.
+    const bool rate_changed = _sample_rate != sample_rate;
+    _sample_rate = sample_rate;
+    if (rate_changed) {
         _resampler_in = _sample_rate == 48000
                             ? nullptr
                             : std::make_unique<dfn::dsp::Resampler>(_sample_rate, 48000);
@@ -90,11 +91,15 @@ bool speech_enhancer_manager::prepare(int sample_rate) {
         _resampler_out = _sample_rate == 48000
                              ? nullptr
                              : std::make_unique<dfn::dsp::Resampler>(48000, _sample_rate);
-        _results.clear();
-        _blended.clear();
-        _stream = stream_state{};
-        if (_model_session && _model_session->stats().input_samples > 0) _model_session->reset();
+    } else {
+        if (_resampler_in) _resampler_in->reset();
+        if (_resampler_out) _resampler_out->reset();
     }
+
+    _results.clear();
+    _blended.clear();
+    _stream = stream_state{};
+    if (_model_session && _model_session->stats().input_samples > 0) _model_session->reset();
     return true;
 }
 
@@ -191,11 +196,7 @@ std::span<const float> speech_enhancer_manager::stream_finish(const enhance_opti
 
     // Drain the input resampler first so the model flush covers every fed sample.
     if (_resampler_in) {
-        // process() defers at most ceil(kTaps * out/in) outputs; kTaps is 16.
-        const auto drain_capacity = static_cast<std::size_t>(std::ceil(
-                                        16.0 * 48000.0 / static_cast<double>(_sample_rate))) +
-                                    8;
-        std::vector<float> in_tail(drain_capacity);
+        std::vector<float> in_tail(_resampler_in->max_flush_outputs());
         const auto drained = _resampler_in->flush(in_tail);
         in_tail.resize(drained);
         if (drained > 0) {
@@ -223,10 +224,7 @@ std::span<const float> speech_enhancer_manager::stream_finish(const enhance_opti
 
     // The output mirror holds a few samples back; drain them too.
     if (_resampler_out) {
-        const auto drain_capacity = static_cast<std::size_t>(std::ceil(
-                                        16.0 * static_cast<double>(_sample_rate) / 48000.0)) +
-                                    8;
-        std::vector<float> tail(drain_capacity);
+        std::vector<float> tail(_resampler_out->max_flush_outputs());
         const uint32_t drained = _resampler_out->flush(tail);
         _results.insert(_results.end(), tail.begin(), tail.begin() + drained);
     }
@@ -315,7 +313,11 @@ void speech_enhancer_manager::trim_history() {
 }
 
 float speech_enhancer_manager::input_at(const std::uint64_t index) const {
+    // The blend only reads inside the retained window; guard anyway so a bookkeeping mistake
+    // degrades to silence instead of an out-of-bounds read that would inject garbage.
+    if (index < _stream.history_start) return 0.0f;
     const auto offset = static_cast<std::size_t>(index - _stream.history_start);
+    if (offset >= _stream.input_history.size()) return 0.0f;
     return _stream.input_history[offset];
 }
 

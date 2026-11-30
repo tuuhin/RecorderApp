@@ -31,8 +31,9 @@ add_subdirectory(dsp)
 add_subdirectory(enhancer_core)
 
 # The JNI bridge only exists inside the Android package: it needs the NDK and the
-# ONNX Runtime Android AAR.
-if (ANDROID)
+# ONNX Runtime Android AAR. The manager itself is JNI-free, so host builds still
+# include the directory to run its resampling/blend tests with a stub backend.
+if (ANDROID OR DFN_BUILD_TESTS)
     add_subdirectory(enhancer_jni)
 endif ()
 

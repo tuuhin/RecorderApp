@@ -30,11 +30,12 @@ src/main/cpp/
 │   │                         model_config, onnx_backend, deepfilter_engine
 │   ├── src/
 │   └── test/                 orchestration, streaming, ONNX and end-to-end suites
-├── enhancer_jni/             Android JNI bridge (the only JNI-aware target)
+├── enhancer_jni/             Android JNI bridge (JNI-aware target) + manager
 │   ├── include/              enhancer_jni, jni_utils (recorder-native copy),
 │   │                         speech_enhancer_manager
 │   ├── src/                  enhancer_jni, speech_enhancer_manager, enhancer_jni_interop
-│   └── test/                 on-device smoke tests
+│   └── test/                 host tests for the streaming manager (stub and real graphs)
+│                             and the on-device smoke tests
 └── test/support/             shared fixtures (reference loader, stub runner)
 └── (see onnx-tooling/ at the module root for the Python model-preparation tooling)
 ```
@@ -112,8 +113,20 @@ Optional ONNX Runtime and end-to-end tests:
 cmake -S src/main/cpp -B build/dfn-tests -DDFN_BUILD_TESTS=ON \
   -DDFN_ONNXRUNTIME_ROOT=<ORT host distribution> \
   -DDFN_TEST_MODEL_DIR=<prepared models> \
-  -DDFN_TEST_ENHANCER_DATA=<generated reference vectors>
+  -DDFN_TEST_MANAGER_MODEL_DIR=<config.ini + enc.onnx + erb_dec.onnx + df_dec.onnx> \
+  -DDFN_TEST_ENHANCER_DATA=<reference vectors and speech clips>
 ```
+
+`dfn_jni_tests` (no ONNX Runtime required) runs the production `speech_enhancer_manager`
+through a fake backend backed by `test::StubRunner` and covers the resampled paths: chunk
+invariance, delay compensation, drain completeness and reset semantics at 16 kHz, 44.1 kHz,
+48 kHz and the blend/preset variants.
+
+`dfn_jni_onnx_tests` (needs `DFN_ONNXRUNTIME_ROOT` and the manager model directory) enhances
+the same speech content at 48 kHz and at 44.1 / 22.05 / 16 kHz and asserts that the resampled
+results match enhancing at 48 kHz and resampling afterwards. It looks for
+`speech48.wav` (mono, 48 kHz, PCM16) in `DFN_TEST_ENHANCER_DATA` and skips when the clip or
+the models are missing.
 
 Reference vectors are not checked in (see `.gitignore`); generate them with
 `onnx-tooling/generate_reference.py` (uses the official `libdf`). Tests that need them
@@ -127,6 +140,19 @@ speech clips:
 
 ```bash
 ./build_tests_assets.sh          # add --force to re-download / re-convert
+```
+
+`SpeechEnhancementQualityTests` and `ActualSpeechEnhancerTests` run at the model rate, while
+`ResampledRateEnhancerTests` enhances the same clips resampled with ffmpeg to every standard
+rate (8 k, 11.025 k, 12 k, 16 k, 22.05 k, 24 k, 32 k, 44.1 k, 88.2 k and 96 k — written to
+`test_audio_<rate>`/`clear_audio_<rate>` by the script) and asserts that each result matches
+the 48 kHz result resampled down and keeps the same SI-SDR against the clean reference. That
+suite is the on-device guard for the resampling mirror (both resamplers, blend alignment and
+the drains). The DSP layer sweeps every rate from 8 kHz to 96 kHz in its own unit test. The
+script can also emit the 48 kHz input for the native manager tests:
+
+```bash
+./build_tests_assets.sh --host-test-data ../build/dfn-test-data
 ```
 
 ## Android build

@@ -23,10 +23,10 @@ class Resampler {
    public:
     Resampler(int input_rate, int output_rate);
 
-    [[nodiscard]] constexpr int input_rate() const noexcept { return input_rate_; }
-    [[nodiscard]] constexpr int output_rate() const noexcept { return output_rate_; }
+    [[nodiscard]] constexpr int input_rate() const noexcept { return _input_rate; }
+    [[nodiscard]] constexpr int output_rate() const noexcept { return _output_rate; }
     [[nodiscard]] constexpr bool is_identity() const noexcept {
-        return input_rate_ == output_rate_;
+        return _input_rate == _output_rate;
     }
 
     void reset() noexcept;
@@ -37,6 +37,10 @@ class Resampler {
     // Number of output samples produced for `input_count` inputs (rounded to nearest).
     [[nodiscard]] std::size_t output_length(std::size_t input_count) const;
 
+    // Upper bound on the samples `flush` can emit for any stream length: `process` defers
+    // outputs until the kernel tail has arrived, and `flush` releases them.
+    [[nodiscard]] std::size_t max_flush_outputs() const;
+
     // Streams `input` samples, writing as many complete output samples as possible into `out`.
     // Returns the number of output samples written (never exceeds `out.size()`).
     std::size_t process(std::span<const float> input, std::span<float> out);
@@ -45,22 +49,28 @@ class Resampler {
     std::size_t flush(std::span<float> out);
 
     // Number of samples pushed so far (for bookkeeping in callers).
-    [[nodiscard]] constexpr std::size_t total_input() const noexcept { return total_input_; }
+    [[nodiscard]] constexpr std::size_t total_input() const noexcept { return _total_input; }
 
    private:
     [[nodiscard]] float sample_at(std::int64_t index) const noexcept;
     [[nodiscard]] float interpolate(double position) const;
     void trim_history(std::int64_t next_position);
+    void build_kernel();
 
-    int input_rate_ = 0;
-    int output_rate_ = 0;
-    double ratio_ = 1.0;  // input_rate / output_rate
+    int _input_rate = 0;
+    int _output_rate = 0;
+    double _ratio = 1.0;  // input_rate / output_rate
 
-    std::vector<float> history_;
-    std::size_t history_head_ = 0;
-    std::int64_t history_start_ = 0;
-    std::size_t total_input_ = 0;
-    std::uint64_t next_output_ = 0;
+    // Precomputed polyphase windowed-sinc kernel: one row of coefficients per sub-sample
+    // phase. Evaluating the Kaiser window and sinc per tap per output sample is far too
+    // expensive for real-time use on device, so the table is built once per instance.
+    std::vector<float> kernel_;
+
+    std::vector<float> _history;
+    std::size_t _history_head = 0;
+    std::int64_t _history_start = 0;
+    std::size_t _total_input = 0;
+    std::uint64_t _next_output = 0;
 };
 
 }  // namespace dfn::dsp
