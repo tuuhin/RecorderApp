@@ -32,12 +32,21 @@ internal class SpeechEnhancementProcessor(
     ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : BaseAudioProcessor() {
 
+    private val isPrepared = AtomicBoolean(false)
+    private val prepareAttempts = AtomicInt(0)
+    private val hasConsumedInput = AtomicBoolean(false)
+
+    @Volatile
+    private var wasEnabledOnLastChunk = false
+
     @Volatile
     private var preparedSampleRate = 0
 
-    private val isPrepared = AtomicBoolean(false)
-    private val prepareAttempts = AtomicInt(0)
-    private val wasEnabledOnLastChunk = AtomicBoolean(false)
+    // Tail produced when enhancement is switched off mid-stream. It is emitted with the next
+    // chunk so the last enhanced samples land before the passthrough audio instead of being
+    // lost (the enhancer holds back its latency until finish()).
+    @Volatile
+    private var pendingDrain: FloatArray = FloatArray(0)
 
     private val _scope = CoroutineScope(ioDispatcher + SupervisorJob())
 
@@ -86,15 +95,19 @@ internal class SpeechEnhancementProcessor(
         if (remaining <= 0) return
 
         val settings = currentSettings.value
+        val enabled = settings.isEnabled
 
-        // a toggle re-allows a new set of prepare attempts, e.g. after the model was downloaded
-        if (settings.isEnabled != wasEnabledOnLastChunk.load()) {
-            wasEnabledOnLastChunk.store(settings.isEnabled)
+        // a toggle re-allows a new set of prepare attempts
+        // we need to drain if the enhancer was on and reset for new stream if the enhancer was off
+        if (enabled != wasEnabledOnLastChunk) {
+            wasEnabledOnLastChunk = enabled
             prepareAttempts.store(0)
+            if (enabled) resetForNewStream()
+            else drainOnDisable(settings)
         }
 
-        if (!settings.isEnabled || !ensurePrepared(inputAudioFormat.sampleRate)) {
-            writePassthrough(inputBuffer)
+        if (!enabled || !ensurePrepared(inputAudioFormat.sampleRate)) {
+            writePassthroughOrDrain(inputBuffer)
             return
         }
 
@@ -111,10 +124,13 @@ internal class SpeechEnhancementProcessor(
         val enhancedResults = try {
             runBlocking {
                 speechEnhancer.process(mono, preset)
-            }
+            }.also { hasConsumedInput.store(true) }
         } catch (e: Exception) {
             // on failure keep the (downmixed) input so playback carries on without gaps
             Log.e(TAG, "SPEECH ENHANCEMENT PROCESS FAILED, PASSTHROUGH THIS CHUNK FALLBACK ORIGINAL", e)
+            // drop the broken stream so the next chunk starts clean instead of repeating the
+            // failure on every buffer
+            resetForNewStream()
             mono
         }
 
@@ -127,9 +143,13 @@ internal class SpeechEnhancementProcessor(
             Log.w(TAG, "BUFFER IS NOT TO WORK WITH")
             return
         }
-        // nothing to finish when enhancement never touched this stream
+        // Drain whenever the enhancer consumed audio, even if it was toggled off afterwards:
+        // the last samples live inside the enhancer until finish() and would otherwise be lost.
+        if (!hasConsumedInput.load() || !speechEnhancer.isReady) {
+            flushPendingDrain()
+            return
+        }
         val runtime = currentSettings.value
-        if (!runtime.isEnabled || !speechEnhancer.isReady) return
         val preset = runtime.preset
             .toEnhanceOptions(runtime.customStrength, runtime.customAdaptive)
         try {
@@ -137,11 +157,15 @@ internal class SpeechEnhancementProcessor(
             writeOutput(results)
         } catch (e: Exception) {
             Log.e(TAG, "SPEECH ENHANCEMENT FINISH FAILED", e)
+        } finally {
+            hasConsumedInput.store(false)
         }
     }
 
     override fun onFlush(streamMetadata: AudioProcessor.StreamMetadata) {
         prepareAttempts.store(0)
+        hasConsumedInput.store(false)
+        pendingDrain = FloatArray(0)
         if (!speechEnhancer.isReady) return
 
         try {
@@ -155,6 +179,8 @@ internal class SpeechEnhancementProcessor(
     override fun onReset() {
         prepareAttempts.store(0)
         preparedSampleRate = 0
+        hasConsumedInput.store(false)
+        pendingDrain = FloatArray(0)
         if (!speechEnhancer.isReady) return
         try {
             runBlocking { speechEnhancer.reset() }
@@ -165,6 +191,65 @@ internal class SpeechEnhancementProcessor(
         } finally {
             isPrepared.compareAndSet(expectedValue = true, newValue = false)
         }
+    }
+
+    // drops the enhancer stream and reset and resets the pending drain
+    private fun resetForNewStream() {
+        hasConsumedInput.store(false)
+        pendingDrain = FloatArray(0)
+        if (!speechEnhancer.isReady) return
+
+        try {
+            runBlocking { speechEnhancer.reset() }
+        } catch (e: Exception) {
+            Log.e(TAG, "SPEECH ENHANCEMENT RESET ON RE-ENABLE FAILED", e)
+        }
+    }
+
+    // drains the enhancer stream when enhancement is switched off mid-playback so its
+    // pending tail is not discarded
+    private fun drainOnDisable(settings: SpeechEnhancementSettings) {
+        if (!hasConsumedInput.load() || !speechEnhancer.isReady) {
+            pendingDrain = FloatArray(0)
+            return
+        }
+        val preset = settings.preset
+            .toEnhanceOptions(settings.customStrength, settings.customAdaptive)
+
+        pendingDrain = try {
+            runBlocking { speechEnhancer.finish(preset) }
+        } catch (e: Exception) {
+            Log.e(TAG, "SPEECH ENHANCEMENT DRAIN ON DISABLE FAILED", e)
+            FloatArray(0)
+        }
+        hasConsumedInput.store(false)
+    }
+
+    /**
+     * Writes the drained enhancer tail, when present, in front of the raw chunk. A processor
+     * may only replace its output buffer once per `queueInput` call, so the two are combined.
+     */
+    private fun writePassthroughOrDrain(inputBuffer: ByteBuffer) {
+        if (pendingDrain.isEmpty() || inputBuffer.remaining() <= 0) {
+            writePassthrough(inputBuffer)
+            return
+        }
+        val mono = inputBuffer.decodeToMono(inputAudioFormat.encoding, inputAudioFormat.channelCount)
+        inputBuffer.position(inputBuffer.limit())
+        val drain = pendingDrain
+        pendingDrain = FloatArray(0)
+        val combined = FloatArray(drain.size + mono.size)
+        drain.copyInto(combined, 0)
+        mono.copyInto(combined, drain.size)
+        writeOutput(combined)
+    }
+
+    /** Emits a drain that was produced but not yet written (end of stream without audio). */
+    private fun flushPendingDrain() {
+        if (pendingDrain.isEmpty()) return
+        val drain = pendingDrain
+        pendingDrain = FloatArray(0)
+        writeOutput(drain)
     }
 
     /**
