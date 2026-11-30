@@ -36,7 +36,7 @@ class ClearSpeechEnhancerTests {
 
     private lateinit var context: Context
     private lateinit var modelPathProvider: ModelPathProvider
-    private lateinit var instance: IClearSpeechEnhancer
+    private lateinit var instance: ClearSpeechEnhancer
 
     @get:Rule
     val tempDirRule = TemporaryFolder()
@@ -54,12 +54,12 @@ class ClearSpeechEnhancerTests {
 
     @Test
     fun plain_run_test_to_check_if_the_jni_connection_is_correct() = runTest {
-        instance = ClearSpeechEnhancer(modelDir())
+        instance = ClearSpeechEnhancerImpl(modelDir())
     }
 
     @Test
     fun creation_reports_the_algorithmic_latency_of_the_bundled_config() = runTest {
-        instance = ClearSpeechEnhancer(modelDir())
+        instance = ClearSpeechEnhancerImpl(modelDir())
 
         advanceUntilIdle()
         assertThat(instance.latencySamples).isEqualTo(KNOWN_LATENCY_SAMPLES)
@@ -68,14 +68,14 @@ class ClearSpeechEnhancerTests {
     @Test
     fun creation_rejects_a_missing_model_directory() {
         assertFailsWith<SpeechNativeException> {
-            ClearSpeechEnhancer(File(tempDirRule.root, "not-copied"))
+            ClearSpeechEnhancerImpl(File(tempDirRule.root, "not-copied"))
         }
     }
 
     @Test
     fun creation_rejects_an_empty_model_directory() {
         assertFailsWith<IllegalArgumentException> {
-            ClearSpeechEnhancer(tempDirRule.newFolder())
+            ClearSpeechEnhancerImpl(tempDirRule.newFolder())
         }
     }
 
@@ -86,20 +86,20 @@ class ClearSpeechEnhancerTests {
         assertThat(File(folder, CONFIG_FILE_NAME.substringAfterLast('/')).delete()).isEqualTo(true)
 
         assertFailsWith<IllegalArgumentException> {
-            ClearSpeechEnhancer(folder)
+            ClearSpeechEnhancerImpl(folder)
         }
     }
 
     @Test
     fun creation_rejects_a_model_directory_without_graphs() {
         assertFailsWith<IllegalArgumentException> {
-            ClearSpeechEnhancer(tempDirRule.newFolder())
+            ClearSpeechEnhancerImpl(tempDirRule.newFolder())
         }
     }
 
     @Test
     fun streaming_before_prepare_fails_fast() = runTest {
-        instance = ClearSpeechEnhancer(modelDir())
+        instance = ClearSpeechEnhancerImpl(modelDir())
 
         advanceUntilIdle()
         assertThat(instance.isReady).isFalse()
@@ -111,7 +111,7 @@ class ClearSpeechEnhancerTests {
 
     @Test
     fun prepare_is_reported_by_isPrepared() = runTest {
-        instance = ClearSpeechEnhancer(modelDir())
+        instance = ClearSpeechEnhancerImpl(modelDir())
 
         instance.prepare()
         advanceUntilIdle()
@@ -290,8 +290,8 @@ class ClearSpeechEnhancerTests {
         assertEquals(0.0f, ModelTuning(postFilterBeta = 0.0f).postFilterBeta)
     }
 
-    private suspend fun prepared(): IClearSpeechEnhancer =
-        ClearSpeechEnhancer(modelDir()).also { it.prepare() }
+    private suspend fun prepared(): ClearSpeechEnhancer =
+        ClearSpeechEnhancerImpl(modelDir()).also { it.prepare() }
 
     private suspend fun modelDir(): File = tempDirRule.newFolder()
         .also { dir -> modelPathProvider.copyAssetsToModelDir(dir) }

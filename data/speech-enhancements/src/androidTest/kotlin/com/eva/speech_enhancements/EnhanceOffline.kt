@@ -3,14 +3,14 @@ package com.eva.speech_enhancements
 import com.eva.speech_enhancements.models.EnhanceOptions
 
 /**
- * Runs a whole clip through the streaming [IClearSpeechEnhancer] API: feeds [samples] in
+ * Runs a whole clip through the streaming [ClearSpeechEnhancer] API: feeds [samples] in
  * chunks of [chunkSize], then finishes the stream. The concatenation of everything
  * returned is exactly [samples.size] long and delay compensated, so this is the
  * streaming replacement of the old one-shot `enhance` call.
  *
  * @param chunkSize chunk length in samples; arbitrary chunking must not change the output.
  */
-suspend fun IClearSpeechEnhancer.enhanceOffline(
+suspend fun ClearSpeechEnhancer.enhanceOffline(
     samples: FloatArray,
     chunkSize: Int = 48_000,
     options: EnhanceOptions = EnhanceOptions.Cafe,

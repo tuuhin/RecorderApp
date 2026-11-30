@@ -26,14 +26,14 @@ import okio.Path
 import okio.blackholeSink
 import okio.buffer
 
-internal class SpeechModelDownloader(
-    private val reader: SpeechModelReader,
+internal class SpeechModelDownloaderImpl(
+    private val reader: SpeechModelReaderImpl,
     private val httpClient: HttpClient,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
-) : ISpeechModelDownloader {
+) {
     private val fs: FileSystem = FileSystem.SYSTEM
 
-    override suspend fun download(onProgress: (Int) -> Unit): Result<Unit> = withContext(dispatcher) {
+    suspend fun download(onProgress: suspend (Int) -> Unit): Result<Unit> = withContext(dispatcher) {
         try {
             val model = reader.readAssetsModel()
                 ?: throw IllegalStateException("models.json is missing or invalid")
@@ -41,10 +41,7 @@ internal class SpeechModelDownloader(
             Result.success(Unit)
         } catch (e: Exception) {
             if (e is CancellationException) {
-                withContext(NonCancellable) {
-                    if (fs.exists(reader.modelRoot))
-                        fs.deleteRecursively(reader.modelRoot)
-                }
+                // staging cleanup happens in downloadModel, keep any installed model intact
                 throw e
             }
             Log.e(TAG, "Failed to download the speech model", e)
@@ -54,7 +51,7 @@ internal class SpeechModelDownloader(
 
     private suspend fun downloadModel(
         model: SpeechModelMetadata,
-        onProgress: (Int) -> Unit,
+        onProgress: suspend (Int) -> Unit,
     ) {
         validateMetadata(model)
 
@@ -94,7 +91,6 @@ internal class SpeechModelDownloader(
                 verifyFile(staging.resolve(file.name), file)
             }
 
-            // Swap the verified staging directory into place, keeping the old copy until it succeeds.
             if (fs.exists(target)) fs.atomicMove(target, backup)
             try {
                 fs.atomicMove(staging, target)
@@ -135,7 +131,7 @@ internal class SpeechModelDownloader(
     private suspend fun downloadFile(
         url: String,
         destination: Path,
-        onBytes: (Long) -> Unit,
+        onBytes: suspend (Long) -> Unit,
     ) {
         httpClient.prepareGet(url) {
             // never serve a partial or stale model from a cache

@@ -13,6 +13,7 @@
 #include "enhancer_session.h"
 #include "model_config.h"
 #include "onnx_backend.h"
+#include "resampler.h"
 
 namespace dfn::jni {
 
@@ -30,7 +31,9 @@ class speech_enhancer_manager {
     speech_enhancer_manager(const speech_enhancer_manager&) = delete;
     speech_enhancer_manager& operator=(const speech_enhancer_manager&) = delete;
 
-    bool prepare();
+    // Prepares the model for streams arriving at `sample_rate`; the engine runs at the
+    // model's 48 kHz and non-matching rates are resampled on both sides.
+    bool prepare(int sample_rate = 48'000);
 
     // Returns true when a session was actually reset.
     bool reset();
@@ -58,6 +61,9 @@ class speech_enhancer_manager {
     void blend_emitted(std::vector<float>& batch, std::uint64_t emitted_before,
                        const enhance_options& options);
 
+    // Resamples the blended model-rate batch and appends it to `_results`. mutex_ held.
+    void append_presented();
+
     // Drops input history the blend no longer needs. mutex_ held.
     void trim_history();
 
@@ -74,7 +80,11 @@ class speech_enhancer_manager {
     std::shared_ptr<const dfn::enhancer::model_config> _model_config;
     std::shared_ptr<dfn::enhancer::model_runner> _model_runner;
     std::shared_ptr<dfn::enhancer::EnhancerSession> _model_session;
-    std::vector<float> _results;
+    std::vector<float> _results;  // input-rate samples handed back to the caller
+    std::vector<float> _blended;  // model-rate samples coming out of the blend
+    std::unique_ptr<dfn::dsp::Resampler> _resampler_in;   // stream rate -> model rate
+    std::unique_ptr<dfn::dsp::Resampler> _resampler_out;  // model rate -> stream rate
+    int _sample_rate = 0;                                 // stream rate; 0 until prepare()
     stream_state _stream;
 };
 

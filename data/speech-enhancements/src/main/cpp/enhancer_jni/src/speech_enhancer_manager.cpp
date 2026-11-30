@@ -61,8 +61,13 @@ speech_enhancer_manager::speech_enhancer_manager(std::string model_dir)
           return ec ? model_dir : canonical.string();
       }()} {}
 
-bool speech_enhancer_manager::prepare() {
+bool speech_enhancer_manager::prepare(int sample_rate) {
     const std::scoped_lock lock(mutex_);
+
+    if (sample_rate <= 0) throw std::invalid_argument("sample rate must be positive");
+    if (sample_rate < 8000 || sample_rate > 96000)
+        throw std::invalid_argument(std::format(
+            "unsupported sample rate: {} should be in between 8khz and 96khz", sample_rate));
 
     if (!validate_model_path()) return false;
 
@@ -73,6 +78,23 @@ bool speech_enhancer_manager::prepare() {
 
     loaded->validate();
     _model_config = std::move(loaded);
+
+    // A sample-rate change reconfigures the mirror and starts a new stream;
+    if (_sample_rate != sample_rate) {
+        _sample_rate = sample_rate;
+        // configure the resampler
+        _resampler_in = _sample_rate == 48000
+                            ? nullptr
+                            : std::make_unique<dfn::dsp::Resampler>(_sample_rate, 48000);
+
+        _resampler_out = _sample_rate == 48000
+                             ? nullptr
+                             : std::make_unique<dfn::dsp::Resampler>(48000, _sample_rate);
+        _results.clear();
+        _blended.clear();
+        _stream = stream_state{};
+        if (_model_session && _model_session->stats().input_samples > 0) _model_session->reset();
+    }
     return true;
 }
 
@@ -80,7 +102,14 @@ bool speech_enhancer_manager::reset() {
     const std::scoped_lock lock(mutex_);
 
     _results.clear();
+    _blended.clear();
     _stream = stream_state{};
+
+    // reset the resamplers
+    if (_resampler_in) _resampler_in->reset();
+    if (_resampler_out) _resampler_out->reset();
+
+    // model session not present
     if (!_model_session) return false;
 
     const bool has_consumed_state = _model_session->stats().input_samples > 0;
@@ -91,7 +120,11 @@ bool speech_enhancer_manager::reset() {
 
 int speech_enhancer_manager::latency_samples() {
     const std::scoped_lock lock(mutex_);
-    return config().latency_samples();
+    const auto latency = config().latency_samples();
+    if (_sample_rate == 0 || _sample_rate == 48000) return latency;
+    // The caller counts stream-rate samples, so the model latency is mapped back.
+    const auto multiplier = _sample_rate / 48000.0;
+    return static_cast<int>(std::llround(static_cast<double>(latency) * multiplier));
 }
 
 std::span<const float> speech_enhancer_manager::stream_process(std::span<const float> samples,
@@ -108,17 +141,36 @@ std::span<const float> speech_enhancer_manager::stream_process(std::span<const f
     _model_session->engine().set_post_filter_beta(options.post_filter_beta);
     _model_session->engine().set_attenuation_limit_db(options.attenuation_limit_db);
 
+    // Bring the input up to the model rate; the blend history keeps model-rate samples.
+    std::span<const float> model_input = samples;
+    std::vector<float> resampled;
+
+    if (_resampler_in) {
+        resampled.resize(_resampler_in->max_output_samples(samples.size()));
+        const auto written = _resampler_in->process(samples, resampled);
+        resampled.resize(written);
+        model_input = resampled;
+    }
+    if (model_input.empty()) {
+        _results.clear();
+        return _results;  // the resampler held the whole chunk back
+    }
+
     // Keep the input that the freshly emitted output lines up with.
-    _stream.input_history.insert(_stream.input_history.end(), samples.begin(), samples.end());
-    _stream.consumed += samples.size();
+    _stream.input_history.insert(
+        _stream.input_history.end(), model_input.begin(), model_input.end());
+    _stream.consumed += model_input.size();
 
     const std::uint64_t emitted_before = _stream.emitted;
     std::vector<float> raw;
-    raw.reserve(samples.size() + static_cast<std::size_t>(_model_session->latency_samples()) + 1);
-    _model_session->process(samples, raw);
+    raw.reserve(model_input.size() + static_cast<std::size_t>(_model_session->latency_samples()) +
+                1);
+    _model_session->process(model_input, raw);
     _stream.emitted += raw.size();
 
+    _results.clear();
     blend_emitted(raw, emitted_before, options);
+    append_presented();
     trim_history();
 
     return _results;
@@ -135,13 +187,49 @@ std::span<const float> speech_enhancer_manager::stream_finish(const enhance_opti
     _model_session->engine().set_post_filter_beta(options.post_filter_beta);
     _model_session->engine().set_attenuation_limit_db(options.attenuation_limit_db);
 
+    _results.clear();
+
+    // Drain the input resampler first so the model flush covers every fed sample.
+    if (_resampler_in) {
+        // process() defers at most ceil(kTaps * out/in) outputs; kTaps is 16.
+        const auto drain_capacity = static_cast<std::size_t>(std::ceil(
+                                        16.0 * 48000.0 / static_cast<double>(_sample_rate))) +
+                                    8;
+        std::vector<float> in_tail(drain_capacity);
+        const auto drained = _resampler_in->flush(in_tail);
+        in_tail.resize(drained);
+        if (drained > 0) {
+            _stream.input_history.insert(
+                _stream.input_history.end(), in_tail.begin(), in_tail.end());
+            _stream.consumed += in_tail.size();
+
+            const std::uint64_t before = _stream.emitted;
+            std::vector<float> raw;
+            _model_session->process(in_tail, raw);
+            _stream.emitted += raw.size();
+            blend_emitted(raw, before, options);
+            append_presented();
+        }
+    }
+
     const std::uint64_t emitted_before = _stream.emitted;
     std::vector<float> raw;
     _model_session->flush(raw);
     _stream.emitted += raw.size();
 
     blend_emitted(raw, emitted_before, options);
+    append_presented();
     trim_history();
+
+    // The output mirror holds a few samples back; drain them too.
+    if (_resampler_out) {
+        const auto drain_capacity = static_cast<std::size_t>(std::ceil(
+                                        16.0 * static_cast<double>(_sample_rate) / 48000.0)) +
+                                    8;
+        std::vector<float> tail(drain_capacity);
+        const uint32_t drained = _resampler_out->flush(tail);
+        _results.insert(_results.end(), tail.begin(), tail.begin() + drained);
+    }
 
     _stream.finished = true;
     return _results;
@@ -158,7 +246,7 @@ void speech_enhancer_manager::blend_emitted(std::vector<float>& batch,
     const float max_strength = std::clamp(options.strength, 0.0f, 1.0f);
 
     // Emitted sample j matches input sample j - latency.
-    _results.assign(batch.begin(), batch.end());
+    _blended.assign(batch.begin(), batch.end());
 
     const bool blend_strength = max_strength < 1.0f;
     const bool blend_adaptive = options.adaptive_strength;
@@ -201,9 +289,20 @@ void speech_enhancer_manager::blend_emitted(std::vector<float>& batch,
             const std::uint64_t input_index = stream_index - latency;
             if (input_index >= consumed) continue;  // padded tail: keep the model output
             const auto offset = static_cast<std::size_t>(stream_index - emitted_before);
-            _results[offset] = std::lerp(input_at(input_index), _results[offset], alpha);
+            _blended[offset] = std::lerp(input_at(input_index), _blended[offset], alpha);
         }
     }
+}
+
+void speech_enhancer_manager::append_presented() {
+    if (!_resampler_out) {
+        _results.insert(_results.end(), _blended.begin(), _blended.end());
+        return;
+    }
+
+    std::vector<float> mirrored(_resampler_out->max_output_samples(_blended.size()));
+    const uint32_t written = _resampler_out->process(_blended, mirrored);
+    _results.insert(_results.end(), mirrored.begin(), mirrored.begin() + written);
 }
 
 void speech_enhancer_manager::trim_history() {

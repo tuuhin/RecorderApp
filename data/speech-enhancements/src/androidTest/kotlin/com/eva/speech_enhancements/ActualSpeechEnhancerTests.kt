@@ -29,7 +29,7 @@ class ActualSpeechEnhancerTests(private val assetName: String) {
 
     lateinit var context: Context
     lateinit var modelPathProvider: ModelPathProvider
-    lateinit var instance: IClearSpeechEnhancer
+    lateinit var instance: ClearSpeechEnhancer
 
     @get:Rule
     val tempDirRule = TemporaryFolder()
@@ -53,7 +53,7 @@ class ActualSpeechEnhancerTests(private val assetName: String) {
     private suspend fun TestScope.enhanceAndRebuildClip(assetName: String) {
         val clipFile = copyAssetClip(assetName)
 
-        instance = ClearSpeechEnhancer(modelDir())
+        instance = ClearSpeechEnhancerImpl(modelDir())
         instance.prepare()
 
         advanceUntilIdle()

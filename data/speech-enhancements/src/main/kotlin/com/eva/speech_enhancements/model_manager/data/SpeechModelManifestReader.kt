@@ -8,14 +8,17 @@ import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
 
+@OptIn(ExperimentalSerializationApi::class)
 internal class SpeechModelManifestReader(
     private val context: Context,
-    private val json: Json,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
+    private val json: Json = Json { ignoreUnknownKeys = true }
 
-    @OptIn(ExperimentalSerializationApi::class)
-    suspend fun read(): SpeechModelsAssets = withContext(dispatcher) {
+    suspend fun readActiveModel(): SpeechModelMetadata = read().models.firstOrNull()
+        ?: throw IllegalStateException("models.json does not define an active model")
+
+    private suspend fun read(): SpeechModelsAssets = withContext(dispatcher) {
         context.assets.open(MANIFEST_FILE)
             .use { json.decodeFromStream<SpeechModelsAssets>(it) }
     }

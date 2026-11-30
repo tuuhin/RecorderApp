@@ -18,8 +18,8 @@ using speech_jni::wrap_result;
 using SEM = dfn::jni::speech_enhancer_manager;
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_createNative(JNIEnv* env, jobject,
-                                                                   jstring model_dir) {
+Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_createNative(JNIEnv* env, jobject,
+                                                                       jstring model_dir) {
     try {
         const UtfChars directory(env, model_dir);
         LOG_DEBUG("createNative: model_dir=%s", directory.get());
@@ -31,28 +31,31 @@ Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_createNative(JNIEnv* env, 
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_destroyNative(JNIEnv*, jobject,
-                                                                    jlong handle) noexcept {
+Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_destroyNative(JNIEnv*, jobject,
+                                                                        jlong handle) noexcept {
     LOG_DEBUG("destroyNative: handle=%lld", static_cast<long long>(handle));
     destroy_handle<SEM>(handle);
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_prepareNative(JNIEnv* env, jobject,
-                                                                    jlong handle) {
+Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_prepareNative(JNIEnv* env, jobject,
+                                                                        jlong handle,
+                                                                        jint sample_rate) {
     jboolean result = JNI_FALSE;
 
     withManager<SEM>(env, handle, [&](SEM& manager) {
-        LOG_DEBUG("prepareNative: handle=%lld", static_cast<long long>(handle));
-        result = manager.prepare() ? JNI_TRUE : JNI_FALSE;
+        LOG_DEBUG("prepareNative: handle=%lld, sample_rate=%d",
+                  static_cast<long long>(handle),
+                  static_cast<int>(sample_rate));
+        result = manager.prepare(static_cast<int>(sample_rate)) ? JNI_TRUE : JNI_FALSE;
     });
 
     return result;
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_resetNative(JNIEnv* env, jobject,
-                                                                  jlong handle) {
+Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_resetNative(JNIEnv* env, jobject,
+                                                                      jlong handle) {
     jboolean result = JNI_FALSE;
 
     withManager<SEM>(env, handle, [&](SEM& manager) {
@@ -64,7 +67,7 @@ Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_resetNative(JNIEnv* env, j
 }
 
 extern "C" JNIEXPORT jobject JNICALL
-Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_processNative(
+Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_processNative(
     JNIEnv* env, jobject, jlong handle, jobject samples, jfloat strength,
     jboolean adaptive_strength, jfloat post_filter_beta, jfloat attenuation_limit_db) {
     jobject result = nullptr;
@@ -91,8 +94,8 @@ Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_processNative(
 }
 
 extern "C" JNIEXPORT jobject JNICALL
-Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_finishNative(JNIEnv* env, jobject,
-                                                                   jlong handle, jfloat strength,
+Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_finishNative(
+    JNIEnv* env, jobject, jlong handle, jfloat strength,
                                                                    jboolean adaptive_strength,
                                                                    jfloat post_filter_beta,
                                                                    jfloat attenuation_limit_db) {
@@ -119,8 +122,8 @@ Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_finishNative(JNIEnv* env, 
 }
 
 extern "C" JNIEXPORT jint JNICALL
-Java_com_eva_speech_1enhancements_ClearSpeechEnhancer_nativeLatencySamples(JNIEnv* env, jobject,
-                                                                           jlong handle) {
+Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_nativeLatencySamples(JNIEnv* env, jobject,
+                                                                               jlong handle) {
     jint result = 0;
 
     withManager<SEM>(

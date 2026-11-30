@@ -31,7 +31,7 @@ class VirtualSpeechEnhancerTests {
 
     lateinit var context: Context
     lateinit var modelPathProvider: ModelPathProvider
-    lateinit var instance: IClearSpeechEnhancer
+    lateinit var instance: ClearSpeechEnhancer
 
     @get:Rule
     val tempDirRule = TemporaryFolder()
@@ -51,7 +51,7 @@ class VirtualSpeechEnhancerTests {
     fun noisy_speech_clip_enhances_and_rebuilds_into_an_aac_clip() = runTest(timeout = TEST_TIMEOUT) {
         val clip = VirtualAudioProvider.noisySpeechClip(tempDirRule.newFolder())
 
-        instance = ClearSpeechEnhancer(modelDir())
+        instance = ClearSpeechEnhancerImpl(modelDir())
         instance.prepare()
 
         advanceUntilIdle()
@@ -106,7 +106,7 @@ class VirtualSpeechEnhancerTests {
     fun loud_silence_clip_suppresses_noise_in_the_silent_segments() = runTest(timeout = TEST_TIMEOUT) {
         val clipFile = VirtualAudioProvider.alternatingLoudSilenceClip(tempDirRule.newFolder())
 
-        instance = ClearSpeechEnhancer(modelDir())
+        instance = ClearSpeechEnhancerImpl(modelDir())
         instance.prepare()
 
         advanceUntilIdle()
@@ -146,7 +146,7 @@ class VirtualSpeechEnhancerTests {
     fun tone_sweep_clip_enhances_and_muxes() = runTest(timeout = TEST_TIMEOUT) {
         val clipFile = VirtualAudioProvider.toneSweepClip(tempDirRule.newFolder())
 
-        instance = ClearSpeechEnhancer(modelDir())
+        instance = ClearSpeechEnhancerImpl(modelDir())
         instance.prepare()
 
         advanceUntilIdle()
