@@ -9,4 +9,7 @@
     <string name="stt_model_cleanup_text">正在清理</string>
     <string name="trash_cleanup_notification_title">正在清空回收桶</string>
     <string name="trash_cleanup_notification_text">正在刪除過期的錄音</string>
+    <string name="speech_model_download_notification_text">正在下載語音清晰度模型</string>
+    <string name="speech_model_downloading_text">正在下載</string>
+    <string name="speech_model_download_cancel_action">取消</string>
 </resources>

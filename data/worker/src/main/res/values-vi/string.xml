@@ -8,4 +8,7 @@
     <string name="stt_model_cleanup_text">Đang dọn dẹp</string>
     <string name="trash_cleanup_notification_title">Đang dọn thùng rác</string>
     <string name="trash_cleanup_notification_text">Đang xóa các bản ghi hết hạn</string>
+    <string name="speech_model_download_notification_text">Đang tải xuống mô hình độ rõ giọng nói</string>
+    <string name="speech_model_downloading_text">Đang tải xuống</string>
+    <string name="speech_model_download_cancel_action">Hủy</string>
 </resources>

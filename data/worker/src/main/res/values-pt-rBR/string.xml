@@ -9,4 +9,7 @@
     <string name="stt_model_cleanup_text">Limpando</string>
     <string name="trash_cleanup_notification_title">Esvaziando a lixeira</string>
     <string name="trash_cleanup_notification_text">Removendo gravações expiradas</string>
+    <string name="speech_model_download_notification_text">Baixando modelo de clareza de voz</string>
+    <string name="speech_model_downloading_text">Baixando</string>
+    <string name="speech_model_download_cancel_action">Cancelar</string>
 </resources>

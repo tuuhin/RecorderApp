@@ -9,4 +9,7 @@
     <string name="stt_model_cleanup_text">পরিষ্কার করা হচ্ছে</string>
     <string name="trash_cleanup_notification_title">রিসাইকেল বিন পরিষ্কার করা হচ্ছে</string>
     <string name="trash_cleanup_notification_text">মেয়াদ উত্তীর্ণ রেকর্ডিং মুছে ফেলা হচ্ছে</string>
+    <string name="speech_model_download_notification_text">কণ্ঠস্বরের স্বচ্ছতা মডেল ডাউনলোড হচ্ছে</string>
+    <string name="speech_model_downloading_text">ডাউনলোড হচ্ছে</string>
+    <string name="speech_model_download_cancel_action">বাতিল করুন</string>
 </resources>

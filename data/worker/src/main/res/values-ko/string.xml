@@ -9,4 +9,7 @@
     <string name="stt_model_cleanup_text">정리 중</string>
     <string name="trash_cleanup_notification_title">휴지통 비우기</string>
     <string name="trash_cleanup_notification_text">만료된 녹음 제거 중</string>
+    <string name="speech_model_download_notification_text">음성 선명도 모델 다운로드 중</string>
+    <string name="speech_model_downloading_text">다운로드 중</string>
+    <string name="speech_model_download_cancel_action">취소</string>
 </resources>
