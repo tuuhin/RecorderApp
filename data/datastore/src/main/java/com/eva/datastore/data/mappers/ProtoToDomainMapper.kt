@@ -5,12 +5,14 @@ import com.eva.datastore.domain.enums.RecordQuality
 import com.eva.datastore.domain.enums.RecordingEncoders
 import com.eva.datastore.domain.models.RecorderAudioSettings
 import com.eva.datastore.domain.models.RecorderFileSettings
+import com.eva.datastore.domain.models.SpeechEnhancementSettings
 import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.datastore.proto.FileSettingsProto
 import com.eva.datastore.proto.NamingFormatProto
 import com.eva.datastore.proto.RecorderEncodingFormatsProto
 import com.eva.datastore.proto.RecorderQualityProto
 import com.eva.datastore.proto.RecorderSettingsProto
+import com.eva.datastore.proto.SpeechEnhancementSettingsProto
 import com.eva.datastore.proto.TranscriptionSettingsProto
 
 internal fun RecorderSettingsProto.toDomain(): RecorderAudioSettings = RecorderAudioSettings(
@@ -37,6 +39,14 @@ internal fun TranscriptionSettingsProto.toDomain(): TranscriptionSettings =
 		modelId = if (transcriptionModelId.value != null)
 			transcriptionModelId.value else null
 	)
+
+internal fun SpeechEnhancementSettingsProto.toDomain(): SpeechEnhancementSettings =
+    SpeechEnhancementSettings(
+        isEnabled = isEnabled,
+        presetId = presetId.ifBlank { null },
+        customStrength = if (customStrength in 0.0f..1.0f) customStrength else 1.0f,
+        customAdaptive = customAdaptive,
+    )
 
 internal val RecorderQualityProto.toDomain: RecordQuality
 	get() = when (this) {

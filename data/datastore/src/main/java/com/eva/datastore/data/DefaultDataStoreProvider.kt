@@ -8,11 +8,13 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.eva.datastore.data.serializers.FileSettingsSerializer
 import com.eva.datastore.data.serializers.RecorderSettingsSerializer
 import com.eva.datastore.data.serializers.RecordingsListOrderSerializer
+import com.eva.datastore.data.serializers.SpeechEnhancementSettingsSerializer
 import com.eva.datastore.data.serializers.TranscriptionSettingsSerializer
 import com.eva.datastore.domain.DataStoreProvider
 import com.eva.datastore.proto.FileSettingsProto
 import com.eva.datastore.proto.RecorderSettingsProto
 import com.eva.datastore.proto.RecordingListSettingsProto
+import com.eva.datastore.proto.SpeechEnhancementSettingsProto
 import com.eva.datastore.proto.TranscriptionSettingsProto
 
 private val Context.preferences by preferencesDataStore(
@@ -39,6 +41,11 @@ private val Context.recordingsListSettings: DataStore<RecordingListSettingsProto
 	serializer = RecordingsListOrderSerializer
 )
 
+private val Context.speechEnhancementSettings: DataStore<SpeechEnhancementSettingsProto> by dataStore(
+    fileName = DataStoreConstants.SPEECH_ENHANCEMENT_SETTINGS_FILE_NAME,
+    serializer = SpeechEnhancementSettingsSerializer,
+)
+
 internal class DefaultDataStoreProvider(private val context: Context) : DataStoreProvider {
 
 	override val preferencesDataStore: DataStore<Preferences>
@@ -55,6 +62,9 @@ internal class DefaultDataStoreProvider(private val context: Context) : DataStor
 
 	override val recordingsListSettingsDataStore: DataStore<RecordingListSettingsProto>
 		get() = context.recordingsListSettings
+
+    override val speechEnhancementSettingsDataStore: DataStore<SpeechEnhancementSettingsProto>
+        get() = context.speechEnhancementSettings
 
 	override suspend fun cleanUp() = Unit
 
