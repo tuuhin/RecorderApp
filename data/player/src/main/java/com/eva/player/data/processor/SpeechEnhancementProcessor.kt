@@ -85,15 +85,15 @@ internal class SpeechEnhancementProcessor(
         val remaining = inputBuffer.remaining()
         if (remaining <= 0) return
 
-        val runtime = currentSettings.value
+        val settings = currentSettings.value
 
         // a toggle re-allows a new set of prepare attempts, e.g. after the model was downloaded
-        if (runtime.isEnabled != wasEnabledOnLastChunk.load()) {
-            wasEnabledOnLastChunk.store(runtime.isEnabled)
+        if (settings.isEnabled != wasEnabledOnLastChunk.load()) {
+            wasEnabledOnLastChunk.store(settings.isEnabled)
             prepareAttempts.store(0)
         }
 
-        if (!runtime.isEnabled || !ensurePrepared(inputAudioFormat.sampleRate)) {
+        if (!settings.isEnabled || !ensurePrepared(inputAudioFormat.sampleRate)) {
             writePassthrough(inputBuffer)
             return
         }
@@ -106,8 +106,8 @@ internal class SpeechEnhancementProcessor(
 
         if (mono.isEmpty()) return
 
-        val preset = EnhancementPreset.fromId(runtime.presetId)
-            .toEnhanceOptions(runtime.customStrength, runtime.customAdaptive)
+        val preset = settings.preset
+            .toEnhanceOptions(settings.customStrength, settings.customAdaptive)
         val enhancedResults = try {
             runBlocking {
                 speechEnhancer.process(mono, preset)
@@ -130,7 +130,7 @@ internal class SpeechEnhancementProcessor(
         // nothing to finish when enhancement never touched this stream
         val runtime = currentSettings.value
         if (!runtime.isEnabled || !speechEnhancer.isReady) return
-        val preset = EnhancementPreset.fromId(runtime.presetId)
+        val preset = runtime.preset
             .toEnhanceOptions(runtime.customStrength, runtime.customAdaptive)
         try {
             val results = runBlocking { speechEnhancer.finish(preset) }

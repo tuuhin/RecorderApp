@@ -38,6 +38,8 @@ internal fun AudioPlayerScreenContent(
     isControllerReady: Boolean = false,
     isPlayerPlaying: Boolean = true,
     isBookmarksEnabled: Boolean = true,
+    isSpeechEnhancementActive: Boolean = false,
+    onSpeechEnhancementClick: () -> Unit = {},
 ) {
     val bookMarkTimeStamps by remember(bookmarks) {
         derivedStateOf {
@@ -78,6 +80,8 @@ internal fun AudioPlayerScreenContent(
                 bookmarks = bookmarks,
                 bookMarkState = bookMarkState,
                 onBookmarkEvent = onBookmarkEvent,
+                isSpeechEnhancementActive = isSpeechEnhancementActive,
+                onSpeechEnhancementClick = onSpeechEnhancementClick,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
