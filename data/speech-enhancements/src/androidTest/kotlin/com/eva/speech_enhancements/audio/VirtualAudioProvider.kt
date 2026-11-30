@@ -73,24 +73,28 @@ object VirtualAudioProvider {
         }
 
         var offset = 12
+        var dataOffset = -1
         var dataSize = -1
         while (offset + 8 <= bytes.size) {
             val chunkId = String(bytes, offset, 4)
             val chunkSize = readLittleEndianUInt(buffer, offset + 4)
+            // The data chunk is not always at the canonical 44-byte offset (ffmpeg adds a
+            // LIST chunk, for example), so the payload position must come from the header.
             if (chunkId == "data") {
-                dataSize = chunkSize
+                dataOffset = offset + 8
+                dataSize = minOf(chunkSize, bytes.size - dataOffset)
                 break
             }
             offset += 8 + chunkSize
         }
-        check(dataSize > 0) { "WAV file has no data chunk: ${file.path}" }
+        if (dataSize < 0 || dataOffset < 0) throw IllegalStateException("WAV FILE HAS NO DATA CHHUNK")
 
         val totalSamples = dataSize / BYTES_PER_SAMPLE
         val skipped = minOf(skipSamples, totalSamples.toLong()).toInt()
         val out = FloatArray(totalSamples - skipped)
         var index = 0
         for (sampleIndex in skipped until totalSamples) {
-            buffer.position(HEADER_SIZE + sampleIndex * BYTES_PER_SAMPLE)
+            buffer.position(dataOffset + sampleIndex * BYTES_PER_SAMPLE)
             out[index++] = (buffer.short.toFloat() / Short.MAX_VALUE).coerceIn(-1.0f, 1.0f)
         }
         return out
