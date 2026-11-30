@@ -9,4 +9,5 @@ internal sealed interface SpeechEnhancerEvents {
     data class OnCustomAdaptiveChange(val adaptive: Boolean) : SpeechEnhancerEvents
     data object OnDownloadModel : SpeechEnhancerEvents
     data object OnCancelDownload : SpeechEnhancerEvents
+    data object OnDeleteModel : SpeechEnhancerEvents
 }

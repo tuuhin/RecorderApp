@@ -1,6 +1,5 @@
 package com.eva.feature_player.speech_enhancer
 
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import com.eva.datastore.domain.models.SpeechEnhancementSettings
 import com.eva.datastore.domain.repository.SpeechEnhancementSettingsRepo
@@ -24,7 +23,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
@@ -48,10 +46,6 @@ internal class SpeechEnhancementViewModel @Inject constructor(
     private val _modelInfo = MutableStateFlow<SpeechEnhancerModelMetadata?>(null)
     private val _downloadState = MutableStateFlow<WorkResource?>(null)
 
-    // progress stays out of the ui state: a tick invalidates only the leaf that reads it
-    private val _downloadProgress = mutableStateOf<Int?>(null)
-    private val downloadProgress: () -> Int? = { _downloadProgress.value }
-
     private val speechEnhancementSettings = enhancerSettingsRepo.settingsFlow
         .stateIn(
             scope = viewModelScope,
@@ -63,7 +57,7 @@ internal class SpeechEnhancementViewModel @Inject constructor(
         speechEnhancementSettings,
         _modelStatus,
         _modelInfo,
-        _downloadState.map { it.toDownloadState(downloadProgress) }.distinctUntilChanged(),
+        _downloadState.map { it.toDownloadState() },
     ) { settings, status, info, download ->
         SpeechEnhancerUIState(
             settings = settings,
@@ -100,6 +94,7 @@ internal class SpeechEnhancementViewModel @Inject constructor(
 
             SpeechEnhancerEvents.OnDownloadModel -> onStartDownload()
             SpeechEnhancerEvents.OnCancelDownload -> onCancelDownload()
+            SpeechEnhancerEvents.OnDeleteModel -> onDeleteModel()
         }
     }
 
@@ -116,7 +111,6 @@ internal class SpeechEnhancementViewModel @Inject constructor(
     private fun onStartDownload() = viewModelScope.launch {
         if (_downloadState.value is WorkResource.Running || _downloadState.value is WorkResource.Enqueued) return@launch
 
-        _downloadProgress.value = null
         val workId = downloadController.startWorker()
 
         // cancel the previous observer and call to the new one
@@ -126,7 +120,6 @@ internal class SpeechEnhancementViewModel @Inject constructor(
             .catch { uiEvent.emit(UIEvents.ShowSnackBar("Failed to read download state")) }
             .onEach { resource ->
                 if (resource == null) return@onEach
-                if (resource is WorkResource.Running) _downloadProgress.value = resource.progress
                 _downloadState.value = resource
 
                 when (resource) {
@@ -155,6 +148,29 @@ internal class SpeechEnhancementViewModel @Inject constructor(
         downloadController.cancelWorkAsync(resource.workId)
     }
 
+    private fun onDeleteModel() = viewModelScope.launch {
+
+        val download = _downloadState.value
+        if (download is WorkResource.Running || download is WorkResource.Enqueued) {
+            uiEvent.emit(UIEvents.ShowSnackBar("Cannot delete the model while it is downloading"))
+            return@launch
+        }
+
+        modelManager.delete().fold(
+            onSuccess = {
+                enhancerSettingsRepo.onEnableOrDisable(false)
+                _downloadState.update { null }
+                _modelInfo.update { modelManager.modelInfo().getOrNull() }
+                _modelStatus.update { modelManager.status() }
+                uiEvent.emit(UIEvents.ShowToast("Speech enhancement model deleted"))
+            },
+            onFailure = {
+                uiEvent.emit(UIEvents.ShowSnackBar(it.message ?: "Failed to delete the model"))
+            },
+        )
+
+    }
+
     private fun observeOngoingDownloads() = viewModelScope.launch {
 
         downloadController.observeDownloadWorkers()
@@ -165,17 +181,19 @@ internal class SpeechEnhancementViewModel @Inject constructor(
                 _downloadJob = downloadController.observeWorker(ongoing.workId)
                     .onEach { resource ->
                         if (resource == null) return@onEach
-                        if (resource is WorkResource.Running) _downloadProgress.value = resource.progress
-                        _downloadState.value = resource
+                        _downloadState.update { resource }
 
                         if (resource is WorkResource.Success) {
                             refreshModelState()
                             uiEvent.emit(UIEvents.ShowToast("Speech enhancement model downloaded"))
                         }
                     }
+                    .catch { uiEvent.emit(UIEvents.ShowSnackBar("Failed to read download state")) }
                     .launchIn(viewModelScope)
 
-            }.launchIn(this)
+            }
+            .catch { uiEvent.emit(UIEvents.ShowSnackBar("Failed to read downloading flows")) }
+            .launchIn(this)
     }
 
     private fun refreshModelState() = viewModelScope.launch {
@@ -197,10 +215,10 @@ internal class SpeechEnhancementViewModel @Inject constructor(
     }
 }
 
-private fun WorkResource?.toDownloadState(progress: () -> Int?): SpeechModelDownloadState = when (this) {
+private fun WorkResource?.toDownloadState(): SpeechModelDownloadState = when (this) {
     null -> SpeechModelDownloadState.Idle
     is WorkResource.Enqueued -> SpeechModelDownloadState.Preparing
-    is WorkResource.Running -> SpeechModelDownloadState.Running(progress)
+    is WorkResource.Running -> SpeechModelDownloadState.Running { progress ?: 0 }
     is WorkResource.Success -> SpeechModelDownloadState.Downloaded
     is WorkResource.Failed -> SpeechModelDownloadState.FailedOrCancelled(reason)
     is WorkResource.Canceled -> SpeechModelDownloadState.FailedOrCancelled(reason)

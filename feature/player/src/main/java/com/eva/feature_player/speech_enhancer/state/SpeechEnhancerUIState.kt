@@ -19,5 +19,9 @@ internal data class SpeechEnhancerUIState(
     val isDownloadInProgress: Boolean
         get() = downloadState is SpeechModelDownloadState.Preparing ||
             downloadState is SpeechModelDownloadState.Running
+
+    companion object {
+        const val APPLICABLE_SAMPLE_RATE = 48_000
+    }
 }
 

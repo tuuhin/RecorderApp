@@ -9,15 +9,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
@@ -41,7 +50,10 @@ internal fun SpeechEnhancementSheet(
     onSheetDismiss: () -> Unit,
     onEvent: (SpeechEnhancerEvents) -> Unit,
     modifier: Modifier = Modifier,
-    sheetState: SheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    sheetState: SheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    ),
 ) {
     if (!showBottomSheet) return
 
@@ -105,6 +117,18 @@ private fun SpeechEnhancementSheetHeader(
     onEvent: (SpeechEnhancerEvents) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var showModelInfo by remember { mutableStateOf(false) }
+
+    SpeechEnhancerModelInfoDialog(
+        modelInfo = state.modelInfo,
+        showDialog = showModelInfo,
+        onDismiss = { showModelInfo = false },
+        onDelete = {
+            showModelInfo = false
+            onEvent(SpeechEnhancerEvents.OnDeleteModel)
+        },
+    )
+
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -114,6 +138,14 @@ private fun SpeechEnhancementSheetHeader(
             text = stringResource(id = R.string.speech_enhancement_sheet_title),
             style = MaterialTheme.typography.titleLarge,
         )
+        if (state.isModelReady) {
+            IconButton(onClick = { showModelInfo = true }) {
+                Icon(
+                    imageVector = Icons.Outlined.Info,
+                    contentDescription = stringResource(id = R.string.speech_enhancement_model_info_desc),
+                )
+            }
+        }
         ExperimentalBadge()
         Spacer(modifier = Modifier.weight(1f))
         if (state.isModelReady) {
@@ -138,7 +170,7 @@ private fun SpeechEnhancementFormatHint(
             color = MaterialTheme.colorScheme.error,
             modifier = modifier,
         )
-    } else if (audioSampleRate != null && audioSampleRate != MODEL_SAMPLE_RATE) {
+    } else if (audioSampleRate != null && audioSampleRate != SpeechEnhancerUIState.APPLICABLE_SAMPLE_RATE) {
         Text(
             text = stringResource(
                 id = R.string.speech_enhancement_resampler_hint,
@@ -168,8 +200,6 @@ private fun ExperimentalBadge(modifier: Modifier = Modifier) {
         )
     }
 }
-
-private const val MODEL_SAMPLE_RATE = 48_000
 
 @PreviewLightDark
 @Composable

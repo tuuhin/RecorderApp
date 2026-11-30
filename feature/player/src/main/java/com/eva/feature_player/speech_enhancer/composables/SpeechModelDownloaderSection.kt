@@ -129,17 +129,25 @@ internal fun SpeechModelDownloadingSection(
     onEvent: (SpeechEnhancerEvents) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val downloadState = state.downloadState
-    val progress = (downloadState as? SpeechModelDownloadState.Running)?.progress
+    val progress by remember(state.downloadState) {
+        derivedStateOf {
+            when (state.downloadState) {
+                is SpeechModelDownloadState.Running -> state.downloadState.progress
+                else -> {
+                    { 0 }
+                }
+            }
+        }
+    }
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (progress != null) {
+        if (state.downloadState is SpeechModelDownloadState.Running) {
             // the lambda overload reads progress in the draw phase, so a tick only invalidates the draw
             LinearProgressIndicator(
-                progress = { (progress()) / 100f },
+                progress = { progress() / 100f },
                 modifier = Modifier.fillMaxWidth(),
             )
         } else {
@@ -152,7 +160,9 @@ internal fun SpeechModelDownloadingSection(
             verticalAlignment = Alignment.CenterVertically,
         ) {
 
-            Crossfade(targetState = downloadState is SpeechModelDownloadState.Preparing) { isPreparing ->
+            Crossfade(
+                targetState = state.downloadState is SpeechModelDownloadState.Preparing,
+            ) { isPreparing ->
                 if (isPreparing) Text(
                     text = stringResource(R.string.speech_enhancement_queued),
                     style = MaterialTheme.typography.bodySmall,
@@ -169,7 +179,7 @@ internal fun SpeechModelDownloadingSection(
 
 @Composable
 private fun SpeechModelDownloadingLabel(
-    progress: (() -> Int?)?,
+    progress: (() -> Int)?,
     modifier: Modifier = Modifier,
 ) {
     val percent = progress?.invoke()
