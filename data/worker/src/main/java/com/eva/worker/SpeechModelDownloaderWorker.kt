@@ -52,7 +52,7 @@ internal class SpeechModelDownloaderWorker @AssistedInject constructor(
             val reason = exception?.message ?: "Some unwanted issue happened"
             return Result.failure(
                 workDataOf(
-                    WorkerParams.WORK_DATA_SPEECH_MODEL_ID to model,
+                    WorkerParams.WORK_DATA_SPEECH_MODEL_ID to model.id,
                     WorkerParams.WORK_DATA_SPEECH_MODEL_WORK_FAILED to reason,
                 ),
             )
@@ -60,7 +60,7 @@ internal class SpeechModelDownloaderWorker @AssistedInject constructor(
 
         return Result.success(
             workDataOf(
-                WorkerParams.WORK_DATA_SPEECH_MODEL_ID to model,
+                WorkerParams.WORK_DATA_SPEECH_MODEL_ID to model.id,
                 WorkerParams.WORK_DATA_SPEECH_MODEL_WORK_SUCCESS to true,
             ),
         )

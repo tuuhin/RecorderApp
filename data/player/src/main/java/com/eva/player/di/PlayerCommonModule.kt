@@ -16,10 +16,11 @@ import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.amr.AmrExtractor
 import androidx.media3.extractor.flac.FlacExtractor
 import androidx.media3.extractor.mp3.Mp3Extractor
+import com.eva.datastore.domain.repository.SpeechEnhancementSettingsRepo
 import com.eva.player.data.AudioMetadataRetrieverImpl
 import com.eva.player.data.processor.SpeechEnhancementProcessor
 import com.eva.player.domain.AudioMetadataRetriever
-import com.eva.speech_enhancements.IClearSpeechEnhancer
+import com.eva.speech_enhancements.ClearSpeechEnhancer
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -68,8 +69,9 @@ object PlayerCommonModule {
     @Provides
     @IntoSet
     fun providesSpeechEnhancementProcessor(
-        speechEnhancer: IClearSpeechEnhancer,
-    ): AudioProcessor = SpeechEnhancementProcessor(speechEnhancer)
+        speechEnhancer: ClearSpeechEnhancer,
+        settings: SpeechEnhancementSettingsRepo,
+    ): AudioProcessor = SpeechEnhancementProcessor(speechEnhancer, settings)
 
 
     @Provides

@@ -91,7 +91,7 @@ The converted streaming graphs are redistributed on Hugging Face at
 with provenance in that repository's `NOTICE`). The app downloads them at runtime: the exact
 URLs, sizes and SHA-256 checksums live in `src/main/assets/models.json`. `SpeechModelReader`
 checks the installed files against that manifest (present / valid / corrupted) and
-`SpeechModelDownloader` fetches and verifies them before installing under `filesDir`.
+`SpeechModelDownloaderImpl` fetches and verifies them before installing under `filesDir`.
 
 `onnx-tooling/reference_streaming.py` implements the same pipeline in Python and is the
 executable specification for the C++ engine; it reproduces the official offline `enhance()`
@@ -155,7 +155,7 @@ the `Java_…` entry points, and each one unwraps a handle, calls a single
 `speech_enhancer_manager` method and translates a thrown error into a Java exception. A
 handle owns a heap `std::shared_ptr<SM>` (all state per instance, nothing static), so
 managers can be shared with other native owners and die when the last reference goes. The
-Kotlin wrapper is `ClearSpeechEnhancer` over `IClearSpeechEnhancer`.
+Kotlin wrapper is `ClearSpeechEnhancerImpl` over `ClearSpeechEnhancer`.
 
 Each `process()` call feeds one chunk of any size and emits the enhanced samples that are
 ready, so the concatenated output across the stream is sample-aligned with the input;

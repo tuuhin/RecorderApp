@@ -1,33 +1,36 @@
 plugins {
-	alias(libs.plugins.recorderapp.android.library)
-	alias(libs.plugins.recorderapp.hilt)
-	alias(libs.plugins.recorderapp.compose.compiler)
+    alias(libs.plugins.recorderapp.android.library)
+    alias(libs.plugins.recorderapp.hilt)
+    alias(libs.plugins.recorderapp.compose.compiler)
 }
 
 android {
-	namespace = "com.eva.feature_player"
-	buildFeatures {
-		compose = true
-	}
+    namespace = "com.eva.feature_player"
+    buildFeatures {
+        compose = true
+    }
 }
 
 dependencies {
     //navigation
-	implementation(libs.androidx.navigation.compose)
-	implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.hilt.navigation.compose)
 
-	//core
-	implementation(project(":core:ui"))
-	implementation(project(":core:utils"))
+    //core
+    implementation(project(":core:ui"))
+    implementation(project(":core:utils"))
 
-	//data
-	implementation(project(":data:player"))
-	implementation(project(":data:bookmarks"))
-	implementation(project(":data:recordings"))
-	implementation(project(":data:interactions"))
+    //data
+    implementation(project(":data:player"))
+    implementation(project(":data:bookmarks"))
+    implementation(project(":data:recordings"))
+    implementation(project(":data:interactions"))
+    implementation(project(":data:datastore"))
+    implementation(project(":data:speech-enhancements"))
+    implementation(project(":data:worker"))
 
-	// feature
-	implementation(project(":feature:player-shared"))
+    // feature
+    implementation(project(":feature:player-shared"))
     // ui test for the player
     androidTestImplementation(libs.androidx.ui.test.junit4)
 }

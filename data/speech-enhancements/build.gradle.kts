@@ -29,12 +29,20 @@ android {
             version = "3.22.1"
         }
     }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
 }
 
 dependencies {
     // model download
     implementation(ktorLibs.client.core)
     implementation(ktorLibs.client.cio)
+    implementation(ktorLibs.client.logging)
+
+    // model management
     implementation(libs.okio)
     implementation(libs.kotlinx.serialization.json)
 
