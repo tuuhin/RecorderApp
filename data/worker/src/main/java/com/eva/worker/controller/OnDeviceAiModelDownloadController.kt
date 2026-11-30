@@ -12,7 +12,15 @@ import kotlin.uuid.toKotlinUuid
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-abstract class STTWorkerController(context: Context) {
+/**
+ * Shared work observer for on device AI model download model workers
+ */
+abstract class OnDeviceAiModelDownloadController(
+    context: Context,
+    private val modelIdKey: String,
+    private val successKey: String = "$modelIdKey-success",
+    private val failedKey: String = "$modelIdKey-failed",
+) {
 
     protected val workManager by lazy { WorkManager.getInstance(context) }
 
@@ -25,14 +33,14 @@ abstract class STTWorkerController(context: Context) {
     }
 
     protected fun mapWorkInfo(info: WorkInfo): WorkResource {
-        val observedModelId = info.outputData.getString(WorkerParams.WORK_DATA_STT_MODEL_ID)
-            ?: info.progress.getString(WorkerParams.WORK_DATA_STT_MODEL_ID)
+        val observedModelId = info.outputData.getString(modelIdKey)
+            ?: info.progress.getString(modelIdKey)
         val workId = info.id.toKotlinUuid()
 
         return when (info.state) {
             WorkInfo.State.ENQUEUED -> WorkResource.Enqueued(workId, observedModelId)
             WorkInfo.State.SUCCEEDED -> {
-                val message = info.outputData.getString(WorkerParams.WORK_DATA_SST_MODEL_WORK_SUCCESS)
+                val message = info.outputData.getString(successKey)
                 WorkResource.Success(workId, message, observedModelId)
             }
 
@@ -48,7 +56,7 @@ abstract class STTWorkerController(context: Context) {
             }
 
             WorkInfo.State.FAILED -> {
-                val reason = info.outputData.getString(WorkerParams.WORK_DATA_SST_MODEL_WORK_FAILED) ?: ""
+                val reason = info.outputData.getString(failedKey) ?: ""
                 WorkResource.Failed(workId, modelId = observedModelId, reason)
             }
 
