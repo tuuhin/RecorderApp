@@ -1,0 +1,34 @@
+# ==============================================================================
+# 1. Keep Native Methods & JNI Bridge Classes
+# ==============================================================================
+# Retain all native method signatures; JNI binds by name.
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+-keep class com.eva.transcribe_native.NativeVAD { *; }
+-keep class com.eva.transcribe_native.NativeZipFormer { *; }
+-keep class com.eva.transcribe_native.NativePunctuationWriter { *; }
+
+# ==============================================================================
+# 2. Preserve Model Classes Instantiated via C++ FindClass/NewObject
+# ==============================================================================
+-keep class com.eva.transcribe_native.models.JniZipFormerSegment {
+    <init>(long, java.lang.String, long, long);
+    <fields>;
+}
+
+-keep class com.eva.transcribe_native.vad.JniVadSegment {
+    <init>(double, double, float[]);
+    <fields>;
+}
+
+-keep class com.eva.transcribe_native.punctuation.JniTextPunctuationResult {
+    <init>(java.lang.String, boolean);
+    <fields>;
+}
+
+# ==============================================================================
+# 3. Preserve Metadata Needed by the JNI Bridge
+# ==============================================================================
+-keepattributes Signature, InnerClasses, EnclosingMethod, Exceptions
