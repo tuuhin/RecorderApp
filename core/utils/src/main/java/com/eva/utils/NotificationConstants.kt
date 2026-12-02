@@ -8,6 +8,7 @@ object NotificationConstants {
 	const val PLAYER_NOTIFICATION_ID = 4
 	const val SAVE_EDITED_MEDIA_FOREGROUND_ID = 5
 	const val DOWNLOAD_STT_MODEL_WORKER_NOTIFICATION_ID = 6
+    const val DOWNLOAD_SPEECH_MODEL_WORKER_NOTIFICATION_ID = 7
 
 	// Recorder channel
 	const val RECORDER_CHANNEL_ID = "recorder_channel"

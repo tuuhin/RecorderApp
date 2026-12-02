@@ -8,15 +8,17 @@ import androidx.datastore.preferences.core.Preferences
 import com.eva.datastore.data.serializers.FileSettingsSerializer
 import com.eva.datastore.data.serializers.RecorderSettingsSerializer
 import com.eva.datastore.data.serializers.RecordingsListOrderSerializer
+import com.eva.datastore.data.serializers.SpeechEnhancementSettingsSerializer
 import com.eva.datastore.data.serializers.TranscriptionSettingsSerializer
 import com.eva.datastore.domain.DataStoreProvider
 import com.eva.datastore.proto.FileSettingsProto
 import com.eva.datastore.proto.RecorderSettingsProto
 import com.eva.datastore.proto.RecordingListSettingsProto
+import com.eva.datastore.proto.SpeechEnhancementSettingsProto
 import com.eva.datastore.proto.TranscriptionSettingsProto
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
 
 class TestDatastoreProvider(private val context: Context) : DataStoreProvider {
 
@@ -48,9 +50,15 @@ class TestDatastoreProvider(private val context: Context) : DataStoreProvider {
 
 	override val recordingsListSettingsDataStore: DataStore<RecordingListSettingsProto>
 		get() = DataStoreFactory.create(
-			serializer = RecordingsListOrderSerializer,
-			produceFile = { File(_tempDir, "file_test_4.pb") }
-		)
+            serializer = RecordingsListOrderSerializer,
+            produceFile = { File(_tempDir, "file_test_4.pb") },
+        )
+
+    override val speechEnhancementSettingsDataStore: DataStore<SpeechEnhancementSettingsProto>
+        get() = DataStoreFactory.create(
+            serializer = SpeechEnhancementSettingsSerializer,
+            produceFile = { File(_tempDir, "file_test_5.pb") },
+        )
 
 	override suspend fun cleanUp() {
 		withContext(Dispatchers.IO) {

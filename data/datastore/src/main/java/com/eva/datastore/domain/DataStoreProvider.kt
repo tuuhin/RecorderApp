@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import com.eva.datastore.proto.FileSettingsProto
 import com.eva.datastore.proto.RecorderSettingsProto
 import com.eva.datastore.proto.RecordingListSettingsProto
+import com.eva.datastore.proto.SpeechEnhancementSettingsProto
 import com.eva.datastore.proto.TranscriptionSettingsProto
 import org.jetbrains.annotations.VisibleForTesting
 
@@ -19,6 +20,8 @@ interface DataStoreProvider {
     val transcriptionsDataStore: DataStore<TranscriptionSettingsProto>
 
     val recordingsListSettingsDataStore: DataStore<RecordingListSettingsProto>
+
+    val speechEnhancementSettingsDataStore: DataStore<SpeechEnhancementSettingsProto>
 
     /**
      * Cleans up the generated file in testing phase no need to consider this function for

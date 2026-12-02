@@ -54,6 +54,7 @@ internal fun AudioPlayerScreenTopBar(
     onRenameOption: (AudioFileModel) -> Unit = {},
     onShareOption: () -> Unit = {},
     onDetailsOptions: () -> Unit = {},
+    onSpeechEnhancementOption: () -> Unit = {},
     onToggleFavourite: (AudioFileModel) -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior? = null,
     isFavouritesActionEnabled: Boolean = true,
@@ -177,6 +178,13 @@ internal fun AudioPlayerScreenTopBar(
                                 onClick = {
                                     showDropDown = false
                                     onDetailsOptions()
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(text = stringResource(id = R.string.menu_option_speech_enhancement)) },
+                                onClick = {
+                                    showDropDown = false
+                                    onSpeechEnhancementOption()
                                 },
                             )
                         }

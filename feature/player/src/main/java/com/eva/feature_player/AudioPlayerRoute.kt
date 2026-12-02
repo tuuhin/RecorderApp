@@ -21,6 +21,7 @@ import androidx.navigation.toRoute
 import com.eva.feature_player.bookmarks.BookMarksViewModel
 import com.eva.feature_player.bookmarks.BookmarksViewmodelFactory
 import com.eva.feature_player.composable.ControllerLifeCycleObserver
+import com.eva.feature_player.speech_enhancer.SpeechEnhancementViewModel
 import com.eva.feature_player.viewmodel.AudioPlayerViewModel
 import com.eva.feature_player.viewmodel.PlayerViewmodelFactory
 import com.eva.player_shared.PlayerMetadataViewmodel
@@ -77,6 +78,9 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
             creationCallback = { factory -> factory.create(route.audioId) },
         )
 
+        val speechEnhancementViewModel = hiltViewModel<SpeechEnhancementViewModel>()
+        val speechEnhancementState by speechEnhancementViewModel.uiState.collectAsStateWithLifecycle()
+
         val visuals by visualsViewModel.fullVisualization.collectAsStateWithLifecycle()
         val contentState by metaDataViewmodel.loadState.collectAsStateWithLifecycle()
 
@@ -103,6 +107,7 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                     visualsViewModel.uiEvent,
                     playerViewModel.uiEvent,
                     bookmarkViewmodel.uiEvent,
+                    speechEnhancementViewModel.uiEvent,
                 )
             },
             onNavigateBack = controller::popBackStack,
@@ -124,6 +129,8 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 onFileEvent = metaDataViewmodel::onFileEvent,
                 onPlayerEvents = playerViewModel::onPlayerEvents,
                 onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,
+                speechEnhancerState = speechEnhancementState,
+                onSpeechEnhancementEvent = speechEnhancementViewModel::onEvent,
                 onNavigateToEdit = dropUnlessResumed {
                     controller.navigate(PlayerSubGraph.AudioEditorRoute(route.audioId))
                 },

@@ -9,4 +9,7 @@
     <string name="stt_model_cleanup_text">Membersihkan</string>
     <string name="trash_cleanup_notification_title">Membersihkan Tempat Sampah</string>
     <string name="trash_cleanup_notification_text">Menghapus rekaman yang kedaluwarsa</string>
+    <string name="speech_model_download_notification_text">Mengunduh model kejernihan suara</string>
+    <string name="speech_model_downloading_text">Mengunduh</string>
+    <string name="speech_model_download_cancel_action">Batal</string>
 </resources>

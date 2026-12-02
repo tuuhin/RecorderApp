@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+option java_package = "com.eva.datastore.proto";
+option java_multiple_files = true;
+option java_generate_equals_and_hash = true;
+
+message SpeechEnhancementSettingsProto {
+    bool is_enabled = 1;
+    string preset_id = 2;
+    float custom_strength = 3;
+    bool custom_adaptive = 4;
+}

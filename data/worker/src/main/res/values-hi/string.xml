@@ -9,4 +9,7 @@
     <string name="stt_model_cleanup_text">सफ़ाई हो रही है</string>
     <string name="trash_cleanup_notification_title">बिन साफ़ हो रहा है</string>
     <string name="trash_cleanup_notification_text">समाप्त रिकॉर्डिंग हटाई जा रही हैं</string>
+    <string name="speech_model_download_notification_text">वाक् स्पष्टता मॉडल डाउनलोड हो रहा है</string>
+    <string name="speech_model_downloading_text">डाउनलोड हो रहा है</string>
+    <string name="speech_model_download_cancel_action">रद्द करें</string>
 </resources>

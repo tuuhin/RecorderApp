@@ -15,7 +15,12 @@ import kotlin.uuid.toKotlinUuid
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class STTModelDownloadController(context: Context) : STTWorkerController(context) {
+class STTModelDownloadController(context: Context) : OnDeviceAiModelDownloadController(
+    context = context,
+    modelIdKey = WorkerParams.WORK_DATA_STT_MODEL_ID,
+    successKey = WorkerParams.WORK_DATA_SST_MODEL_WORK_SUCCESS,
+    failedKey = WorkerParams.WORK_DATA_SST_MODEL_WORK_FAILED,
+) {
 
     private val constrains by lazy {
         Constraints.Builder()
@@ -27,8 +32,9 @@ class STTModelDownloadController(context: Context) : STTWorkerController(context
 
     fun startWorker(modelId: String): Uuid {
         val workRequest = OneTimeWorkRequestBuilder<STTModelDownloaderWorker>()
-            .setInitialDelay(200.milliseconds.toJavaDuration())
+            .setInitialDelay(100.milliseconds.toJavaDuration())
             .addTag(WorkerParams.WORKER_TAG_STT_MODEL)
+            .addTag(WorkerParams.ON_DEVICE_AI_MODEL_DOWNLOAD_TAG)
             .setInputData(workDataOf(WorkerParams.WORK_DATA_STT_MODEL_ID to modelId))
             .setConstraints(constrains)
             .build()

@@ -8,8 +8,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,6 +30,9 @@ import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
 import com.eva.feature_player.composable.AudioPlayerScreenContent
 import com.eva.feature_player.composable.AudioPlayerScreenTopBar
 import com.eva.feature_player.composable.FileMetadataDetailsSheet
+import com.eva.feature_player.speech_enhancer.composables.SpeechEnhancementSheet
+import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerEvents
+import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.feature_player.state.PlayerEvents
 import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerTrackData
@@ -36,6 +40,7 @@ import com.eva.player_shared.UserAudioAction
 import com.eva.player_shared.composables.AudioFileNotFoundBox
 import com.eva.player_shared.composables.ContentLoadStatePreviewParams
 import com.eva.player_shared.composables.ContentStateAnimatedContainer
+import com.eva.player_shared.state.ContentLoadState
 import com.eva.player_shared.util.AudioFileModelLoadState
 import com.eva.player_shared.util.PlayerGraphData
 import com.eva.player_shared.util.PlayerPreviewFakes
@@ -61,6 +66,8 @@ internal fun AudioPlayerScreen(
     isAppActionsEnabled: Boolean = true,
     onBookmarkEvent: (BookMarkEvents) -> Unit = {},
     onFileEvent: (UserAudioAction) -> Unit = {},
+    speechEnhancerState: SpeechEnhancerUIState = SpeechEnhancerUIState(),
+    onSpeechEnhancementEvent: (SpeechEnhancerEvents) -> Unit = {},
     navigation: @Composable () -> Unit = {},
     onNavigateToEdit: () -> Unit = {},
     onRenameItem: (Long) -> Unit = {},
@@ -70,8 +77,17 @@ internal fun AudioPlayerScreen(
     val snackBarProvider = LocalSnackBarProvider.current
     val scope = rememberCoroutineScope()
 
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
     var showBottomSheet by remember { mutableStateOf(false) }
+
+    val speechSheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+    var showSpeechSheet by remember { mutableStateOf(false) }
 
     FileMetadataDetailsSheet(
         contentLoadState = loadState,
@@ -79,6 +95,20 @@ internal fun AudioPlayerScreen(
         showBottomSheet = showBottomSheet,
         onSheetDismiss = { showBottomSheet = false },
     )
+
+    if (loadState is ContentLoadState.Content) {
+        SpeechEnhancementSheet(
+            fileModel = loadState.data,
+            state = speechEnhancerState,
+            showBottomSheet = showSpeechSheet,
+            sheetState = speechSheetState,
+            onSheetDismiss = {
+                scope.launch { speechSheetState.hide() }
+                    .invokeOnCompletion { showSpeechSheet = false }
+            },
+            onEvent = onSpeechEnhancementEvent,
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -90,6 +120,10 @@ internal fun AudioPlayerScreen(
                 onDetailsOptions = {
                     scope.launch { sheetState.show() }
                         .invokeOnCompletion { showBottomSheet = true }
+                },
+                onSpeechEnhancementOption = {
+                    scope.launch { speechSheetState.show() }
+                        .invokeOnCompletion { showSpeechSheet = true }
                 },
                 onShareOption = { onFileEvent(UserAudioAction.ShareCurrentAudioFile) },
                 onRenameOption = { model -> onRenameItem(model.id) },
@@ -119,6 +153,11 @@ internal fun AudioPlayerScreen(
                     bookMarkState = bookMarkState,
                     onPlayerEvents = onPlayerEvents,
                     onBookmarkEvent = onBookmarkEvent,
+                    isSpeechEnhancementActive = speechEnhancerState.settings.isEnabled,
+                    onSpeechEnhancementClick = {
+                        scope.launch { speechSheetState.show() }
+                            .invokeOnCompletion { showSpeechSheet = true }
+                    },
                 )
             },
             onFailed = {

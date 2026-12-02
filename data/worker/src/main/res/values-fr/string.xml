@@ -10,4 +10,7 @@
     <string name="stt_model_cleanup_text">Nettoyage</string>
     <string name="trash_cleanup_notification_title">Vidage de la corbeille</string>
     <string name="trash_cleanup_notification_text">Suppression des enregistrements expirés</string>
+    <string name="speech_model_download_notification_text">Téléchargement du modèle de clarté vocale</string>
+    <string name="speech_model_downloading_text">Téléchargement</string>
+    <string name="speech_model_download_cancel_action">Annuler</string>
 </resources>

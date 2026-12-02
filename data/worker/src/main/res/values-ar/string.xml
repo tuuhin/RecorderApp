@@ -8,4 +8,7 @@
     <string name="stt_model_cleanup_text">جارٍ التنظيف</string>
     <string name="trash_cleanup_notification_title">جارٍ إفراغ المهملات</string>
     <string name="trash_cleanup_notification_text">جارٍ حذف التسجيلات المنتهية</string>
+    <string name="speech_model_download_notification_text">جارٍ تنزيل نموذج وضوح الكلام</string>
+    <string name="speech_model_downloading_text">جارٍ التنزيل</string>
+    <string name="speech_model_download_cancel_action">إلغاء</string>
 </resources>

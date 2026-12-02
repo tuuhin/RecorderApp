@@ -9,4 +9,7 @@
     <string name="stt_model_cleanup_text">Очищення</string>
     <string name="trash_cleanup_notification_title">Очищення кошика</string>
     <string name="trash_cleanup_notification_text">Видалення прострочених записів</string>
+    <string name="speech_model_download_notification_text">Завантаження моделі чіткості мовлення</string>
+    <string name="speech_model_downloading_text">Завантаження</string>
+    <string name="speech_model_download_cancel_action">Скасувати</string>
 </resources>

@@ -9,4 +9,7 @@
     <string name="stt_model_cleanup_text">Wird aufgeräumt</string>
     <string name="trash_cleanup_notification_title">Papierkorb wird geleert</string>
     <string name="trash_cleanup_notification_text">Abgelaufene Aufnahmen werden entfernt</string>
+    <string name="speech_model_download_notification_text">Sprachklarheitsmodell wird heruntergeladen</string>
+    <string name="speech_model_downloading_text">Wird heruntergeladen</string>
+    <string name="speech_model_download_cancel_action">Abbrechen</string>
 </resources>

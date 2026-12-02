@@ -7,6 +7,9 @@
     <string name="stt_model_ready_text">Ready to Save</string>
     <string name="stt_model_saved_text">Saved</string>
     <string name="stt_model_cleanup_text">Cleaning up</string>
+    <string name="speech_model_download_notification_text">Downloading speech clarity model</string>
+    <string name="speech_model_downloading_text">Downloading</string>
+    <string name="speech_model_download_cancel_action">Cancel</string>
     <string name="trash_cleanup_notification_title">Clearing Trash</string>
     <string name="trash_cleanup_notification_text">Removing expired recordings</string>
 </resources>
