@@ -81,7 +81,7 @@ jobject build_segment(JNIEnv* env, const std::vector<float>& samples, int64_t st
 }  // namespace
 
 extern "C" JNIEXPORT jlong JNICALL Java_com_eva_transcribe_1native_NativeVAD_createNative(
-    JNIEnv* env, jobject /*thiz*/, jstring model_path, jint sample_rate, jfloat threshold,
+    JNIEnv* env, jobject, jstring model_path, jint sample_rate, jfloat threshold,
     jfloat min_silence_seconds, jfloat min_speech_seconds, jfloat max_speech_seconds,
     jint num_threads, jfloat buffer_seconds) {
     if (model_path == nullptr) return sherpa_vad_manager::kInvalidHandle;
@@ -111,7 +111,7 @@ extern "C" JNIEXPORT jlong JNICALL Java_com_eva_transcribe_1native_NativeVAD_cre
 }
 
 extern "C" JNIEXPORT jboolean JNICALL Java_com_eva_transcribe_1native_NativeVAD_acceptPcmNative(
-    JNIEnv* env, jobject /*thiz*/, jlong handle, jobject direct_buffer, jint sample_count) {
+    JNIEnv* env, jobject, jlong handle, jobject direct_buffer, jint sample_count) {
     if (handle == sherpa_vad_manager::kInvalidHandle) return JNI_FALSE;
 
     auto vad = sherpa_vad_manager::instance().find(handle);
@@ -156,22 +156,22 @@ Java_com_eva_transcribe_1native_NativeVAD_popSpeechSegmentNative(JNIEnv* env, jo
     }
 }
 
-extern "C" JNIEXPORT void JNICALL Java_com_eva_transcribe_1native_NativeVAD_flushNative(
-    JNIEnv* /*env*/, jobject /*thiz*/, jlong handle) {
+extern "C" JNIEXPORT void JNICALL
+Java_com_eva_transcribe_1native_NativeVAD_flushNative(JNIEnv* /*env*/, jobject, jlong handle) {
     if (handle == sherpa_vad_manager::kInvalidHandle) return;
     auto vad = sherpa_vad_manager::instance().find(handle);
     if (vad) vad->flush();
 }
 
-extern "C" JNIEXPORT void JNICALL Java_com_eva_transcribe_1native_NativeVAD_resetNative(
-    JNIEnv* /*env*/, jobject /*thiz*/, jlong handle) {
+extern "C" JNIEXPORT void JNICALL
+Java_com_eva_transcribe_1native_NativeVAD_resetNative(JNIEnv* /*env*/, jobject, jlong handle) {
     if (handle == sherpa_vad_manager::kInvalidHandle) return;
     auto vad = sherpa_vad_manager::instance().find(handle);
     if (vad) vad->reset();
 }
 
-extern "C" JNIEXPORT void JNICALL Java_com_eva_transcribe_1native_NativeVAD_destroyNative(
-    JNIEnv* /*env*/, jobject /*thiz*/, jlong handle) {
+extern "C" JNIEXPORT void JNICALL
+Java_com_eva_transcribe_1native_NativeVAD_destroyNative(JNIEnv* /*env*/, jobject, jlong handle) {
     if (handle == sherpa_vad_manager::kInvalidHandle) return;
     sherpa_vad_manager::instance().destroy(handle);
 }

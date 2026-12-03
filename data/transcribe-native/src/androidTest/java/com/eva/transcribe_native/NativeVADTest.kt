@@ -81,7 +81,7 @@ class NativeVADTest {
         assertFailure {
             vad.processFrame(silenceShorts)
         }.isInstanceOf(IllegalStateException::class)
-            .hasMessage("NativeVAD is not initialized")
+            .hasMessage("Transcription handle was released, create a new instance to continue")
     }
 
     @Test

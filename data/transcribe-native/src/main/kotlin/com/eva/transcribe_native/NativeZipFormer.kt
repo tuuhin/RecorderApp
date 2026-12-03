@@ -1,16 +1,18 @@
 package com.eva.transcribe_native
 
 import android.util.Log
+import com.eva.transcribe_native.exception.TranscriptionHandleException
 import com.eva.transcribe_native.models.JniZipFormerSegment
 import com.eva.transcribe_native.models.TranscriptionSegments
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.withLock
 import kotlin.time.DurationUnit
-import kotlin.time.measureTimedValue
 import kotlin.time.toDuration
 
 @OptIn(ExperimentalAtomicApi::class)
@@ -18,7 +20,7 @@ class NativeZipFormer : AutoCloseable {
 
     private val _nativeHandle = AtomicLong(0L)
     private val _isInitialized = AtomicBoolean(false)
-    private val lock = Any()
+    private val _locks = ReentrantLock()
 
     private val audioBuffer: ByteBuffer = ByteBuffer
         .allocateDirect(MAX_CHUNK_SAMPLES * Float.SIZE_BYTES)
@@ -30,10 +32,11 @@ class NativeZipFormer : AutoCloseable {
         get() = _isInitialized.load()
 
     fun initialize(encoderPath: String, decoderPath: String, joinerPath: String, tokensPath: String): Boolean =
-        synchronized(lock) {
+        _locks.withLock {
+
             if (_isInitialized.load()) {
                 Log.w(TAG, "An instance of NativeZipFormer is already running.")
-                return false
+                return@withLock false
             }
 
             val encoderFile = File(encoderPath)
@@ -46,27 +49,11 @@ class NativeZipFormer : AutoCloseable {
             require(joinerFile.exists()) { "Joiner file does not exist: $joinerPath" }
             require(tokensFile.exists()) { "Tokens file does not exist: $tokensPath" }
 
-            val nativeHandle = if (BuildConfig.DEBUG) {
-                val (handle, time) = measureTimedValue {
-                    initializeNative(
-                        encoder = encoderPath,
-                        decoder = decoderPath,
-                        joiner = joinerPath,
-                        tokenPath = tokensPath,
-                    )
-                }
-                Log.d(TAG, "ZIP FORMER TOOK :$time FOR SETUP")
-                handle
-            } else initializeNative(
-                encoder = encoderPath,
-                decoder = decoderPath,
-                joiner = joinerPath,
-                tokenPath = tokensPath,
-            )
+            val nativeHandle = initializeNative(encoderPath, decoderPath, joinerPath, tokensPath)
 
             if (nativeHandle <= 0L) {
                 Log.e(TAG, "Failed to initialize NativeZipFormer in native layer.")
-                return false
+                return@withLock false
             }
 
             if (!_isInitialized.compareAndSet(expectedValue = false, newValue = true)) {
@@ -75,15 +62,11 @@ class NativeZipFormer : AutoCloseable {
             }
             _nativeHandle.store(nativeHandle)
             Log.i(TAG, "NativeZipFormer initialized successfully.")
-            return true
+            true
         }
 
-    fun processFrame(audioFrame: ShortArray): TranscriptionSegments? = synchronized(lock) {
-        if (!_isInitialized.load()) throw IllegalStateException("NativeZipFormer is not initialized")
-        if (audioFrame.isEmpty()) return null
-
-        val handle = _nativeHandle.load()
-        check(handle > 0L) { "NATIVE HANDLE IS NOT SET" }
+    fun processFrame(audioFrame: ShortArray): TranscriptionSegments? = withNativeHandle { handle ->
+        if (audioFrame.isEmpty()) return@withNativeHandle null
 
         var latestResult: JniZipFormerSegment? = null
         var offset = 0
@@ -92,9 +75,8 @@ class NativeZipFormer : AutoCloseable {
             val chunkLen = minOf(audioFrame.size - offset, MAX_CHUNK_SAMPLES)
             _floatBuffer.clear()
 
-            for (i in 0 until chunkLen) {
+            for (i in 0..<chunkLen)
                 _floatBuffer.put(audioFrame[offset + i] * FLOAT_MULTIPLIER)
-            }
 
             audioBuffer.position(0)
             audioBuffer.limit(chunkLen * Float.SIZE_BYTES)
@@ -104,23 +86,18 @@ class NativeZipFormer : AutoCloseable {
             offset += chunkLen
         }
 
-        if (latestResult == null) return@synchronized null
+        val latest = latestResult ?: return@withNativeHandle null
 
-        return@synchronized TranscriptionSegments(
-            segmentId = latestResult.segmentId,
-            segment = latestResult.segment,
-            start = latestResult.startMs.toDuration(DurationUnit.MILLISECONDS),
-            end = latestResult.endMs.toDuration(DurationUnit.MILLISECONDS),
+        TranscriptionSegments(
+            segmentId = latest.segmentId,
+            segment = latest.segment,
+            start = latest.startMs.toDuration(DurationUnit.MILLISECONDS),
+            end = latest.endMs.toDuration(DurationUnit.MILLISECONDS),
         )
     }
 
-    fun reset(): TranscriptionSegments? = synchronized(lock) {
-        if (!_isInitialized.load()) return@synchronized null
-        val handle = _nativeHandle.load()
-        if (handle <= 0L) return@synchronized null
-
-        val latestResult = resetNative(handle) ?: return@synchronized null
-
+    fun reset(): TranscriptionSegments? = withNativeHandle { handle ->
+        val latestResult = resetNative(handle) ?: return@withNativeHandle null
         TranscriptionSegments(
             segmentId = latestResult.segmentId,
             segment = latestResult.segment,
@@ -129,7 +106,7 @@ class NativeZipFormer : AutoCloseable {
         )
     }
 
-    override fun close(): Unit = synchronized(lock) {
+    override fun close(): Unit = _locks.withLock {
         if (_isInitialized.compareAndSet(expectedValue = true, newValue = false)) {
             val handle = _nativeHandle.exchange(0L)
             if (handle > 0L) destroyNative(handle)
@@ -139,18 +116,35 @@ class NativeZipFormer : AutoCloseable {
         }
     }
 
-    private external fun initializeNative(encoder: String, decoder: String, joiner: String, tokenPath: String): Long
+    private fun <T> withNativeHandle(lambda: (Long) -> T): T = _locks.withLock {
+        val handle = _nativeHandle.load().takeIf { it != 0L }
+        if (handle == null || !_isInitialized.load()) {
+            Log.w(TAG, "ZIP FORMER INSTANCE WAS NOT CREATED OR WAS ALREADY RELEASED")
+            throw TranscriptionHandleException()
+        }
+        try {
+            lambda(handle)
+        } catch (e: Exception) {
+            Log.e(TAG, "FAILED TO CALL THE NATIVE LAYER", e)
+            throw e
+        }
+    }
 
-    private external fun processNativeDirectBuffer(handle: Long, buffer: ByteBuffer, length: Int): JniZipFormerSegment?
+    private external fun initializeNative(encoder: String, decoder: String, joiner: String, tokenPath: String)
+        : Long
+
+    private external fun processNativeDirectBuffer(handle: Long, buffer: ByteBuffer, length: Int)
+        : JniZipFormerSegment?
 
     private external fun destroyNative(handle: Long)
     private external fun resetNative(handle: Long): JniZipFormerSegment?
 
     companion object {
         private const val TAG = "NativeZipFormer"
-
         private const val FLOAT_MULTIPLIER = 1.0f / 32768.0f
-        private const val MAX_CHUNK_SAMPLES = 16000 * 10 // 10 seconds of 16kHz audio per direct buffer chunk
+
+        // 10 seconds of 16kHz audio per direct buffer chunk
+        private const val MAX_CHUNK_SAMPLES = 16000 * 10
 
         init {
             System.loadLibrary("native_zipformer")

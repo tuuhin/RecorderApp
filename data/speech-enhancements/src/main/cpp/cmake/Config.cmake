@@ -54,31 +54,14 @@ if (NOT TARGET PFFFT::PFFFT)
 endif ()
 
 if (ANDROID AND NOT TARGET onnxruntime)
-    set(ONNXRUNTIME_ANDROID_VERSION "1.32.0" CACHE STRING "ONNX Runtime Android AAR version to fetch")
-    set(_onnxruntime_aar_url https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/${ONNXRUNTIME_ANDROID_VERSION}/onnxruntime-android-${ONNXRUNTIME_ANDROID_VERSION}.aar)
-    set(_onnxruntime_checksum_url "${_onnxruntime_aar_url}.sha1")
-    set(_onnxruntime_checksum_file "${CMAKE_BINARY_DIR}/onnxruntime-android-${ONNXRUNTIME_ANDROID_VERSION}.aar.sha1")
-    file(DOWNLOAD "${_onnxruntime_checksum_url}" "${_onnxruntime_checksum_file}"
-            STATUS _onnxruntime_checksum_status
-            TLS_VERIFY ON
-    )
-    list(GET _onnxruntime_checksum_status 0 _onnxruntime_checksum_status_code)
-    if (NOT _onnxruntime_checksum_status_code EQUAL 0)
-        message(FATAL_ERROR
-                "Could not retrieve ONNX Runtime ${ONNXRUNTIME_ANDROID_VERSION} AAR checksum from Maven Central: "
-                "${_onnxruntime_checksum_status}")
-    endif ()
-    file(READ "${_onnxruntime_checksum_file}" _onnxruntime_checksum)
-    string(STRIP "${_onnxruntime_checksum}" _onnxruntime_checksum)
-    string(LENGTH "${_onnxruntime_checksum}" _onnxruntime_checksum_length)
-    if (NOT _onnxruntime_checksum MATCHES "^[0-9a-fA-F]+$" OR NOT _onnxruntime_checksum_length EQUAL 40)
-        message(FATAL_ERROR "Maven Central returned an invalid SHA-1 checksum for ONNX Runtime ${ONNXRUNTIME_ANDROID_VERSION}.")
-    endif ()
+    set(ONNXRUNTIME_ANDROID_VERSION "1.28.2" CACHE STRING "ONNX Runtime Android version to fetch" FORCE)
+    set(_onnxruntime_url "https://github.com/csukuangfj/onnxruntime-libs/releases/download/v${ONNXRUNTIME_ANDROID_VERSION}/onnxruntime-android-${ONNXRUNTIME_ANDROID_VERSION}.zip")
+    set(_onnxruntime_sha256 "01518867f78241138b6aa25925802e843a4fa9085af8d303d49e35bbb52aff4d")
 
     FetchContent_Declare(
             onnxruntime_android
-            URL "${_onnxruntime_aar_url}"
-            URL_HASH "SHA1=${_onnxruntime_checksum}"
+            URL "${_onnxruntime_url}"
+            URL_HASH "SHA256=${_onnxruntime_sha256}"
     )
     FetchContent_MakeAvailable(onnxruntime_android)
 
@@ -91,12 +74,12 @@ if (ANDROID AND NOT TARGET onnxruntime)
     set(ONNXRUNTIME_LIBRARY "${onnxruntime_android_SOURCE_DIR}/jni/${ANDROID_ABI}/libonnxruntime.so")
 
     if (NOT EXISTS "${ONNXRUNTIME_INCLUDE_DIR}/onnxruntime_c_api.h")
-        message(FATAL_ERROR "ONNX Runtime Android AAR did not contain headers/onnxruntime_c_api.h.")
+        message(FATAL_ERROR "ONNX Runtime Android package did not contain headers/onnxruntime_c_api.h.")
     endif ()
     if (NOT EXISTS "${ONNXRUNTIME_LIBRARY}")
         message(FATAL_ERROR
-                "ONNX Runtime Android AAR does not contain '${ANDROID_ABI}/libonnxruntime.so'. "
-                "The native configuration requires an ABI supported by the AAR.")
+                "ONNX Runtime Android package does not contain 'jni/${ANDROID_ABI}/libonnxruntime.so'. "
+                "The native configuration requires an ABI supported by the package.")
     endif ()
 
     add_library(onnxruntime SHARED IMPORTED GLOBAL)

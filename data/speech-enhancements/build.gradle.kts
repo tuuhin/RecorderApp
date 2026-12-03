@@ -34,6 +34,11 @@ android {
         buildConfig = true
     }
 
+    packaging {
+        jniLibs {
+            pickFirsts += "**/libonnxruntime.so"
+        }
+    }
 }
 
 dependencies {

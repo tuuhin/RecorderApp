@@ -69,6 +69,11 @@ reused, or forged id resolves to `nullptr` and the call is a no-op, so there is 
 type confusion. Destroying erases the entry under the registry lock and releases the instance
 outside it.
 
+All three wrappers route native calls through one `withNativeHandle { handle -> … }` guard: it takes
+a `ReentrantLock`, verifies the stored handle and the initialized flag, logs the failure, and throws
+`TranscriptionHandleException` (an `IllegalStateException`) when the instance was never created or
+was already released. Exception types are documented per method in the sections below.
+
 **Configs cross the boundary as primitives**, not objects: the VAD takes eight arguments, the
 punctuation writer takes `(modelPath, isOnline, vocabPath)`. Nothing is read with `GetFieldID`, so no
 config class needs R8 keep rules.

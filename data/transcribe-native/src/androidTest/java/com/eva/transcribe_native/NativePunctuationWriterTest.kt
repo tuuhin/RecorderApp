@@ -54,7 +54,7 @@ class NativePunctuationWriterTest {
         assertFailure {
             punctuationWriter.processText("hello world")
         }.isInstanceOf(IllegalStateException::class)
-            .hasMessage("NativePunctuationWriter is not initialized")
+            .hasMessage("Transcription handle was released, create a new instance to continue")
     }
 
     @Test
@@ -121,7 +121,7 @@ class NativePunctuationWriterTest {
         assertFailure {
             punctuationWriter.processText("hello world")
         }.isInstanceOf(IllegalStateException::class)
-            .hasMessage("NativePunctuationWriter is not initialized")
+            .hasMessage("Transcription handle was released, create a new instance to continue")
     }
 
     @Test

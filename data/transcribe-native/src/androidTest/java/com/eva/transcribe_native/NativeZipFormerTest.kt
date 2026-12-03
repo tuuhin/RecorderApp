@@ -108,7 +108,7 @@ class NativeZipFormerTest {
         assertFailure {
             zipFormer.processFrame(sampleAudio)
         }.isInstanceOf(IllegalStateException::class)
-            .hasMessage("NativeZipFormer is not initialized")
+            .hasMessage("Transcription handle was released, create a new instance to continue")
     }
 
     @Test

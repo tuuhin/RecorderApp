@@ -1,15 +1,18 @@
 package com.eva.transcribe_native
 
 import android.util.Log
+import com.eva.transcribe_native.exception.TranscriptionHandleException
 import com.eva.transcribe_native.vad.AndroidVADResult
 import com.eva.transcribe_native.vad.AndroidVadSegment
 import com.eva.transcribe_native.vad.JniVadSegment
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.withLock
 import kotlin.time.DurationUnit
 import kotlin.time.toDuration
 import kotlinx.coroutines.channels.Channel
@@ -22,7 +25,7 @@ class NativeVAD : AutoCloseable {
     private val _nativeHandle = AtomicLong(0L)
     private val _isInitialized = AtomicBoolean(false)
     private val _sampleRate = AtomicInt(0)
-    private val lock = Any()
+    private val _locks = ReentrantLock()
 
     private val _segmentChannel = Channel<AndroidVadSegment>(capacity = 16)
     val segments: Flow<AndroidVadSegment> = _segmentChannel.receiveAsFlow()
@@ -45,13 +48,16 @@ class NativeVAD : AutoCloseable {
         maxSpeechSeconds: Float = 20.0f,
         numThreads: Int = 1,
         bufferSeconds: Float = 30.0f,
-    ): Boolean = synchronized(lock) {
-        require(sampleRate == 8_000 || sampleRate == 16_000) { "VAD requires 8kHz or 16kHz sample rate." }
-        require(modelPath.isNotBlank()) { "Model path cannot be blank." }
+    ): Boolean = _locks.withLock {
+
+        if (sampleRate !in arrayOf(8_000, 16_000))
+            throw IllegalArgumentException("VAD requires 8kHz or 16kHz sample rate.")
+
+        if (modelPath.isBlank()) throw IllegalArgumentException("Model path is absent")
 
         if (_isInitialized.load()) {
             Log.w(TAG, "A NativeVAD instance is already initialized.")
-            return@synchronized false
+            return@withLock false
         }
 
         val handle = createNative(
@@ -67,7 +73,7 @@ class NativeVAD : AutoCloseable {
 
         if (handle <= 0L) {
             Log.e(TAG, "Failed to initialize NativeVAD in the native layer.")
-            return@synchronized false
+            return@withLock false
         }
 
         if (!_isInitialized.compareAndSet(expectedValue = false, newValue = true)) {
@@ -80,12 +86,8 @@ class NativeVAD : AutoCloseable {
         true
     }
 
-    fun processFrame(audioFrame: ShortArray): AndroidVADResult = synchronized(lock) {
-        if (!_isInitialized.load()) throw IllegalStateException("NativeVAD is not initialized")
-        if (audioFrame.isEmpty()) return@synchronized AndroidVADResult(isSpeech = false)
-
-        val handle = _nativeHandle.load()
-        check(handle > 0L) { "NATIVE HANDLE IS NOT SET" }
+    fun processFrame(audioFrame: ShortArray): AndroidVADResult = withNativeHandle { handle ->
+        if (audioFrame.isEmpty()) return@withNativeHandle AndroidVADResult(isSpeech = false)
 
         var isSpeech = false
         var offset = 0
@@ -108,28 +110,20 @@ class NativeVAD : AutoCloseable {
         AndroidVADResult(isSpeech = isSpeech)
     }
 
-    fun flushSpeechSegments(): Unit = synchronized(lock) {
-        check(_isInitialized.load()) { "NativeVAD is not initialized." }
-        val handle = _nativeHandle.load()
-        check(handle > 0L) { "NATIVE HANDLE IS NOT SET" }
-
+    fun flushSpeechSegments(): Unit = withNativeHandle { handle ->
         flushNative(handle)
         drainSegments(handle)
     }
 
-    fun resetState(): Unit = synchronized(lock) {
-        if (!_isInitialized.load()) return@synchronized
-        val handle = _nativeHandle.load()
-        if (handle <= 0L) return@synchronized
-
+    fun resetState(): Unit = withNativeHandle { handle ->
         resetNative(handle)
         while (true) {
             if (!_segmentChannel.tryReceive().isSuccess) break
         }
     }
 
-    override fun close(): Unit = synchronized(lock) {
-        if (!_isInitialized.compareAndSet(expectedValue = true, newValue = false)) return@synchronized
+    override fun close(): Unit = _locks.withLock {
+        if (!_isInitialized.compareAndSet(expectedValue = true, newValue = false)) return@withLock
 
         val handle = _nativeHandle.exchange(0L)
         if (handle > 0L) destroyNative(handle)
@@ -148,6 +142,20 @@ class NativeVAD : AutoCloseable {
             val start = (segment.startSample / sampleRate).toDuration(DurationUnit.SECONDS)
             val end = (segment.endSample / sampleRate).toDuration(DurationUnit.SECONDS)
             _segmentChannel.trySend(AndroidVadSegment(start, end, segment.samples))
+        }
+    }
+
+    private fun <T> withNativeHandle(lambda: (Long) -> T): T = _locks.withLock {
+        val handle = _nativeHandle.load().takeIf { it != 0L }
+        if (handle == null || !_isInitialized.load()) {
+            Log.w(TAG, "VAD INSTANCE WAS NOT CREATED OR WAS ALREADY RELEASED")
+            throw TranscriptionHandleException()
+        }
+        try {
+            lambda(handle)
+        } catch (e: Exception) {
+            Log.e(TAG, "FAILED TO CALL THE NATIVE LAYER", e)
+            throw e
         }
     }
 
