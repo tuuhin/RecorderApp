@@ -29,5 +29,6 @@ android {
 }
 
 dependencies {
+    implementation(libs.okio)
     androidTestImplementation(libs.assertk)
 }

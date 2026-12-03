@@ -1,3 +1,9 @@
 -keepclasseswithmembernames class com.eva.compression.** {
-    native <methods>;
+	native <methods>;
+}
+
+-keep class com.eva.compression.exceptions.NativeCompressionException {
+	<init>(java.lang.String);
+	<fields>;
+	<methods>;
 }
