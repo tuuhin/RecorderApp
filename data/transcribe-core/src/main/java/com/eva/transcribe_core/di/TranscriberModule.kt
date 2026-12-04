@@ -1,5 +1,6 @@
 package com.eva.transcribe_core.di
 
+import android.content.Context
 import com.eva.transcribe_core.data.TranscriptionResultsProvider
 import com.eva.transcribe_core.data.transcription.TextPunctuatorImpl
 import com.eva.transcribe_core.data.transcription.VoiceDetectorImpl
@@ -12,6 +13,7 @@ import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
@@ -25,7 +27,8 @@ object TranscriberModule {
 
     @Provides
     @Singleton
-    internal fun providesVAD(): VoiceDetector = VoiceDetectorImpl()
+    internal fun providesVAD(@ApplicationContext context: Context): VoiceDetector =
+        VoiceDetectorImpl(context)
 
     @Provides
     @Singleton

@@ -12,7 +12,6 @@ import com.eva.transcribe_models.data.mappers.toModel
 import com.eva.transcribe_models.domain.exceptions.STTModelEntryUpdateFailedException
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.models.STTModelState
-import com.eva.transcribe_models.domain.models.TranscriptionUtilIds
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import com.eva.utils.Resource
 import kotlin.time.Clock
@@ -30,8 +29,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import okio.IOException
-
-private const val TAG = "STT_MODELS_REPOSITORY"
 
 internal class STTModelsRepositoryImpl(
     private val dao: STTModelsDao,
@@ -245,19 +242,11 @@ internal class STTModelsRepositoryImpl(
         }
     }
 
-    /**
-     * Removes entries that are no longer part of the catalogue and were never
-     * downloaded. Downloaded models stay until the user deletes them, and a model
-     * with a running download is never touched.
-     */
     private suspend fun pruneCatalogOrphans(
         catalogIds: List<String>,
         dbModels: List<STTModelEntity>,
     ) {
-        val knownIds = catalogIds.toMutableSet().apply {
-            add(TranscriptionUtilIds.VAD)
-            add(TranscriptionUtilIds.PUNCTUATION)
-        }
+        val knownIds = catalogIds.toMutableSet()
 
         val orphanedModels = dbModels.filter { model ->
             model.status == STTModelEntity.ModelStatus.NOT_READY && model.modelId !in knownIds
@@ -267,5 +256,9 @@ internal class STTModelsRepositoryImpl(
 
         Log.d(TAG, "PRUNING ${orphanedModels.size} ORPHANED MODEL ENTRIES")
         orphanedModels.forEach { dao.deleteModelEntity(it) }
+    }
+
+    companion object {
+        private const val TAG = "STT_MODELS_REPOSITORY"
     }
 }

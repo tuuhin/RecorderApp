@@ -1,10 +1,12 @@
 package com.eva.transcribe_native
 
+import android.content.Context
 import android.util.Log
 import com.eva.transcribe_native.exception.TranscriptionHandleException
 import com.eva.transcribe_native.vad.AndroidVADResult
 import com.eva.transcribe_native.vad.AndroidVadSegment
 import com.eva.transcribe_native.vad.JniVadSegment
+import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.locks.ReentrantLock
@@ -84,6 +86,44 @@ class NativeVAD : AutoCloseable {
         _nativeHandle.store(handle)
         Log.i(TAG, "NativeVAD initialized successfully.")
         true
+    }
+
+    fun initialize(
+        context: Context,
+        sampleRate: Int = DEFAULT_SAMPLE_RATE,
+        threshold: Float = 0.5f,
+        minSilenceSeconds: Float = 0.5f,
+        minSpeechSeconds: Float = 0.25f,
+        maxSpeechSeconds: Float = 20.0f,
+        numThreads: Int = 1,
+        bufferSeconds: Float = 30.0f,
+    ): Boolean {
+        val modelFile = resolveBundledModel(context) ?: return false
+        return initialize(
+            modelPath = modelFile.absolutePath,
+            sampleRate = sampleRate,
+            threshold = threshold,
+            minSilenceSeconds = minSilenceSeconds,
+            minSpeechSeconds = minSpeechSeconds,
+            maxSpeechSeconds = maxSpeechSeconds,
+            numThreads = numThreads,
+            bufferSeconds = bufferSeconds,
+        )
+    }
+
+    private fun resolveBundledModel(context: Context): File? {
+        val cachedFile = File(context.cacheDir, VAD_MODEL_FILE)
+        if (cachedFile.exists() && cachedFile.length() > 0L) return cachedFile
+
+        return try {
+            context.assets.open(VAD_MODEL_FILE).use { input ->
+                cachedFile.outputStream().use { output -> input.copyTo(output) }
+            }
+            cachedFile.takeIf { it.exists() && it.length() > 0L }
+        } catch (e: Exception) {
+            Log.e(TAG, "FAILED TO RESOLVE THE BUNDLED VAD MODEL", e)
+            null
+        }
     }
 
     fun processFrame(audioFrame: ShortArray): AndroidVADResult = withNativeHandle { handle ->
@@ -182,6 +222,7 @@ class NativeVAD : AutoCloseable {
         private const val FLOAT_MULTIPLIER = 1.0f / 32768.0f
         private const val MAX_CHUNK_SAMPLES = 16_000
         private const val DEFAULT_SAMPLE_RATE = 16_000
+        private const val VAD_MODEL_FILE = "silero_vad.onnx"
 
         init {
             System.loadLibrary("native_vad")

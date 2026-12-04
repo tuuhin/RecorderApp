@@ -1,25 +1,6 @@
 {
     "models": [
         {
-            "id": "vad",
-            "name": "silero-vad",
-            "display_name": "Voice activity detection",
-            "type": "vad",
-            "version": "1",
-            "size_bytes": 643854,
-            "license": "MIT",
-            "license_url": "https://github.com/snakers4/silero-vad/blob/master/LICENSE",
-            "source_uri": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
-            "base_uri": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/",
-            "files": [
-                {
-                    "name": "silero_vad.onnx",
-                    "size_bytes": 643854,
-                    "checksum_sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
-                }
-            ]
-        },
-        {
             "id": "punctuation",
             "name": "sherpa-onnx-online-punct-en",
             "display_name": "Punctuation (English)",

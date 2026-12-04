@@ -48,32 +48,23 @@ class TranscriptionResultsProviderTest {
     private val models = mutableMapOf<String, STTModel>()
 
     private lateinit var modelDirectory: File
-    private lateinit var vadDirectory: File
     private lateinit var punctuationDirectory: File
 
     @Before
     fun setup() {
         modelDirectory = tempFolder.newFolder("en")
-        vadDirectory = tempFolder.newFolder("vad")
         punctuationDirectory = tempFolder.newFolder("punctuation")
 
-        File(vadDirectory, VAD_MODEL_FILE).writeText("stub")
         File(punctuationDirectory, "model.int8.onnx").writeText("stub")
         File(punctuationDirectory, "bpe.vocab").writeText("stub")
 
         directories[MODEL_URI] = modelDirectory
-        directories[VAD_URI] = vadDirectory
         directories[PUNCTUATION_URI] = punctuationDirectory
 
         models[MODEL_ID] = sttModel(
             modelId = MODEL_ID,
             uri = MODEL_URI,
             engine = "zipformer",
-        )
-        models[TranscriptionUtilIds.VAD] = sttModel(
-            modelId = TranscriptionUtilIds.VAD,
-            uri = VAD_URI,
-            engine = "vad",
         )
     }
 
@@ -305,19 +296,8 @@ class TranscriptionResultsProviderTest {
     }
 
     @Test
-    fun `given vad model row is missing then setup fails`() = runTest {
-        models.remove(TranscriptionUtilIds.VAD)
-
-        val provider = createProvider()
-        val result = provider.setUp(MODEL_ID)
-
-        assertTrue(result.isFailure)
-        assertEquals(0, engine.warmUpCount)
-    }
-
-    @Test
-    fun `given vad model file is missing then setup fails`() = runTest {
-        File(vadDirectory, VAD_MODEL_FILE).delete()
+    fun `given bundled vad setup failure then setup fails`() = runTest {
+        voiceDetector.setupSucceeds = false
 
         val provider = createProvider()
         val result = provider.setUp(MODEL_ID)
@@ -388,10 +368,8 @@ class TranscriptionResultsProviderTest {
     private companion object {
         const val MODEL_ID = "zipformer-en-2023-06-26"
         const val HINDI_MODEL_ID = "zipformer-hi-indic-lekhan"
-        const val VAD_MODEL_FILE = "silero_vad.onnx"
 
         const val MODEL_URI = "dir://models/en"
-        const val VAD_URI = "dir://models/vad"
         const val PUNCTUATION_URI = "dir://models/punctuation"
     }
 }

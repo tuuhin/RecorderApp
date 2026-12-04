@@ -52,60 +52,42 @@ internal class TranscriptionResultsProvider(
     @Volatile
     private var isPunctuationEnabled = false
 
-    override suspend fun setUp(modelId: String, sampleRate: Float): Result<Unit> {
-        return runCatching {
-            withContext(ioDispatcher) {
-                try {
-                    if (initializedModelId == modelId) {
-                        Log.w(TAG, "MODEL $modelId IS ALREADY INITIALIZED, RESETTING")
-                        engine.reset()
-                        voiceDetector.reset()
-                        return@withContext
-                    }
-
-                    // a different model replaces whatever is currently loaded
-                    if (initializedModelId != null) releaseResources()
-
-                    val model = repository.readModelByLanguage(modelId).getOrElse { err ->
-                        Log.w(TAG, "CANNOT READ THE MODEL $modelId", err)
-                        throw err
-                    }
-
-                    if (!model.isInstalled())
-                        throw IllegalArgumentException("Model $modelId is not installed in the system")
-
-                    if (!model.engine.equals(ZIP_FORMER_ENGINE, ignoreCase = true))
-                        throw IllegalStateException("Unsupported transcription engine ${model.engine}")
-
-                    val modelDirectory = model.localModelURI.asDirectoryOrNull()
-                        ?: throw IllegalStateException("Model $modelId directory is absent")
-
-                    val vadFile = resolveVadModel()
-                        ?: throw IllegalStateException("VAD model is required for transcription")
-
-                    engine.warmUp(modelDirectory).onFailure { error ->
-                        Log.e(TAG, "FAILED TO WARM UP THE TRANSCRIPTION ENGINE", error)
-                        throw error
-                    }
-
-                    if (!voiceDetector.setup(vadFile)) {
-                        Log.e(TAG, "FAILED TO SETUP THE VOICE DETECTOR")
-                        engine.close()
-                        throw IllegalStateException("Failed to setup the voice detector")
-                    }
-
-                    isPunctuationEnabled = false
-                    initializePunctuator()
-
-                    // mark model is ready
-                    initializedModelId = modelId
-                    Log.i(TAG, "TRANSCRIPTION SETUP COMPLETED FOR MODEL $modelId")
-                } catch (e: Exception) {
-                    if (e is CancellationException) throw e
-                    Log.e(TAG, "TRANSCRIPTION SETUP FAILED", e)
-                    releaseResources()
-                }
+    override suspend fun setUp(modelId: String, sampleRate: Float): Result<Unit> = withContext(ioDispatcher) {
+        runCatching {
+            if (initializedModelId == modelId) {
+                Log.w(TAG, "MODEL $modelId IS ALREADY INITIALIZED, RESETTING")
+                engine.reset()
+                voiceDetector.reset()
+                return@runCatching
             }
+
+            // a different model replaces whatever is currently loaded
+            if (initializedModelId != null) releaseResources()
+
+            val model = repository.readModelByLanguage(modelId).getOrThrow()
+
+            if (!model.isInstalled()) throw IllegalStateException("Model $modelId is not installed in the system")
+
+            if (!model.engine.equals(ZIP_FORMER_ENGINE, ignoreCase = true))
+                throw IllegalStateException("Unsupported transcription engine ${model.engine}")
+
+            val modelDirectory = model.localModelURI.asDirectoryOrNull()
+                ?: throw IllegalStateException("Model $modelId directory is absent")
+
+            if (!voiceDetector.setup())
+                throw IllegalStateException("Failed to setup the bundled voice detector")
+
+            engine.warmUp(modelDirectory).getOrThrow()
+
+            isPunctuationEnabled = false
+            initializePunctuator()
+
+            initializedModelId = modelId
+            Log.i(TAG, "TRANSCRIPTION SETUP COMPLETED FOR MODEL $modelId")
+        }.onFailure { error ->
+            if (error is CancellationException) throw error
+            Log.e(TAG, "TRANSCRIPTION SETUP FAILED", error)
+            releaseResources()
         }
     }
 
@@ -235,17 +217,6 @@ internal class TranscriptionResultsProvider(
         return trimmed.substring(token.length).trimStart()
     }
 
-    private suspend fun resolveVadModel(): Path? = withContext(ioDispatcher) {
-        val vadModel = repository.readModelByLanguage(TranscriptionUtilIds.VAD).getOrNull()
-            ?: return@withContext null
-        if (!vadModel.isInstalled()) return@withContext null
-
-        val directory = vadModel.localModelURI.asDirectoryOrNull() ?: return@withContext null
-        fs.listRecursively(directory)
-            .filter { fs.metadataOrNull(it)?.isRegularFile == true }
-            .firstOrNull { it.name == VAD_MODEL_FILE }
-    }
-
     private suspend fun initializePunctuator() {
         val punctuation = repository.readModelByLanguage(TranscriptionUtilIds.PUNCTUATION)
             .getOrNull()
@@ -300,7 +271,6 @@ internal class TranscriptionResultsProvider(
 
     companion object {
         private const val ZIP_FORMER_ENGINE = "zipformer"
-        private const val VAD_MODEL_FILE = "silero_vad.onnx"
         private const val HINDI_MODEL_ID = "zipformer-hi-indic-lekhan"
 
         private val LANGUAGE_TOKENS = listOf("<hi>", "<ta>", "<te>", "<ur>")

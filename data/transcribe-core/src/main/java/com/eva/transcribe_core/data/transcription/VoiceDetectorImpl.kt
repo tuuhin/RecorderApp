@@ -1,5 +1,6 @@
 package com.eva.transcribe_core.data.transcription
 
+import android.content.Context
 import android.util.Log
 import com.eva.transcribe_core.domain.transcription.VoiceDetector
 import com.eva.transcribe_native.NativeVAD
@@ -14,9 +15,9 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.withContext
-import okio.Path
 
 internal class VoiceDetectorImpl(
+    private val context: Context,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : VoiceDetector {
 
@@ -31,13 +32,10 @@ internal class VoiceDetectorImpl(
         else _instance.segments
     }
 
-    override suspend fun setup(modelFile: Path, sampleRate: Int): Boolean {
+    override suspend fun setup(sampleRate: Int): Boolean {
         Log.d(TAG, "SETTING UP VOICE RECORDER SAMPLE RATE:$sampleRate")
         return withContext(ioDispatcher) {
-            val success = _instance.initialize(
-                modelPath = modelFile.toFile().canonicalPath,
-                sampleRate = sampleRate,
-            )
+            val success = _instance.initialize(context = context, sampleRate = sampleRate)
             _isInstanceReady.updateAndGet { success }
         }
     }

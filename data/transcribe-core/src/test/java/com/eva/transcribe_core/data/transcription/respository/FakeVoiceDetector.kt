@@ -5,7 +5,6 @@ import com.eva.transcribe_native.vad.AndroidVadSegment
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.receiveAsFlow
-import okio.Path
 
 class FakeVoiceDetector : VoiceDetector {
 
@@ -13,6 +12,7 @@ class FakeVoiceDetector : VoiceDetector {
 
     override val vadSegments: Flow<AndroidVadSegment> = segments.receiveAsFlow()
 
+    var setupSucceeds = true
     var isSetup = false
     var closeCount = 0
 
@@ -20,9 +20,9 @@ class FakeVoiceDetector : VoiceDetector {
         segments.trySend(segment)
     }
 
-    override suspend fun setup(modelFile: Path, sampleRate: Int): Boolean {
-        isSetup = true
-        return true
+    override suspend fun setup(sampleRate: Int): Boolean {
+        isSetup = setupSucceeds
+        return setupSucceeds
     }
 
     override suspend fun processFrame(samples: ShortArray): Boolean = true
