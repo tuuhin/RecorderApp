@@ -22,10 +22,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
@@ -36,6 +38,7 @@ import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.rememberTooltipState
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,10 +65,9 @@ import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe.domain.models.STTModelState
 import com.eva.ui.R
 import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.theme.RoundedPolygonShape
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun STTModelOptionCard(
     sttModel: SpeechToTextUIModel,
@@ -131,7 +133,7 @@ internal fun STTModelOptionCard(
                     .size(40.dp)
                     .background(
                         color = if (enabled) cardContainerColor else disabledContainerColor,
-                        shape = RoundedPolygonShape(polygon = polygonShape),
+                        shape = MaterialShapes.Clover8Leaf.toShape(),
                     ),
                 contentAlignment = Alignment.Center,
             ) {

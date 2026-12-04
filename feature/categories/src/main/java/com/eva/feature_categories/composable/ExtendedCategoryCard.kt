@@ -18,11 +18,14 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,11 +48,9 @@ import com.eva.feature_categories.mapper.painter
 import com.eva.ui.R
 import com.eva.ui.animation.SharedElementTransitionKeys
 import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.CustomShapes
 import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.theme.RoundedPolygonShape
 
-@OptIn(ExperimentalSharedTransitionApi::class)
+@OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun ExtendedCategoryCard(
 	category: RecordingCategoryModel,
@@ -80,31 +81,31 @@ internal fun ExtendedCategoryCard(
 			defaultElevation = 0.dp
 		),
 		modifier = modifier
-			.semantics { role = Role.RadioButton }
-			.sharedBoundsWrapper(
-				key = SharedElementTransitionKeys.categoryCardSharedBoundsTransition(category.id)
-			),
+            .semantics { role = Role.RadioButton }
+            .sharedBoundsWrapper(
+                key = SharedElementTransitionKeys.categoryCardSharedBoundsTransition(category.id)
+            ),
 	) {
 		Row(
 			horizontalArrangement = Arrangement.spacedBy(6.dp),
 			verticalAlignment = Alignment.CenterVertically,
 			modifier = Modifier
-				.fillMaxWidth()
-				.padding(all = dimensionResource(id = R.dimen.card_padding)),
+                .fillMaxWidth()
+                .padding(all = dimensionResource(id = R.dimen.card_padding)),
 		) {
 			Box(
-				modifier = Modifier
-					.size(54.dp)
-					.background(
-						color = iconBackground,
-						shape = RoundedPolygonShape(CustomShapes.ROUNDED_STAR)
-					)
-					.border(
-						width = 2.dp,
-						color = contentColorFor(iconBackground),
-						shape = RoundedPolygonShape(CustomShapes.ROUNDED_STAR)
-					)
-			) {
+                modifier = Modifier
+                    .size(54.dp)
+                    .background(
+                        color = iconBackground,
+                        shape = MaterialShapes.Cookie7Sided.toShape(),
+                    )
+                    .border(
+                        width = 2.dp,
+                        color = contentColorFor(iconBackground),
+                        shape = MaterialShapes.Cookie7Sided.toShape(),
+                    ),
+            ) {
 				Icon(
 					painter = category.categoryType.painter,
 					contentDescription = stringResource(
@@ -113,8 +114,8 @@ internal fun ExtendedCategoryCard(
 					),
 					tint = contentColorFor(iconBackground),
 					modifier = Modifier
-						.size(28.dp)
-						.align(Alignment.Center),
+                        .size(28.dp)
+                        .align(Alignment.Center),
 				)
 			}
 			Spacer(modifier = Modifier.width(2.dp))

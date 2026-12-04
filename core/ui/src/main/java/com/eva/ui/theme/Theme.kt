@@ -41,6 +41,7 @@ fun RecorderAppTheme(
             style = AppPalette.paletteStyle,
             animate = true,
             animationSpec = tween(durationMillis = 300),
+            typography = AppTypography,
             content = content,
         )
     } else {
@@ -51,6 +52,7 @@ fun RecorderAppTheme(
             style = AppPalette.paletteStyle,
             animate = true,
             animationSpec = tween(durationMillis = 300),
+            typography = AppTypography,
             content = content,
         )
     }

@@ -14,11 +14,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.surfaceColorAtElevation
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -31,10 +34,9 @@ import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.CategoryType
 import com.eva.feature_categories.mapper.painter
 import com.eva.feature_categories.mapper.toText
-import com.eva.ui.theme.CustomShapes
 import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.theme.RoundedPolygonShape
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun CategoryTypePicker(
 	modifier: Modifier = Modifier,
@@ -57,11 +59,11 @@ internal fun CategoryTypePicker(
 	) {
 		itemsIndexed(items = allowedType) { _, type ->
 			CategoryTypeSelector(
-				categoryType = type,
-				selected = type == selectedCategory,
-				onSelectionChange = onSelectionChange,
-				shape = RoundedPolygonShape(polygon = CustomShapes.ROUNDED_STAR)
-			)
+                categoryType = type,
+                selected = type == selectedCategory,
+                onSelectionChange = onSelectionChange,
+                shape = MaterialShapes.Cookie12Sided.toShape(),
+            )
 		}
 	}
 }
@@ -71,8 +73,8 @@ private fun CategoryTypeSelector(
 	categoryType: CategoryType,
 	onSelectionChange: (CategoryType) -> Unit,
 	selected: Boolean,
-	shape: Shape = MaterialTheme.shapes.small,
 	modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.small,
 	containerColor: Color = MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp),
 	contentColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) {
@@ -92,11 +94,11 @@ private fun CategoryTypeSelector(
 	) {
 		Box(
 			modifier = Modifier
-				.aspectRatio(1f)
-				.then(borderModifier)
-				.clickable(role = Role.Button) { onSelectionChange(categoryType) }
-				.background(color = containerColor, shape = shape)
-				.indication(interactionSource = interactionSource, indication = null),
+                .aspectRatio(1f)
+                .then(borderModifier)
+                .clickable(role = Role.Button) { onSelectionChange(categoryType) }
+                .background(color = containerColor, shape = shape)
+                .indication(interactionSource = interactionSource, indication = null),
 			contentAlignment = Alignment.Center,
 		) {
 			Icon(
