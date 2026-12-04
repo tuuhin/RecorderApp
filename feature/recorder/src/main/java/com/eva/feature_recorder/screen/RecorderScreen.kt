@@ -15,12 +15,12 @@ import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.feature_recorder.composable.MicPermissionWrapper
 import com.eva.feature_recorder.composable.RecorderContent
 import com.eva.feature_recorder.composable.RecorderTopBar
-import com.eva.feature_recorder.util.TranslationDataBlock
 import com.eva.feature_recorder.util.showTopBarActions
 import com.eva.recorder.domain.models.RecorderAction
 import com.eva.recorder.domain.models.RecorderState
 import com.eva.recorder.utils.DeferredDurationList
 import com.eva.recorder.utils.DeferredRecordedPointList
+import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.ui.R
 import com.eva.ui.utils.LocalSnackBarProvider
 import kotlinx.datetime.LocalTime
@@ -38,7 +38,7 @@ internal fun VoiceRecorderScreen(
 	onNavigateToSettings: () -> Unit,
 	onNavigateToBin: () -> Unit,
 	modifier: Modifier = Modifier,
-	transcriptions: TranslationDataBlock = TranslationDataBlock(),
+    transcriptions: TranscriptionResult = TranscriptionResult.Idle,
 	transcriptionSettings: TranscriptionSettings = TranscriptionSettings(),
 	navigation: @Composable () -> Unit = {},
 ) {

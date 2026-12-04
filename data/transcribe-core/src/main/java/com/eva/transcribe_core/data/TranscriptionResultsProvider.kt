@@ -13,7 +13,6 @@ import com.eva.transcribe_core.domain.transcription.TranscriptionEngine
 import com.eva.transcribe_core.domain.transcription.VoiceDetector
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.models.STTModelState
-import com.eva.transcribe_models.domain.models.TranscriptionUtilIds
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import com.eva.transcribe_native.vad.AndroidVadSegment
 import kotlin.coroutines.cancellation.CancellationException
@@ -218,7 +217,7 @@ internal class TranscriptionResultsProvider(
     }
 
     private suspend fun initializePunctuator() {
-        val punctuation = repository.readModelByLanguage(TranscriptionUtilIds.PUNCTUATION)
+        val punctuation = repository.readModelByLanguage(PUNCTUATION_ADD_ON)
             .getOrNull()
             ?: return
         if (!punctuation.isInstalled()) return
@@ -271,6 +270,7 @@ internal class TranscriptionResultsProvider(
 
     companion object {
         private const val ZIP_FORMER_ENGINE = "zipformer"
+        private const val PUNCTUATION_ADD_ON = "punctuation"
         private const val HINDI_MODEL_ID = "zipformer-hi-indic-lekhan"
 
         private val LANGUAGE_TOKENS = listOf("<hi>", "<ta>", "<te>", "<ur>")

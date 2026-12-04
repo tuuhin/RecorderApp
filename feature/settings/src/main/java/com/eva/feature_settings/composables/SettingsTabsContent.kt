@@ -10,10 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,7 +18,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -35,7 +31,7 @@ internal fun SettingsTabContent(
     audioSettings: @Composable () -> Unit,
     filesSettings: @Composable () -> Unit,
     modifier: Modifier = Modifier,
-    transcriptionSettings: @Composable () -> Unit = {},
+    othersSettings: @Composable () -> Unit = {},
     initialTab: SettingsTabs = SettingsTabs.AUDIO_SETTINGS,
     contentPadding: PaddingValues = PaddingValues(0.dp),
 ) {
@@ -66,30 +62,11 @@ internal fun SettingsTabContent(
                             scope.launch { pagerState.animateScrollToPage(index) }
                     },
                     text = {
-                        Column(
-                            verticalArrangement = Arrangement.Center,
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Text(
-                                text = tab.textRes,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            if (tab == SettingsTabs.TRANSCRIPTIONS_SETTINGS) {
-                                Surface(
-                                    color = MaterialTheme.colorScheme.tertiaryContainer,
-                                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                                    shape = RoundedCornerShape(12.dp),
-                                ) {
-                                    Text(
-                                        text = "Alpha",
-                                        maxLines = 1,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                                    )
-                                }
-                            }
-                        }
+                        Text(
+                            text = tab.textRes,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     },
                 )
             }
@@ -111,7 +88,7 @@ internal fun SettingsTabContent(
             when (idx) {
                 SettingsTabs.AUDIO_SETTINGS.tabIndex -> audioSettings()
                 SettingsTabs.FILES_SETTINGS.tabIndex -> filesSettings()
-                SettingsTabs.TRANSCRIPTIONS_SETTINGS.tabIndex -> transcriptionSettings()
+                SettingsTabs.OTHERS_SETTINGS.tabIndex -> othersSettings()
                 else -> {}
             }
         }

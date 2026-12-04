@@ -11,7 +11,6 @@ import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.models.STTModelState
-import com.eva.transcribe_models.domain.models.TranscriptionUtilIds
 import com.eva.transcribe_native.vad.AndroidVadSegment
 import java.io.File
 import kotlin.test.assertEquals
@@ -199,8 +198,8 @@ class TranscriptionResultsProviderTest {
 
     @Test
     fun `given punctuation model present then completed text is punctuated`() = runTest {
-        models[TranscriptionUtilIds.PUNCTUATION] = sttModel(
-            modelId = TranscriptionUtilIds.PUNCTUATION,
+        models[PUNCTUATION_ADD_ON] = sttModel(
+            modelId = PUNCTUATION_ADD_ON,
             uri = PUNCTUATION_URI,
             engine = "punctuation",
         )
@@ -223,8 +222,8 @@ class TranscriptionResultsProviderTest {
 
     @Test
     fun `given realtime hypothesis then punctuation is not applied`() = runTest {
-        models[TranscriptionUtilIds.PUNCTUATION] = sttModel(
-            modelId = TranscriptionUtilIds.PUNCTUATION,
+        models[PUNCTUATION_ADD_ON] = sttModel(
+            modelId = PUNCTUATION_ADD_ON,
             uri = PUNCTUATION_URI,
             engine = "punctuation",
         )
@@ -365,11 +364,12 @@ class TranscriptionResultsProviderTest {
         localModelURI = uri,
     )
 
-    private companion object {
-        const val MODEL_ID = "zipformer-en-2023-06-26"
-        const val HINDI_MODEL_ID = "zipformer-hi-indic-lekhan"
+    companion object {
+        private const val MODEL_ID = "zipformer-en-2023-06-26"
+        private const val HINDI_MODEL_ID = "zipformer-hi-indic-lekhan"
+        private const val PUNCTUATION_ADD_ON = "punctuation"
 
-        const val MODEL_URI = "dir://models/en"
-        const val PUNCTUATION_URI = "dir://models/punctuation"
+        private const val MODEL_URI = "dir://models/en"
+        private const val PUNCTUATION_URI = "dir://models/punctuation"
     }
 }

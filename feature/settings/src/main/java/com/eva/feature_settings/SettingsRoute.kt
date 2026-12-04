@@ -32,13 +32,8 @@ fun NavGraphBuilder.settingsRoute(controller: NavController) = composable<NavRou
     val fileSettings by settingsViewModel.fileSettings.collectAsStateWithLifecycle()
     val storageData by settingsViewModel.storageData.collectAsStateWithLifecycle()
 
-    val sttModels by sttModelsViewmodel.modelsInfo.collectAsStateWithLifecycle()
-    val transcriptionSettings by sttModelsViewmodel.transcriptionSettings.collectAsStateWithLifecycle()
-
     UiEventsHandler(
-        eventsFlow = {
-            merge(settingsViewModel.uiEvent, sttModelsViewmodel.uiEvent)
-        },
+        eventsFlow = { merge(settingsViewModel.uiEvent, sttModelsViewmodel.uiEvent) },
     )
 
     CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
@@ -46,21 +41,17 @@ fun NavGraphBuilder.settingsRoute(controller: NavController) = composable<NavRou
             audioSettings = audioSettings,
             fileSettings = fileSettings,
             storageModel = storageData,
-            sttModels = sttModels,
-            transcriptionSettings = transcriptionSettings,
-            onTranscriptionSettingChange = sttModelsViewmodel::onEvent,
             onAudioSettingsChange = settingsViewModel::onAudioEvent,
             onFileSettingsChange = settingsViewModel::onFileEvent,
-            onNavigateToInfo = dropUnlessResumed {
-                controller.navigate(NavDialogs.ApplicationInfo)
-            },
+            onNavigateToTranscription = { controller.navigate(NavRoutes.TranscriptionSettings) },
+            onNavigateToInfo = { controller.navigate(NavDialogs.ApplicationInfo) },
             navigation = {
                 if (controller.previousBackStackEntry?.destination?.route != null) {
                     IconButton(
                         onClick = dropUnlessResumed(block = controller::popBackStack),
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back_arrow),
                         )
                     }
