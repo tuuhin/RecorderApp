@@ -10,8 +10,8 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.eva.transcribe.domain.ModelDownloadManager
-import com.eva.transcribe.domain.models.ModelDownloadState
+import com.eva.transcribe_models.domain.ModelDownloadManager
+import com.eva.transcribe_models.domain.models.ModelDownloadState
 import com.eva.utils.NotificationConstants
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -109,7 +109,7 @@ internal class STTModelDownloaderWorker @AssistedInject constructor(
                 notification.setProgress(100, progress, false)
             }
 
-            ModelDownloadState.ModelUnzipping -> notification.setProgress(100, 0, true)
+            ModelDownloadState.FileVerification -> notification.setProgress(100, 0, true)
             else -> notification.setProgress(0, 0, false)
         }
 
@@ -123,7 +123,7 @@ internal class STTModelDownloaderWorker @AssistedInject constructor(
     private fun ModelDownloadState.toProgressMessage(): String = when (this) {
         is ModelDownloadState.DownloadProgress -> applicationContext.getString(R.string.stt_model_downloading_text)
         ModelDownloadState.DownloadInitiated -> applicationContext.getString(R.string.stt_model_download_requested_text)
-        ModelDownloadState.ModelUnzipping -> applicationContext.getString(R.string.stt_model_unzip_text)
+        ModelDownloadState.FileVerification -> applicationContext.getString(R.string.stt_model_verifying_text)
         ModelDownloadState.ModelReadyToSave -> applicationContext.getString(R.string.stt_model_ready_text)
         ModelDownloadState.ModelSaved -> applicationContext.getString(R.string.stt_model_saved_text)
         ModelDownloadState.DownloadCleanUpDone -> applicationContext.getString(R.string.stt_model_cleanup_text)

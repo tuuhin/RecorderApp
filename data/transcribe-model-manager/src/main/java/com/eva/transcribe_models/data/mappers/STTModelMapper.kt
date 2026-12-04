@@ -19,7 +19,7 @@ import kotlinx.serialization.json.Json
 private val manifestJson = Json { ignoreUnknownKeys = true }
 
 @Serializable
-internal data class STTModelFilesManifest(
+private data class STTModelFilesManifest(
     @SerialName("files") val files: List<ModelFileMetadataDao> = emptyList(),
     @SerialName("archive") val archive: ModelArchiveMetadataDao? = null,
 )
@@ -29,10 +29,7 @@ internal fun encodeFilesManifest(
     archive: ModelArchiveMetadataDao? = null,
 ): String? {
     if (files.isEmpty()) return null
-    return manifestJson.encodeToString(
-        STTModelFilesManifest.serializer(),
-        STTModelFilesManifest(files = files, archive = archive),
-    )
+    return manifestJson.encodeToString<STTModelFilesManifest>(STTModelFilesManifest(files = files, archive = archive))
 }
 
 internal fun STTModel.toEntity(
@@ -66,7 +63,7 @@ internal fun STTModel.toEntity(
 internal fun STTModelEntity.toModel(): STTModel {
     val manifest = filesManifest?.let { rawManifest ->
         runCatching {
-            manifestJson.decodeFromString(STTModelFilesManifest.serializer(), rawManifest)
+            manifestJson.decodeFromString<STTModelFilesManifest>(rawManifest)
         }.getOrNull()
     }
 

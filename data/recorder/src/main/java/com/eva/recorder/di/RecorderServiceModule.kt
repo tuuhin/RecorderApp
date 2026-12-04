@@ -19,7 +19,7 @@ import com.eva.recorder.domain.recorder.TranscriptionProvider
 import com.eva.recorder.domain.recorder.VoiceRecorder
 import com.eva.recorder.domain.stopwatch.RecorderStopWatch
 import com.eva.recordings.domain.provider.RecorderFileProvider
-import com.eva.transcribe.domain.AudioTranscriptor
+import com.eva.transcribe_core.domain.AudioTranscriptor
 import com.eva.utils.RecorderConstants
 import dagger.Module
 import dagger.Provides

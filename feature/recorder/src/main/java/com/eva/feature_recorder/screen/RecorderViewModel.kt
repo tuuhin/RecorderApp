@@ -3,28 +3,23 @@ package com.eva.feature_recorder.screen
 import androidx.lifecycle.viewModelScope
 import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
-import com.eva.feature_recorder.util.TranslationDataBlock
 import com.eva.recorder.domain.RecorderActionHandler
 import com.eva.recorder.domain.RecorderServiceBinder
 import com.eva.recorder.domain.models.RecorderAction
 import com.eva.recorder.domain.models.RecorderState
+import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.ui.viewmodel.AppViewModel
 import com.eva.ui.viewmodel.UIEvents
 import com.eva.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -33,7 +28,6 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalTime
 
@@ -83,14 +77,15 @@ internal class RecorderViewModel @Inject constructor(
     @OptIn(ExperimentalCoroutinesApi::class)
     val transcriptionsResult = recorderService.recorderState
         .flatMapLatest { state ->
-            if (!state.canReadAmplitudes) flowOf(TranslationDataBlock())
-            else controlledTranscriptions(silenceThreshold = 2.seconds)
+            if (!state.canReadAmplitudes) flowOf(TranscriptionResult.Idle)
+            else recorderService.transcriptions
+                .filterNot { it is TranscriptionResult.Success && !it.isRealtime }
         }
         .flowOn(Dispatchers.Default)
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
-            initialValue = TranslationDataBlock(),
+            initialValue = TranscriptionResult.Idle,
         )
 
     val transcribeSettings = transcriptionSettings.settingsFlow
@@ -126,43 +121,6 @@ internal class RecorderViewModel @Inject constructor(
             .onEach { _uiEvents.emit(UIEvents.ShowToast(it)) }
             .launchIn(viewModelScope)
     }
-
-    @OptIn(ExperimentalCoroutinesApi::class)
-    private fun controlledTranscriptions(
-        maxWords: Int = 6,
-        silenceThreshold: Duration = 1.seconds,
-    ): Flow<TranslationDataBlock> {
-
-        var blockCounter = 0
-        val space = "\\s+".toRegex()
-        val previousBlock = MutableStateFlow<List<String>>(emptyList())
-
-        return recorderService.transcriptions
-            .filter { it.isNotBlank() }
-            .transformLatest { newText ->
-                val words = newText.split(space)
-                    .filter(String::isNotBlank)
-
-                // check if elements have any match
-                if (!previousBlock.value.any { it in words })
-                    blockCounter++
-
-                val result = words.takeLast(maxWords).joinToString(" ")
-
-                if (result.isNotBlank()) {
-                    val activeBlock = TranslationDataBlock(blockCounter, result)
-                    emit(activeBlock)
-                    // set the new block of words
-                    previousBlock.value = words
-                }
-
-                // a delay to skip some
-                delay(silenceThreshold)
-                blockCounter++
-                emit(TranslationDataBlock(blockNumber = blockCounter))
-            }
-    }
-
 
     override fun onCleared() {
         recorderService.unBindService()

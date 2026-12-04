@@ -15,6 +15,7 @@ import com.eva.recorder.domain.RecorderWidgetInteractor
 import com.eva.recorder.domain.models.RecordedPoint
 import com.eva.recorder.domain.models.RecorderAction
 import com.eva.recorder.domain.models.RecorderState
+import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.use_case.usecases.BluetoothScoUseCase
 import com.eva.use_case.usecases.PhoneStateObserverUseCase
 import com.eva.utils.NotificationConstants
@@ -87,7 +88,7 @@ internal class VoiceRecorderService : LifecycleService() {
                 bookMarks.map(LocalTime::toDuration).toSet()
             }
 
-        override val transcript: Flow<String>
+        override val transcript: Flow<TranscriptionResult>
             get() = voiceRecorder.transcription
 
         override val warnings: Flow<String>

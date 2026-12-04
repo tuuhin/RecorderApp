@@ -12,7 +12,8 @@ RecorderApp (`com.eva.recorderapp`) is an Android audio recorder with:
   while recording and playing.
 - An in-app audio editor to trim/cut sections.
 - Categories, bookmarks (exportable to CSV), and trash management for recordings.
-- On-device speech-to-text transcription using Vosk models.
+- On-device speech-to-text transcription using native ZipFormer models with voice-activity
+  detection and punctuation.
 - Home-screen widgets (Glance) and app shortcuts.
 - Onboarding, plus settings for audio/transcription preferences.
 
@@ -25,8 +26,9 @@ RecorderApp (`com.eva.recorderapp`) is an Android audio recorder with:
 - **Playback/editing**: Media3 (ExoPlayer, session, transformer, effects).
 - **Persistence**: Room (metadata DB) + DataStore (Preferences and Proto/protobuf for settings).
 - **Background**: WorkManager with `HiltWorkerFactory` (trash cleanup, path correction workers).
-- **Transcription**: Vosk (`data/transcribe`), which uses the Ktor client (via the `ktorLibs`
-  version catalog) to download models.
+- **Transcription**: native ZipFormer + VAD + punctuation (`data:transcribe-core` pipeline over
+  `data:transcribe-native`'s sherpa-onnx/ONNX Runtime libraries); models are downloaded and installed
+  by `data:transcribe-model-manager` with the Ktor client (via the `ktorLibs` version catalog).
 - **Widgets**: Glance.
 - **Build**: AGP 9, Gradle wrapper 9.x, configuration cache + build cache enabled. All versions live
   in `gradle/libs.versions.toml`.
@@ -36,13 +38,13 @@ RecorderApp (`com.eva.recorderapp`) is an Android audio recorder with:
 
 Five layer groups, defined in `settings.gradle.kts`:
 
-| Group              | Modules                                                                                                                                                                                                                                 | Package convention            |
-|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|
-| `:app`             | The application module                                                                                                                                                                                                                  | `com.eva.recorderapp`         |
-| `:core:*`          | `core/ui` (shared composables, theme, nav utils), `core/utils` (Kotlin JVM helpers)                                                                                                                                                     | `com.eva.ui`, `com.eva.utils` |
-| `:data:*`          | `recordings`, `recorder`, `recorder-native`, `player`, `editor`, `bookmarks`, `categories`, `database`, `datastore`, `location`, `transcribe`, `interactions`, `use_case`, `visualizer`, `worker`, `compression`, `speech-enhancements` | `com.eva.<module>`            |
-| `:feature:*`       | `recorder`, `recordings`, `player`, `player-shared`, `editor`, `categories`, `settings`, `widget`, `onboarding`                                                                                                                         | `com.eva.feature_<name>`      |
-| `:testing:runtime` | `HiltTestRunner` used as the instrumentation runner by all `androidTest` setups                                                                                                                                                         | `com.eva.testing.runtime`     |
+| Group              | Modules                                                                                                                                                                                                                                                                                                   | Package convention            |
+|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|
+| `:app`             | The application module                                                                                                                                                                                                                                                                                    | `com.eva.recorderapp`         |
+| `:core:*`          | `core/ui` (shared composables, theme, nav utils), `core/utils` (Kotlin JVM helpers)                                                                                                                                                                                                                       | `com.eva.ui`, `com.eva.utils` |
+| `:data:*`          | `recordings`, `recorder`, `recorder-native`, `transcribe-core`, `transcribe-model-manager`, `transcribe-native`, `player`, `editor`, `bookmarks`, `categories`, `database`, `datastore`, `location`, `interactions`, `use_case`, `visualizer`, `worker`, `compression`, `speech-enhancements`, `archiver` | `com.eva.<module>`            |
+| `:feature:*`       | `recorder`, `recordings`, `player`, `player-shared`, `editor`, `categories`, `settings`, `widget`, `onboarding`                                                                                                                                                                                           | `com.eva.feature_<name>`      |
+| `:testing:runtime` | `HiltTestRunner` used as the instrumentation runner by all `androidTest` setups                                                                                                                                                                                                                           | `com.eva.testing.runtime`     |
 
 Rules:
 
@@ -51,8 +53,8 @@ Rules:
   generated graph lives in `module_graph.md` (regenerated by the `module-grapher` plugin).
 - **`data:*` module internals**: `domain/` (interfaces + models, e.g.
   `domain/provider/*Repository*`, `domain/models`), `data/` (implementations, e.g.
-  `*RepositoryImpl`), `di/` (Hilt modules binding impl to interface), plus module-specific folders
-  (`task`, `wrapper`, etc.).
+  `*RepositoryImpl`), `di/` (Hilt modules binding impl to interface), plus module-specific folders (`task`, `wrapper`,
+  etc.).
 - **`feature:*` module internals**: `screen/` (screen composable + ViewModel), `composable/`
   (smaller composables), `viewmodel/`, `util/`. ViewModels use Hilt injection and expose state via
   Compose state/flows.
