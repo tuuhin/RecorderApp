@@ -13,12 +13,10 @@ private val provider = GoogleFont.Provider(
 )
 
 private val PLUS_CODE_LATIN = GoogleFont("M PLUS Code Latin")
-private val NOVA_MONO = GoogleFont("Nova Mono")
 private val SPLINE_SANS_MONO = GoogleFont("Spline Sans Mono")
-private val FIRA_SANS = GoogleFont("Fira Sans")
 private val LILEX = GoogleFont("Lilex")
-private val SOURCE_CODE_PRO = GoogleFont("Source Code Pro")
-private val SOURCE_SANS_3 = GoogleFont("Source Sans 3")
+private val SORA = GoogleFont("Sora")
+private val FIGTREE = GoogleFont("Figtree")
 
 object DownloadableFonts {
 	val PLUS_CODE_LATIN_FONT_FAMILY = FontFamily(
@@ -29,41 +27,29 @@ object DownloadableFonts {
 		)
 	)
 
-	val NOVA_MONO_FONT_FAMILY = FontFamily(
-		Font(
-			googleFont = NOVA_MONO,
-			fontProvider = provider,
-			weight = FontWeight.Medium
-		)
-	)
 	val SPLINE_SANS_MONO_FONT_FAMILY = FontFamily(
-		Font(
-			googleFont = SPLINE_SANS_MONO,
-			fontProvider = provider,
-			weight = FontWeight.Medium
-		)
-	)
+        Font(
+            googleFont = SPLINE_SANS_MONO,
+            fontProvider = provider,
+            weight = FontWeight.Medium
+        ),
+    )
 
-	val SOURCE_SANS_3_FONT_FAMILY = FontFamily(
-		Font(
-			googleFont = SOURCE_SANS_3,
-			fontProvider = provider,
-		)
-	)
+    val SORA_FONT_FAMILY = FontFamily(
+        Font(googleFont = SORA, fontProvider = provider, weight = FontWeight.Bold),
+        Font(googleFont = SORA, fontProvider = provider, weight = FontWeight.SemiBold),
+    )
 
-	val FIRA_SANS_FONT_FAMILY = FontFamily(
-		Font(
-			googleFont = FIRA_SANS,
-			fontProvider = provider,
-			weight = FontWeight.Medium
-		)
+    val FIGTREE_FONT_FAMILY = FontFamily(
+        Font(googleFont = FIGTREE, fontProvider = provider, weight = FontWeight.Normal),
+        Font(googleFont = FIGTREE, fontProvider = provider, weight = FontWeight.SemiBold),
+        Font(googleFont = FIGTREE, fontProvider = provider, weight = FontWeight.Bold),
 	)
 
 	val LILEX_FONT_FAMILY = FontFamily(
-		Font(googleFont = LILEX, fontProvider = provider, weight = FontWeight.Normal)
+        Font(googleFont = LILEX, fontProvider = provider, weight = FontWeight.Normal),
+        Font(googleFont = LILEX, fontProvider = provider, weight = FontWeight.Medium),
+        Font(googleFont = LILEX, fontProvider = provider, weight = FontWeight.Bold),
 	)
-
-	val SOURCE_CODE_PRO_FONT_FAMILY =
-		FontFamily(Font(googleFont = SOURCE_CODE_PRO, fontProvider = provider))
 }
 
