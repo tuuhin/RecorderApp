@@ -5,9 +5,9 @@ import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.feature_settings.utils.TranscriptionSettingsEvents
-import com.eva.transcribe.domain.models.STTModel
-import com.eva.transcribe.domain.models.STTModelState
-import com.eva.transcribe.domain.repository.STTModelsRepository
+import com.eva.transcribe_models.domain.models.STTModel
+import com.eva.transcribe_models.domain.models.STTModelState
+import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import com.eva.ui.viewmodel.AppViewModel
 import com.eva.ui.viewmodel.UIEvents
 import com.eva.utils.Resource
@@ -16,6 +16,9 @@ import com.eva.worker.controller.STTModelDownloadController
 import com.eva.worker.domain.WorkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlin.concurrent.atomics.AtomicBoolean
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.uuid.Uuid
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -32,6 +35,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 @HiltViewModel
+@OptIn(ExperimentalAtomicApi::class)
 internal class STTModelsManagerViewModel @Inject constructor(
     private val repository: STTModelsRepository,
     private val sttModelDownloader: STTModelDownloadController,
@@ -39,8 +43,32 @@ internal class STTModelsManagerViewModel @Inject constructor(
     private val settingsRepo: TranscriptionSettingsRepo,
 ) : AppViewModel() {
 
+    private val isObservingModels = AtomicBoolean(false)
+
     private val _modelsInfo = MutableStateFlow<List<SpeechToTextUIModel>>(emptyList())
+    private val _legacyModelsInfo = MutableStateFlow<List<SpeechToTextUIModel>>(emptyList())
+    private val _addonsInfo = MutableStateFlow<List<SpeechToTextUIModel>>(emptyList())
+
+
     val modelsInfo = _modelsInfo
+        .onStart { onLoadAndObserveModels() }
+        .map { models -> models.toImmutableList() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(8_000L),
+            initialValue = persistentListOf(),
+        )
+
+    val legacyModelsInfo = _legacyModelsInfo
+        .onStart { onLoadAndObserveModels() }
+        .map { models -> models.toImmutableList() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(8_000L),
+            initialValue = persistentListOf(),
+        )
+
+    val addonsInfo = _addonsInfo
         .onStart { onLoadAndObserveModels() }
         .map { models -> models.toImmutableList() }
         .stateIn(
@@ -59,14 +87,18 @@ internal class STTModelsManagerViewModel @Inject constructor(
     override val uiEvent: SharedFlow<UIEvents>
         field = MutableSharedFlow<UIEvents>()
 
-
     fun onEvent(event: TranscriptionSettingsEvents) {
         when (event) {
             is TranscriptionSettingsEvents.OnDeleteDownloadedModel -> onDeleteModel(event.model.modelId)
-            is TranscriptionSettingsEvents.OnStartModelDownload -> onStartDownload(event.model.modelId)
+            is TranscriptionSettingsEvents.OnStartModelDownload -> startDownloadWorker(event.model.modelId)
             is TranscriptionSettingsEvents.OnSelectModel -> onSelectModel(event.model)
             TranscriptionSettingsEvents.OnToggleTranscriptions -> toggleEnable()
             is TranscriptionSettingsEvents.OnSelectInvalidModel -> onSelectInvalidModel(event.model)
+            TranscriptionSettingsEvents.OnRemoveAllLegacyModels -> onRemoveAllLegacyModels()
+            is TranscriptionSettingsEvents.OnDownloadAddon ->
+                observeDownloadWorker(sttModelDownloader.startWorker(event.model.modelId))
+
+            is TranscriptionSettingsEvents.OnDeleteAddon -> onDeleteModels(listOf(event.model.modelId))
         }
     }
 
@@ -83,8 +115,7 @@ internal class STTModelsManagerViewModel @Inject constructor(
     private fun onSelectInvalidModel(model: STTModel) = viewModelScope.launch {
         val event = when (model.state) {
             STTModelState.UN_AVAILABLE -> UIEvents.ShowSnackBarWithActions(
-                message = "Download required",
-                action = { onStartDownload(model.modelId) },
+                message = "Download required", action = { startDownloadWorker(model.modelId) },
                 actionText = "Download",
             )
 
@@ -94,8 +125,17 @@ internal class STTModelsManagerViewModel @Inject constructor(
         uiEvent.emit(event)
     }
 
-    private fun onDeleteModel(modelId: String) = viewModelScope.launch {
-        val workerId = sttModelDeleteController.startWorker(modelId)
+    private fun onDeleteModel(modelId: String) = onDeleteModels(listOf(modelId))
+
+    private fun onRemoveAllLegacyModels() {
+        val modelIds = _legacyModelsInfo.value.map { it.model.modelId }
+        onDeleteModels(modelIds)
+    }
+
+    private fun onDeleteModels(modelIds: List<String>) = viewModelScope.launch {
+        if (modelIds.isEmpty()) return@launch
+
+        val workerId = sttModelDeleteController.startWorker(*modelIds.toTypedArray())
         sttModelDeleteController.observeWorker(workerId)
             .onEach { res ->
                 val event = when (res) {
@@ -114,8 +154,11 @@ internal class STTModelsManagerViewModel @Inject constructor(
             .launchIn(this)
     }
 
-    private fun onStartDownload(modelId: String) = viewModelScope.launch {
-        val workerId = sttModelDownloader.startWorker(modelId)
+    private fun startDownloadWorker(modelId: String) {
+        observeDownloadWorker(sttModelDownloader.startWorker(modelId))
+    }
+
+    private fun observeDownloadWorker(workerId: Uuid) {
         sttModelDownloader.observeWorker(workerId)
             .onEach { res ->
                 val event = when (res) {
@@ -130,48 +173,93 @@ internal class STTModelsManagerViewModel @Inject constructor(
                 }
                 uiEvent.emit(event)
             }
-            .launchIn(this)
+            .launchIn(viewModelScope)
     }
 
 
     private fun onLoadAndObserveModels() {
-        val sttReads = repository.readAllSSTModels()
+
+        if (!isObservingModels.compareAndSet(expectedValue = false, true)) return
+
+        val modelsRead = repository.readAllSSTModels()
+        val legacyModelsRead = repository.readLegacySTTModels()
 
         val workRead = sttModelDownloader.observeDownloadWorkers()
             .onStart { emptyList<WorkResource>() }
 
-        combine(sttReads, workRead) { resModels, workers -> resModels to workers }
-            .onEach { (resModels, workers) ->
+        combine(
+            modelsRead, legacyModelsRead,
+            workRead, settingsRepo.settingsFlow,
+            ::ModelsSnapshot,
+        ).onEach { snapshot ->
+            val models = snapshot.models
+            val legacyModels = snapshot.legacyModels
 
-                when (resModels) {
-                    is Resource.Error -> {
-                        val message = resModels.message ?: resModels.error.message
-                        ?: "Unable to load transcription models"
-                        uiEvent.emit(UIEvents.ShowSnackBar(message))
-                    }
-
-                    is Resource.Success -> _modelsInfo.update {
-                        resModels.data.map { model ->
-                            // read in worker info progress and state
-                            val workerResource = workers.findLast { it.modelId == model.modelId }
-                            val progress = if (workerResource is WorkResource.Running)
-                                workerResource.progress?.div(100f) else 0f
-
-                            val isRunning = workerResource is WorkResource.Running
-                            val workId = workerResource?.workId
-
-                            SpeechToTextUIModel(
-                                model = model,
-                                progress = { progress ?: 0f },
-                                isRunning = isRunning,
-                                downloadId = workId,
-                            )
-                        }
-                    }
-
-                    else -> {}
-                }
+            if (models is Resource.Error) {
+                val message = models.message ?: models.error.message ?: "Unable to load transcription models"
+                uiEvent.emit(UIEvents.ShowSnackBar(message))
             }
-            .launchIn(viewModelScope)
+            if (legacyModels is Resource.Error) {
+                val message =
+                    legacyModels.message ?: legacyModels.error.message ?: "Unable to load transcription models"
+                uiEvent.emit(UIEvents.ShowSnackBar(message))
+            }
+
+            if (models is Resource.Success) {
+                val uiModels = models.data.toUiModels(snapshot.workers)
+                _modelsInfo.update { uiModels.filter { it.model.engine == ZIP_FORMER_ENGINE } }
+                _addonsInfo.update { uiModels.filter { it.model.engine != ZIP_FORMER_ENGINE } }
+            }
+
+            if (legacyModels is Resource.Success) {
+                val uiModels = legacyModels.data.toUiModels(snapshot.workers)
+                _legacyModelsInfo.update {
+                    uiModels.filter { model -> model.model.state == STTModelState.DOWNLOADED }
+                }
+                clearLegacySelectionIfNeeded(
+                    selectedModelId = snapshot.settings.modelId,
+                    legacyModels = uiModels,
+                )
+            }
+        }.launchIn(viewModelScope)
+    }
+
+    private fun List<STTModel>.toUiModels(
+        workers: List<WorkResource>,
+    ): List<SpeechToTextUIModel> = map { model ->
+        val workerResource = workers.findLast { it.modelId == model.modelId }
+        val progress = if (workerResource is WorkResource.Running)
+            workerResource.progress?.div(100f) else 0f
+
+        SpeechToTextUIModel(
+            model = model,
+            progress = { progress ?: 0f },
+            isRunning = workerResource is WorkResource.Running,
+            downloadId = workerResource?.workId,
+        )
+    }
+
+
+    private suspend fun clearLegacySelectionIfNeeded(
+        selectedModelId: String?,
+        legacyModels: List<SpeechToTextUIModel>,
+    ) {
+        if (selectedModelId == null) return
+        if (legacyModels.none { it.model.modelId == selectedModelId }) return
+
+        settingsRepo.onUpdateModelId(null)
+        uiEvent.emit(UIEvents.ShowSnackBar("Your transcription model is no longer supported. Please choose a new model."))
+    }
+
+    private data class ModelsSnapshot(
+        val models: Resource<List<STTModel>, Exception>,
+        val legacyModels: Resource<List<STTModel>, Exception>,
+        val workers: List<WorkResource>,
+        val settings: TranscriptionSettings,
+    )
+
+    companion object {
+        // do-not remove
+        private const val ZIP_FORMER_ENGINE = "zipformer"
     }
 }

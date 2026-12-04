@@ -30,16 +30,26 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import okio.IOException
 
+
 internal class STTModelsRepositoryImpl(
     private val dao: STTModelsDao,
     private val assetsMetadataReader: AssetsMetadataReader,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : STTModelsRepository {
 
-    override fun readAllSSTModels(): Flow<Resource<List<STTModel>, Exception>> {
+    override fun readAllSSTModels(): Flow<Resource<List<STTModel>, Exception>> =
+        readModels(syncCatalogue = true) { entity -> entity.engine.lowercase() !in LEGACY_ENGINES }
+
+    override fun readLegacySTTModels(): Flow<Resource<List<STTModel>, Exception>> =
+        readModels(syncCatalogue = false) { entity -> entity.engine.lowercase() in LEGACY_ENGINES }
+
+    private fun readModels(
+        syncCatalogue: Boolean,
+        filter: (STTModelEntity) -> Boolean,
+    ): Flow<Resource<List<STTModel>, Exception>> {
         return channelFlow {
             // a separate launch to set the tone
-            launch { syncAssetsToManifest() }
+            if (syncCatalogue) launch { syncAssetsToManifest() }
 
             // now do the read
             dao.readModelsAsFlow()
@@ -50,10 +60,10 @@ internal class STTModelsRepositoryImpl(
                     } else if (err is Exception) trySend(Resource.Error(err))
                 }
                 .collectLatest { entities ->
-                    val models = entities.map { it.toModel() }
+                    val models = entities.filter(filter).map { it.toModel() }
                     send(Resource.Success(models))
                 }
-        }.flowOn(Dispatchers.IO)
+        }.flowOn(ioDispatcher)
     }
 
     override suspend fun updateSTTModel(model: STTModel): Result<STTModel> {
@@ -260,5 +270,6 @@ internal class STTModelsRepositoryImpl(
 
     companion object {
         private const val TAG = "STT_MODELS_REPOSITORY"
+        private val LEGACY_ENGINES = setOf("vosk")
     }
 }

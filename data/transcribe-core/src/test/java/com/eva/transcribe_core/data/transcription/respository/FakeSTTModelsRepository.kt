@@ -12,6 +12,8 @@ class FakeSTTModelsRepository(
 
     override fun readAllSSTModels(): Flow<Resource<List<STTModel>, Exception>> = emptyFlow()
 
+    override fun readLegacySTTModels(): Flow<Resource<List<STTModel>, Exception>> = emptyFlow()
+
     override suspend fun updateSTTModel(model: STTModel): Result<STTModel> =
         Result.success(model)
 
