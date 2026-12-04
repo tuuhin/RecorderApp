@@ -90,12 +90,25 @@ if (NOT TARGET archive_static)
     FetchContent_Declare(
             bzip2
             GIT_REPOSITORY https://github.com/libarchive/bzip2.git
-            GIT_TAG master
+            GIT_TAG bzip2-1.0.8
             GIT_SHALLOW TRUE
     )
     FetchContent_MakeAvailable(bzip2)
 
     set(BZIP2_INCLUDE_DIR ${bzip2_SOURCE_DIR})
+    if (NOT TARGET bz2_static)
+        add_library(bz2_static STATIC
+                ${bzip2_SOURCE_DIR}/blocksort.c
+                ${bzip2_SOURCE_DIR}/bzlib.c
+                ${bzip2_SOURCE_DIR}/compress.c
+                ${bzip2_SOURCE_DIR}/crctable.c
+                ${bzip2_SOURCE_DIR}/decompress.c
+                ${bzip2_SOURCE_DIR}/huffman.c
+                ${bzip2_SOURCE_DIR}/randtable.c
+        )
+        target_include_directories(bz2_static PUBLIC ${bzip2_SOURCE_DIR})
+        set_target_properties(bz2_static PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    endif ()
     set(BZIP2_LIBRARIES bz2_static)
     set(BZIP2_FOUND TRUE)
 

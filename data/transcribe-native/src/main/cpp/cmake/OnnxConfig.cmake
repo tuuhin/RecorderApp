@@ -52,9 +52,15 @@ file(MAKE_DIRECTORY "${_hdr_dir}")
 
 foreach (_hdr c-api.h cxx-api.h)
     if (NOT EXISTS "${_hdr_dir}/${_hdr}")
+        if (_hdr STREQUAL "c-api.h")
+            set(_hdr_sha256 "1f738de63a206328253ff471edda96b011fa1bd6f2a028f82967a7761abc2edd")
+        else ()
+            set(_hdr_sha256 "6fb6afc866784836a08832c611c867153f185b0a65fa418f743fcc3323d7dd7f")
+        endif ()
         file(DOWNLOAD
                 "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v${SHERPA_VERSION}/sherpa-onnx/c-api/${_hdr}"
                 "${_hdr_dir}/${_hdr}"
+                EXPECTED_HASH "SHA256=${_hdr_sha256}"
                 STATUS _dl_status
                 TLS_VERIFY ON)
         list(GET _dl_status 0 _dl_code)

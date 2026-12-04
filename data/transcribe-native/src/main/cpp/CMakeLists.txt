@@ -32,13 +32,6 @@ function(transcribe_configure_target target_name)
             -funroll-loops
     )
 
-    # ABI-specific architecture tuning
-    if (${ANDROID_ABI} STREQUAL "arm64-v8a")
-        target_compile_options(${target_name} PRIVATE -march=armv8-a+fp16+dotprod)
-    elseif (${ANDROID_ABI} STREQUAL "armeabi-v7a")
-        target_compile_options(${target_name} PRIVATE -mfpu=neon-vfpv4 -mfloat-abi=softfp)
-    endif ()
-
     # Per-target ThinLTO; global CMAKE_INTERPROCEDURAL_OPTIMIZATION is left alone
     # so FetchContent'd projects keep their own build behavior.
     set_target_properties(${target_name} PROPERTIES
