@@ -3,7 +3,7 @@
     <string name="stt_model_download_notification_text">Preparing offline voice features</string>
     <string name="stt_model_download_requested_text">Download requested</string>
     <string name="stt_model_downloading_text">Downloading</string>
-    <string name="stt_model_unzip_text">Unzipping</string>
+    <string name="stt_model_verifying_text">Verifying</string>
     <string name="stt_model_ready_text">Ready to Save</string>
     <string name="stt_model_saved_text">Saved</string>
     <string name="stt_model_cleanup_text">Cleaning up</string>

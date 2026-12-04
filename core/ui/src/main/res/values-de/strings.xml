@@ -115,7 +115,6 @@
     <string name="extras_info">Zusätzliche Informationen</string>
     <string name="turn_off_optimization">Es wird empfohlen, die Akkuoptimierung zu deaktivieren, damit der Rekorder ohne Unterbrechungen läuft</string>
     <string name="cannot_launch_activity">Diese Aktion kann nicht gestartet werden</string>
-    <string name="rename_recording_prefix_title">Präfix umbenennen</string>
     <string name="rename_recording_prefix_text">Durch Ändern des Präfixes wird dieser Text jeder Aufnahme vorangestellt</string>
     <string name="recording_settings_change_name_prefix">Benennungspräfix</string>
     <string name="app_info_source_code">Code</string>
@@ -158,7 +157,6 @@
     <string name="add_new_category">Neue Kategorie</string>
     <string name="category_icon_picker_title">Symbol auswählen</string>
     <string name="category_color_title">Farbe auswählen</string>
-    <string name="app_version_title">Versionsname:</string>
     <string name="add_recording_bookmark">Lesezeichen</string>
     <string name="bookmark_tooltip_text">Füge deiner Aufnahme im Abstand von einer Sekunde ein Lesezeichen hinzu</string>
     <string name="menu_option_no_favourite">Keine Favoriten</string>
@@ -252,7 +250,6 @@
     <string name="recordings_settings_transcriptions_title">Live-Transkriptionen</string>
     <string name="recordings_settings_transcriptions_desc">Echtzeit-Transkriptionen verwalten</string>
     <string name="option_enable">Aktiviert</string>
-    <string name="recordings_transcriptions_settings_title">Transkriptionseinstellungen</string>
     <string name="delete_stt_model_dialog_text">Möchtest du die Übersetzungsdatei wirklich löschen? Dadurch werden Echtzeit-Transkriptionen verhindert</string>
     <string name="recording_settings_features_title">Funktionen</string>
     <string name="recording_settings_features_text">Liste zusätzlicher Funktionen für deine Aufnahmen</string>
@@ -285,7 +282,6 @@
     <string name="speech_enhancement_stereo_unsupported">Stereoaufnahmen werden noch nicht unterstützt. Die Verbesserung wird für diese Datei übersprungen.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">Modellinformationen</string>
-    <string name="speech_enhancement_model_version">Version %1$s</string>
     <string name="speech_enhancement_delete_model">Modell löschen</string>
     <string name="speech_enhancement_delete_model_message">Dadurch wird das Modell von diesem Gerät entfernt und die Verbesserung deaktiviert, bis es erneut heruntergeladen wird.</string>
     <string name="speech_enhancement_download_model">Modell herunterladen</string>
@@ -295,7 +291,6 @@
     <string name="speech_enhancement_queued">Wartet auf den Download…</string>
     <string name="speech_enhancement_download_failed">Modell-Download fehlgeschlagen</string>
     <string name="speech_enhancement_corrupted">Gespeicherte Modelldateien sind beschädigt, lade sie erneut herunter</string>
-    <string name="speech_enhancement_toggle_label">Audio verbessern</string>
     <string name="speech_enhancement_active_chip">Verbessert</string>
     <string name="speech_enhancement_active_desc">Sprachverbesserer ist aktiv</string>
     <string name="speech_enhancement_preset_quiet_room">Ruhiger Raum</string>
@@ -314,4 +309,15 @@
     <string name="speech_enhancement_preset_custom_desc">Mischung selbst einstellen</string>
     <string name="speech_enhancement_custom_strength">Stärke</string>
     <string name="speech_enhancement_custom_adaptive">Adaptiv</string>
+    <string name="recorder_transcription_listening">Hört zu.</string>
+    <string name="recorder_transcription_failed">Transkription fehlgeschlagen</string>
+    <string name="stt_legacy_section_title">Ältere Modelle</string>
+    <string name="stt_legacy_section_warning">Diese älteren Sprachmodelle werden von der App nicht mehr verwendet. Durch das Entfernen wird Speicherplatz freigegeben.</string>
+    <string name="stt_legacy_remove_all">Alle entfernen</string>
+    <string name="stt_settings_screen_title">Transkription</string>
+    <string name="stt_addons_section_title">Add-ons</string>
+    <string name="stt_addons_section_desc">Optionale Downloads und integrierte Extras für die Spracherkennung</string>
+    <string name="stt_addon_vad_label">Sprachaktivitätserkennung</string>
+    <string name="stt_addon_bundled_desc">Im Lieferumfang der App enthalten · %1$s</string>
+    <string name="app_settings_others">Sonstiges</string>
 </resources>

@@ -116,7 +116,6 @@
     <string name="extras_info">追加情報</string>
     <string name="turn_off_optimization">録音を中断しないよう、バッテリー最適化をオフにすることをおすすめします</string>
     <string name="cannot_launch_activity">このインテントを起動できません</string>
-    <string name="rename_recording_prefix_title">接頭辞を変更</string>
     <string name="rename_recording_prefix_text">接頭辞を変更すると、すべての録音名の先頭にこのテキストが追加されます</string>
     <string name="recording_settings_change_name_prefix">名前の接頭辞</string>
     <string name="app_info_source_code">コード</string>
@@ -161,7 +160,6 @@
     <string name="category_icon_picker_title">アイコンを選択</string>
     <string name="category_color_title">色を選択</string>
     <string name="category_icon_category">%sのカテゴリアイコン</string>
-    <string name="app_version_title">バージョン名:</string>
     <string name="add_recording_bookmark">ブックマーク</string>
     <string name="bookmark_tooltip_text">1秒間隔で録音にブックマークを追加します</string>
     <string name="menu_option_no_favourite">お気に入りなし</string>
@@ -259,7 +257,6 @@
     <string name="recordings_settings_transcriptions_title">ライブ文字起こし</string>
     <string name="recordings_settings_transcriptions_desc">リアルタイム文字起こしを管理します</string>
     <string name="option_enable">有効</string>
-    <string name="recordings_transcriptions_settings_title">文字起こし設定</string>
     <string name="delete_stt_model_dialog_text">翻訳ファイルを削除しますか？削除するとリアルタイム文字起こしができなくなります</string>
     <string name="recording_settings_features_title">機能</string>
     <string name="recording_settings_features_text">録音の追加機能一覧です</string>
@@ -286,7 +283,6 @@
     <string name="speech_enhancement_stereo_unsupported">ステレオ録音はまだ対応していません。このファイルでは強調をスキップします。</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">モデルの情報</string>
-    <string name="speech_enhancement_model_version">バージョン %1$s</string>
     <string name="speech_enhancement_delete_model">モデルを削除</string>
     <string name="speech_enhancement_delete_model_message">この操作ではモデルがこのデバイスから削除され、再度ダウンロードされるまで強調がオフになります。</string>
     <string name="speech_enhancement_download_model">モデルをダウンロード</string>
@@ -296,7 +292,6 @@
     <string name="speech_enhancement_queued">ダウンロード待機中…</string>
     <string name="speech_enhancement_download_failed">モデルのダウンロードに失敗しました</string>
     <string name="speech_enhancement_corrupted">保存されたモデルファイルが破損しています。再度ダウンロードしてください</string>
-    <string name="speech_enhancement_toggle_label">音声を強調</string>
     <string name="speech_enhancement_active_chip">強調済み</string>
     <string name="speech_enhancement_active_desc">音声エンハンサーはオンです</string>
     <string name="speech_enhancement_preset_quiet_room">静かな部屋</string>
@@ -315,4 +310,15 @@
     <string name="speech_enhancement_preset_custom_desc">ブレンドを自分で調整</string>
     <string name="speech_enhancement_custom_strength">強度</string>
     <string name="speech_enhancement_custom_adaptive">自動調整</string>
+    <string name="recorder_transcription_listening">聞き取り中。</string>
+    <string name="recorder_transcription_failed">文字起こしに失敗しました</string>
+    <string name="stt_legacy_section_title">旧モデル</string>
+    <string name="stt_legacy_section_warning">これらの古い音声モデルはアプリでは使用されなくなりました。削除するとストレージの空き容量が増えます。</string>
+    <string name="stt_legacy_remove_all">すべて削除</string>
+    <string name="stt_settings_screen_title">文字起こし</string>
+    <string name="stt_addons_section_title">アドオン</string>
+    <string name="stt_addons_section_desc">音声認識用のオプションのダウンロードと組み込みの追加機能</string>
+    <string name="stt_addon_vad_label">音声アクティビティ検出</string>
+    <string name="stt_addon_bundled_desc">アプリに同梱 · %1$s</string>
+    <string name="app_settings_others">その他</string>
 </resources>

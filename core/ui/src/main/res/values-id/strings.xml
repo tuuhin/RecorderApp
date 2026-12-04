@@ -116,7 +116,6 @@
     <string name="extras_info">Informasi tambahan</string>
     <string name="turn_off_optimization">Disarankan untuk mematikan optimasi baterai agar perekam berjalan tanpa gangguan</string>
     <string name="cannot_launch_activity">Tidak dapat meluncurkan intent ini</string>
-    <string name="rename_recording_prefix_title">Ganti Awalan</string>
     <string name="rename_recording_prefix_text">Mengubah awalan akan menambahkan teks ini di awal setiap rekaman</string>
     <string name="recording_settings_change_name_prefix">Awalan Penamaan</string>
     <string name="app_info_source_code">Kode</string>
@@ -161,7 +160,6 @@
     <string name="category_icon_picker_title">Pilih ikon</string>
     <string name="category_color_title">Pilih Warna</string>
     <string name="category_icon_category">Ikon Kategori untuk %s</string>
-    <string name="app_version_title">Nama versi:</string>
     <string name="add_recording_bookmark">Bookmark</string>
     <string name="bookmark_tooltip_text">Tambahkan bookmark ke rekaman Anda setiap satu detik</string>
     <string name="menu_option_no_favourite">Tanpa Favorit</string>
@@ -259,7 +257,6 @@
     <string name="recordings_settings_transcriptions_title">Transkripsi langsung</string>
     <string name="recordings_settings_transcriptions_desc">Kelola transkripsi waktu nyata</string>
     <string name="option_enable">Aktif</string>
-    <string name="recordings_transcriptions_settings_title">Pengaturan Transkripsi</string>
     <string name="delete_stt_model_dialog_text">Apakah Anda yakin ingin menghapus file terjemahan? Penghapusan ini akan mencegah transkripsi waktu nyata</string>
     <string name="recording_settings_features_title">Fitur</string>
     <string name="recording_settings_features_text">Daftar fitur tambahan untuk rekaman Anda</string>
@@ -286,7 +283,6 @@
     <string name="speech_enhancement_stereo_unsupported">Rekaman stereo belum didukung. Peningkatan dilewati untuk file ini.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">Informasi model</string>
-    <string name="speech_enhancement_model_version">Versi %1$s</string>
     <string name="speech_enhancement_delete_model">Hapus model</string>
     <string name="speech_enhancement_delete_model_message">Ini menghapus model dari perangkat ini dan menonaktifkan peningkatan hingga model diunduh kembali.</string>
     <string name="speech_enhancement_download_model">Unduh model</string>
@@ -296,7 +292,6 @@
     <string name="speech_enhancement_queued">Menunggu unduhan…</string>
     <string name="speech_enhancement_download_failed">Gagal mengunduh model</string>
     <string name="speech_enhancement_corrupted">File model yang tersimpan rusak, unduh kembali</string>
-    <string name="speech_enhancement_toggle_label">Tingkatkan audio</string>
     <string name="speech_enhancement_active_chip">Ditingkatkan</string>
     <string name="speech_enhancement_active_desc">Peningkat Suara aktif</string>
     <string name="speech_enhancement_preset_quiet_room">Ruangan Tenang</string>
@@ -315,4 +310,15 @@
     <string name="speech_enhancement_preset_custom_desc">Sesuaikan campuran sendiri</string>
     <string name="speech_enhancement_custom_strength">Intensitas</string>
     <string name="speech_enhancement_custom_adaptive">Adaptif</string>
+    <string name="recorder_transcription_listening">Mendengarkan.</string>
+    <string name="recorder_transcription_failed">Transkripsi gagal</string>
+    <string name="stt_legacy_section_title">Model lama</string>
+    <string name="stt_legacy_section_warning">Model suara lama ini sudah tidak digunakan lagi oleh aplikasi. Menghapusnya akan mengosongkan ruang penyimpanan.</string>
+    <string name="stt_legacy_remove_all">Hapus semua</string>
+    <string name="stt_settings_screen_title">Transkripsi</string>
+    <string name="stt_addons_section_title">Add-on</string>
+    <string name="stt_addons_section_desc">Unduhan opsional dan fitur bawaan untuk pengenalan suara</string>
+    <string name="stt_addon_vad_label">Deteksi aktivitas suara</string>
+    <string name="stt_addon_bundled_desc">Termasuk dalam aplikasi · %1$s</string>
+    <string name="app_settings_others">Lainnya</string>
 </resources>

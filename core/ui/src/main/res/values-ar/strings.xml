@@ -115,7 +115,6 @@
     <string name="extras_info">معلومات إضافية</string>
     <string name="turn_off_optimization">يُنصح بإيقاف تحسين البطارية ليعمل المسجّل دون انقطاع</string>
     <string name="cannot_launch_activity">تعذّر تشغيل هذا النية</string>
-    <string name="rename_recording_prefix_title">إعادة تسمية البادئة</string>
     <string name="rename_recording_prefix_text">تغيير البادئة سيضيف هذا النص إلى بداية كل تسجيل</string>
     <string name="recording_settings_change_name_prefix">بادئة الاسم</string>
     <string name="app_info_source_code">الكود</string>
@@ -160,7 +159,6 @@
     <string name="category_icon_picker_title">اختر أيقونة</string>
     <string name="category_color_title">اختر لوناً</string>
     <string name="category_icon_category">أيقونة الفئة لـ %s</string>
-    <string name="app_version_title">اسم الإصدار:</string>
     <string name="add_recording_bookmark">إشارة مرجعية</string>
     <string name="bookmark_tooltip_text">أضف إشارة مرجعية إلى تسجيلك كل ثانية</string>
     <string name="menu_option_no_favourite">لا توجد مفضلة</string>
@@ -258,7 +256,6 @@
     <string name="recordings_settings_transcriptions_title">النسخ المباشر</string>
     <string name="recordings_settings_transcriptions_desc">إدارة النسخ في الوقت الفعلي</string>
     <string name="option_enable">مفعّل</string>
-    <string name="recordings_transcriptions_settings_title">إعدادات النسخ</string>
     <string name="delete_stt_model_dialog_text">هل أنت متأكد من حذف ملف الترجمة؟ سيمنع الحذف النسخ في الوقت الفعلي</string>
     <string name="recording_settings_features_title">الميزات</string>
     <string name="recording_settings_features_text">قائمة الميزات الإضافية لتسجيلاتك</string>
@@ -285,7 +282,6 @@
     <string name="speech_enhancement_stereo_unsupported">التسجيلات الستيريو غير مدعومة بعد، لذا سيتم تخطي التحسين لهذا الملف.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">معلومات النموذج</string>
-    <string name="speech_enhancement_model_version">الإصدار %1$s</string>
     <string name="speech_enhancement_delete_model">حذف النموذج</string>
     <string name="speech_enhancement_delete_model_message">يؤدي هذا إلى إزالة النموذج من هذا الجهاز وإيقاف التحسين حتى يتم تنزيله مجدداً.</string>
     <string name="speech_enhancement_download_model">تنزيل النموذج</string>
@@ -295,7 +291,6 @@
     <string name="speech_enhancement_queued">في انتظار التنزيل…</string>
     <string name="speech_enhancement_download_failed">فشل تنزيل النموذج</string>
     <string name="speech_enhancement_corrupted">ملفات النموذج المخزنة تالفة، يُرجى تنزيلها مجدداً</string>
-    <string name="speech_enhancement_toggle_label">تحسين الصوت</string>
     <string name="speech_enhancement_active_chip">محسَّن</string>
     <string name="speech_enhancement_active_desc">مُحسِّن الكلام مفعّل</string>
     <string name="speech_enhancement_preset_quiet_room">غرفة هادئة</string>
@@ -314,4 +309,15 @@
     <string name="speech_enhancement_preset_custom_desc">يمكن ضبط المزيج حسب الرغبة</string>
     <string name="speech_enhancement_custom_strength">الشدة</string>
     <string name="speech_enhancement_custom_adaptive">تكيّفي</string>
+    <string name="recorder_transcription_listening">جارٍ الاستماع.</string>
+    <string name="recorder_transcription_failed">فشل النسخ</string>
+    <string name="stt_legacy_section_title">النماذج القديمة</string>
+    <string name="stt_legacy_section_warning">لم يعد التطبيق يستخدم نماذج الكلام القديمة هذه. تؤدي إزالتها إلى تحرير مساحة التخزين.</string>
+    <string name="stt_legacy_remove_all">إزالة الكل</string>
+    <string name="stt_settings_screen_title">النسخ</string>
+    <string name="stt_addons_section_title">الإضافات</string>
+    <string name="stt_addons_section_desc">تنزيلات اختيارية وإضافات مدمجة للتعرّف على الكلام</string>
+    <string name="stt_addon_vad_label">الكشف عن النشاط الصوتي</string>
+    <string name="stt_addon_bundled_desc">مضمّن مع التطبيق · %1$s</string>
+    <string name="app_settings_others">أخرى</string>
 </resources>

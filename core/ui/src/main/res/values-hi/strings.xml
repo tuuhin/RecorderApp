@@ -116,7 +116,6 @@
     <string name="extras_info">अतिरिक्त जानकारी</string>
     <string name="turn_off_optimization">रिकॉर्डर को बिना किसी बाधा के चलाने के लिए बैटरी अनुकूलन बंद करना अनुशंसित है।</string>
     <string name="cannot_launch_activity">इस क्रिया को प्रारंभ नहीं किया जा सकता</string>
-    <string name="rename_recording_prefix_title">नाम उपसर्ग बदलें</string>
     <string name="rename_recording_prefix_text">उपसर्ग बदलने से यह पाठ प्रत्येक रिकॉर्डिंग में जोड़ा जाएगा</string>
     <string name="recording_settings_change_name_prefix">नामकरण उपसर्ग</string>
     <string name="app_info_source_code">कोड</string>
@@ -159,7 +158,6 @@
     <string name="add_new_category">नई श्रेणी</string>
     <string name="category_icon_picker_title">एक आइकन चुनें</string>
     <string name="category_color_title">रंग चुनें</string>
-    <string name="app_version_title">संस्करण नाम:</string>
     <string name="add_recording_bookmark">बुकमार्क</string>
     <string name="bookmark_tooltip_text">अपनी रिकॉर्डिंग में एक सेकंड के अंतराल पर बुकमार्क जोड़ें</string>
     <string name="menu_option_no_favourite">कोई पसंदीदा नहीं</string>
@@ -250,7 +248,6 @@
     <string name="action_exit">बाहर निकलें</string>
     <string name="editor_screen_exiting_warning_dialog_title">संपादन रद्द करें</string>
     <string name="editor_screen_exiting_warning_dialog_desc">संपादक स्क्रीन से बाहर निकलने पर आपका जारी संपादन रद्द हो जाएगा।</string>
-    <string name="recordings_transcriptions_settings_title">प्रतिलेखन सेटिंग्स</string>
     <string name="delete_stt_model_dialog_text">क्या आप वाकई मॉडल फ़ाइल हटाना चाहते हैं? इसे हटाने से रियल-टाइम ट्रांसक्रिप्शन निष्क्रिय हो जाएगा।</string>
     <string name="recording_settings_features_title">अतिरिक्त सुविधाएँ</string>
     <string name="recording_settings_features_text">आपकी रिकॉर्डिंग के लिए अतिरिक्त सुविधाएँ</string>
@@ -286,7 +283,6 @@
     <string name="speech_enhancement_stereo_unsupported">स्टीरियो रिकॉर्डिंग अभी समर्थित नहीं हैं, इसलिए इस फ़ाइल के लिए संवर्धन छोड़ दिया जाता है।</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">मॉडल जानकारी</string>
-    <string name="speech_enhancement_model_version">संस्करण %1$s</string>
     <string name="speech_enhancement_delete_model">मॉडल हटाएँ</string>
     <string name="speech_enhancement_delete_model_message">यह मॉडल को इस डिवाइस से हटा देता है और दोबारा डाउनलोड होने तक संवर्धन बंद कर देता है।</string>
     <string name="speech_enhancement_download_model">मॉडल डाउनलोड करें</string>
@@ -296,7 +292,6 @@
     <string name="speech_enhancement_queued">डाउनलोड की प्रतीक्षा हो रही है…</string>
     <string name="speech_enhancement_download_failed">मॉडल डाउनलोड विफल</string>
     <string name="speech_enhancement_corrupted">सहेजे गए मॉडल फ़ाइलें दूषित हैं, उन्हें फिर से डाउनलोड करें</string>
-    <string name="speech_enhancement_toggle_label">ऑडियो संवर्धित करें</string>
     <string name="speech_enhancement_active_chip">संवर्धित</string>
     <string name="speech_enhancement_active_desc">वाक् संवर्धक चालू है</string>
     <string name="speech_enhancement_preset_quiet_room">शांत कमरा</string>
@@ -315,4 +310,15 @@
     <string name="speech_enhancement_preset_custom_desc">मिश्रण अपनी पसंद के अनुसार समायोजित करें</string>
     <string name="speech_enhancement_custom_strength">तीव्रता</string>
     <string name="speech_enhancement_custom_adaptive">अनुकूली</string>
+    <string name="recorder_transcription_listening">सुन रहा है।</string>
+    <string name="recorder_transcription_failed">प्रतिलेखन विफल</string>
+    <string name="stt_legacy_section_title">पुराने मॉडल</string>
+    <string name="stt_legacy_section_warning">ऐप अब इन पुराने स्पीच मॉडल का उपयोग नहीं करता। इन्हें हटाने से स्टोरेज खाली हो जाएगी।</string>
+    <string name="stt_legacy_remove_all">सब हटाएँ</string>
+    <string name="stt_settings_screen_title">प्रतिलेखन</string>
+    <string name="stt_addons_section_title">ऐड-ऑन</string>
+    <string name="stt_addons_section_desc">वाक् पहचान के लिए वैकल्पिक डाउनलोड और अंतर्निहित अतिरिक्त सुविधाएँ</string>
+    <string name="stt_addon_vad_label">वॉइस ऐक्टिविटी डिटेक्शन</string>
+    <string name="stt_addon_bundled_desc">ऐप के साथ शामिल · %1$s</string>
+    <string name="app_settings_others">अन्य</string>
 </resources>

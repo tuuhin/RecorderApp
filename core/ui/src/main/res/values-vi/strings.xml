@@ -115,7 +115,6 @@
     <string name="extras_info">Thông tin bổ sung</string>
     <string name="turn_off_optimization">Nên tắt tối ưu hóa pin để máy ghi âm hoạt động không bị gián đoạn</string>
     <string name="cannot_launch_activity">Không thể khởi chạy intent này</string>
-    <string name="rename_recording_prefix_title">Đổi tiền tố</string>
     <string name="rename_recording_prefix_text">Thay đổi tiền tố sẽ thêm văn bản này vào đầu mỗi bản ghi</string>
     <string name="recording_settings_change_name_prefix">Tiền tố tên</string>
     <string name="app_info_source_code">Mã nguồn</string>
@@ -160,7 +159,6 @@
     <string name="category_icon_picker_title">Chọn biểu tượng</string>
     <string name="category_color_title">Chọn màu</string>
     <string name="category_icon_category">Biểu tượng danh mục cho %s</string>
-    <string name="app_version_title">Tên phiên bản:</string>
     <string name="add_recording_bookmark">Đánh dấu</string>
     <string name="bookmark_tooltip_text">Thêm dấu mốc vào bản ghi cứ mỗi giây</string>
     <string name="menu_option_no_favourite">Không có yêu thích</string>
@@ -258,7 +256,6 @@
     <string name="recordings_settings_transcriptions_title">Phiên âm trực tiếp</string>
     <string name="recordings_settings_transcriptions_desc">Quản lý phiên âm thời gian thực</string>
     <string name="option_enable">Đã bật</string>
-    <string name="recordings_transcriptions_settings_title">Cài đặt phiên âm</string>
     <string name="delete_stt_model_dialog_text">Bạn có chắc muốn xóa tệp dịch? Việc xóa này sẽ ngăn phiên âm thời gian thực</string>
     <string name="recording_settings_features_title">Tính năng</string>
     <string name="recording_settings_features_text">Danh sách tính năng bổ sung cho bản ghi của bạn</string>
@@ -285,7 +282,6 @@
     <string name="speech_enhancement_stereo_unsupported">Bản ghi stereo chưa được hỗ trợ. Tăng cường bị bỏ qua cho tệp này.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">Thông tin mô hình</string>
-    <string name="speech_enhancement_model_version">Phiên bản %1$s</string>
     <string name="speech_enhancement_delete_model">Xóa mô hình</string>
     <string name="speech_enhancement_delete_model_message">Thao tác này sẽ xóa mô hình khỏi thiết bị và tắt tính năng tăng cường cho đến khi mô hình được tải xuống lại.</string>
     <string name="speech_enhancement_download_model">Tải xuống mô hình</string>
@@ -295,7 +291,6 @@
     <string name="speech_enhancement_queued">Đang chờ tải xuống…</string>
     <string name="speech_enhancement_download_failed">Tải xuống mô hình thất bại</string>
     <string name="speech_enhancement_corrupted">Tệp mô hình đã lưu bị hỏng, hãy tải xuống lại</string>
-    <string name="speech_enhancement_toggle_label">Tăng cường âm thanh</string>
     <string name="speech_enhancement_active_chip">Đã tăng cường</string>
     <string name="speech_enhancement_active_desc">Bộ tăng cường giọng nói đang bật</string>
     <string name="speech_enhancement_preset_quiet_room">Phòng yên tĩnh</string>
@@ -314,4 +309,15 @@
     <string name="speech_enhancement_preset_custom_desc">Tự điều chỉnh độ pha trộn</string>
     <string name="speech_enhancement_custom_strength">Cường độ</string>
     <string name="speech_enhancement_custom_adaptive">Thích ứng</string>
+    <string name="recorder_transcription_listening">Đang nghe.</string>
+    <string name="recorder_transcription_failed">Phiên âm thất bại</string>
+    <string name="stt_legacy_section_title">Mô hình cũ</string>
+    <string name="stt_legacy_section_warning">Ứng dụng không còn sử dụng các mô hình giọng nói cũ này nữa. Xóa chúng sẽ giải phóng dung lượng lưu trữ.</string>
+    <string name="stt_legacy_remove_all">Xóa tất cả</string>
+    <string name="stt_settings_screen_title">Phiên âm</string>
+    <string name="stt_addons_section_title">Tiện ích bổ sung</string>
+    <string name="stt_addons_section_desc">Tải xuống tùy chọn và tiện ích tích hợp sẵn để nhận dạng giọng nói</string>
+    <string name="stt_addon_vad_label">Phát hiện hoạt động giọng nói</string>
+    <string name="stt_addon_bundled_desc">Đi kèm với ứng dụng · %1$s</string>
+    <string name="app_settings_others">Khác</string>
 </resources>

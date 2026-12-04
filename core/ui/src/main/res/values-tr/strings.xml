@@ -113,7 +113,6 @@
     <string name="extras_info">Ek Bilgiler</string>
     <string name="turn_off_optimization">Kaydedicinin kesintisiz çalışabilmesi için pil optimizasyonunu kapatmanız önerilir</string>
     <string name="cannot_launch_activity">Bu işlem başlatılamıyor</string>
-    <string name="rename_recording_prefix_title">Ön Eki Değiştir</string>
     <string name="rename_recording_prefix_text">Ön eki değiştirmek bu metni her bir kaydın başına ön ek olarak ekler</string>
     <string name="recording_settings_change_name_prefix">Adlandırma Ön Eki</string>
     <string name="app_info_source_code">Kaynak Kodu</string>
@@ -156,7 +155,6 @@
     <string name="add_new_category">Yeni Kategori</string>
     <string name="category_icon_picker_title">Bir simge seçin</string>
     <string name="category_color_title">Bir Renk Seçin</string>
-    <string name="app_version_title">Sürüm adı:</string>
     <string name="add_recording_bookmark">Yer İşareti Ekle</string>
     <string name="bookmark_tooltip_text">Kaydınıza bir saniye aralığında yer işareti ekleyin</string>
     <string name="menu_option_no_favourite">Favori Değil</string>
@@ -246,7 +244,6 @@
     <string name="app_settings_transcriptions">Deşifre</string>
     <string name="recordings_settings_transcriptions_title">Canlı deşifre</string>
     <string name="recordings_settings_transcriptions_desc">Gerçek zamanlı deşifreyi yönetin</string>
-    <string name="recordings_transcriptions_settings_title">Deşifre Ayarları</string>
     <string name="recorder_transcriptions_about_dialog_title">Canlı Deşifre</string>
     <string name="recorder_transcriptions_about_dialog_text_enabled">Canlı Deşifre şu modelle çalışıyor: </string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Canlı Deşifre etkin değil; kayıt sırasında canlı deşifre almak için ayarlardan açın</string>
@@ -286,7 +283,6 @@
     <string name="speech_enhancement_stereo_unsupported">Stereo kayıtlar henüz desteklenmiyor; bu dosya için iyileştirme atlanıyor.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">Model bilgileri</string>
-    <string name="speech_enhancement_model_version">Sürüm %1$s</string>
     <string name="speech_enhancement_delete_model">Modeli sil</string>
     <string name="speech_enhancement_delete_model_message">Bu işlem modeli bu cihazdan kaldırır ve yeniden indirilene kadar iyileştirmeyi kapatır.</string>
     <string name="speech_enhancement_download_model">Modeli indir</string>
@@ -296,7 +292,6 @@
     <string name="speech_enhancement_queued">İndirme bekleniyor…</string>
     <string name="speech_enhancement_download_failed">Model indirilemedi</string>
     <string name="speech_enhancement_corrupted">Kaydedilen model dosyaları bozuk; yeniden indirin</string>
-    <string name="speech_enhancement_toggle_label">Sesi iyileştir</string>
     <string name="speech_enhancement_active_chip">İyileştirildi</string>
     <string name="speech_enhancement_active_desc">Konuşma İyileştirici açık</string>
     <string name="speech_enhancement_preset_quiet_room">Sessiz Oda</string>
@@ -315,4 +310,15 @@
     <string name="speech_enhancement_preset_custom_desc">Karışımı kendiniz ayarlayın</string>
     <string name="speech_enhancement_custom_strength">Yoğunluk</string>
     <string name="speech_enhancement_custom_adaptive">Uyarlanabilir</string>
+    <string name="recorder_transcription_listening">Dinleniyor.</string>
+    <string name="recorder_transcription_failed">Deşifre başarısız</string>
+    <string name="stt_legacy_section_title">Eski modeller</string>
+    <string name="stt_legacy_section_warning">Bu eski konuşma modelleri artık uygulama tarafından kullanılmıyor. Bunları kaldırmak depolama alanı açar.</string>
+    <string name="stt_legacy_remove_all">Tümünü kaldır</string>
+    <string name="stt_settings_screen_title">Deşifre</string>
+    <string name="stt_addons_section_title">Eklentiler</string>
+    <string name="stt_addons_section_desc">Konuşma tanıma için isteğe bağlı indirmeler ve yerleşik ekstralar</string>
+    <string name="stt_addon_vad_label">Ses aktivitesi algılama</string>
+    <string name="stt_addon_bundled_desc">Uygulamaya dahil · %1$s</string>
+    <string name="app_settings_others">Diğer</string>
 </resources>

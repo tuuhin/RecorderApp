@@ -115,7 +115,6 @@
     <string name="extras_info">Informações adicionais</string>
     <string name="turn_off_optimization">Recomendamos desativar a otimização da bateria para que o gravador funcione sem interrupções</string>
     <string name="cannot_launch_activity">Não foi possível iniciar esta ação</string>
-    <string name="rename_recording_prefix_title">Renomear prefixo</string>
     <string name="rename_recording_prefix_text">Alterar o prefixo adicionará este texto ao início de cada gravação</string>
     <string name="recording_settings_change_name_prefix">Prefixo do nome</string>
     <string name="app_info_source_code">Código</string>
@@ -158,7 +157,6 @@
     <string name="add_new_category">Nova categoria</string>
     <string name="category_icon_picker_title">Selecionar um ícone</string>
     <string name="category_color_title">Escolher uma cor</string>
-    <string name="app_version_title">Nome da versão:</string>
     <string name="add_recording_bookmark">Favorito</string>
     <string name="bookmark_tooltip_text">Adicione um favorito à gravação em intervalos de um segundo</string>
     <string name="menu_option_no_favourite">Nenhum favorito</string>
@@ -252,7 +250,6 @@
     <string name="recordings_settings_transcriptions_title">Transcrições ao vivo</string>
     <string name="recordings_settings_transcriptions_desc">Gerenciar transcrições em tempo real</string>
     <string name="option_enable">Ativado</string>
-    <string name="recordings_transcriptions_settings_title">Configurações de transcrição</string>
     <string name="delete_stt_model_dialog_text">Tem certeza de que deseja excluir o arquivo de transcrição? A exclusão impedirá transcrições em tempo real</string>
     <string name="recording_settings_features_title">Recursos</string>
     <string name="recording_settings_features_text">Lista de recursos adicionais para suas gravações</string>
@@ -285,7 +282,6 @@
     <string name="speech_enhancement_stereo_unsupported">Gravações em estéreo ainda não são compatíveis. O aprimoramento é ignorado para este arquivo.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">Informações do modelo</string>
-    <string name="speech_enhancement_model_version">Versão %1$s</string>
     <string name="speech_enhancement_delete_model">Excluir modelo</string>
     <string name="speech_enhancement_delete_model_message">Isso remove o modelo deste dispositivo e desativa o aprimoramento até que ele seja baixado novamente.</string>
     <string name="speech_enhancement_download_model">Baixar modelo</string>
@@ -295,7 +291,6 @@
     <string name="speech_enhancement_queued">Aguardando o download…</string>
     <string name="speech_enhancement_download_failed">Falha ao baixar o modelo</string>
     <string name="speech_enhancement_corrupted">Os arquivos do modelo salvos estão corrompidos; baixe-os novamente</string>
-    <string name="speech_enhancement_toggle_label">Aprimorar áudio</string>
     <string name="speech_enhancement_active_chip">Aprimorado</string>
     <string name="speech_enhancement_active_desc">O aprimorador de voz está ativado</string>
     <string name="speech_enhancement_preset_quiet_room">Ambiente silencioso</string>
@@ -314,4 +309,15 @@
     <string name="speech_enhancement_preset_custom_desc">Ajuste a mistura como quiser</string>
     <string name="speech_enhancement_custom_strength">Intensidade</string>
     <string name="speech_enhancement_custom_adaptive">Adaptativo</string>
+    <string name="recorder_transcription_listening">Ouvindo.</string>
+    <string name="recorder_transcription_failed">Falha na transcrição</string>
+    <string name="stt_legacy_section_title">Modelos antigos</string>
+    <string name="stt_legacy_section_warning">Esses modelos de voz antigos não são mais usados pelo app. Removê-los libera espaço de armazenamento.</string>
+    <string name="stt_legacy_remove_all">Remover todos</string>
+    <string name="stt_settings_screen_title">Transcrição</string>
+    <string name="stt_addons_section_title">Complementos</string>
+    <string name="stt_addons_section_desc">Downloads opcionais e recursos integrados para reconhecimento de voz</string>
+    <string name="stt_addon_vad_label">Detecção de atividade de voz</string>
+    <string name="stt_addon_bundled_desc">Incluído no app · %1$s</string>
+    <string name="app_settings_others">Outros</string>
 </resources>
