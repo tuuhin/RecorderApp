@@ -3,7 +3,7 @@
     <string name="stt_model_download_notification_text">Menyiapkan fitur suara offline</string>
     <string name="stt_model_download_requested_text">Unduhan diminta</string>
     <string name="stt_model_downloading_text">Mengunduh</string>
-    <string name="stt_model_unzip_text">Mengekstrak</string>
+    <string name="stt_model_verifying_text">Memverifikasi</string>
     <string name="stt_model_ready_text">Siap Disimpan</string>
     <string name="stt_model_saved_text">Disimpan</string>
     <string name="stt_model_cleanup_text">Membersihkan</string>

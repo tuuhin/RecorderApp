@@ -21,6 +21,6 @@ dependencies {
 	implementation(project(":core:utils"))
 	implementation(project(":data:recordings"))
 	implementation(project(":data:datastore"))
-	implementation(project(":data:transcribe"))
+    implementation(project(":data:transcribe-model-manager"))
 	implementation(project(":data:worker"))
 }

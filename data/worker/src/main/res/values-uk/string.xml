@@ -3,7 +3,7 @@
     <string name="stt_model_download_notification_text">Підготовка автономних голосових функцій</string>
     <string name="stt_model_download_requested_text">Запит на завантаження</string>
     <string name="stt_model_downloading_text">Завантаження</string>
-    <string name="stt_model_unzip_text">Розпакування</string>
+    <string name="stt_model_verifying_text">Перевірка</string>
     <string name="stt_model_ready_text">Готово до збереження</string>
     <string name="stt_model_saved_text">Збережено</string>
     <string name="stt_model_cleanup_text">Очищення</string>

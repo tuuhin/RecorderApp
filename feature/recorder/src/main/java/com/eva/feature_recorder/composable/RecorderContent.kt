@@ -21,11 +21,12 @@ import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameter
 import androidx.compose.ui.unit.dp
 import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.feature_recorder.util.RecorderPreviewFakes
-import com.eva.feature_recorder.util.TranslationDataBlock
 import com.eva.recorder.domain.models.RecorderAction
 import com.eva.recorder.domain.models.RecorderState
 import com.eva.recorder.utils.DeferredDurationList
 import com.eva.recorder.utils.DeferredRecordedPointList
+import com.eva.transcribe_core.domain.models.TranscriptionResult
+import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
 import com.eva.ui.R
 import com.eva.ui.theme.DownloadableFonts
 import com.eva.ui.theme.RecorderAppTheme
@@ -39,7 +40,7 @@ internal fun RecorderContent(
 	recorderState: RecorderState,
 	onRecorderAction: (RecorderAction) -> Unit,
 	modifier: Modifier = Modifier,
-	transcriptions: TranslationDataBlock = TranslationDataBlock(),
+    transcriptions: TranscriptionResult = TranscriptionResult.Idle,
 	isStartRecordingEnabled: Boolean = true,
 	transcriptionSettings: TranscriptionSettings = TranscriptionSettings(),
 	onNavigateToSettings: () -> Unit = {},
@@ -71,22 +72,22 @@ internal fun RecorderContent(
 				timelineFontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
 				modifier = Modifier.fillMaxWidth(),
 			)
-			RecorderLiveTranscriptionText(
-				result = transcriptions,
-				fontFamily = DownloadableFonts.SOURCE_SANS_3_FONT_FAMILY,
-				modifier = Modifier
-					.fillMaxWidth()
-					.heightIn(min = 64.dp)
-			)
+            RealtimeTranscriptionText(
+                state = transcriptions,
+                fontFamily = DownloadableFonts.SOURCE_SANS_3_FONT_FAMILY,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 64.dp),
+            )
 		}
 		AnimatedRecorderActionTray(
 			recorderState = recorderState,
 			onRecorderAction = onRecorderAction,
 			isStartRecordingEnabled = isStartRecordingEnabled,
 			modifier = Modifier
-				.offset(y = dimensionResource(id = R.dimen.recordings_action_offset))
-				.fillMaxWidth()
-				.align(Alignment.BottomCenter)
+                .offset(y = dimensionResource(id = R.dimen.recordings_action_offset))
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter)
 		)
 	}
 }
@@ -115,8 +116,8 @@ private fun RecorderContentPreview(
 			onRecorderAction = {},
 			transcriptionSettings = TranscriptionSettings(isEnabled = false),
 			modifier = Modifier
-				.padding(horizontal = dimensionResource(R.dimen.sc_padding))
-				.fillMaxSize()
+                .padding(horizontal = dimensionResource(R.dimen.sc_padding))
+                .fillMaxSize()
 		)
 	}
 }
@@ -126,16 +127,18 @@ private fun RecorderContentPreview(
 private fun RecorderContentWithTranscriptionsPreview() = RecorderAppTheme {
 	Surface {
 		RecorderContent(
-			timer = { LocalTime(0, 10, 56, 0) },
-			recorderState = RecorderState.RECORDING,
-			bookMarksDeferred = { setOf() },
-			recordingPointsCallback = { RecorderPreviewFakes.PREVIEW_RECORDER_AMPLITUDE_FLOAT_ARRAY_LARGE },
-			onRecorderAction = {},
-			transcriptionSettings = TranscriptionSettings(isEnabled = true),
-			transcriptions = TranslationDataBlock(blockNumber = 0, "Hello world how are you doing"),
-			modifier = Modifier
-				.padding(horizontal = dimensionResource(R.dimen.sc_padding))
-				.fillMaxSize()
-		)
+            timer = { LocalTime(0, 10, 56, 0) },
+            recorderState = RecorderState.RECORDING,
+            bookMarksDeferred = { setOf() },
+            recordingPointsCallback = { RecorderPreviewFakes.PREVIEW_RECORDER_AMPLITUDE_FLOAT_ARRAY_LARGE },
+            onRecorderAction = {},
+            transcriptionSettings = TranscriptionSettings(isEnabled = true),
+            transcriptions = TranscriptionResult.Success(
+                segment = TranscriptionSegmentModel(1, "Hello world how are you doing"),
+            ),
+            modifier = Modifier
+                .padding(horizontal = dimensionResource(R.dimen.sc_padding))
+                .fillMaxSize(),
+        )
 	}
 }

@@ -116,7 +116,6 @@
     <string name="extras_info">추가 정보</string>
     <string name="turn_off_optimization">녹음이 중단되지 않도록 배터리 최적화를 끄는 것이 좋습니다</string>
     <string name="cannot_launch_activity">이 인텐트를 실행할 수 없습니다</string>
-    <string name="rename_recording_prefix_title">접두사 이름 변경</string>
     <string name="rename_recording_prefix_text">접두사를 변경하면 모든 녹음 이름 앞에 이 텍스트가 추가됩니다</string>
     <string name="recording_settings_change_name_prefix">이름 접두사</string>
     <string name="app_info_source_code">코드</string>
@@ -161,7 +160,6 @@
     <string name="category_icon_picker_title">아이콘 선택</string>
     <string name="category_color_title">색상 선택</string>
     <string name="category_icon_category">%s 카테고리 아이콘</string>
-    <string name="app_version_title">버전 이름:</string>
     <string name="add_recording_bookmark">북마크</string>
     <string name="bookmark_tooltip_text">1초 간격으로 녹음에 북마크를 추가합니다</string>
     <string name="menu_option_no_favourite">즐겨찾기 없음</string>
@@ -259,7 +257,6 @@
     <string name="recordings_settings_transcriptions_title">실시간 전사</string>
     <string name="recordings_settings_transcriptions_desc">실시간 전사를 관리합니다</string>
     <string name="option_enable">사용</string>
-    <string name="recordings_transcriptions_settings_title">전사 설정</string>
     <string name="delete_stt_model_dialog_text">번역 파일을 삭제하시겠습니까? 삭제하면 실시간 전사를 사용할 수 없습니다</string>
     <string name="recording_settings_features_title">기능</string>
     <string name="recording_settings_features_text">녹음을 위한 추가 기능 목록입니다</string>
@@ -286,7 +283,6 @@
     <string name="speech_enhancement_stereo_unsupported">스테레오 녹음은 아직 지원되지 않습니다. 이 파일에는 향상이 적용되지 않습니다.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">모델 정보</string>
-    <string name="speech_enhancement_model_version">버전 %1$s</string>
     <string name="speech_enhancement_delete_model">모델 삭제</string>
     <string name="speech_enhancement_delete_model_message">이 작업은 이 기기에서 모델을 제거하고 다시 다운로드할 때까지 향상을 끕니다.</string>
     <string name="speech_enhancement_download_model">모델 다운로드</string>
@@ -296,7 +292,6 @@
     <string name="speech_enhancement_queued">다운로드 대기 중…</string>
     <string name="speech_enhancement_download_failed">모델 다운로드 실패</string>
     <string name="speech_enhancement_corrupted">저장된 모델 파일이 손상되었습니다. 다시 다운로드하세요</string>
-    <string name="speech_enhancement_toggle_label">오디오 향상</string>
     <string name="speech_enhancement_active_chip">향상됨</string>
     <string name="speech_enhancement_active_desc">음성 향상기가 켜져 있습니다</string>
     <string name="speech_enhancement_preset_quiet_room">조용한 방</string>
@@ -315,4 +310,15 @@
     <string name="speech_enhancement_preset_custom_desc">블렌드를 직접 조정</string>
     <string name="speech_enhancement_custom_strength">강도</string>
     <string name="speech_enhancement_custom_adaptive">적응형</string>
+    <string name="recorder_transcription_listening">듣는 중.</string>
+    <string name="recorder_transcription_failed">전사 실패</string>
+    <string name="stt_legacy_section_title">이전 모델</string>
+    <string name="stt_legacy_section_warning">이 이전 음성 모델은 더 이상 앱에서 사용되지 않습니다. 삭제하면 저장 공간을 확보할 수 있습니다.</string>
+    <string name="stt_legacy_remove_all">모두 삭제</string>
+    <string name="stt_settings_screen_title">전사</string>
+    <string name="stt_addons_section_title">추가 기능</string>
+    <string name="stt_addons_section_desc">음성 인식을 위한 선택적 다운로드 및 기본 제공 추가 기능</string>
+    <string name="stt_addon_vad_label">음성 활동 감지</string>
+    <string name="stt_addon_bundled_desc">앱에 포함됨 · %1$s</string>
+    <string name="app_settings_others">기타</string>
 </resources>

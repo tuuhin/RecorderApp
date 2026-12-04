@@ -1,0 +1,249 @@
+{
+    "models": [
+        {
+            "id": "zipformer-en-2023-06-26",
+            "name": "sherpa-onnx-streaming-zipformer-en-2023-06-26",
+            "display_name": "English",
+            "locale": "en-US",
+            "version": "2023-06-26",
+            "engine": "zipformer",
+            "size_bytes": 72654782,
+            "license": "Apache-2.0",
+            "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "source_uri": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26",
+            "base_uri": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-26/resolve/main/",
+            "files": [
+                {
+                    "name": "encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx",
+                    "size_bytes": 71083163,
+                    "checksum_sha256": "563fde436d16cf7607cf408cd6b30909819d03162652ef389c2450ced3f45ac1"
+                },
+                {
+                    "name": "decoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx",
+                    "size_bytes": 1307236,
+                    "checksum_sha256": "98da299f471e38bb4e1a8df579b8cc9122d6039576a77e357b3c60f17dd83b02"
+                },
+                {
+                    "name": "joiner-epoch-99-avg-1-chunk-16-left-128.int8.onnx",
+                    "size_bytes": 259335,
+                    "checksum_sha256": "d944208d660d67c8d72cd2acaeac971fa5ceb8c80e76c1968148846fedd6e297"
+                },
+                {
+                    "name": "tokens.txt",
+                    "size_bytes": 5048,
+                    "checksum_sha256": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb"
+                }
+            ]
+        },
+        {
+            "id": "zipformer-fr-2023-04-14",
+            "name": "sherpa-onnx-streaming-zipformer-fr-2023-04-14",
+            "display_name": "French",
+            "locale": "fr-FR",
+            "version": "2023-04-14",
+            "engine": "zipformer",
+            "size_bytes": 128227451,
+            "license": "Apache-2.0",
+            "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "source_uri": "https://huggingface.co/shaojieli/sherpa-onnx-streaming-zipformer-fr-2023-04-14",
+            "base_uri": "https://huggingface.co/shaojieli/sherpa-onnx-streaming-zipformer-fr-2023-04-14/resolve/main/",
+            "files": [
+                {
+                    "name": "encoder-epoch-29-avg-9-with-averaged-model.int8.onnx",
+                    "size_bytes": 126655903,
+                    "checksum_sha256": "47a94a7fdc8dff63d708be4ea0535747640224467f91e238311f1ddbdd09327e"
+                },
+                {
+                    "name": "decoder-epoch-29-avg-9-with-averaged-model.int8.onnx",
+                    "size_bytes": 1307157,
+                    "checksum_sha256": "e72b2b9ed36355bd0dd43433f7dd258e7226ab54c9ef42b28c73ebb785805623"
+                },
+                {
+                    "name": "joiner-epoch-29-avg-9-with-averaged-model.int8.onnx",
+                    "size_bytes": 259572,
+                    "checksum_sha256": "fc2f3bb851a15a532c6f2422d53eecd1ca949f12b0897e07a852021c30481711"
+                },
+                {
+                    "name": "tokens.txt",
+                    "size_bytes": 4819,
+                    "checksum_sha256": "37fb3f2a7bcb85e5fff3f1f66be04e6fbb05077a22f56d177fe85704e945fb31"
+                }
+            ]
+        },
+        {
+            "id": "zipformer-zh-wenetspeech-small",
+            "name": "icefall-asr-zipformer-wenetspeech-streaming-small",
+            "display_name": "Chinese",
+            "locale": "zh-CN",
+            "version": "2023-06-15",
+            "engine": "zipformer",
+            "size_bytes": 41562325,
+            "license": "Apache-2.0",
+            "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "source_uri": "https://huggingface.co/k2-fsa/icefall-asr-zipformer-wenetspeech-streaming-small",
+            "base_uri": "https://huggingface.co/k2-fsa/icefall-asr-zipformer-wenetspeech-streaming-small/resolve/main/",
+            "files": [
+                {
+                    "name": "exp/encoder-epoch-12-avg-2-chunk-16-left-256.int8.onnx",
+                    "size_bytes": 26246290,
+                    "checksum_sha256": "da5009f42dd5af5a26cca798cd9365aafcd5fd85e377df1fcc8a75624ebc2108"
+                },
+                {
+                    "name": "exp/decoder-epoch-12-avg-2-chunk-16-left-256.onnx",
+                    "size_bytes": 12408860,
+                    "checksum_sha256": "53aee85802b4d57237457382aa92ceb18811b3333650ef008e3864be59abf7ff"
+                },
+                {
+                    "name": "exp/joiner-epoch-12-avg-2-chunk-16-left-256.int8.onnx",
+                    "size_bytes": 2858478,
+                    "checksum_sha256": "478a56c0d7bc25eaee4f70af5909f836a910da1bae19d41c669a0863e5fee05a"
+                },
+                {
+                    "name": "data/lang_char/tokens.txt",
+                    "size_bytes": 48697,
+                    "checksum_sha256": "8b294db9045d6e5f94647f4c1eec1af4da143a75053c399611444b378ff966ac"
+                }
+            ]
+        },
+        {
+            "id": "zipformer-tr-640ms",
+            "name": "zipformer-asr-turkish-v1",
+            "display_name": "Turkish",
+            "locale": "tr-TR",
+            "version": "1",
+            "engine": "zipformer",
+            "size_bytes": 23528995,
+            "license": "Apache-2.0",
+            "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+            "source_uri": "https://huggingface.co/oayk/zipformer-asr-turkish-v1",
+            "base_uri": "https://huggingface.co/oayk/zipformer-asr-turkish-v1/resolve/main/",
+            "files": [
+                {
+                    "name": "streaming-640ms/encoder.int8.onnx",
+                    "size_bytes": 23081809,
+                    "checksum_sha256": "a6f846d2907f208c662997dac66d94e0a896047d11cd0f4e2305d9163214042c"
+                },
+                {
+                    "name": "streaming-640ms/decoder.int8.onnx",
+                    "size_bytes": 278030,
+                    "checksum_sha256": "f856a1dc35983cb9090d7f1db9b39c1d38e8ff0b5838f37f6d1f05975c8f8e1d"
+                },
+                {
+                    "name": "streaming-640ms/joiner.int8.onnx",
+                    "size_bytes": 163417,
+                    "checksum_sha256": "560df254116a1c614c427626774ef66d6bb3fbda3eaa0d3d602ce3eae3a04980"
+                },
+                {
+                    "name": "streaming-640ms/tokens.txt",
+                    "size_bytes": 5739,
+                    "checksum_sha256": "d76b4d3fed0e7a6cd9f3d1f294a86dd8e1eb0fdc92454577d3d8b9ca30a01557"
+                }
+            ]
+        },
+        {
+            "id": "zipformer-hi-indic-lekhan",
+            "name": "indic-lekhan",
+            "display_name": "Hindi",
+            "locale": "hi-IN",
+            "version": "1",
+            "engine": "zipformer",
+            "size_bytes": 28455008,
+            "license": "CC-BY-4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "source_uri": "https://huggingface.co/Henil1/indic-lekhan",
+            "base_uri": "https://huggingface.co/Henil1/indic-lekhan/resolve/main/",
+            "files": [
+                {
+                    "name": "640ms/encoder.int8.onnx",
+                    "size_bytes": 26600262,
+                    "checksum_sha256": "ff41c9251933ae3623b014ce42b502b9ade32d7646330286bdf3992d6aee85b9"
+                },
+                {
+                    "name": "640ms/decoder.int8.onnx",
+                    "size_bytes": 1052689,
+                    "checksum_sha256": "ffd6830adb9da04c91dfea514a8a5b546ee55dd3b0d61e82cb61ed1966db4100"
+                },
+                {
+                    "name": "640ms/joiner-hi.int8.onnx",
+                    "size_bytes": 781479,
+                    "checksum_sha256": "c78586bd1b181b739c68dde3ce1b966176bd56044ab9401a6ebd70eee167d0ed"
+                },
+                {
+                    "name": "640ms/tokens.txt",
+                    "size_bytes": 20578,
+                    "checksum_sha256": "7b954984d94ed30f54a41e1f24e397f97c81d77bf0436f1102b05fe2d5605c67"
+                }
+            ]
+        },
+        {
+            "id": "zipformer-es-kroko",
+            "name": "sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06",
+            "display_name": "Spanish",
+            "locale": "es-ES",
+            "version": "2025-08-06",
+            "engine": "zipformer",
+            "size_bytes": 155838792,
+            "license": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_uri": "https://huggingface.co/Banafo/Kroko-ASR",
+            "base_uri": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-es-kroko-2025-08-06/resolve/main/",
+            "files": [
+                {
+                    "name": "encoder.onnx",
+                    "size_bytes": 154878102,
+                    "checksum_sha256": "2d9f5ef87d1a5257f8a6687e21501c56f3aa2fcbfcfab9364dcc4ce4e06ae81b"
+                },
+                {
+                    "name": "decoder.onnx",
+                    "size_bytes": 617488,
+                    "checksum_sha256": "d4ce176b94b25f7acc88717bc3f704fcf5d6e131aaac2e0cabab3885541181ee"
+                },
+                {
+                    "name": "joiner.onnx",
+                    "size_bytes": 336817,
+                    "checksum_sha256": "dae35df88d676e320fcdb99217328e66dcf722bf11b0f2459e14ddb5b982ded5"
+                },
+                {
+                    "name": "tokens.txt",
+                    "size_bytes": 6385,
+                    "checksum_sha256": "1be5e0a58e05d06d327df4c6b7b5e4f8aba01da6981eb016fcaceafc6a56680f"
+                }
+            ]
+        },
+        {
+            "id": "zipformer-de-kroko",
+            "name": "sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06",
+            "display_name": "German",
+            "locale": "de-DE",
+            "version": "2025-08-06",
+            "engine": "zipformer",
+            "size_bytes": 71051469,
+            "license": "CC-BY-SA-4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "source_uri": "https://huggingface.co/Banafo/Kroko-ASR",
+            "base_uri": "https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-de-kroko-2025-08-06/resolve/main/",
+            "files": [
+                {
+                    "name": "encoder.onnx",
+                    "size_bytes": 70091557,
+                    "checksum_sha256": "6e83993d6967ec7a3498b055b7e85ace85b5d64d1b1e8773cb29a43a11f5edb5"
+                },
+                {
+                    "name": "decoder.onnx",
+                    "size_bytes": 617489,
+                    "checksum_sha256": "94a29592b403c53fa2231b478637da1ab4abcef7f5e46e432098416a4a3ed562"
+                },
+                {
+                    "name": "joiner.onnx",
+                    "size_bytes": 336817,
+                    "checksum_sha256": "28356bff070aea51ab1d725a3278e81d19f9300f860d3248a7014292264df15a"
+                },
+                {
+                    "name": "tokens.txt",
+                    "size_bytes": 5606,
+                    "checksum_sha256": "86e8370994ff2c01149ba8c4f8709aa93cdc18914b27a717e291e96faf39a6eb"
+                }
+            ]
+        }
+    ]
+}

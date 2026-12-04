@@ -9,6 +9,7 @@ import android.util.Log
 import com.eva.recorder.domain.RecorderServiceBinder
 import com.eva.recorder.domain.models.RecordedPoint
 import com.eva.recorder.domain.models.RecorderState
+import com.eva.transcribe_core.domain.models.TranscriptionResult
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -45,7 +46,8 @@ internal class RecorderServiceBinderImpl(private val context: Context) : Recorde
 
     override val amplitudes: Flow<List<RecordedPoint>> = serviceFlow(emptyList()) { it.amplitudes }
 
-    override val transcriptions: Flow<String> = serviceFlow("") { it.transcript }
+    override val transcriptions: Flow<TranscriptionResult> =
+        serviceFlow(TranscriptionResult.Idle) { it.transcript }
 
     @OptIn(FlowPreview::class)
     override fun recorderWarnings(): Flow<String> {

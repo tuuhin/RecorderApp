@@ -116,7 +116,6 @@
     <string name="extras_info">অতিরিক্ত তথ্য</string>
     <string name="turn_off_optimization">কোনো বাধা ছাড়াই রেকর্ডার চালানোর জন্য ব্যাটারি অপ্টিমাইজেশন বন্ধ করার পরামর্শ দেওয়া হয়</string>
     <string name="cannot_launch_activity">এই অভিপ্রায় আরম্ভ করা যাবে না</string>
-    <string name="rename_recording_prefix_title">উপসর্গ পুনঃনামকরণ করুন</string>
     <string name="rename_recording_prefix_text">উপসর্গ পরিবর্তন করলে এই পাঠ্যটি প্রতিটি রেকর্ডিং-এ একটি উপসর্গ হিসেবে যুক্ত হবে</string>
     <string name="recording_settings_change_name_prefix">নামকরণ উপসর্গ</string>
     <string name="app_info_source_code">কোড</string>
@@ -159,7 +158,6 @@
     <string name="add_new_category">নতুন ক্যাটাগরি</string>
     <string name="category_icon_picker_title">বিভাগ প্রকার</string>
     <string name="category_color_title">ক্যাটাগরি কালার</string>
-    <string name="app_version_title">সংস্করণ:</string>
     <string name="add_recording_bookmark">বুকমার্ক</string>
     <string name="bookmark_tooltip_text">এক সেকেন্ডের ব্যবধানে আপনার রেকর্ডিংয়ে একটি বুকমার্ক যোগ করুন</string>
     <string name="menu_option_no_favourite">কোন ফেভারিট না</string>
@@ -250,7 +248,6 @@
     <string name="action_exit">বাতিল</string>
     <string name="editor_screen_exiting_warning_dialog_title">এডিট বাতিল করুন</string>
     <string name="editor_screen_exiting_warning_dialog_desc">এডিটর স্ক্রিন থেকে বেরিয়ে গেলে আপনার সম্পাদনা বাতিল হয়ে যাবে</string>
-    <string name="recordings_transcriptions_settings_title">ট্রান্সক্রিপশন সেটিংস</string>
     <string name="delete_stt_model_dialog_text">আপনি কি নিশ্চিত যে আপনি অনুবাদ ফাইলটি মুছে ফেলতে চান? এটি মুছে ফেললে রিয়েল-টাইম ট্রান্সক্রিপশন বন্ধ হয়ে যাবে।</string>
     <string name="recording_settings_features_title">অন্যান্য বৈশিষ্ট্য</string>
     <string name="recording_settings_features_text">আপনার রেকর্ডিংয়ের জন্য অতিরিক্ত বৈশিষ্ট্য</string>
@@ -286,7 +283,6 @@
     <string name="speech_enhancement_stereo_unsupported">স্টেরিও রেকর্ডিং এখনও সমর্থিত নয়, তাই এই ফাইলের জন্য উন্নতি এড়িয়ে যাওয়া হবে।</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">মডেলের তথ্য</string>
-    <string name="speech_enhancement_model_version">সংস্করণ %1$s</string>
     <string name="speech_enhancement_delete_model">মডেল মুছুন</string>
     <string name="speech_enhancement_delete_model_message">এটি এই ডিভাইস থেকে মডেলটি সরিয়ে দেয় এবং আবার ডাউনলোড না করা পর্যন্ত উন্নতি বন্ধ করে দেয়।</string>
     <string name="speech_enhancement_download_model">মডেল ডাউনলোড করুন</string>
@@ -296,7 +292,6 @@
     <string name="speech_enhancement_queued">ডাউনলোডের অপেক্ষায়…</string>
     <string name="speech_enhancement_download_failed">মডেল ডাউনলোড ব্যর্থ</string>
     <string name="speech_enhancement_corrupted">সংরক্ষিত মডেল ফাইলগুলি নষ্ট হয়েছে, আবার ডাউনলোড করুন</string>
-    <string name="speech_enhancement_toggle_label">অডিও উন্নত করুন</string>
     <string name="speech_enhancement_active_chip">উন্নত</string>
     <string name="speech_enhancement_active_desc">কণ্ঠস্বর সংবর্ধক চালু আছে</string>
     <string name="speech_enhancement_preset_quiet_room">নীরব ঘর</string>
@@ -315,4 +310,15 @@
     <string name="speech_enhancement_preset_custom_desc">নিজের পছন্দমতো মিশ্রণ সমন্বয় করুন</string>
     <string name="speech_enhancement_custom_strength">তীব্রতা</string>
     <string name="speech_enhancement_custom_adaptive">অভিযোজনশীল</string>
+    <string name="recorder_transcription_listening">শুনছে।</string>
+    <string name="recorder_transcription_failed">ট্রান্সক্রিপশন ব্যর্থ</string>
+    <string name="stt_legacy_section_title">পুরনো মডেল</string>
+    <string name="stt_legacy_section_warning">অ্যাপটি আর এই পুরনো স্পিচ মডেলগুলো ব্যবহার করে না। এগুলো সরালে স্টোরেজ খালি হবে।</string>
+    <string name="stt_legacy_remove_all">সব সরান</string>
+    <string name="stt_settings_screen_title">ট্রান্সক্রিপশন</string>
+    <string name="stt_addons_section_title">অ্যাড-অন</string>
+    <string name="stt_addons_section_desc">স্পিচ রিকগনিশনের জন্য ঐচ্ছিক ডাউনলোড ও অন্তর্নির্মিত অতিরিক্ত সুবিধা</string>
+    <string name="stt_addon_vad_label">ভয়েস অ্যাক্টিভিটি ডিটেকশন</string>
+    <string name="stt_addon_bundled_desc">অ্যাপের সাথে অন্তর্ভুক্ত · %1$s</string>
+    <string name="app_settings_others">অন্যান্য</string>
 </resources>

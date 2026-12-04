@@ -77,7 +77,7 @@ This Python project exists **only to create the model files** — it never ships
 and the app never runs it. The converted graphs are uploaded once to Hugging Face at
 [`tuuhin/deepfilternet3-onnx`](https://huggingface.co/tuuhin/deepfilternet3-onnx), and the app
 downloads the *already-converted* files from there at runtime — the same pattern
-`data:transcribe` uses for its Vosk models (`model_uri` + `checksum_sha256`).
+`data:transcribe-model-manager` uses for its speech models (`model_uri` + `checksum_sha256`).
 
 The app reads the download URLs, sizes and SHA-256 checksums from
 `src/main/assets/models.json`. To publish a new version:

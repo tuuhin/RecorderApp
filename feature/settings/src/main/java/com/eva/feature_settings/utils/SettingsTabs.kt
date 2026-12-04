@@ -9,13 +9,13 @@ internal enum class SettingsTabs(
 ) {
 	AUDIO_SETTINGS(0),
 	FILES_SETTINGS(1),
-	TRANSCRIPTIONS_SETTINGS(2);
+    OTHERS_SETTINGS(2);
 
 	val textRes: String
 		@Composable
 		get() = when (this) {
 			AUDIO_SETTINGS -> stringResource(R.string.app_settings_audio)
 			FILES_SETTINGS -> stringResource(R.string.app_settings_files)
-			else -> stringResource(R.string.app_settings_transcriptions)
+            OTHERS_SETTINGS -> stringResource(R.string.app_settings_others)
 		}
 }

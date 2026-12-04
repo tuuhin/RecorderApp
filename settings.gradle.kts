@@ -25,11 +25,12 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "RecorderApp"
+// app
 include(":app")
-
+// core layer
 include(":core:ui")
 include(":core:utils")
-
+// data layer
 include(":data:location")
 include(":data:interactions")
 include(":data:datastore")
@@ -37,14 +38,19 @@ include(":data:database")
 include(":data:player")
 include(":data:recordings")
 include(":data:recorder")
+include(":data:visualizer")
+include(":data:transcribe-core")
+include(":data:transcribe-model-manager")
+include(":data:transcribe-native")
 include(":data:recorder-native")
 include(":data:worker")
 include(":data:bookmarks")
 include(":data:categories")
 include(":data:use_case")
 include(":data:compression")
+include(":data:archiver")
 include(":data:speech-enhancements")
-
+// ui features cons
 include(":feature:recorder")
 include(":feature:settings")
 include(":feature:categories")
@@ -55,8 +61,8 @@ include(":feature:editor")
 include(":data:editor")
 include(":feature:player-shared")
 include(":feature:onboarding")
+// testing commons
 include(":testing:runtime")
-include(":data:visualizer")
-include(":data:transcribe")
+// benchmarking commons
 include(":benchmark")
 include(":baselineprofile")

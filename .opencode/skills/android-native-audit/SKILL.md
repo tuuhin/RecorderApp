@@ -17,22 +17,28 @@ them:
 
 ## Native map for this repo
 
-| Owner                            | Build system                                                 | Libraries                                                        | Kotlin entry points                                                                |
-|----------------------------------|--------------------------------------------------------------|------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| `:data:recorder-native`          | CMake 3.22.1, Oboe 1.11.0 + libFLAC 1.5.0 via `FetchContent` | `libflac_recorder.so`, `libwav_recorder.so`                      | `CustomRecorder`, `FlacAudioRecorder`, `WavAudioRecorder`, `encoders/*FileEncoder` |
-| `:data:compression`              | CMake 3.22.1, LZ4 v1.10.0 via `FetchContent`                 | `liblz4_compression.so`                                          | `LZ4NativeCompression` (`@FastNative`, direct `ByteBuffer`)                        |
-| `:data:transcribe` (third-party) | vosk-android AAR                                             | `libvosk.so` (+ JNA `libjnidispatch.so`)                         | Vosk `Model`/`Recognizer`                                                          |
-| Platform/AndroidX                | AARs                                                         | `libandroidx.graphics.path.so`, `libdatastore_shared_counter.so` | none                                                                               |
+| Owner                       | Build system                                                 | Libraries                                                                                             | Kotlin entry points                                                                |
+|-----------------------------|--------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| `:data:recorder-native`     | CMake 3.22.1, Oboe 1.11.0 + libFLAC 1.5.0 via `FetchContent` | `libflac_recorder.so`, `libwav_recorder.so`                                                           | `CustomRecorder`, `FlacAudioRecorder`, `WavAudioRecorder`, `encoders/*FileEncoder` |
+| `:data:compression`         | CMake 3.22.1, LZ4 v1.10.0 via `FetchContent`                 | `liblz4_compression.so`                                                                               | `LZ4NativeCompression` (`@FastNative`, direct `ByteBuffer`)                        |
+| `:data:transcribe-native`   | CMake 3.22.1 + sherpa-onnx prebuilts                         | `libnative_zipformer.so`, `libnative_vad.so`, `libnative_punctuations.so`, shared `libonnxruntime.so` | `NativeZipFormer`, `NativeVAD`, `NativePunctuationWriter`                          |
+| `:data:speech-enhancements` | CMake 3.22.1 + ONNX Runtime 1.28.2 via `FetchContent`        | `libspeech_enhancement.so`, `libonnxruntime.so`                                                       | `ClearSpeechEnhancerImpl`                                                          |
+| `:data:transcribe`          | Kotlin only (no native build, ships no `.so`)                | none                                                                                                  | consumes `:data:transcribe-native`                                                 |
+| Platform/AndroidX           | AARs                                                         | `libandroidx.graphics.path.so`, `libdatastore_shared_counter.so`                                      | none                                                                               |
 
 Shared build conventions already in place — verify they still hold, do not "re-add" them:
 
 - `ndkVersion = libs.versions.android.ndk` in `app`, `data:recorder-native`, `data:compression`,
-  `data:transcribe` (currently NDK 30.0.16248370, minSdk 29).
+  `data:transcribe-native`, `data:speech-enhancements` (currently NDK 30.0.16248370, minSdk 29).
 - `configure_native_target()` in each module's `cmake/Config.cmake`: `-Wall -Wextra -Wpedantic`,
   hidden visibility, `-Wl,--gc-sections -Wl,--exclude-libs,ALL`, per-target ThinLTO.
 - `CMAKE_C(XX)_LINK_OPTIONS_IPO = -flto=thin` — required, the NDK/CMake 3.22 combination otherwise
   injects the removed gold linker (see `android-jni-ndk` anti-patterns).
-- `data/recorder-native/src/main/keepRules/rules.keep` keeps native method names for R8.
+- `data/recorder-native/src/main/keepRules/rules.keep` and
+  `data/transcribe-native/consumer-rules.keep` keep native method names and JNI-instantiated model
+  classes for R8.
+- `:data:transcribe-native` and `:data:speech-enhancements` both package `libonnxruntime.so`; the
+  `packaging.jniLibs.pickFirsts` rule in `:data:transcribe-native` keeps a single copy in the app.
 
 ## Workflow
 
@@ -66,6 +72,7 @@ module plus `:app:assembleRelease` — ask before using it, it needs network for
 
 ```bash
 ./gradlew :data:recorder-native:mergeReleaseNativeLibs :data:compression:mergeReleaseNativeLibs
+./gradlew :data:transcribe-native:mergeReleaseNativeLibs :data:speech-enhancements:mergeReleaseNativeLibs
 ./gradlew :app:assembleRelease
 ```
 
@@ -139,14 +146,14 @@ Savings estimates must come from measured data (`llvm-size -A`, `--json` totals)
 
 Ranked by impact for this project. Verify each against a fresh `assembleRelease` before claiming a win.
 
-1. **Ship only real ABIs.** `app` has no `abiFilters`, so `lib/x86`, `lib/x86_64`, `lib/armeabi`,
-   `lib/mips`, `lib/mips64` all get packaged — the dead ones come from JNA's `libjnidispatch.so`.
-   Filter at the app level (`defaultConfig.ndk.abiFilters` or `splits.abi`) and confirm Vosk's
-   transcription still resolves on the ABIs you keep. Library-level `abiFilters` in
-   `:data:transcribe` does not do this.
-2. **Right-size the speech model dependency.** `libvosk.so` is ~9–10 MB per ABI and dominates the
-   native footprint. If transcription is optional, consider a dynamic feature module or an
-   `abiFilters`-limited variant so non-transcription builds stay small.
+1. **Ship only real ABIs.** `app` has no `abiFilters`, so every ABI folder present in a dependency
+   ends up in the APK. The speech modules are ARM-only (`armeabi-v7a`, `arm64-v8a`); check the other
+   `.so` against the ABIs you actually support and filter at the app level. Library-level `abiFilters`
+   does not constrain app packaging.
+2. **Right-size the on-device speech runtime.** Speech models are downloaded at runtime, not bundled.
+   What ships is `libonnxruntime.so`, shared by `:data:speech-enhancements` and
+   `:data:transcribe-native` through the `pickFirsts` rule — verify exactly one copy survives and that
+   both modules pin the same ORT version.
 3. **Collapse duplicated static runtimes.** `libflac_recorder` and `libwav_recorder` both link
    `recorder_common` → Oboe, and each statically embeds Oboe + `libc++_static`. Merging the two into
    one `librecorder.so` (or linking `c++_shared`) removes the duplicate; confirm the saving with
@@ -155,8 +162,8 @@ Ranked by impact for this project. Verify each against a fresh `assembleRelease`
    large" APK almost always means unstripped libs. Check `merged_native_libs` vs
    `stripped_native_libs` rather than reasoning about CMake flags.
 5. **Archive native symbols in CI.** Upload `.symbols.zip` from the release build (or use Play's
-   symbol upload) so tombstones from `libflac_recorder`/`libvosk` can be symbolicated with
-   `ndk-stack`.
+   symbol upload) so tombstones from `libflac_recorder`, `libnative_*` and `libspeech_enhancement` can
+   be symbolicated with `ndk-stack`.
 6. **Prefer batching over chatty JNI.** `@FastNative` is already used in `LZ4NativeCompression` and
    direct `ByteBuffer`s avoid per-element transitions — keep new APIs coarse (one call per block).
 

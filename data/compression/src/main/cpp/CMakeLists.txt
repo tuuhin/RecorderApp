@@ -28,3 +28,4 @@ set(CMAKE_CXX_LINK_OPTIONS_IPO "-flto=thin")
 include(cmake/Config.cmake)
 
 add_subdirectory(lz4_compression)
+add_subdirectory(bzip2_compression)

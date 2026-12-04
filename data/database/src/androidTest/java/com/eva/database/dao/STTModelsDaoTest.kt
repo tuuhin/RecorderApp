@@ -40,6 +40,8 @@ class STTModelsDaoTest {
 		modelId: String = "model-1",
 		status: STTModelEntity.ModelStatus = STTModelEntity.ModelStatus.NOT_READY,
         archiveSize: Long = 1024,
+        filesManifest: String? = null,
+        licenseUrl: String? = null,
 	) = STTModelEntity(
 		modelId = modelId,
 		locale = "en-in",
@@ -48,6 +50,8 @@ class STTModelsDaoTest {
 		version = 1,
 		modelURI = null,
         archiveSize = archiveSize,
+        filesManifest = filesManifest,
+        licenseUrl = licenseUrl,
 		status = status,
 		updatedAt = updatedAt,
 	)
@@ -57,6 +61,21 @@ class STTModelsDaoTest {
 		hiltRule.inject()
 		dao.readAllModelData().forEach { dao.deleteModelEntity(it) }
 	}
+
+    @Test
+    fun updateOrInsertEntity_preserves_files_manifest_and_license_url() = runTest {
+        val entity = createModel(
+            status = STTModelEntity.ModelStatus.DOWNLOADED,
+            filesManifest = "{\"files\":[]}",
+            licenseUrl = "https://example.com/license",
+        )
+
+        dao.updateOrInsertEntity(entity)
+
+        val stored = dao.readModelById("model-1")
+        assertThat(stored?.filesManifest).isEqualTo("{\"files\":[]}")
+        assertThat(stored?.licenseUrl).isEqualTo("https://example.com/license")
+    }
 
 	@Test
 	fun updateOrInsertEntity_inserts_and_reads_back() = runTest {

@@ -3,7 +3,7 @@
     <string name="stt_model_download_notification_text">A preparar funcionalidades de voz offline</string>
     <string name="stt_model_download_requested_text">Transferência solicitada</string>
     <string name="stt_model_downloading_text">A transferir</string>
-    <string name="stt_model_unzip_text">A descomprimir</string>
+    <string name="stt_model_verifying_text">A verificar</string>
     <string name="stt_model_ready_text">Pronto a guardar</string>
     <string name="stt_model_saved_text">Guardado</string>
     <string name="stt_model_cleanup_text">A limpar</string>

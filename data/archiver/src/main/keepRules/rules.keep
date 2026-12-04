@@ -1,0 +1,10 @@
+-keepclasseswithmembernames class com.eva.archiver.** {
+	native <methods>;
+}
+
+-keep class com.eva.archiver.ArchiveProgressListener { *; }
+-keep class com.eva.archiver.exceptions.NativeArchiveException {
+	<init>(java.lang.String);
+	<fields>;
+	<methods>;
+}

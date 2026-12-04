@@ -1,0 +1,95 @@
+package com.eva.feature_settings.composables.transcribe
+
+import android.text.format.Formatter
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.eva.feature_settings.composables.SettingsItemTitle
+import com.eva.feature_settings.utils.SpeechToTextUIModel
+import com.eva.transcribe_models.domain.models.STTModel
+import com.eva.ui.R
+import kotlinx.collections.immutable.ImmutableList
+
+@Composable
+internal fun VoskLegacyModelsSection(
+    legacyModels: ImmutableList<SpeechToTextUIModel>,
+    onDelete: (STTModel) -> Unit,
+    onRemoveAll: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        SettingsItemTitle(
+            title = stringResource(R.string.stt_legacy_section_title),
+            text = stringResource(R.string.stt_legacy_section_warning),
+            titleStyle = MaterialTheme.typography.titleMedium,
+            titleColor = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(vertical = 6.dp),
+        )
+
+        legacyModels.forEach { legacyModel ->
+            val formattedSize = Formatter.formatShortFileSize(
+                context,
+                legacyModel.model.archiveSize,
+            )
+
+            ListItem(
+                supportingContent = {
+                    Text(
+                        text = "Size: $formattedSize",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                },
+                trailingContent = {
+                    IconButton(onClick = { onDelete(legacyModel.model) }) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_delete),
+                            contentDescription = "Delete model",
+                        )
+                    }
+                },
+                colors = ListItemDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(MaterialTheme.shapes.extraLarge),
+            ) {
+                Text(
+                    text = legacyModel.model.displayName,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        }
+
+        if (legacyModels.isNotEmpty()) {
+            TextButton(
+                onClick = onRemoveAll,
+                modifier = Modifier.align(Alignment.End),
+            ) {
+                Text(text = stringResource(R.string.stt_legacy_remove_all))
+            }
+        }
+    }
+}

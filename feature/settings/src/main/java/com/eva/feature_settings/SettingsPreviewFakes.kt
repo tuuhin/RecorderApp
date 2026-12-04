@@ -1,7 +1,8 @@
 package com.eva.feature_settings
 
 import com.eva.feature_settings.utils.SpeechToTextUIModel
-import com.eva.transcribe.domain.models.STTModel
+import com.eva.transcribe_models.domain.models.STTModel
+import com.eva.transcribe_models.domain.models.STTModelState
 
 internal object SettingsPreviewFakes {
 
@@ -31,4 +32,15 @@ internal object SettingsPreviewFakes {
             displayName = "English",
         ),
     )
+
+    val STT_ADDONS_LIST = listOf(
+        STTModel(
+            modelId = "punctuations",
+            name = "punct",
+            displayName = "Punctuation (English)",
+            engine = "punctuation",
+            state = STTModelState.UN_AVAILABLE,
+            archiveSize = 30_667_839,
+        ),
+    ).map { SpeechToTextUIModel(it) }
 }

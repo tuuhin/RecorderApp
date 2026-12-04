@@ -115,7 +115,6 @@
     <string name="extras_info">Дополнительная информация</string>
     <string name="turn_off_optimization">Рекомендуется отключить оптимизацию батареи, чтобы диктофон работал без перебоев</string>
     <string name="cannot_launch_activity">Не удалось запустить это действие</string>
-    <string name="rename_recording_prefix_title">Переименовать префикс</string>
     <string name="rename_recording_prefix_text">Изменение префикса добавит этот текст в начало имени каждой записи</string>
     <string name="recording_settings_change_name_prefix">Префикс имени</string>
     <string name="app_info_source_code">Код</string>
@@ -158,7 +157,6 @@
     <string name="add_new_category">Новая категория</string>
     <string name="category_icon_picker_title">Выбрать значок</string>
     <string name="category_color_title">Выбрать цвет</string>
-    <string name="app_version_title">Версия:</string>
     <string name="add_recording_bookmark">Закладка</string>
     <string name="bookmark_tooltip_text">Добавить закладку в запись с интервалом в одну секунду</string>
     <string name="menu_option_no_favourite">Нет избранного</string>
@@ -252,7 +250,6 @@
     <string name="recordings_settings_transcriptions_title">Транскрипция в реальном времени</string>
     <string name="recordings_settings_transcriptions_desc">Управление транскрипцией в реальном времени</string>
     <string name="option_enable">Включено</string>
-    <string name="recordings_transcriptions_settings_title">Настройки транскрипции</string>
     <string name="delete_stt_model_dialog_text">Удалить файл транскрипции? После удаления транскрипция в реальном времени будет недоступна</string>
     <string name="recording_settings_features_title">Функции</string>
     <string name="recording_settings_features_text">Список дополнительных функций записи</string>
@@ -285,7 +282,6 @@
     <string name="speech_enhancement_stereo_unsupported">Стереозаписи пока не поддерживаются. Для этого файла улучшение пропускается.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">Сведения о модели</string>
-    <string name="speech_enhancement_model_version">Версия %1$s</string>
     <string name="speech_enhancement_delete_model">Удалить модель</string>
     <string name="speech_enhancement_delete_model_message">Модель будет удалена с этого устройства, а улучшение отключено до повторной загрузки.</string>
     <string name="speech_enhancement_download_model">Загрузить модель</string>
@@ -295,7 +291,6 @@
     <string name="speech_enhancement_queued">Ожидание загрузки…</string>
     <string name="speech_enhancement_download_failed">Не удалось загрузить модель</string>
     <string name="speech_enhancement_corrupted">Сохранённые файлы модели повреждены, загрузите их снова</string>
-    <string name="speech_enhancement_toggle_label">Улучшить звук</string>
     <string name="speech_enhancement_active_chip">Улучшено</string>
     <string name="speech_enhancement_active_desc">Улучшитель речи включён</string>
     <string name="speech_enhancement_preset_quiet_room">Тихая комната</string>
@@ -314,4 +309,15 @@
     <string name="speech_enhancement_preset_custom_desc">Настройте смешивание самостоятельно</string>
     <string name="speech_enhancement_custom_strength">Интенсивность</string>
     <string name="speech_enhancement_custom_adaptive">Адаптивно</string>
+    <string name="recorder_transcription_listening">Слушаю.</string>
+    <string name="recorder_transcription_failed">Транскрипция не удалась</string>
+    <string name="stt_legacy_section_title">Устаревшие модели</string>
+    <string name="stt_legacy_section_warning">Эти устаревшие речевые модели больше не используются приложением. Удаление освободит место в хранилище.</string>
+    <string name="stt_legacy_remove_all">Удалить все</string>
+    <string name="stt_settings_screen_title">Транскрипция</string>
+    <string name="stt_addons_section_title">Дополнения</string>
+    <string name="stt_addons_section_desc">Дополнительные загрузки и встроенные компоненты для распознавания речи</string>
+    <string name="stt_addon_vad_label">Определение речевой активности</string>
+    <string name="stt_addon_bundled_desc">Входит в состав приложения · %1$s</string>
+    <string name="app_settings_others">Прочее</string>
 </resources>

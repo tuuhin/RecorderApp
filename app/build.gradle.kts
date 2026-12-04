@@ -86,6 +86,11 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        jniLibs {
+            // data:transcribe-native (sherpa-onnx) and data:speech-enhancements
+            // both ship libonnxruntime.so, pinned to the same ORT version (1.28.2) and keep exactly one instance
+            pickFirsts += "**/libonnxruntime.so"
+        }
     }
 }
 

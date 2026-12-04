@@ -15,6 +15,7 @@ import com.eva.recorder.domain.RecorderWidgetInteractor
 import com.eva.recorder.domain.models.RecordedPoint
 import com.eva.recorder.domain.models.RecorderAction
 import com.eva.recorder.domain.models.RecorderState
+import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.use_case.usecases.BluetoothScoUseCase
 import com.eva.use_case.usecases.PhoneStateObserverUseCase
 import com.eva.utils.NotificationConstants
@@ -28,6 +29,7 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,6 +71,7 @@ internal class VoiceRecorderService : LifecycleService() {
     private val _bookMarks = MutableStateFlow(emptySet<LocalTime>())
     private val _warnings = Channel<String>(Channel.BUFFERED)
 
+    private var _transcriptSetupJob: Job? = null
 
     inner class LocalBinder : Binder(), RecorderDataInterface {
 
@@ -87,7 +90,7 @@ internal class VoiceRecorderService : LifecycleService() {
                 bookMarks.map(LocalTime::toDuration).toSet()
             }
 
-        override val transcript: Flow<String>
+        override val transcript: Flow<TranscriptionResult>
             get() = voiceRecorder.transcription
 
         override val warnings: Flow<String>
@@ -128,10 +131,6 @@ internal class VoiceRecorderService : LifecycleService() {
             readTimerAndUpdateNotification()
             // update widget state
             updateRecorderWidgetState()
-            // initiate transcript
-            lifecycleScope.launch {
-                voiceRecorder.initTranscriptions()
-            }
             Log.i(TAG, "SERVICE CREATED WITH OBSERVERS")
         } catch (e: Exception) {
             e.printStackTrace()
@@ -204,6 +203,15 @@ internal class VoiceRecorderService : LifecycleService() {
                 notificationHelper.timerNotification,
             )
         }
+        // on start recording prepare the transcriptions engine
+        _transcriptSetupJob = lifecycleScope.launch { voiceRecorder.initTranscriptions() }
+    }
+
+    private fun stopTranscriptionJob() {
+        // stop should cancel the previous job and clean the transcript instance
+        _transcriptSetupJob?.cancel()
+        _transcriptSetupJob = null
+        voiceRecorder.transcriptCleanUp()
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
@@ -234,6 +242,8 @@ internal class VoiceRecorderService : LifecycleService() {
         lifecycleScope.launch {
             // cancel recording
             voiceRecorder.cancelRecording()
+            // release the transcription model
+            stopTranscriptionJob()
             //clear bookmarks
             clearBookMarks()
             //update widget
@@ -261,6 +271,8 @@ internal class VoiceRecorderService : LifecycleService() {
                     showSaveRecordingErrorMessage(message)
                 },
             )
+            // release the transcription model
+            stopTranscriptionJob()
             //update widget
             widgetFacade.resetWidget()
         }.invokeOnCompletion {
@@ -336,7 +348,7 @@ internal class VoiceRecorderService : LifecycleService() {
         // resources are cleared
         voiceRecorder.releaseResources()
         // release transcript
-        voiceRecorder.transcriptCleanUp()
+        stopTranscriptionJob()
         Log.i(TAG, "RECORDER SERVICE DESTROYED")
         super.onDestroy()
     }

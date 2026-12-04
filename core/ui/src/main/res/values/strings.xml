@@ -130,7 +130,6 @@
     <string name="extras_info">Extra information</string>
     <string name="turn_off_optimization">Its recommended to turn off battery optimization to run the recorder without any interruptions</string>
     <string name="cannot_launch_activity">Cannot launch this intent</string>
-    <string name="rename_recording_prefix_title">Rename Prefix</string>
     <string name="rename_recording_prefix_text">Changing the prefix will add this text as prefix to each of the recording</string>
     <string name="recording_settings_change_name_prefix">Naming Prefix</string>
     <string name="app_info_source_code">Code</string>
@@ -175,7 +174,6 @@
     <string name="category_icon_picker_title">Select an icon</string>
     <string name="category_color_title">Pick a Color</string>
     <string name="category_icon_category">Category Icon for %s</string>
-    <string name="app_version_title">Version name:</string>
     <string name="add_recording_bookmark">Bookmark</string>
     <string name="bookmark_tooltip_text">Add a bookmark to your recording at a interval of a second</string>
     <string name="menu_option_no_favourite">No Favourite</string>
@@ -275,7 +273,6 @@
     <string name="recordings_settings_transcriptions_title">Live transcriptions</string>
     <string name="recordings_settings_transcriptions_desc">Manage real time transcriptions</string>
     <string name="option_enable">Enabled</string>
-    <string name="recordings_transcriptions_settings_title">Transcription Settings</string>
     <string name="delete_stt_model_dialog_text">Are you sure you want to delete translation file. Deleting this you would prevent from real time transcriptions</string>
     <string name="recording_settings_features_title">Features</string>
     <string name="recording_settings_features_text">List of additional features for your recordings</string>
@@ -302,7 +299,6 @@
     <string name="speech_enhancement_stereo_unsupported">Stereo recordings are not supported yet — enhancement is skipped for this file.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
     <string name="speech_enhancement_model_info_desc">Model information</string>
-    <string name="speech_enhancement_model_version">Version %1$s</string>
     <string name="speech_enhancement_delete_model">Delete model</string>
     <string name="speech_enhancement_delete_model_message">This removes the model from this device and turns enhancement off until it is downloaded again.</string>
     <string name="speech_enhancement_download_model">Download model</string>
@@ -312,7 +308,6 @@
     <string name="speech_enhancement_queued">Waiting to download…</string>
     <string name="speech_enhancement_download_failed">Model download failed</string>
     <string name="speech_enhancement_corrupted">Stored model files are corrupted, download them again</string>
-    <string name="speech_enhancement_toggle_label">Enhance audio</string>
     <string name="speech_enhancement_active_chip">Enhanced</string>
     <string name="speech_enhancement_active_desc">Speech Enhancer is on</string>
     <string name="speech_enhancement_preset_quiet_room">Quiet Room</string>
@@ -331,4 +326,15 @@
     <string name="speech_enhancement_preset_custom_desc">Tune the blend yourself</string>
     <string name="speech_enhancement_custom_strength">Strength</string>
     <string name="speech_enhancement_custom_adaptive">Adaptive</string>
+    <string name="recorder_transcription_listening">Listening.</string>
+    <string name="recorder_transcription_failed">Transcription failed</string>
+    <string name="stt_legacy_section_title">Legacy models</string>
+    <string name="stt_legacy_section_warning">These older speech models are no longer used by the app. Removing them frees up storage.</string>
+    <string name="stt_legacy_remove_all">Remove all</string>
+    <string name="stt_settings_screen_title">Transcription</string>
+    <string name="stt_addons_section_title">Add-ons</string>
+    <string name="stt_addons_section_desc">Optional downloads and built-in extras for speech recognition</string>
+    <string name="stt_addon_vad_label">Voice activity detection</string>
+    <string name="stt_addon_bundled_desc">Included with the app · %1$s</string>
+    <string name="app_settings_others">Others</string>
 </resources>

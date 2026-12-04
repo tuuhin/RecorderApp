@@ -3,7 +3,6 @@ package com.eva.worker.controller
 import android.content.Context
 import androidx.work.Constraints
 import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.OutOfQuotaPolicy
 import androidx.work.workDataOf
 import com.eva.worker.STTModelDeleteWorker
 import com.eva.worker.WorkerParams
@@ -29,7 +28,6 @@ class STTModelDeleteController(context: Context) : OnDeviceAiModelDownloadContro
 
         val workRequest = OneTimeWorkRequestBuilder<STTModelDeleteWorker>()
             .addTag(WorkerParams.WORKER_TAG_STT_MODEL)
-            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .setInputData(inputData)
             .setConstraints(constrains)
             .build()

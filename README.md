@@ -27,8 +27,9 @@ RecorderApp treats recording as a complete workflow instead of a single button:
   automatically.
 - **The whole lifecycle lives in one app.** A built-in player, a trim/cut editor, categories and
   timestamped bookmarks that export to `CSV` sit next to the recorder rather than in separate tools.
-- **Transcription runs entirely on-device.** Vosk models are downloaded for offline use, so
-  speech-to-text stays available without any audio leaving the phone.
+- **Transcription runs entirely on-device.** ZipFormer speech models are downloaded for offline use,
+  and voice-activity detection and punctuation run locally as well, so speech-to-text stays available
+  without any audio leaving the phone.
 
 ## 📷 Screenshots
 
@@ -65,7 +66,7 @@ For more [screenshots](./screenshots).
   You can also export the bookmarks as a `CSV` file.
 - ✳️ **Widgets and Shortcuts**: The app ships with two `widgets` and a few `shortcuts` to speed up
   common actions.
-- 🗣️ **On-device Transcription**: Preview real-time speech-to-text with downloadable Vosk models.
+- 🗣️ **On-device Transcription**: Preview real-time speech-to-text with downloadable ZipFormer models.
 - 🎼 **Lossless Recording**: Capture in `FLAC` and `WAV` when compressed formats are not enough.
 - 📍 **Location Tagging**: Optional geotagging for codecs that support location metadata.
 
@@ -90,7 +91,7 @@ and playback experience:
 **RecorderApp 1.6.0-beta01** builds on 1.5.0 with improvements across transcription, audio
 visualization, recording and editing:
 
-- Preview real-time, on-device speech-to-text with downloadable Vosk models, plus improved download
+- Preview real-time, on-device speech-to-text with downloadable speech models, plus improved download
   progress and reliability.
 - Added Turkish, German and Spanish localizations.
 - Improved audio visualizations, including more accurate decoding and cached visualization data.
@@ -127,9 +128,10 @@ Then open the project root in Android Studio and let Gradle sync. We are done!!
 From Android Studio, select the `app` configuration and press **Run ▶**.
 
 > [!NOTE]
-> On **x86_64** emulators or devices, transcription may crash: the Vosk dependency used by
-> `:data:transcribe` ships **ARM-only** native libraries (`armeabi-v7a`, `arm64-v8a`), so no `x86_64`
-> build of that native code exists. The recorder's own native module does build for all four ABIs.
+> On **x86_64** emulators or devices, live transcription is unavailable: `:data:transcribe-native`
+> ships **ARM-only** native libraries (`armeabi-v7a`, `arm64-v8a`) for the ZipFormer model, the voice
+> activity detector and the punctuator. Setup fails quietly and the rest of the app keeps working.
+> The recorder's own native module also targets those two ABIs.
 
 Or use the Gradle wrapper directly:
 

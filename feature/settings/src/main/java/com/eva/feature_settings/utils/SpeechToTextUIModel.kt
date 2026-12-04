@@ -1,7 +1,7 @@
 package com.eva.feature_settings.utils
 
 import androidx.compose.runtime.Immutable
-import com.eva.transcribe.domain.models.STTModel
+import com.eva.transcribe_models.domain.models.STTModel
 import kotlin.uuid.Uuid
 
 @Immutable

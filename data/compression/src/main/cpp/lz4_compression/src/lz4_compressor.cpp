@@ -2,13 +2,13 @@
 #include "lz4_compressor.h"
 #include "decompression_ctx.h"
 
-#include "android/log.h"
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <stdexcept>
 #include <vector>
+#include "android/log.h"
 
 #include <jni.h>
 #include <lz4frame.h>
@@ -38,52 +38,53 @@ std::vector<std::uint8_t> lz4_compressor::decompress_frame(std::span<const std::
 
     // Never decode past what the caller declared it can consume
     const std::size_t limit = std::min(maxOutputBytes, lz4::kMaxGrownOutputBytes);
-    if (limit == 0)
-        throw std::runtime_error("Decompressed output exceeds the caller-provided capacity");
 
     de_compression_context context;
 
     LZ4F_frameInfo_t frameInfo{};
     std::size_t headerInputSize = source.size();
 
-    const auto headerResult = LZ4F_getFrameInfo(context.get(), &frameInfo, source.data(), &headerInputSize);
+    const auto headerResult =
+        LZ4F_getFrameInfo(context.get(), &frameInfo, source.data(), &headerInputSize);
 
     if (LZ4F_isError(headerResult)) {
-        LOG_D("decompressFrame: invalid or incomplete LZ4 frame header: %s", LZ4F_getErrorName(headerResult));
+        LOG_D("decompressFrame: invalid or incomplete LZ4 frame header: %s",
+              LZ4F_getErrorName(headerResult));
         throw std::runtime_error("Input is not a valid LZ4 frame");
     }
 
-    // Otherwise, grow the buffer incrementally.
     std::size_t capacity = frameInfo.contentSize;
 
-    // outgrows the limit
     if (capacity > limit)
-        throw std::runtime_error("Decompressed output exceeds the supported size");
+        throw std::runtime_error("Decompressed output exceeds the caller-provided capacity");
 
-    if (capacity == 0) {
+    if (capacity == 0 && limit > 0) {
         capacity = std::min(std::max<std::size_t>(source.size() * 2, 64), limit);
     }
 
     std::vector<std::uint8_t> destination(capacity);
 
-    std::size_t inputOffset  = headerInputSize;
+    std::size_t inputOffset = headerInputSize;
     std::size_t outputOffset = 0;
 
     for (;;) {
-        if (outputOffset == destination.size()) {
-            if (destination.size() >= limit)
-                throw std::runtime_error("Decompressed output exceeds the supported size");
-
-            const std::size_t newCapacity = std::min(destination.size() * 2, limit);
+        if (outputOffset == destination.size() && destination.size() < limit) {
+            const std::size_t newCapacity =
+                std::min(std::max<std::size_t>(destination.size() * 2, 64), limit);
 
             destination.resize(newCapacity);
         }
 
-        std::size_t inputSize  = source.size() - inputOffset;
+        std::size_t inputSize = source.size() - inputOffset;
         std::size_t outputSize = destination.size() - outputOffset;
 
-        const std::size_t result = LZ4F_decompress(context.get(), destination.data() + outputOffset, &outputSize,
-                                                   source.data() + inputOffset, &inputSize, nullptr);
+        const std::size_t result =
+            LZ4F_decompress(context.get(),
+                            destination.empty() ? nullptr : destination.data() + outputOffset,
+                            &outputSize,
+                            source.data() + inputOffset,
+                            &inputSize,
+                            nullptr);
 
         if (LZ4F_isError(result)) {
             LOG_D("decompressFrame: lz4 failure: %s", LZ4F_getErrorName(result));
@@ -94,12 +95,14 @@ std::vector<std::uint8_t> lz4_compressor::decompress_frame(std::span<const std::
         outputOffset += outputSize;
 
         if (result == 0) {
-            if (inputOffset != source.size()) throw std::runtime_error("Unexpected trailing data after LZ4 frame");
+            if (inputOffset != source.size())
+                throw std::runtime_error("Unexpected trailing data after LZ4 frame");
             destination.resize(outputOffset);
             return destination;
         }
 
-        if (inputSize == 0 && outputSize == 0) throw std::runtime_error("LZ4 decompression made no progress");
+        if (inputSize == 0 && outputSize == 0)
+            throw std::runtime_error("LZ4 decompression made no progress");
 
         if (inputOffset == source.size()) throw std::runtime_error("Incomplete LZ4 frame");
     }

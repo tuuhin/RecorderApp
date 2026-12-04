@@ -59,7 +59,7 @@ import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.star
 import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.utils.SpeechToTextUIModel
-import com.eva.transcribe.domain.models.STTModelState
+import com.eva.transcribe_models.domain.models.STTModelState
 import com.eva.ui.R
 import com.eva.ui.theme.RecorderAppTheme
 import com.eva.ui.theme.RoundedPolygonShape

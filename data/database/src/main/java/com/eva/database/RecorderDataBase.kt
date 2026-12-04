@@ -30,7 +30,7 @@ import kotlinx.coroutines.Dispatchers
         RecordingBookMarkEntity::class,
         STTModelEntity::class,
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -41,6 +41,7 @@ import kotlinx.coroutines.Dispatchers
         AutoMigration(from = 6, to = 7),
         AutoMigration(from = 7, to = 8, spec = DBMigrations.STTModelMigrationSpec::class),
         // manual migration from 8 to 9
+        AutoMigration(from = 9, to = 10),
     ],
 )
 @ColumnTypeConverters(

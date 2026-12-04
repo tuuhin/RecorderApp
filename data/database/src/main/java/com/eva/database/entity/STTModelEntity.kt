@@ -43,6 +43,12 @@ data class STTModelEntity(
     @ColumnInfo(name = "model_license", defaultValue = "''")
     val license: String = "",
 
+    @ColumnInfo(name = "model_files_manifest")
+    val filesManifest: String? = null,
+
+    @ColumnInfo(name = "model_license_url")
+    val licenseUrl: String? = null,
+
     // Local installation metadata
     @ColumnInfo(name = "local_metadata_version")
     val version: Int = 1,
