@@ -1,0 +1,53 @@
+{
+    "models": [
+        {
+            "id": "vad",
+            "name": "silero-vad",
+            "display_name": "Voice activity detection",
+            "type": "vad",
+            "version": "1",
+            "size_bytes": 643854,
+            "license": "MIT",
+            "license_url": "https://github.com/snakers4/silero-vad/blob/master/LICENSE",
+            "source_uri": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+            "base_uri": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/",
+            "files": [
+                {
+                    "name": "silero_vad.onnx",
+                    "size_bytes": 643854,
+                    "checksum_sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+                }
+            ]
+        },
+        {
+            "id": "punctuation",
+            "name": "sherpa-onnx-online-punct-en",
+            "display_name": "Punctuation (English)",
+            "type": "punctuation",
+            "version": "2024-08-06",
+            "size_bytes": 30667839,
+            "license": "Apache-2.0",
+            "license_url": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/punctuation-models",
+            "source_uri": "https://github.com/frankyoujian/Edge-Punct-Casing",
+            "base_uri": "https://github.com/k2-fsa/sherpa-onnx/releases/download/punctuation-models/",
+            "archive": {
+                "name": "sherpa-onnx-online-punct-en-2024-08-06.tar.bz2",
+                "format": "tar.bz2",
+                "size_bytes": 30667839,
+                "checksum_sha256": "9f5e5a72c7d2829635bd074fce92b6bbd5b78da8a52e7ad8ed1be933f366b99d"
+            },
+            "files": [
+                {
+                    "name": "model.int8.onnx",
+                    "size_bytes": 7490500,
+                    "checksum_sha256": "9d611f445fe4a46186080fe161be6059d87d72eb88d3a8cb00c1a06e83a6067e"
+                },
+                {
+                    "name": "bpe.vocab",
+                    "size_bytes": 149430,
+                    "checksum_sha256": "e118b7ad88c54db562517df49e1cffd4836d166c34fb190fd311d7f34eb238f5"
+                }
+            ]
+        }
+    ]
+}

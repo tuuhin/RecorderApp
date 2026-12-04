@@ -4,8 +4,8 @@ import android.util.Log
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
 import com.eva.recorder.domain.recorder.AudioByteDataProvider
 import com.eva.recorder.domain.recorder.TranscriptionProvider
-import com.eva.transcribe.domain.AudioTranscriptor
-import kotlinx.coroutines.Dispatchers
+import com.eva.transcribe_core.domain.AudioTranscriptor
+import com.eva.transcribe_core.domain.models.TranscriptionResult
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
@@ -14,9 +14,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapNotNull
 
 private const val TAG = "TRANSCRIPTION_PROVIDER"
 
@@ -27,36 +25,21 @@ internal class TranscriptionProviderImpl(
 ) : TranscriptionProvider {
 
 	@OptIn(ExperimentalCoroutinesApi::class)
-	override val transcription: Flow<String>
+    override val transcription: Flow<TranscriptionResult>
 		get() = settingsRepo.settingsFlow.flatMapLatest { settings ->
 			if (settings.isEnabled && settings.modelId != null) readTranscriptionFlow()
 			else emptyFlow()
 		}
 
-	private fun readTranscriptionFlow() = source.stream
-		.buffer(capacity = 64, onBufferOverflow = BufferOverflow.DROP_OLDEST)
-		.filter { (_, size) -> size > 0 }
-		.mapNotNull { (pcmBuffer, readSize) ->
-			val rmsValue = pcmBuffer.rms(readSize)
-			if (rmsValue <= AudioTranscriptor.MIN_RMS_TO_RECOGNIZE) return@mapNotNull null
-			try {
-				// feed this to transcriber
-				transcriptor.recognizeAudio(pcmBuffer, readSize)
-			} catch (e: Exception) {
-				Log.e(TAG, "ERROR IN TRANSCRIPTION", e)
-				return@mapNotNull null
-			}
-		}
-		.flowOn(Dispatchers.Default)
-		.map { result ->
-			// using partial results are good for live transcriptions
-			// a full result is mostly contamination of all the partial results
-			result.partial
-		}
-		.catch { e ->
-			// Log your error here so the app doesn't die
-			Log.e(TAG, "SOME ERROR: ${e.message}")
-		}
+    private fun readTranscriptionFlow() = transcriptor.transcribe(
+        audioFrames = source.stream
+            .buffer(capacity = 64, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+            .filter { (_, size) -> size > 0 }
+            .map { (pcmBuffer, readSize) -> pcmBuffer.copyOf(readSize) },
+    ).catch { e ->
+        // Log the error here so the app doesn't die
+        Log.e(TAG, "SOME ERROR: ${e.message}")
+    }
 
 	override suspend fun initTranscriptions() {
 		val settings = settingsRepo.setting()
@@ -68,5 +51,5 @@ internal class TranscriptionProviderImpl(
 		transcriptor.setUp(currentModel)
 	}
 
-	override fun transcriptCleanUp() = transcriptor.cleanUp()
+    override fun transcriptCleanUp() = transcriptor.close()
 }

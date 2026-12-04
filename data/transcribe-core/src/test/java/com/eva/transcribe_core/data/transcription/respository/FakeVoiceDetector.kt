@@ -1,0 +1,39 @@
+package com.eva.transcribe_core.data.transcription.respository
+
+import com.eva.transcribe_core.domain.transcription.VoiceDetector
+import com.eva.transcribe_native.vad.AndroidVadSegment
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.receiveAsFlow
+import okio.Path
+
+class FakeVoiceDetector : VoiceDetector {
+
+    private val segments = Channel<AndroidVadSegment>(Channel.UNLIMITED)
+
+    override val vadSegments: Flow<AndroidVadSegment> = segments.receiveAsFlow()
+
+    var isSetup = false
+    var closeCount = 0
+
+    fun enqueue(segment: AndroidVadSegment) {
+        segments.trySend(segment)
+    }
+
+    override suspend fun setup(modelFile: Path, sampleRate: Int): Boolean {
+        isSetup = true
+        return true
+    }
+
+    override suspend fun processFrame(samples: ShortArray): Boolean = true
+
+    override suspend fun flush() = Unit
+
+    override suspend fun reset() = Unit
+
+    override fun close() {
+        closeCount++
+        isSetup = false
+        segments.close()
+    }
+}
