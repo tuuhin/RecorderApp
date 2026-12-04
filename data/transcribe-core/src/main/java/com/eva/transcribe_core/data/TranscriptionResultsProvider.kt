@@ -19,12 +19,16 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -34,6 +38,7 @@ import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toOkioPath
 
+@OptIn(ExperimentalCoroutinesApi::class)
 internal class TranscriptionResultsProvider(
     private val repository: STTModelsRepository,
     private val engine: TranscriptionEngine,
@@ -45,15 +50,14 @@ internal class TranscriptionResultsProvider(
 
     private val fs: FileSystem = FileSystem.SYSTEM
 
-    @Volatile
-    private var initializedModelId: String? = null
+    private val _transcribeModelId = MutableStateFlow<String?>(null)
 
     @Volatile
     private var isPunctuationEnabled = false
 
     override suspend fun setUp(modelId: String, sampleRate: Float): Result<Unit> = withContext(ioDispatcher) {
         runCatching {
-            if (initializedModelId == modelId) {
+            if (_transcribeModelId.value == modelId) {
                 Log.w(TAG, "MODEL $modelId IS ALREADY INITIALIZED, RESETTING")
                 engine.reset()
                 voiceDetector.reset()
@@ -61,7 +65,7 @@ internal class TranscriptionResultsProvider(
             }
 
             // a different model replaces whatever is currently loaded
-            if (initializedModelId != null) releaseResources()
+            if (_transcribeModelId.value != null) releaseResources()
 
             val model = repository.readModelByLanguage(modelId).getOrThrow()
 
@@ -81,7 +85,7 @@ internal class TranscriptionResultsProvider(
             isPunctuationEnabled = false
             initializePunctuator()
 
-            initializedModelId = modelId
+            _transcribeModelId.value = modelId
             Log.i(TAG, "TRANSCRIPTION SETUP COMPLETED FOR MODEL $modelId")
         }.onFailure { error ->
             if (error is CancellationException) throw error
@@ -90,13 +94,22 @@ internal class TranscriptionResultsProvider(
         }
     }
 
-    override fun transcribe(audioFrames: Flow<ShortArray>): Flow<TranscriptionResult> = channelFlow {
-        // nothing is loaded, keep the flow alive without values
-        if (initializedModelId == null) {
-            trySend(TranscriptionResult.Idle)
-            awaitCancellation()
-        }
+    override fun transcribe(audioFrames: Flow<ShortArray>): Flow<TranscriptionResult> {
+        return _transcribeModelId
+            .flatMapLatest { modelId ->
+                // if model setup is missing we wait with idle
+                if (modelId == null) flow {
+                    emit(TranscriptionResult.Idle)
+                    awaitCancellation()
+                }
+                // else send the rames to pipeline
+                else transcribePipeline(audioFrames)
+            }
+            .flowOn(ioDispatcher)
+            .distinctUntilChanged()
+    }
 
+    private fun transcribePipeline(audioFrames: Flow<ShortArray>): Flow<TranscriptionResult> = channelFlow {
         // engine and vad are ready, the pipeline can start
         trySend(TranscriptionResult.Ready)
 
@@ -166,7 +179,7 @@ internal class TranscriptionResultsProvider(
             segments.close()
             Log.d(TAG, "CLOSING THE TRANSCRIPTION FLOW")
         }
-    }.flowOn(ioDispatcher).distinctUntilChanged()
+    }
 
     override fun close() = releaseResources()
 
@@ -210,7 +223,7 @@ internal class TranscriptionResultsProvider(
         }
 
     private fun stripLanguageToken(text: String): String {
-        if (initializedModelId != HINDI_MODEL_ID) return text.trim()
+        if (_transcribeModelId.value != HINDI_MODEL_ID) return text.trim()
         val trimmed = text.trimStart()
         val token = LANGUAGE_TOKENS.firstOrNull { trimmed.startsWith(it) } ?: return trimmed
         return trimmed.substring(token.length).trimStart()
@@ -251,7 +264,7 @@ internal class TranscriptionResultsProvider(
             Log.e(TAG, "FAILED TO CLOSE PUNCTUATOR", e)
         }
         // reset the values
-        initializedModelId = null
+        _transcribeModelId.value = null
         isPunctuationEnabled = false
     }
 

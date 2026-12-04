@@ -33,7 +33,6 @@ class NativeZipFormer : AutoCloseable {
 
     fun initialize(encoderPath: String, decoderPath: String, joinerPath: String, tokensPath: String): Boolean =
         _locks.withLock {
-
             if (_isInitialized.load()) {
                 Log.w(TAG, "An instance of NativeZipFormer is already running.")
                 return@withLock false
@@ -140,7 +139,8 @@ class NativeZipFormer : AutoCloseable {
     private external fun resetNative(handle: Long): JniZipFormerSegment?
 
     companion object {
-        private const val TAG = "NativeZipFormer"
+        private const val TAG = "NATIVE_ZIP_FORMER"
+
         private const val FLOAT_MULTIPLIER = 1.0f / 32768.0f
 
         // 10 seconds of 16kHz audio per direct buffer chunk

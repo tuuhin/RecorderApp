@@ -111,7 +111,7 @@ internal class ZipFormerTranscriptionEngineImpl(
             .mapNotNull { path ->
                 // matching based on the start name
                 val fileName = path.name.lowercase()
-                val matchedPrefix = MODEL_FILE_PREFIXES.firstOrNull { prefix ->
+                val matchedPrefix = _prefixes.firstOrNull { prefix ->
                     fileName.startsWith(prefix)
                 }
                 matchedPrefix?.let { it to path }
@@ -123,9 +123,8 @@ internal class ZipFormerTranscriptionEngineImpl(
         val joinerPath = foundFiles[JOINER] ?: throw IllegalArgumentException("Joiner filer missing")
         val tokensPath = foundFiles[TOKENS] ?: throw IllegalArgumentException("Tokens file missing")
 
-        val missingFiles = MODEL_FILE_PREFIXES - foundFiles.keys
-        if (missingFiles.isNotEmpty())
-            throw IllegalStateException("Missing required model files: $missingFiles in $path")
+        val missingFiles = _prefixes - foundFiles.keys
+        if (missingFiles.isNotEmpty()) throw IllegalStateException("Missing required model files: $missingFiles in $path")
 
         return ZipFormerModelPath(encoderPath, decoderPath, joinerPath, tokensPath)
     }
@@ -142,6 +141,6 @@ internal class ZipFormerTranscriptionEngineImpl(
         private const val DECODER = "decoder"
         private const val JOINER = "joiner"
         private const val TOKENS = "tokens"
-        private val MODEL_FILE_PREFIXES = listOf(ENCODER, DECODER, JOINER, TOKENS)
+        private val _prefixes = listOf(ENCODER, DECODER, JOINER, TOKENS)
     }
 }
