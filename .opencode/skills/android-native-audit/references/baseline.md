@@ -1,6 +1,14 @@
 # Native size baseline
 
 Measured 2026-11-29 on a local `assembleRelease` (NDK 30.0.16248370, AGP 9, minSdk 29).
+
+> [!NOTE]
+> This snapshot predates the Vosk → native ZipFormer migration (2026-12-03). The in-repo
+> per-module numbers below still match, but `libvosk.so`/JNA rows, the ABI totals and the headline
+> no longer describe the shipped APK: `:data:transcribe` now ships no `.so`, while
+> `:data:transcribe-native` (`libnative_zipformer`, `libnative_vad`, `libnative_punctuations`) and
+> `:data:speech-enhancements` do. Refresh with a release build before quoting APK-level numbers.
+
 Regenerate with:
 
 ```bash
@@ -21,8 +29,9 @@ an accepted size change, in the same commit as the change.
 | In-repo native libs (stripped, arm64)  | 1.12 MB                                                                      |
 | In-repo native libs (pre-strip, arm64) | 16.57 MB                                                                     |
 
-Native is the APK's dominant cost, and ~85% of it is `libvosk.so`. In-repo code is a small slice of
-the total but is the part this repo actually controls.
+Native was the APK's dominant cost, and ~85% of it was `libvosk.so` at the time of measurement (removed on 2026-12-03).
+In-repo code is a small slice of the total but is the part this repo
+actually controls.
 
 ## Per module (arm64-v8a)
 
@@ -47,18 +56,20 @@ means the strip task is not running.
 | `mips`        | 127 KB       |
 | `mips64`      | 147 KB       |
 
-`armeabi`, `mips`, and `mips64` contain only JNA's `libjnidispatch.so` and are dead weight. `x86` and
-`x86_64` exist for emulator and Chromebook runs; the app sets no `abiFilters`, which is why all seven
-folders appear — `:data:transcribe`'s library-level `abiFilters` does not constrain app packaging.
+`armeabi`, `mips`, and `mips64` contained only JNA's `libjnidispatch.so` and were dead weight; they
+disappeared with the Vosk removal. `x86`/`x86_64` existed for emulator and Chromebook runs. The app
+still sets no `abiFilters` — re-measure the `lib/` folders in the current APK.
 
-## Third-party `.so` (arm64)
+## Third-party `.so` (arm64, 2026-11-29 snapshot)
 
-| Library                          | Size    | Source             | Notes                                                     |
-|----------------------------------|---------|--------------------|-----------------------------------------------------------|
-| `libvosk.so`                     | 9.58 MB | `vosk-android`     | 85% of arm64 native bytes; ships JNI dispatch through JNA |
-| `libjnidispatch.so`              | 162 KB  | JNA (transitive)   | also ships `armeabi`/`mips`/`mips64` variants             |
-| `libandroidx.graphics.path.so`   | 10 KB   | AndroidX           | negligible                                                |
-| `libdatastore_shared_counter.so` | 10 KB   | AndroidX DataStore | negligible                                                |
+| Library                          | Size    | Source             | Notes                                                                  |
+|----------------------------------|---------|--------------------|------------------------------------------------------------------------|
+| `libvosk.so`                     | 9.58 MB | `vosk-android`     | **removed 2026-12-03**                                                 |
+| `libjnidispatch.so`              | 162 KB  | JNA (transitive)   | **removed with Vosk**; also shipped `armeabi`/`mips`/`mips64` variants |
+| `libandroidx.graphics.path.so`   | 10 KB   | AndroidX           | negligible                                                             |
+| `libdatastore_shared_counter.so` | 10 KB   | AndroidX DataStore | negligible                                                             |
+
+Re-measure for `libonnxruntime.so`, `libnative_*` and `libspeech_enhancement` after the migration.
 
 ## Invariants to assert on every run
 
