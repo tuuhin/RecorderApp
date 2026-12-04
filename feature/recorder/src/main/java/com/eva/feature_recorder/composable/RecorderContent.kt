@@ -72,13 +72,13 @@ internal fun RecorderContent(
 				timelineFontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
 				modifier = Modifier.fillMaxWidth(),
 			)
-			RecorderLiveTranscriptionText(
-				result = transcriptions,
-				fontFamily = DownloadableFonts.SOURCE_SANS_3_FONT_FAMILY,
-				modifier = Modifier
+            RealtimeTranscriptionText(
+                state = transcriptions,
+                fontFamily = DownloadableFonts.SOURCE_SANS_3_FONT_FAMILY,
+                modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 64.dp)
-			)
+                    .heightIn(min = 64.dp),
+            )
 		}
 		AnimatedRecorderActionTray(
 			recorderState = recorderState,

@@ -77,7 +77,7 @@ internal class RecorderViewModel @Inject constructor(
     @OptIn(ExperimentalCoroutinesApi::class)
     val transcriptionsResult = recorderService.recorderState
         .flatMapLatest { state ->
-            if (!state.canReadAmplitudes) flowOf(TranscriptionResult.Idle)
+            if (!state.isRecording) flowOf(TranscriptionResult.Idle)
             else recorderService.transcriptions
                 .filterNot { it is TranscriptionResult.Success && !it.isRealtime }
         }
