@@ -17,6 +17,7 @@ dependencies {
 	//core
 	implementation(project(":core:ui"))
 	implementation(project(":core:utils"))
+    implementation(libs.androidx.lifecycle.runtime.compose)
 	// data
 	implementation(project(":data:datastore"))
 }
