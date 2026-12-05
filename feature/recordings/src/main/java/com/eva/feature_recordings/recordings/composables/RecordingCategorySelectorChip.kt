@@ -62,10 +62,10 @@ internal fun RecordingCategoryChipSelectorChip(
 				exit = slideOutHorizontally() + fadeOut()
 			) {
 				Text(
-					text = "(${selectedCategoryRecordingsCount})",
-					style = MaterialTheme.typography.labelMedium,
-					fontFamily = DownloadableFonts.NOVA_MONO_FONT_FAMILY
-				)
+                    text = "(${selectedCategoryRecordingsCount})",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontFamily = DownloadableFonts.FIGTREE_FONT_FAMILY,
+                )
 			}
 		},
 		colors = FilterChipDefaults.filterChipColors(
