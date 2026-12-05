@@ -2,6 +2,7 @@
 
 package com.eva.feature_onboarding.composables
 
+import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,8 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.BlurredEdgeTreatment
@@ -23,11 +26,16 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.blur.BlurRadiusSpec
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 import com.eva.ui.R
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 
 @Composable
@@ -35,12 +43,12 @@ internal fun OnboardingCollage(
     pagerState: PagerState,
     modifier: Modifier = Modifier,
 ) {
-    Collage(
+    Box(
         modifier = modifier
             .fillMaxSize()
             .blur {
-                val pageBlurStarts = listOf(32.dp, 30.dp, 30.dp, 28.dp)
-                val pageBlurEnds = listOf(40.dp, 40.dp, 44.dp, 44.dp)
+                val pageBlurStarts = listOf(12.dp, 20.dp, 20.dp, 18.dp)
+                val pageBlurEnds = listOf(20.dp, 20.dp, 24.dp, 24.dp)
 
                 val pagePosition = (pagerState.currentPage + pagerState.currentPageOffsetFraction)
                     .coerceIn(0f, (pagerState.pageCount - 1).toFloat())
@@ -52,11 +60,47 @@ internal fun OnboardingCollage(
                 )
                 edgeTreatment = BlurredEdgeTreatment.Unbounded
             },
-    )
+    ) {
+        CollageContent()
+    }
 }
 
+
 @Composable
-private fun Collage(modifier: Modifier = Modifier) {
+private fun rememberCollageIcons(): Map<Int, ImageVector> {
+    val context = LocalContext.current
+    val icons by produceState(emptyMap(), context) {
+        value = withContext(Dispatchers.IO) { loadCollageIcons(context) }
+    }
+    return icons
+}
+
+private fun loadCollageIcons(
+    context: Context,
+): Map<Int, ImageVector> = listOf(
+    R.drawable.ic_illus_microphone,
+    R.drawable.ic_illus_waveform,
+    R.drawable.ic_illus_player,
+    R.drawable.ic_illus_edit,
+    R.drawable.ic_illus_bookmark,
+    R.drawable.ic_illus_transcript,
+    R.drawable.ic_illus_sparkles,
+    R.drawable.ic_list,
+    R.drawable.ic_location,
+    R.drawable.ic_music_lib,
+    R.drawable.ic_record_player,
+    R.drawable.ic_category_group,
+    R.drawable.ic_mic_variant,
+).mapNotNull { id ->
+    runCatching {
+        id to ImageVector.vectorResource(theme = context.theme, res = context.resources, resId = id)
+    }.getOrNull()
+}.toMap()
+
+@Composable
+private fun CollageContent() {
+    val icons = rememberCollageIcons()
+
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val onPrimaryContainer = MaterialTheme.colorScheme.onPrimaryContainer
     val secondaryContainer = MaterialTheme.colorScheme.secondaryContainer
@@ -174,8 +218,9 @@ private fun Collage(modifier: Modifier = Modifier) {
         ),
     )
 
-    BoxWithConstraints(modifier = modifier) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         tiles.forEach { tile ->
+            val image = icons[tile.icon] ?: return@forEach
             Box(
                 modifier = Modifier
                     .offset(
@@ -196,7 +241,7 @@ private fun Collage(modifier: Modifier = Modifier) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(tile.icon),
+                    painter = rememberVectorPainter(image),
                     contentDescription = null,
                     tint = tile.contentColor ?: MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(
