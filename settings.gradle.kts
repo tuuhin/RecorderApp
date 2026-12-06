@@ -33,6 +33,7 @@ include(":core:utils")
 // data layer
 include(":data:location")
 include(":data:interactions")
+include(":data:inapp-language")
 include(":data:datastore")
 include(":data:database")
 include(":data:player")

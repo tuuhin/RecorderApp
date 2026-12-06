@@ -16,6 +16,7 @@ import androidx.navigation.compose.composable
 import com.eva.feature_settings.screen.AudioSettingsScreen
 import com.eva.feature_settings.screen.AudioSettingsViewModel
 import com.eva.feature_settings.screen.STTModelsManagerViewModel
+import com.eva.feature_settings.viewmodel.AppLanguageViewModel
 import com.eva.ui.R
 import com.eva.ui.navigation.AppMetadataSubGraph
 import com.eva.ui.navigation.NavRoutes
@@ -27,10 +28,12 @@ fun NavGraphBuilder.settingsRoute(controller: NavController) = composable<NavRou
 
     val settingsViewModel = hiltViewModel<AudioSettingsViewModel>()
     val sttModelsViewmodel = hiltViewModel<STTModelsManagerViewModel>()
+    val appLanguageViewModel = hiltViewModel<AppLanguageViewModel>()
 
     val audioSettings by settingsViewModel.audioSettings.collectAsStateWithLifecycle()
     val fileSettings by settingsViewModel.fileSettings.collectAsStateWithLifecycle()
     val storageData by settingsViewModel.storageData.collectAsStateWithLifecycle()
+    val selectedLanguageTag by appLanguageViewModel.selectedLanguageTag.collectAsStateWithLifecycle()
 
     UiEventsHandler(
         eventsFlow = { merge(settingsViewModel.uiEvent, sttModelsViewmodel.uiEvent) },
@@ -46,6 +49,9 @@ fun NavGraphBuilder.settingsRoute(controller: NavController) = composable<NavRou
             onNavigateToTranscription = { controller.navigate(NavRoutes.TranscriptionSettings) },
             onNavigateToAbout = { controller.navigate(AppMetadataSubGraph.AboutRoute) },
             onNavigateToChangelog = { controller.navigate(AppMetadataSubGraph.ChangelogRoute) },
+            appLanguages = appLanguageViewModel.languages,
+            selectedLanguageTag = selectedLanguageTag,
+            onLanguageSelected = appLanguageViewModel::onLanguageSelected,
             navigation = {
                 if (controller.previousBackStackEntry?.destination?.route != null) {
                     IconButton(

@@ -19,7 +19,8 @@ dependencies {
 
 	implementation(project(":core:ui"))
 	implementation(project(":core:utils"))
-	implementation(project(":data:recordings"))
+    implementation(project(":data:inapp-language"))
+    implementation(project(":data:recordings"))
 	implementation(project(":data:datastore"))
     implementation(project(":data:transcribe-model-manager"))
 	implementation(project(":data:worker"))

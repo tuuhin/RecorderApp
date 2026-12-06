@@ -27,10 +27,13 @@ import com.eva.feature_settings.composables.others.MoreSettingsTabContent
 import com.eva.feature_settings.utils.AudioSettingsEvent
 import com.eva.feature_settings.utils.FileSettingsChangeEvent
 import com.eva.feature_settings.utils.SettingsTabs
+import com.eva.inapp_language.AppLanguage
 import com.eva.recordings.domain.models.DeviceTotalStorageModel
 import com.eva.ui.R
 import com.eva.ui.theme.RecorderAppTheme
 import com.eva.ui.utils.LocalSnackBarProvider
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 @Composable
 internal fun AudioSettingsScreen(
@@ -42,6 +45,9 @@ internal fun AudioSettingsScreen(
     onNavigateToTranscription: () -> Unit = {},
     onNavigateToAbout: () -> Unit = {},
     onNavigateToChangelog: () -> Unit = {},
+    appLanguages: ImmutableList<AppLanguage> = persistentListOf(),
+    selectedLanguageTag: String? = null,
+    onLanguageSelected: (String?) -> Unit = {},
     initialTab: SettingsTabs = SettingsTabs.AUDIO_SETTINGS,
     storageModel: DeviceTotalStorageModel = DeviceTotalStorageModel(),
     navigation: @Composable () -> Unit = {},
@@ -83,6 +89,9 @@ internal fun AudioSettingsScreen(
                     onNavigateToTranscription = onNavigateToTranscription,
                     onNavigateToAbout = onNavigateToAbout,
                     onNavigateToChangelog = onNavigateToChangelog,
+                    appLanguages = appLanguages,
+                    selectedLanguageTag = selectedLanguageTag,
+                    onLanguageSelected = onLanguageSelected,
                     modifier = Modifier.fillMaxSize(),
                 )
             },

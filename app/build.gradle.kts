@@ -34,6 +34,8 @@ android {
     }
 
     androidResources {
+        // will auto generate and add locale config
+        generateLocaleConfig = true
         localeFilters.addAll(
             setOf(
                 "bn", "hi", "tr", "es", "de",
