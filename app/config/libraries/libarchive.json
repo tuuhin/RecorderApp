@@ -1,0 +1,14 @@
+{
+    "uniqueId": "libarchive",
+    "artifactVersion": "3.8.9",
+    "name": "libarchive",
+    "description": "Streaming archive support for tar exports and compressed backups.",
+    "website": "https://www.libarchive.org",
+    "developers": [],
+    "scm": {
+        "url": "https://github.com/libarchive/libarchive"
+    },
+    "licenses": [
+        "BSD-2-Clause"
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "uniqueId": "pffft",
+    "artifactVersion": "1.3.1",
+    "name": "PFFFT",
+    "description": "Pretty fast FFT library used by the speech enhancer.",
+    "website": "https://github.com/marton78/pffft",
+    "developers": [],
+    "scm": {
+        "url": "https://github.com/marton78/pffft"
+    },
+    "licenses": [
+        "FFTPACK"
+    ]
+}

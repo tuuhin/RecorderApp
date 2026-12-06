@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.recorderapp.hilt)
     alias(libs.plugins.recorderapp.compose.compiler)
     alias(libs.plugins.androidx.baselineprofile)
+    alias(libs.plugins.aboutlibraries)
 }
 
 android {
@@ -100,6 +101,12 @@ kotlin {
     }
 }
 
+aboutLibraries {
+    collect {
+        configPath = file("config")
+    }
+}
+
 baselineProfile {
     // one merged profile for every variant (release + benchmark),
     // output to src/main/generated/baselineProfiles
@@ -114,6 +121,7 @@ dependencies {
     implementation(libs.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)
     // profile
+    implementation(libs.coil.core)
     implementation(libs.androidx.profileinstaller)
 
     implementation(project(":core:utils"))
@@ -130,6 +138,7 @@ dependencies {
     implementation(project(":feature:settings"))
     implementation(project(":feature:widget"))
     implementation(project(":feature:onboarding"))
+    implementation(project(":feature:app_metadata"))
     // android testing
     androidTestImplementation(libs.androidx.runner)
     // baseline profile producer module
