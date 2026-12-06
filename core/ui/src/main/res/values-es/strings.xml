@@ -330,6 +330,11 @@
     <string name="speech_enhancement_preset_custom_desc">Ajusta la mezcla a tu gusto</string>
     <string name="speech_enhancement_custom_strength">Intensidad</string>
     <string name="speech_enhancement_custom_adaptive">Adaptativo</string>
+    <string name="speech_enhancement_open_settings">Abrir ajustes</string>
+    <string name="speech_enhancement_model_required_hint">Se necesita un modelo en el dispositivo para mejorar esta grabación. Descárgalo en los ajustes.</string>
+    <string name="speech_enhancement_settings_desc">Gestiona el modelo en el dispositivo que reduce el ruido de fondo durante la reproducción.</string>
+    <string name="speech_enhancement_model_version_chip">Versión: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">Tamaño: %1$s</string>
     <string name="recorder_transcription_listening">Escuchando.</string>
     <string name="recorder_transcription_failed">Error en la transcripción</string>
     <string name="stt_legacy_section_title">Modelos antiguos</string>

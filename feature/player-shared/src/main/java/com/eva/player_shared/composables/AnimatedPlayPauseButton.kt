@@ -60,19 +60,33 @@ fun AnimatedPlayPauseButton(
 
     val buttonContainerColor = if (enabled) containerColor else disabledColor
 
+    val motionScheme = MaterialTheme.motionScheme
+
     val infiniteTransition = rememberInfiniteTransition(
         label = "Infinite transition for rotating shape",
     )
 
-    val progress by animateFloatAsState(if (isPlaying) 100f else 0f)
+    val progress by animateFloatAsState(
+        targetValue = if (isPlaying) 1f else 0f,
+        animationSpec = motionScheme.defaultSpatialSpec(),
+        label = "Play button shape morph progress",
+    )
 
-    val shape = remember {
+    val scaleProgress by animateFloatAsState(
+        targetValue = if (isPlaying) 1f else .85f,
+        animationSpec = motionScheme.slowSpatialSpec(),
+        label = "Play button shape scale progress",
+    )
+
+    val morphShape = remember {
         MorphPolygonShape(
-            start = PolygonShape.absoluteRectangle(),
+            start = PolygonShape.rectangle(
+                rounding = CornerRounding.fraction(fraction = 0.4f, smoothing = 0.35f),
+            ),
             end = PolygonShape.star(
-                numPoints = 9,
-                innerRadiusRatio = 0.8f,
-                outerRounding = CornerRounding.fraction(0.5f),
+                numPoints = 8,
+                innerRadiusRatio = 0.78f,
+                outerRounding = CornerRounding.fraction(fraction = 0.28f, smoothing = 0.35f),
             ),
             progress = { progress },
         )
@@ -80,7 +94,7 @@ fun AnimatedPlayPauseButton(
 
     val rotation by infiniteTransition.animateFloat(
         initialValue = 0f,
-        targetValue = if (isPlaying) 360f else 0f,
+        targetValue = 360f,
         animationSpec = infiniteRepeatable(
             animation = tween(8_000, easing = LinearEasing),
             repeatMode = RepeatMode.Restart,
@@ -95,7 +109,10 @@ fun AnimatedPlayPauseButton(
         color = buttonContainerColor,
         modifier = modifier.graphicsLayer {
             clip = true
-            this.shape = shape
+            shape = morphShape
+            rotationZ = rotation * progress
+            scaleX = scaleProgress
+            scaleY = scaleProgress
         },
         tonalElevation = tonalElevation,
         shadowElevation = shadowElevation,
@@ -117,12 +134,16 @@ fun AnimatedPlayPauseButton(
                     Icon(
                         painter = painterResource(id = R.drawable.ic_pause),
                         contentDescription = stringResource(R.string.recorder_action_pause),
-                        modifier = Modifier.size(32.dp),
+                        modifier = Modifier
+                            .size(32.dp)
+                            .graphicsLayer { rotationZ = -rotation * progress },
                     )
                 else Icon(
                     painter = painterResource(id = R.drawable.ic_play),
                     contentDescription = stringResource(R.string.recorder_action_resume),
-                    modifier = Modifier.size(32.dp),
+                    modifier = Modifier
+                        .size(32.dp)
+                        .graphicsLayer { rotationZ = -rotation * progress },
                 )
             }
         }

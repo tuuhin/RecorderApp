@@ -331,6 +331,11 @@
     <string name="speech_enhancement_preset_custom_desc">मिश्रण अपनी पसंद के अनुसार समायोजित करें</string>
     <string name="speech_enhancement_custom_strength">तीव्रता</string>
     <string name="speech_enhancement_custom_adaptive">अनुकूली</string>
+    <string name="speech_enhancement_open_settings">सेटिंग्स खोलें</string>
+    <string name="speech_enhancement_model_required_hint">इस रिकॉर्डिंग को बेहतर बनाने के लिए डिवाइस पर एक मॉडल चाहिए। सेटिंग्स से डाउनलोड करें।</string>
+    <string name="speech_enhancement_settings_desc">प्लेबैक के दौरान पृष्ठभूमि शोर कम करने के लिए उपयोग किए जाने वाले डिवाइस मॉडल को प्रबंधित करें।</string>
+    <string name="speech_enhancement_model_version_chip">संस्करण: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">आकार: %1$s</string>
     <string name="recorder_transcription_listening">सुन रहा है।</string>
     <string name="recorder_transcription_failed">प्रतिलेखन विफल</string>
     <string name="stt_legacy_section_title">पुराने मॉडल</string>

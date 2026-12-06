@@ -330,6 +330,11 @@
     <string name="speech_enhancement_preset_custom_desc">يمكن ضبط المزيج حسب الرغبة</string>
     <string name="speech_enhancement_custom_strength">الشدة</string>
     <string name="speech_enhancement_custom_adaptive">تكيّفي</string>
+    <string name="speech_enhancement_open_settings">فتح الإعدادات</string>
+    <string name="speech_enhancement_model_required_hint">يلزم وجود نموذج على الجهاز لتحسين هذا التسجيل. نزّله من الإعدادات.</string>
+    <string name="speech_enhancement_settings_desc">أدر النموذج الموجود على الجهاز المستخدم لتقليل الضوضاء الخلفية أثناء التشغيل.</string>
+    <string name="speech_enhancement_model_version_chip">الإصدار: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">الحجم: %1$s</string>
     <string name="recorder_transcription_listening">جارٍ الاستماع.</string>
     <string name="recorder_transcription_failed">فشل النسخ</string>
     <string name="stt_legacy_section_title">النماذج القديمة</string>

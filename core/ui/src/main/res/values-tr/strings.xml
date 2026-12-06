@@ -331,6 +331,11 @@
     <string name="speech_enhancement_preset_custom_desc">Karışımı kendiniz ayarlayın</string>
     <string name="speech_enhancement_custom_strength">Yoğunluk</string>
     <string name="speech_enhancement_custom_adaptive">Uyarlanabilir</string>
+    <string name="speech_enhancement_open_settings">Ayarları aç</string>
+    <string name="speech_enhancement_model_required_hint">Bu kaydı iyileştirmek için cihazda bir model gerekli. Ayarlardan indirin.</string>
+    <string name="speech_enhancement_settings_desc">Oynatma sırasında arka plan gürültüsünü azaltmak için kullanılan cihaz üstü modeli yönetin.</string>
+    <string name="speech_enhancement_model_version_chip">Sürüm: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">Boyut: %1$s</string>
     <string name="recorder_transcription_listening">Dinleniyor.</string>
     <string name="recorder_transcription_failed">Deşifre başarısız</string>
     <string name="stt_legacy_section_title">Eski modeller</string>

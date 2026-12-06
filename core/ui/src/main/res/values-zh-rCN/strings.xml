@@ -330,6 +330,11 @@
     <string name="speech_enhancement_preset_custom_desc">自行调整混合比例</string>
     <string name="speech_enhancement_custom_strength">强度</string>
     <string name="speech_enhancement_custom_adaptive">自适应</string>
+    <string name="speech_enhancement_open_settings">打开设置</string>
+    <string name="speech_enhancement_model_required_hint">增强此录音需要设备端模型。请前往设置下载。</string>
+    <string name="speech_enhancement_settings_desc">管理用于在播放时降低背景噪声的设备端模型。</string>
+    <string name="speech_enhancement_model_version_chip">版本：%1$s</string>
+    <string name="speech_enhancement_model_size_chip">大小：%1$s</string>
     <string name="recorder_transcription_listening">正在聆听。</string>
     <string name="recorder_transcription_failed">转录失败</string>
     <string name="stt_legacy_section_title">旧版模型</string>

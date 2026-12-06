@@ -331,6 +331,11 @@
     <string name="speech_enhancement_preset_custom_desc">Sesuaikan campuran sendiri</string>
     <string name="speech_enhancement_custom_strength">Intensitas</string>
     <string name="speech_enhancement_custom_adaptive">Adaptif</string>
+    <string name="speech_enhancement_open_settings">Buka setelan</string>
+    <string name="speech_enhancement_model_required_hint">Model di perangkat diperlukan untuk meningkatkan rekaman ini. Unduh dari setelan.</string>
+    <string name="speech_enhancement_settings_desc">Kelola model di perangkat yang digunakan untuk mengurangi noise latar saat pemutaran.</string>
+    <string name="speech_enhancement_model_version_chip">Versi: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">Ukuran: %1$s</string>
     <string name="recorder_transcription_listening">Mendengarkan.</string>
     <string name="recorder_transcription_failed">Transkripsi gagal</string>
     <string name="stt_legacy_section_title">Model lama</string>

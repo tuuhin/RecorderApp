@@ -330,6 +330,11 @@
     <string name="speech_enhancement_preset_custom_desc">Налаштуйте змішування самостійно</string>
     <string name="speech_enhancement_custom_strength">Інтенсивність</string>
     <string name="speech_enhancement_custom_adaptive">Адаптивно</string>
+    <string name="speech_enhancement_open_settings">Відкрити налаштування</string>
+    <string name="speech_enhancement_model_required_hint">Для покращення цього запису потрібна модель на пристрої. Завантажте її в налаштуваннях.</string>
+    <string name="speech_enhancement_settings_desc">Керування моделлю на пристрої, яка зменшує фоновий шум під час відтворення.</string>
+    <string name="speech_enhancement_model_version_chip">Версія: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">Розмір: %1$s</string>
     <string name="recorder_transcription_listening">Слухаю.</string>
     <string name="recorder_transcription_failed">Помилка транскрипції</string>
     <string name="stt_legacy_section_title">Застарілі моделі</string>

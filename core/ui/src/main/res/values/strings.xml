@@ -365,4 +365,9 @@
     <string name="app_settings_language">Language</string>
     <string name="app_language_sheet_title">App language</string>
     <string name="app_language_system_default">System default</string>
+    <string name="speech_enhancement_open_settings">Open settings</string>
+    <string name="speech_enhancement_model_required_hint">An on-device model is needed to enhance this recording. Download it from settings.</string>
+    <string name="speech_enhancement_settings_desc">Manage the on-device model used to reduce background noise during playback.</string>
+    <string name="speech_enhancement_model_version_chip">Version: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">Size: %1$s</string>
 </resources>

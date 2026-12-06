@@ -330,6 +330,11 @@
     <string name="speech_enhancement_preset_custom_desc">Настройте смешивание самостоятельно</string>
     <string name="speech_enhancement_custom_strength">Интенсивность</string>
     <string name="speech_enhancement_custom_adaptive">Адаптивно</string>
+    <string name="speech_enhancement_open_settings">Открыть настройки</string>
+    <string name="speech_enhancement_model_required_hint">Для улучшения этой записи нужна модель на устройстве. Скачайте её в настройках.</string>
+    <string name="speech_enhancement_settings_desc">Управление моделью на устройстве, которая снижает фоновый шум при воспроизведении.</string>
+    <string name="speech_enhancement_model_version_chip">Версия: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">Размер: %1$s</string>
     <string name="recorder_transcription_listening">Слушаю.</string>
     <string name="recorder_transcription_failed">Транскрипция не удалась</string>
     <string name="stt_legacy_section_title">Устаревшие модели</string>

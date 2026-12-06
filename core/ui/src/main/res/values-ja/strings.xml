@@ -331,6 +331,11 @@
     <string name="speech_enhancement_preset_custom_desc">ブレンドを自分で調整</string>
     <string name="speech_enhancement_custom_strength">強度</string>
     <string name="speech_enhancement_custom_adaptive">自動調整</string>
+    <string name="speech_enhancement_open_settings">設定を開く</string>
+    <string name="speech_enhancement_model_required_hint">この音声を強化するには端末上のモデルが必要です。設定からダウンロードしてください。</string>
+    <string name="speech_enhancement_settings_desc">再生中の背景ノイズを低減する端末上のモデルを管理します。</string>
+    <string name="speech_enhancement_model_version_chip">バージョン: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">サイズ: %1$s</string>
     <string name="recorder_transcription_listening">聞き取り中。</string>
     <string name="recorder_transcription_failed">文字起こしに失敗しました</string>
     <string name="stt_legacy_section_title">旧モデル</string>

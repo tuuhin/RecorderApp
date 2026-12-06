@@ -330,6 +330,11 @@
     <string name="speech_enhancement_preset_custom_desc">Tự điều chỉnh độ pha trộn</string>
     <string name="speech_enhancement_custom_strength">Cường độ</string>
     <string name="speech_enhancement_custom_adaptive">Thích ứng</string>
+    <string name="speech_enhancement_open_settings">Mở cài đặt</string>
+    <string name="speech_enhancement_model_required_hint">Cần có mô hình trên thiết bị để nâng cao bản ghi này. Hãy tải xuống trong cài đặt.</string>
+    <string name="speech_enhancement_settings_desc">Quản lý mô hình trên thiết bị dùng để giảm tiếng ồn nền khi phát.</string>
+    <string name="speech_enhancement_model_version_chip">Phiên bản: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">Kích thước: %1$s</string>
     <string name="recorder_transcription_listening">Đang nghe.</string>
     <string name="recorder_transcription_failed">Phiên âm thất bại</string>
     <string name="stt_legacy_section_title">Mô hình cũ</string>

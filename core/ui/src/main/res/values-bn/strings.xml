@@ -331,6 +331,11 @@
     <string name="speech_enhancement_preset_custom_desc">নিজের পছন্দমতো মিশ্রণ সমন্বয় করুন</string>
     <string name="speech_enhancement_custom_strength">তীব্রতা</string>
     <string name="speech_enhancement_custom_adaptive">অভিযোজনশীল</string>
+    <string name="speech_enhancement_open_settings">সেটিংস খুলুন</string>
+    <string name="speech_enhancement_model_required_hint">এই রেকর্ডিং উন্নত করতে একটি ডিভাইস-মধ্যে মডেল প্রয়োজন। সেটিংস থেকে ডাউনলোড করুন।</string>
+    <string name="speech_enhancement_settings_desc">প্লেব্যাকের সময় ব্যাকগ্রাউন্ড নয়েজ কমাতে ব্যবহৃত ডিভাইস-মধ্যে মডেল পরিচালনা করুন।</string>
+    <string name="speech_enhancement_model_version_chip">সংস্করণ: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">আকার: %1$s</string>
     <string name="recorder_transcription_listening">শুনছে।</string>
     <string name="recorder_transcription_failed">ট্রান্সক্রিপশন ব্যর্থ</string>
     <string name="stt_legacy_section_title">পুরনো মডেল</string>

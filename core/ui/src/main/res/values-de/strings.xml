@@ -330,6 +330,11 @@
     <string name="speech_enhancement_preset_custom_desc">Mischung selbst einstellen</string>
     <string name="speech_enhancement_custom_strength">Stärke</string>
     <string name="speech_enhancement_custom_adaptive">Adaptiv</string>
+    <string name="speech_enhancement_open_settings">Einstellungen öffnen</string>
+    <string name="speech_enhancement_model_required_hint">Für die Sprachverbesserung dieser Aufnahme ist ein On-Device-Modell erforderlich. Lade es in den Einstellungen herunter.</string>
+    <string name="speech_enhancement_settings_desc">Verwalten Sie das On-Device-Modell zur Reduzierung von Hintergrundgeräuschen bei der Wiedergabe.</string>
+    <string name="speech_enhancement_model_version_chip">Version: %1$s</string>
+    <string name="speech_enhancement_model_size_chip">Größe: %1$s</string>
     <string name="recorder_transcription_listening">Hört zu.</string>
     <string name="recorder_transcription_failed">Transkription fehlgeschlagen</string>
     <string name="stt_legacy_section_title">Ältere Modelle</string>
