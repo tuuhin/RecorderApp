@@ -342,4 +342,11 @@
     <string name="stt_addon_vad_label">वॉइस ऐक्टिविटी डिटेक्शन</string>
     <string name="stt_addon_bundled_desc">ऐप के साथ शामिल · %1$s</string>
     <string name="app_settings_others">अन्य</string>
+    <string name="app_settings_on_device_ai">डिवाइस पर AI</string>
+    <string name="app_settings_speech_enhancer_coming_soon">जल्द आ रहा है</string>
+    <string name="app_metadata_changelog">बदलाव लॉग</string>
+    <string name="app_settings_customization">कस्टमाइज़ेशन</string>
+    <string name="app_settings_language">भाषा</string>
+    <string name="app_language_sheet_title">ऐप की भाषा</string>
+    <string name="app_language_system_default">सिस्टम डिफ़ॉल्ट</string>
 </resources>

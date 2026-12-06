@@ -342,4 +342,11 @@
     <string name="stt_addon_vad_label">ভয়েস অ্যাক্টিভিটি ডিটেকশন</string>
     <string name="stt_addon_bundled_desc">অ্যাপের সাথে অন্তর্ভুক্ত · %1$s</string>
     <string name="app_settings_others">অন্যান্য</string>
+    <string name="app_settings_on_device_ai">ডিভাইসে AI</string>
+    <string name="app_settings_speech_enhancer_coming_soon">শীঘ্রই আসছে</string>
+    <string name="app_metadata_changelog">পরিবর্তনের তালিকা</string>
+    <string name="app_settings_customization">কাস্টমাইজেশন</string>
+    <string name="app_settings_language">ভাষা</string>
+    <string name="app_language_sheet_title">অ্যাপের ভাষা</string>
+    <string name="app_language_system_default">সিস্টেম ডিফল্ট</string>
 </resources>

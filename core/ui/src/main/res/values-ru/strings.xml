@@ -341,4 +341,11 @@
     <string name="stt_addon_vad_label">Определение речевой активности</string>
     <string name="stt_addon_bundled_desc">Входит в состав приложения · %1$s</string>
     <string name="app_settings_others">Прочее</string>
+    <string name="app_settings_on_device_ai">ИИ на устройстве</string>
+    <string name="app_settings_speech_enhancer_coming_soon">Скоро</string>
+    <string name="app_metadata_changelog">История изменений</string>
+    <string name="app_settings_customization">Персонализация</string>
+    <string name="app_settings_language">Язык</string>
+    <string name="app_language_sheet_title">Язык приложения</string>
+    <string name="app_language_system_default">Системный</string>
 </resources>

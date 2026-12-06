@@ -341,4 +341,11 @@
     <string name="stt_addon_vad_label">الكشف عن النشاط الصوتي</string>
     <string name="stt_addon_bundled_desc">مضمّن مع التطبيق · %1$s</string>
     <string name="app_settings_others">أخرى</string>
+    <string name="app_settings_on_device_ai">الذكاء الاصطناعي على الجهاز</string>
+    <string name="app_settings_speech_enhancer_coming_soon">قريبًا</string>
+    <string name="app_metadata_changelog">سجل التغييرات</string>
+    <string name="app_settings_customization">التخصيص</string>
+    <string name="app_settings_language">اللغة</string>
+    <string name="app_language_sheet_title">لغة التطبيق</string>
+    <string name="app_language_system_default">افتراضي النظام</string>
 </resources>

@@ -342,4 +342,11 @@
     <string name="stt_addon_vad_label">음성 활동 감지</string>
     <string name="stt_addon_bundled_desc">앱에 포함됨 · %1$s</string>
     <string name="app_settings_others">기타</string>
+    <string name="app_settings_on_device_ai">온디바이스 AI</string>
+    <string name="app_settings_speech_enhancer_coming_soon">곧 출시 예정</string>
+    <string name="app_metadata_changelog">변경사항</string>
+    <string name="app_settings_customization">맞춤 설정</string>
+    <string name="app_settings_language">언어</string>
+    <string name="app_language_sheet_title">앱 언어</string>
+    <string name="app_language_system_default">시스템 기본 설정</string>
 </resources>

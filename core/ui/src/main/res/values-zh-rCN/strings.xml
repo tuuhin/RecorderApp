@@ -341,4 +341,11 @@
     <string name="stt_addon_vad_label">语音活动检测</string>
     <string name="stt_addon_bundled_desc">应用随附 · %1$s</string>
     <string name="app_settings_others">其他</string>
+    <string name="app_settings_on_device_ai">设备端 AI</string>
+    <string name="app_settings_speech_enhancer_coming_soon">即将推出</string>
+    <string name="app_metadata_changelog">更新日志</string>
+    <string name="app_settings_customization">自定义</string>
+    <string name="app_settings_language">语言</string>
+    <string name="app_language_sheet_title">应用语言</string>
+    <string name="app_language_system_default">跟随系统</string>
 </resources>

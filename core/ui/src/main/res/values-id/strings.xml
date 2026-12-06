@@ -342,4 +342,11 @@
     <string name="stt_addon_vad_label">Deteksi aktivitas suara</string>
     <string name="stt_addon_bundled_desc">Termasuk dalam aplikasi · %1$s</string>
     <string name="app_settings_others">Lainnya</string>
+    <string name="app_settings_on_device_ai">AI di Perangkat</string>
+    <string name="app_settings_speech_enhancer_coming_soon">Segera hadir</string>
+    <string name="app_metadata_changelog">Log Perubahan</string>
+    <string name="app_settings_customization">Kustomisasi</string>
+    <string name="app_settings_language">Bahasa</string>
+    <string name="app_language_sheet_title">Bahasa Aplikasi</string>
+    <string name="app_language_system_default">Default Sistem</string>
 </resources>

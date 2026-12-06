@@ -361,4 +361,8 @@
     <string name="app_settings_on_device_ai">On device AI</string>
     <string name="app_settings_speech_enhancer_coming_soon">Coming soon</string>
     <string name="app_metadata_changelog">Changelog</string>
+    <string name="app_settings_customization">Customization</string>
+    <string name="app_settings_language">Language</string>
+    <string name="app_language_sheet_title">App language</string>
+    <string name="app_language_system_default">System default</string>
 </resources>

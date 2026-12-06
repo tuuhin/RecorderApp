@@ -341,4 +341,11 @@
     <string name="stt_addon_vad_label">Détection d’activité vocale</string>
     <string name="stt_addon_bundled_desc">Inclus avec l’application · %1$s</string>
     <string name="app_settings_others">Autres</string>
+    <string name="app_settings_on_device_ai">IA sur l’appareil</string>
+    <string name="app_settings_speech_enhancer_coming_soon">Bientôt disponible</string>
+    <string name="app_metadata_changelog">Journal des modifications</string>
+    <string name="app_settings_customization">Personnalisation</string>
+    <string name="app_settings_language">Langue</string>
+    <string name="app_language_sheet_title">Langue de l’application</string>
+    <string name="app_language_system_default">Langue du système</string>
 </resources>

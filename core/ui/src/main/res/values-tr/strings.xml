@@ -342,4 +342,11 @@
     <string name="stt_addon_vad_label">Ses aktivitesi algılama</string>
     <string name="stt_addon_bundled_desc">Uygulamaya dahil · %1$s</string>
     <string name="app_settings_others">Diğer</string>
+    <string name="app_settings_on_device_ai">Cihazda Yapay Zekâ</string>
+    <string name="app_settings_speech_enhancer_coming_soon">Yakında</string>
+    <string name="app_metadata_changelog">Değişiklik Günlüğü</string>
+    <string name="app_settings_customization">Kişiselleştirme</string>
+    <string name="app_settings_language">Dil</string>
+    <string name="app_language_sheet_title">Uygulama Dili</string>
+    <string name="app_language_system_default">Sistem Varsayılanı</string>
 </resources>

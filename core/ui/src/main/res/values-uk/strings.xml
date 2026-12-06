@@ -341,4 +341,11 @@
     <string name="stt_addon_vad_label">Визначення мовленнєвої активності</string>
     <string name="stt_addon_bundled_desc">Входить до складу застосунку · %1$s</string>
     <string name="app_settings_others">Інше</string>
+    <string name="app_settings_on_device_ai">ШІ на пристрої</string>
+    <string name="app_settings_speech_enhancer_coming_soon">Незабаром</string>
+    <string name="app_metadata_changelog">Історія змін</string>
+    <string name="app_settings_customization">Персоналізація</string>
+    <string name="app_settings_language">Мова</string>
+    <string name="app_language_sheet_title">Мова застосунку</string>
+    <string name="app_language_system_default">Системна</string>
 </resources>

@@ -341,4 +341,11 @@
     <string name="stt_addon_vad_label">Sprachaktivitätserkennung</string>
     <string name="stt_addon_bundled_desc">Im Lieferumfang der App enthalten · %1$s</string>
     <string name="app_settings_others">Sonstiges</string>
+    <string name="app_settings_on_device_ai">KI auf dem Gerät</string>
+    <string name="app_settings_speech_enhancer_coming_soon">Bald verfügbar</string>
+    <string name="app_metadata_changelog">Changelog</string>
+    <string name="app_settings_customization">Personalisierung</string>
+    <string name="app_settings_language">Sprache</string>
+    <string name="app_language_sheet_title">App-Sprache</string>
+    <string name="app_language_system_default">Systemstandard</string>
 </resources>
