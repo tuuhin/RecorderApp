@@ -93,7 +93,7 @@ internal fun DeveloperCard(
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                 )
                 Text(
-                    text = stringResource(R.string.app_metadata_developer_name),
+                    text = ApplicationInfo.APP_DEV_NAME,
                     color = MaterialTheme.colorScheme.onSecondaryContainer,
                     style = MaterialTheme.typography.titleMediumEmphasized,
                 )

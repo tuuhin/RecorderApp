@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">ऐप के बारे में</string>
+    <string name="app_metadata_tagline">रिकॉर्ड करें, ट्रांसक्राइब करें और निखारें — सब कुछ आपके डिवाइस पर रहता है।</string>
+    <string name="app_metadata_version_format">v%1$s</string>
+    <string name="app_metadata_share_app">ऐप साझा करें</string>
+    <string name="app_metadata_share_app_via">RecorderApp साझा करें</string>
+    <string name="app_metadata_share_app_text">RecorderApp देखें, एक निजी ऑन-डिवाइस वॉइस रिकॉर्डर: %1$s</string>
+    <string name="app_metadata_crafted_by">निर्माण</string>
+    <string name="app_metadata_changelog_title">नया क्या है</string>
+    <string name="app_metadata_help_feedback">सहायता और सुझाव</string>
+    <string name="app_metadata_privacy">गोपनीयता</string>
+    <string name="app_metadata_licenses_credits">लाइसेंस और श्रेय</string>
+    <string name="help_subtitle">पूछें, कोई समस्या बताएँ, या बस नमस्ते कहें</string>
+    <string name="help_email">ईमेल</string>
+    <string name="help_report_a_problem">समस्या की रिपोर्ट करें</string>
+    <string name="help_when_you_ask">जब आप पूछें</string>
+    <string name="help_include_device_info">डिवाइस जानकारी शामिल करें</string>
+    <string name="help_email_subject">RecorderApp सुझाव</string>
+    <string name="privacy_headline">आपके डिवाइस से कुछ भी बाहर नहीं जाता</string>
+    <string name="privacy_subtitle">रिकॉर्डिंग, ट्रांसक्रिप्ट और संपादन आपके फ़ोन पर ही रहते हैं — केवल आपके साझा करने पर ही बाहर जाते हैं।</string>
+    <string name="privacy_permissions_title">अनुमतियाँ</string>
+    <string name="privacy_permission_microphone_title">माइक्रोफ़ोन</string>
+    <string name="privacy_permission_microphone_desc">ऑडियो रिकॉर्ड करता है। लाइव ट्रांसक्रिप्शन केवल रिकॉर्डिंग के दौरान सुनता है।</string>
+    <string name="privacy_permission_notifications_title">सूचनाएँ</string>
+    <string name="privacy_permission_notifications_desc">रिकॉर्डिंग और प्लेबैक के नियंत्रण दिखाती हैं और बैकग्राउंड रिकॉर्डिंग को दृश्यमान रखती हैं।</string>
+    <string name="privacy_permission_phone_state_title">फ़ोन स्थिति</string>
+    <string name="privacy_permission_phone_state_desc">कॉल के दौरान रिकॉर्डिंग रोक देता है।</string>
+    <string name="privacy_permission_location_title">स्थान</string>
+    <string name="privacy_permission_location_desc">वैकल्पिक — चालू करने पर रिकॉर्डिंग में यह जानकारी जोड़ता है कि वह कहाँ बनाई गई थी।</string>
+    <string name="privacy_permission_audio_title">ऑडियो फ़ाइलें</string>
+    <string name="privacy_permission_audio_desc">आपके डिवाइस पर ऑडियो फ़ाइलें ढूँढता है ताकि आप उन्हें आयात और प्रबंधित कर सकें।</string>
+    <string name="privacy_permission_internet_title">इंटरनेट</string>
+    <string name="privacy_permission_internet_desc">केवल स्पीच मॉडल डाउनलोड करने के लिए उपयोग होता है। ऑडियो कभी अपलोड नहीं होता।</string>
+    <string name="privacy_manage_permissions">अनुमतियाँ प्रबंधित करें</string>
+    <string name="privacy_policy_link">गोपनीयता नीति पढ़ें</string>
+    <string name="licenses_intro">RecorderApp ओपन सोर्स सॉफ़्टवेयर के सहारे बना है। वहाँ मौजूद हर अनुरक्षक को धन्यवाद।</string>
+    <string name="licenses_credits_title">श्रेय</string>
+    <string name="licenses_credits_speech_models">स्पीच मॉडल</string>
+    <string name="licenses_credits_speech_models_desc">k2-fsa द्वारा प्रदत्त ZipFormer ट्रांसक्रिप्शन मॉडल</string>
+    <string name="licenses_credits_inference">इन्फ़रेंस रनटाइम</string>
+    <string name="licenses_credits_inference_desc">डिवाइस पर ट्रांसक्रिप्शन और संवर्धन के लिए sherpa-onnx और ONNX Runtime</string>
+    <string name="licenses_open_source_title">ओपन सोर्स लाइब्रेरी</string>
+</resources>

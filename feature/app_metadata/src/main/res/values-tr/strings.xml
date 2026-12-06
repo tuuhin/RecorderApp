@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">Hakkında</string>
+    <string name="app_metadata_tagline">Kaydedin, deşifre edin ve iyileştirin — her şey cihazınızda kalır.</string>
+    <string name="app_metadata_version_format">v%1$s</string>
+    <string name="app_metadata_share_app">Uygulamayı Paylaş</string>
+    <string name="app_metadata_share_app_via">RecorderApp’i şununla paylaş</string>
+    <string name="app_metadata_share_app_text">RecorderApp’e göz atın: cihazda çalışan, gizliliğe önem veren bir ses kaydedici. %1$s</string>
+    <string name="app_metadata_crafted_by">Tasarlayan</string>
+    <string name="app_metadata_changelog_title">Yenilikler</string>
+    <string name="app_metadata_help_feedback">Yardım ve Geri Bildirim</string>
+    <string name="app_metadata_privacy">Gizlilik</string>
+    <string name="app_metadata_licenses_credits">Lisanslar ve Teşekkürler</string>
+    <string name="help_subtitle">Soru sorun, sorun bildirin ya da sadece merhaba deyin</string>
+    <string name="help_email">E-posta</string>
+    <string name="help_report_a_problem">Sorun Bildir</string>
+    <string name="help_when_you_ask">Sorduğunuzda</string>
+    <string name="help_include_device_info">Cihaz bilgilerini ekle</string>
+    <string name="help_email_subject">RecorderApp geri bildirimi</string>
+    <string name="privacy_headline">Hiçbir şey cihazınızdan ayrılmaz</string>
+    <string name="privacy_subtitle">Kayıtlar, deşifreler ve düzenlemeler telefonunuzda kalır — yalnızca siz paylaşacağınızda dışarı çıkarlar.</string>
+    <string name="privacy_permissions_title">İzinler</string>
+    <string name="privacy_permission_microphone_title">Mikrofon</string>
+    <string name="privacy_permission_microphone_desc">Ses kaydeder. Canlı deşifre yalnızca kayıt yaparken dinler.</string>
+    <string name="privacy_permission_notifications_title">Bildirimler</string>
+    <string name="privacy_permission_notifications_desc">Kayıt ve oynatma kontrollerini gösterir ve arka planda kaydın görünür kalmasını sağlar.</string>
+    <string name="privacy_permission_phone_state_title">Telefon durumu</string>
+    <string name="privacy_permission_phone_state_desc">Görüşme sırasında kaydı duraklatır.</string>
+    <string name="privacy_permission_location_title">Konum</string>
+    <string name="privacy_permission_location_desc">İsteğe bağlıdır — etkinleştirdiğinizde kaydın yapıldığı yeri kayda ekler.</string>
+    <string name="privacy_permission_audio_title">Ses dosyaları</string>
+    <string name="privacy_permission_audio_desc">İçe aktarıp yönetebilmeniz için cihazınızdaki ses dosyalarını bulur.</string>
+    <string name="privacy_permission_internet_title">İnternet</string>
+    <string name="privacy_permission_internet_desc">Yalnızca konuşma modellerini indirmek için kullanılır. Ses asla yüklenmez.</string>
+    <string name="privacy_manage_permissions">İzinleri Yönet</string>
+    <string name="privacy_policy_link">Gizlilik politikasını okuyun</string>
+    <string name="licenses_intro">RecorderApp, açık kaynak yazılımların omuzlarında durur. Buradaki tüm bakıcılara teşekkür ederiz.</string>
+    <string name="licenses_credits_title">Teşekkürler</string>
+    <string name="licenses_credits_speech_models">Konuşma modelleri</string>
+    <string name="licenses_credits_speech_models_desc">k2-fsa tarafından sağlanan ZipFormer deşifre modelleri</string>
+    <string name="licenses_credits_inference">Çıkarım çalışma zamanı</string>
+    <string name="licenses_credits_inference_desc">Cihazda deşifre ve iyileştirme için sherpa-onnx ve ONNX Runtime</string>
+    <string name="licenses_open_source_title">Açık kaynak kütüphaneler</string>
+
+</resources>

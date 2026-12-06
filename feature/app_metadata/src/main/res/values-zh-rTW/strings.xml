@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">關於</string>
+    <string name="app_metadata_tagline">錄音、轉錄與增強——一切都在您的裝置上完成。</string>
+    <string name="app_metadata_version_format">v%1$s</string>
+    <string name="app_metadata_share_app">分享應用程式</string>
+    <string name="app_metadata_share_app_via">透過下列應用程式分享 RecorderApp</string>
+    <string name="app_metadata_share_app_text">來看看 RecorderApp，一款注重隱私的裝置端錄音應用程式：%1$s</string>
+    <string name="app_metadata_crafted_by">開發者</string>
+    <string name="app_metadata_changelog_title">新功能</string>
+    <string name="app_metadata_help_feedback">協助與意見回饋</string>
+    <string name="app_metadata_privacy">隱私權</string>
+    <string name="app_metadata_licenses_credits">授權與致謝</string>
+    <string name="help_subtitle">提問、回報問題，或只是打聲招呼</string>
+    <string name="help_email">電子郵件</string>
+    <string name="help_report_a_problem">回報問題</string>
+    <string name="help_when_you_ask">當您提問時</string>
+    <string name="help_include_device_info">包含裝置資訊</string>
+    <string name="help_email_subject">RecorderApp 意見回饋</string>
+    <string name="privacy_headline">資料不會離開您的裝置</string>
+    <string name="privacy_subtitle">錄音、轉錄內容與編輯成果都保存在您的手機上——只有在您主動分享時才會離開。</string>
+    <string name="privacy_permissions_title">權限</string>
+    <string name="privacy_permission_microphone_title">麥克風</string>
+    <string name="privacy_permission_microphone_desc">用於錄製音訊。即時轉錄僅在錄音時運作。</string>
+    <string name="privacy_permission_notifications_title">通知</string>
+    <string name="privacy_permission_notifications_desc">顯示錄音與播放控制項，並讓背景錄音保持可見。</string>
+    <string name="privacy_permission_phone_state_title">電話狀態</string>
+    <string name="privacy_permission_phone_state_desc">通話期間暫停錄音。</string>
+    <string name="privacy_permission_location_title">位置</string>
+    <string name="privacy_permission_location_desc">選用——啟用後會為錄音標記錄製地點。</string>
+    <string name="privacy_permission_audio_title">音訊檔案</string>
+    <string name="privacy_permission_audio_desc">尋找裝置上的音訊檔案，方便您匯入與管理。</string>
+    <string name="privacy_permission_internet_title">網際網路</string>
+    <string name="privacy_permission_internet_desc">僅用於下載語音模型。音訊絕不會上傳。</string>
+    <string name="privacy_manage_permissions">管理權限</string>
+    <string name="privacy_policy_link">閱讀隱私權政策</string>
+    <string name="licenses_intro">RecorderApp 的誕生受益於眾多開放原始碼軟體。感謝每一位維護者的付出。</string>
+    <string name="licenses_credits_title">致謝</string>
+    <string name="licenses_credits_speech_models">語音模型</string>
+    <string name="licenses_credits_speech_models_desc">由 k2-fsa 提供的 ZipFormer 轉錄模型</string>
+    <string name="licenses_credits_inference">推論執行環境</string>
+    <string name="licenses_credits_inference_desc">使用 sherpa-onnx 與 ONNX Runtime 進行裝置端轉錄與增強</string>
+    <string name="licenses_open_source_title">開放原始碼程式庫</string>
+
+</resources>
