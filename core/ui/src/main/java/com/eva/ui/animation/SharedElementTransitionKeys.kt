@@ -6,6 +6,7 @@ object SharedElementTransitionKeys {
 	const val RECORDING_BIN_SHARED_BOUNDS = "recording_bin_screen"
 	const val RECORDING_EDITOR_SHARED_BOUNDS = "recordings_editor_screen"
     const val SETTINGS_TRANSCRIPTIONS_SHARED_BOUNDS = "settings_transciption_shared_bounds"
+    const val SETTINGS_SPEECH_ENHANCER_SHARED_BOUNDS = "settings_speech_enhancer_shared_bounds"
     const val SETTINGS_ABOUT_SHARED_BOUNDS = "settings_about_shared_bounds"
     const val SETTINGS_HELP_SHARED_BOUNDS = "settings_help_shared_bounds"
     const val SETTINGS_PRIVACY_SHARED_BOUNDS = "settings_privacy_shared_bounds"

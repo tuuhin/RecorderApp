@@ -27,7 +27,6 @@ dependencies {
     implementation(project(":data:interactions"))
     implementation(project(":data:datastore"))
     implementation(project(":data:speech-enhancements"))
-    implementation(project(":data:worker"))
 
     // feature
     implementation(project(":feature:player-shared"))

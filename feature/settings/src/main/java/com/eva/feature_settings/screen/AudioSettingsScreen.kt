@@ -43,6 +43,7 @@ internal fun AudioSettingsScreen(
     onAudioSettingsChange: (AudioSettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToTranscription: () -> Unit = {},
+    onNavigateToSpeechEnhancement: () -> Unit = {},
     onNavigateToAbout: () -> Unit = {},
     onNavigateToChangelog: () -> Unit = {},
     appLanguages: ImmutableList<AppLanguage> = persistentListOf(),
@@ -87,6 +88,7 @@ internal fun AudioSettingsScreen(
             othersSettings = {
                 MoreSettingsTabContent(
                     onNavigateToTranscription = onNavigateToTranscription,
+                    onNavigateToSpeechEnhancement = onNavigateToSpeechEnhancement,
                     onNavigateToAbout = onNavigateToAbout,
                     onNavigateToChangelog = onNavigateToChangelog,
                     appLanguages = appLanguages,

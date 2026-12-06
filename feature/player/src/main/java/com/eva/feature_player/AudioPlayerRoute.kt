@@ -131,6 +131,9 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,
                 speechEnhancerState = speechEnhancementState,
                 onSpeechEnhancementEvent = speechEnhancementViewModel::onEvent,
+                onOpenSpeechEnhancerSettings = dropUnlessResumed {
+                    controller.navigate(NavRoutes.SpeechEnhancementSettings)
+                },
                 onNavigateToEdit = dropUnlessResumed {
                     controller.navigate(PlayerSubGraph.AudioEditorRoute(route.audioId))
                 },

@@ -23,5 +23,6 @@ dependencies {
     implementation(project(":data:recordings"))
 	implementation(project(":data:datastore"))
     implementation(project(":data:transcribe-model-manager"))
+    implementation(project(":data:speech-enhancements"))
 	implementation(project(":data:worker"))
 }

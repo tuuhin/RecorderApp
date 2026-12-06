@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -56,6 +55,7 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun MoreSettingsTabContent(
     onNavigateToTranscription: () -> Unit,
+    onNavigateToSpeechEnhancement: () -> Unit,
     onNavigateToAbout: () -> Unit,
     onNavigateToChangelog: () -> Unit,
     modifier: Modifier = Modifier,
@@ -123,19 +123,12 @@ internal fun MoreSettingsTabContent(
                         )
                     }
                 },
-                supportingContent = {
-                    Surface(
-                        color = MaterialTheme.colorScheme.tertiaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                        shape = RoundedCornerShape(12.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.speech_enhancement_experimental_label),
-                            maxLines = 1,
-                            style = MaterialTheme.typography.labelSmall,
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                        )
-                    }
+                supportingContent = { ExperimentalBanner() },
+                trailingContent = {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                    )
                 },
                 colors = ListItemDefaults.colors(containerColor = containerColor),
                 shapes = ListItemDefaults.segmentedShapes(0, 2),
@@ -163,9 +156,19 @@ internal fun MoreSettingsTabContent(
                         )
                     }
                 },
+                supportingContent = { ExperimentalBanner() },
+                trailingContent = {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                    )
+                },
                 colors = ListItemDefaults.colors(containerColor = containerColor),
                 shapes = ListItemDefaults.segmentedShapes(1, 2),
-                modifier = Modifier.fillMaxWidth(),
+                onClick = onNavigateToSpeechEnhancement,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_SPEECH_ENHANCER_SHARED_BOUNDS),
             ) {
                 Text(text = stringResource(R.string.menu_option_speech_enhancement))
             }
@@ -300,8 +303,23 @@ internal fun MoreSettingsTabContent(
             }
         }
     }
+}
 
-
+@Composable
+fun ExperimentalBanner(modifier: Modifier = Modifier) {
+    Surface(
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        shape = MaterialTheme.shapes.medium,
+        modifier = modifier,
+    ) {
+        Text(
+            text = stringResource(R.string.speech_enhancement_experimental_label),
+            maxLines = 1,
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+        )
+    }
 }
 
 @PreviewLightDark
@@ -310,6 +328,7 @@ private fun MoreSettingsTabContentPreview() = RecorderAppTheme {
     Surface {
         MoreSettingsTabContent(
             onNavigateToTranscription = {},
+            onNavigateToSpeechEnhancement = {},
             onNavigateToAbout = {},
             onNavigateToChangelog = {},
             appLanguages = persistentListOf(

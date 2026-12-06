@@ -12,11 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -28,16 +24,14 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerEvents
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
@@ -54,6 +48,7 @@ internal fun SpeechEnhancementSheet(
     showBottomSheet: Boolean,
     onSheetDismiss: () -> Unit,
     onEvent: (SpeechEnhancerEvents) -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -70,6 +65,7 @@ internal fun SpeechEnhancementSheet(
         SpeechEnhancementSheetContent(
             state = state,
             onEvent = onEvent,
+            onOpenSettings = onOpenSettings,
             audioSampleRate = fileModel.metaData?.sampleRate?.takeIf { it > 0 },
             audioChannelCount = fileModel.metaData?.channelCount?.takeIf { it > 0 },
             contentPadding = PaddingValues(horizontal = dimensionResource(id = R.dimen.bottom_sheet_padding_lg)),
@@ -81,6 +77,7 @@ internal fun SpeechEnhancementSheet(
 internal fun SpeechEnhancementSheetContent(
     state: SpeechEnhancerUIState,
     onEvent: (SpeechEnhancerEvents) -> Unit,
+    onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier,
     audioSampleRate: Int? = null,
     audioChannelCount: Int? = null,
@@ -93,7 +90,22 @@ internal fun SpeechEnhancementSheetContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SpeechEnhancementSheetHeader(state = state, onEvent = onEvent)
+        Row(
+            modifier = modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.weight(1f),
+            ) {
+                ExperimentalBadge()
+                Text(
+                    text = stringResource(id = R.string.speech_enhancement_sheet_title),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+            }
+        }
 
         Text(
             text = stringResource(id = R.string.speech_enhancement_desc),
@@ -119,62 +131,20 @@ internal fun SpeechEnhancementSheetContent(
             }
         }
 
-        SpeechEnhancementFormatHint(
-            audioSampleRate = audioSampleRate,
-            audioChannelCount = audioChannelCount,
-        )
-
-        when {
-            state.isDownloadInProgress -> SpeechModelDownloadingSection(state = state, onEvent = onEvent)
-            !state.isModelReady -> SpeechModelDownloadSection(state = state, onEvent = onEvent)
-            else -> SpeechEnhancementPresetSection(state = state, onEvent = onEvent)
+        if (state.isModelReady) {
+            SpeechEnhancementFormatHint(
+                audioSampleRate = audioSampleRate,
+                audioChannelCount = audioChannelCount,
+            )
+            SpeechEnhancementPresetSection(state = state, onEvent = onEvent)
+        } else {
+            SpeechModelOpenSettingsSection(
+                isModelCorrupted = state.modelStatus == SpeechModelInstalledState.CORRUPTED,
+                onOpenSettings = onOpenSettings,
+            )
         }
 
         Spacer(modifier = Modifier.padding(bottom = 12.dp))
-    }
-}
-
-@Composable
-private fun SpeechEnhancementSheetHeader(
-    state: SpeechEnhancerUIState,
-    onEvent: (SpeechEnhancerEvents) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var showModelInfo by remember { mutableStateOf(false) }
-
-    SpeechEnhancerModelInfoDialog(
-        modelInfo = state.modelInfo,
-        showDialog = showModelInfo,
-        onDismiss = { showModelInfo = false },
-        onDelete = {
-            showModelInfo = false
-            onEvent(SpeechEnhancerEvents.OnDeleteModel)
-        },
-    )
-
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-            modifier = Modifier.weight(1f),
-        ) {
-            ExperimentalBadge()
-            Text(
-                text = stringResource(id = R.string.speech_enhancement_sheet_title),
-                style = MaterialTheme.typography.titleLarge,
-            )
-        }
-        if (state.isModelReady) {
-            IconButton(onClick = { showModelInfo = true }) {
-                Icon(
-                    imageVector = Icons.Outlined.Info,
-                    contentDescription = stringResource(id = R.string.speech_enhancement_model_info_desc),
-                )
-            }
-        }
     }
 }
 
@@ -222,12 +192,22 @@ private fun ExperimentalBadge(modifier: Modifier = Modifier) {
     }
 }
 
+private class SpeechEnhancerSheetPreviewParams : CollectionPreviewParameterProvider<SpeechEnhancerUIState>(
+    listOf(
+        SpeechEnhancerUIState(modelStatus = SpeechModelInstalledState.VALID),
+        SpeechEnhancerUIState(modelStatus = SpeechModelInstalledState.MISSING),
+    ),
+)
+
 @PreviewLightDark
 @Composable
-private fun SpeechEnhancementSheetContentPreview() = RecorderAppTheme {
+private fun SpeechEnhancementSheetContentPreview(
+    @PreviewParameter(SpeechEnhancerSheetPreviewParams::class)
+    state: SpeechEnhancerUIState,
+) = RecorderAppTheme {
     Surface(color = MaterialTheme.colorScheme.background) {
         SpeechEnhancementSheetContent(
-            state = SpeechEnhancerUIState(modelStatus = SpeechModelInstalledState.VALID),
+            state = state,
             onEvent = {},
             contentPadding = PaddingValues(horizontal = 20.dp),
         )

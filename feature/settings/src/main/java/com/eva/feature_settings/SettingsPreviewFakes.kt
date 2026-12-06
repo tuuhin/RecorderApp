@@ -1,6 +1,7 @@
 package com.eva.feature_settings
 
 import com.eva.feature_settings.utils.SpeechToTextUIModel
+import com.eva.speech_enhancements.model_manager.data.SpeechEnhancerModelMetadata
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.models.STTModelState
 
@@ -43,4 +44,11 @@ internal object SettingsPreviewFakes {
             archiveSize = 30_667_839,
         ),
     ).map { SpeechToTextUIModel(it) }
+
+    val SPEECH_ENHANCER_MODEL_INFO = SpeechEnhancerModelMetadata(
+        id = "deepfilternet3",
+        displayName = "DeepFilterNet 3",
+        version = "1",
+        totalSizeBytes = 8_591_514L,
+    )
 }

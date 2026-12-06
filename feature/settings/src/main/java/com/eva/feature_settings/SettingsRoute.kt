@@ -47,6 +47,7 @@ fun NavGraphBuilder.settingsRoute(controller: NavController) = composable<NavRou
             onAudioSettingsChange = settingsViewModel::onAudioEvent,
             onFileSettingsChange = settingsViewModel::onFileEvent,
             onNavigateToTranscription = { controller.navigate(NavRoutes.TranscriptionSettings) },
+            onNavigateToSpeechEnhancement = { controller.navigate(NavRoutes.SpeechEnhancementSettings) },
             onNavigateToAbout = { controller.navigate(AppMetadataSubGraph.AboutRoute) },
             onNavigateToChangelog = { controller.navigate(AppMetadataSubGraph.ChangelogRoute) },
             appLanguages = appLanguageViewModel.languages,

@@ -68,6 +68,7 @@ internal fun AudioPlayerScreen(
     onFileEvent: (UserAudioAction) -> Unit = {},
     speechEnhancerState: SpeechEnhancerUIState = SpeechEnhancerUIState(),
     onSpeechEnhancementEvent: (SpeechEnhancerEvents) -> Unit = {},
+    onOpenSpeechEnhancerSettings: () -> Unit = {},
     navigation: @Composable () -> Unit = {},
     onNavigateToEdit: () -> Unit = {},
     onRenameItem: (Long) -> Unit = {},
@@ -107,6 +108,7 @@ internal fun AudioPlayerScreen(
                     .invokeOnCompletion { showSpeechSheet = false }
             },
             onEvent = onSpeechEnhancementEvent,
+            onOpenSettings = onOpenSpeechEnhancerSettings,
         )
     }
 

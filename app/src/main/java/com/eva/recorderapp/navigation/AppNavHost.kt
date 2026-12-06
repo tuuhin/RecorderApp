@@ -22,6 +22,7 @@ import com.eva.feature_recordings.recordings.recordingsRoute
 import com.eva.feature_recordings.rename.renameRecordingDialog
 import com.eva.feature_recordings.search.recordingsSearchRoute
 import com.eva.feature_settings.settingsRoute
+import com.eva.feature_settings.speechEnhancementSettingsRoute
 import com.eva.feature_settings.transcriptionSettingsRoute
 import com.eva.recorderapp.R
 import com.eva.recorderapp.navigation.navgraph.playerNavGraph
@@ -61,6 +62,7 @@ fun AppNavHost(
                 manageRecordingCategories(controller = navController)
                 settingsRoute(controller = navController)
                 transcriptionSettingsRoute(navController)
+                speechEnhancementSettingsRoute(navController)
                 categoryPickerRoute(controller = navController)
                 createOrEditCategoryRoute(controller = navController)
                 //dialogs
