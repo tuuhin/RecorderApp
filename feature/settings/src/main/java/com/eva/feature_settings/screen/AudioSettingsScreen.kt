@@ -40,7 +40,8 @@ internal fun AudioSettingsScreen(
     onAudioSettingsChange: (AudioSettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToTranscription: () -> Unit = {},
-    onNavigateToInfo: () -> Unit = {},
+    onNavigateToAbout: () -> Unit = {},
+    onNavigateToChangelog: () -> Unit = {},
     initialTab: SettingsTabs = SettingsTabs.AUDIO_SETTINGS,
     storageModel: DeviceTotalStorageModel = DeviceTotalStorageModel(),
     navigation: @Composable () -> Unit = {},
@@ -80,7 +81,8 @@ internal fun AudioSettingsScreen(
             othersSettings = {
                 MoreSettingsTabContent(
                     onNavigateToTranscription = onNavigateToTranscription,
-                    onNavigateToInfo = onNavigateToInfo,
+                    onNavigateToAbout = onNavigateToAbout,
+                    onNavigateToChangelog = onNavigateToChangelog,
                     modifier = Modifier.fillMaxSize(),
                 )
             },
@@ -106,7 +108,8 @@ private fun AudioSettingsScreenPreview(
         onAudioSettingsChange = {},
         onFileSettingsChange = {},
         onNavigateToTranscription = {},
-        onNavigateToInfo = {},
+        onNavigateToAbout = {},
+        onNavigateToChangelog = {},
         initialTab = initialTab,
         navigation = {
             Icon(

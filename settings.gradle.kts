@@ -61,6 +61,7 @@ include(":feature:editor")
 include(":data:editor")
 include(":feature:player-shared")
 include(":feature:onboarding")
+include(":feature:app_metadata")
 // testing commons
 include(":testing:runtime")
 // benchmarking commons

@@ -358,4 +358,7 @@
     <string name="stt_addon_vad_label">Voice activity detection</string>
     <string name="stt_addon_bundled_desc">Included with the app · %1$s</string>
     <string name="app_settings_others">Others</string>
+    <string name="app_settings_on_device_ai">On device AI</string>
+    <string name="app_settings_speech_enhancer_coming_soon">Coming soon</string>
+    <string name="app_metadata_changelog">Changelog</string>
 </resources>

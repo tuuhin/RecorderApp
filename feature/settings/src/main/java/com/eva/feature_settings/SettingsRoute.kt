@@ -17,7 +17,7 @@ import com.eva.feature_settings.screen.AudioSettingsScreen
 import com.eva.feature_settings.screen.AudioSettingsViewModel
 import com.eva.feature_settings.screen.STTModelsManagerViewModel
 import com.eva.ui.R
-import com.eva.ui.navigation.NavDialogs
+import com.eva.ui.navigation.AppMetadataSubGraph
 import com.eva.ui.navigation.NavRoutes
 import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.ui.utils.UiEventsHandler
@@ -44,7 +44,8 @@ fun NavGraphBuilder.settingsRoute(controller: NavController) = composable<NavRou
             onAudioSettingsChange = settingsViewModel::onAudioEvent,
             onFileSettingsChange = settingsViewModel::onFileEvent,
             onNavigateToTranscription = { controller.navigate(NavRoutes.TranscriptionSettings) },
-            onNavigateToInfo = { controller.navigate(NavDialogs.ApplicationInfo) },
+            onNavigateToAbout = { controller.navigate(AppMetadataSubGraph.AboutRoute) },
+            onNavigateToChangelog = { controller.navigate(AppMetadataSubGraph.ChangelogRoute) },
             navigation = {
                 if (controller.previousBackStackEntry?.destination?.route != null) {
                     IconButton(
