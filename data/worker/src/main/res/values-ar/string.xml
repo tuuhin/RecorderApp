@@ -6,6 +6,8 @@
     <string name="stt_model_ready_text">جاهز للحفظ</string>
     <string name="stt_model_saved_text">تم الحفظ</string>
     <string name="stt_model_cleanup_text">جارٍ التنظيف</string>
+    <string name="stt_model_downloaded_text">تم تنزيل النموذج بنجاح</string>
+    <string name="stt_model_download_failed_text">حدث خطأ ما، لا يمكن تنفيذ العملية</string>
     <string name="trash_cleanup_notification_title">جارٍ إفراغ المهملات</string>
     <string name="trash_cleanup_notification_text">جارٍ حذف التسجيلات المنتهية</string>
     <string name="speech_model_download_notification_text">جارٍ تنزيل نموذج وضوح الكلام</string>

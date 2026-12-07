@@ -115,11 +115,8 @@
     <string name="sort_option_size">ファイルサイズ</string>
     <string name="extras_info">追加情報</string>
     <string name="turn_off_optimization">録音を中断しないよう、バッテリー最適化をオフにすることをおすすめします</string>
-    <string name="cannot_launch_activity">このインテントを起動できません</string>
     <string name="rename_recording_prefix_text">接頭辞を変更すると、すべての録音名の先頭にこのテキストが追加されます</string>
     <string name="recording_settings_change_name_prefix">名前の接頭辞</string>
-    <string name="app_info_source_code">コード</string>
-    <string name="app_info_author">作成者</string>
     <string name="app_shortcuts_open_last_played">最後に再生した項目</string>
     <string name="app_shortcuts_open_last_played_text">最後に再生したオーディオファイルを開きます</string>
     <string name="app_shortcuts_recordings">録音</string>
@@ -241,7 +238,6 @@
     <string name="onboarding_page_permission_notification_desc">進行中の録音や再生を表示します</string>
     <string name="onboarding_page_permission_media">オーディオファイルを読み取る</string>
     <string name="onboarding_page_permission_media_desc">端末内のオーディオファイルを読み取ります</string>
-    <string name="onboarding_page_title_permissions_extras">これらの権限はアプリの使用中にも付与できるため、許可せずに続行できます</string>
     <string name="onboarding_page_permission_all_granted">必要な権限がすべて付与されました</string>
     <string name="onboarding_page_feature_title">録音・再生・編集・整理</string>
     <string name="onboarding_page_feature_desc">録音し、整え、すべてのメモをひとつの場所に。</string>
@@ -253,21 +249,12 @@
     <string name="onboarding_feature_organize">カテゴリとブックマークで整理</string>
     <string name="onboarding_page_smart_title">スマート機能を、デバイス上で</string>
     <string name="onboarding_smart_transcribe">プライベートな音声テキスト化</string>
-    <string name="onboarding_smart_transcribe_desc">デバイス上で文字起こし — 音声がスマートフォンの外に出ることはありません</string>
     <string name="onboarding_smart_live">リアルタイム文字起こし</string>
-    <string name="onboarding_smart_live_desc">録音しながら単語が表示されます</string>
     <string name="onboarding_smart_enhance">音声エンハンス</string>
-    <string name="onboarding_smart_enhance_desc">録音からノイズを取り除き、声をクリアにします</string>
     <string name="onboarding_page_smart_desc">文字起こし、字幕、ノイズ除去 — 何もスマートフォンの外に出ません。</string>
-    <string name="onboarding_smart_transcript_live">ライブ</string>
-    <string name="onboarding_smart_on_device_badge">デバイス内</string>
-    <string name="onboarding_smart_transcript_line_1">今朝の打ち合わせの続きから —</string>
-    <string name="onboarding_smart_transcript_line_2">話しながらすべての</string>
-    <string name="onboarding_smart_transcript_line_3">アイデアを残しましょう。</string>
     <string name="onboarding_page_permission_denied_text">一部の権限が拒否されました。設定からいつでも有効にできます。</string>
     <string name="action_get_started">始める</string>
     <string name="action_skip">スキップ</string>
-    <string name="action_next">次へ</string>
     <string name="action_previous">前へ</string>
     <string name="action_continue">続ける</string>
     <string name="onboarding_page_welcome_message">%sへようこそ</string>
@@ -285,7 +272,10 @@
     <string name="app_settings_extra_option_about">情報</string>
     <string name="recorder_transcriptions_about_dialog_title">ライブ文字起こし</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">ライブ文字起こしは有効ではありません。録音中に文字起こしを受け取るには設定でオンにしてください</string>
-    <string name="recorder_transcriptions_about_dialog_text_enabled">ライブ文字起こしがモデルで実行中です </string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">ライブ文字起こしは有効ですが、モデルが選択されていません。文字起こしを開始するには設定でモデルを選択してください</string>
+    <string name="recorder_transcriptions_status_running">ライブ文字起こしを実行中です。</string>
+    <string name="recorder_transcriptions_status_off">ライブ文字起こしはオフになっています。</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">このモデルはサポートされなくなったため、文字起こしできません。設定で別のモデルを選択してください。</string>
     <string name="stt_models_list_title">文字起こしモデル</string>
     <string name="editor_action_cut_description">カット操作</string>
     <string name="editor_action_crop_description">トリミング操作</string>
@@ -303,7 +293,6 @@
     <string name="speech_enhancement_resampler_hint">強調のため、音声を %1$.1f kHz から 48 kHz に再サンプリングしています。</string>
     <string name="speech_enhancement_stereo_unsupported">ステレオ録音はまだ対応していません。このファイルでは強調をスキップします。</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
-    <string name="speech_enhancement_model_info_desc">モデルの情報</string>
     <string name="speech_enhancement_delete_model">モデルを削除</string>
     <string name="speech_enhancement_delete_model_message">この操作ではモデルがこのデバイスから削除され、再度ダウンロードされるまで強調がオフになります。</string>
     <string name="speech_enhancement_download_model">モデルをダウンロード</string>
@@ -313,7 +302,6 @@
     <string name="speech_enhancement_queued">ダウンロード待機中…</string>
     <string name="speech_enhancement_download_failed">モデルのダウンロードに失敗しました</string>
     <string name="speech_enhancement_corrupted">保存されたモデルファイルが破損しています。再度ダウンロードしてください</string>
-    <string name="speech_enhancement_active_chip">強調済み</string>
     <string name="speech_enhancement_active_desc">音声エンハンサーはオンです</string>
     <string name="speech_enhancement_preset_quiet_room">静かな部屋</string>
     <string name="speech_enhancement_preset_quiet_room_desc">静かな部屋とマイクのヒスノイズに適した軽い処理</string>
@@ -348,7 +336,6 @@
     <string name="stt_addon_bundled_desc">アプリに同梱 · %1$s</string>
     <string name="app_settings_others">その他</string>
     <string name="app_settings_on_device_ai">デバイス内AI</string>
-    <string name="app_settings_speech_enhancer_coming_soon">近日公開</string>
     <string name="app_metadata_changelog">変更履歴</string>
     <string name="app_settings_customization">カスタマイズ</string>
     <string name="app_settings_language">言語</string>

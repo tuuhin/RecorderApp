@@ -115,11 +115,8 @@
     <string name="sort_option_size">फ़ाइल आकार</string>
     <string name="extras_info">अतिरिक्त जानकारी</string>
     <string name="turn_off_optimization">रिकॉर्डर को बिना किसी बाधा के चलाने के लिए बैटरी अनुकूलन बंद करना अनुशंसित है।</string>
-    <string name="cannot_launch_activity">इस क्रिया को प्रारंभ नहीं किया जा सकता</string>
     <string name="rename_recording_prefix_text">उपसर्ग बदलने से यह पाठ प्रत्येक रिकॉर्डिंग में जोड़ा जाएगा</string>
     <string name="recording_settings_change_name_prefix">नामकरण उपसर्ग</string>
-    <string name="app_info_source_code">कोड</string>
-    <string name="app_info_author">लेखक</string>
     <string name="app_shortcuts_open_last_played">अंतिम चलाया गया</string>
     <string name="app_shortcuts_open_last_played_text">अंतिम चलाया गया ऑडियो फ़ाइल खोलता है</string>
     <string name="app_shortcuts_recordings">रिकॉर्डिंग्स</string>
@@ -235,7 +232,6 @@
     <string name="onboarding_page_permission_notification_desc">चल रही रिकॉर्डिंग और ऑडियो प्ले दिखाएँ</string>
     <string name="onboarding_page_permission_media">ऑडियो फ़ाइलें पढ़ें</string>
     <string name="onboarding_page_permission_media_desc">डिवाइस में ऑडियो फ़ाइलें पढ़ें</string>
-    <string name="onboarding_page_title_permissions_extras">ये अनुमतियाँ ऐप का उपयोग करते समय भी दी जा सकती हैं। आप बिना अनुमति दिए भी जारी रख सकते हैं।</string>
     <string name="onboarding_page_permission_all_granted">सभी आवश्यक अनुमतियाँ दी गईं</string>
     <string name="onboarding_page_feature_title">रिकॉर्ड करें, चलाएँ, संपादित करें और व्यवस्थित करें</string>
     <string name="onboarding_page_feature_desc">हर नोट को रिकॉर्ड करें, निखारें और एक जगह सहेजें।</string>
@@ -247,21 +243,12 @@
     <string name="onboarding_feature_organize">श्रेणियों और बुकमार्क से व्यवस्थित करें</string>
     <string name="onboarding_page_smart_title">स्मार्ट फ़ीचर, आपके डिवाइस पर</string>
     <string name="onboarding_smart_transcribe">निजी स्पीच-टू-टेक्स्ट</string>
-    <string name="onboarding_smart_transcribe_desc">आपके डिवाइस पर ट्रांसक्राइब होता है — ऑडियो कभी आपका फ़ोन नहीं छोड़ता</string>
     <string name="onboarding_smart_live">लाइव ट्रांसक्रिप्शन</string>
-    <string name="onboarding_smart_live_desc">रिकॉर्ड करते ही शब्द दिखें</string>
     <string name="onboarding_smart_enhance">स्पीच एन्हांसमेंट</string>
-    <string name="onboarding_smart_enhance_desc">अपनी रिकॉर्डिंग से शोर हटाएँ और आवाज़ निखारें</string>
     <string name="onboarding_page_smart_desc">ट्रांसक्राइब करें, कैप्शन दें और साफ़ करें — कुछ भी आपका फ़ोन नहीं छोड़ता।</string>
-    <string name="onboarding_smart_transcript_live">लाइव</string>
-    <string name="onboarding_smart_on_device_badge">डिवाइस पर</string>
-    <string name="onboarding_smart_transcript_line_1">आज सुबह की बैठक से शुरू करते हैं —</string>
-    <string name="onboarding_smart_transcript_line_2">बात करते हुए हर विचार</string>
-    <string name="onboarding_smart_transcript_line_3">कैप्चर करते चलें।</string>
     <string name="onboarding_page_permission_denied_text">कुछ अनुमतियाँ अस्वीकार कर दी गईं। आप इन्हें कभी भी सेटिंग्स में चालू कर सकते हैं।</string>
     <string name="action_get_started">शुरू करें</string>
     <string name="action_skip">छोड़ें</string>
-    <string name="action_next">आगे</string>
     <string name="action_previous">पिछला</string>
     <string name="action_continue">जारी रखें</string>
     <string name="onboarding_page_welcome_message">%s में आपका स्वागत है</string>
@@ -278,7 +265,10 @@
     <string name="app_settings_transcriptions">प्रतिलेखन</string>
     <string name="recorder_transcriptions_about_dialog_title">लाइव ट्रांसक्रिप्शन</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">लाइव ट्रांसक्रिप्शन चालू नहीं है, रिकॉर्डिंग के दौरान लाइव ट्रांसक्रिप्शन प्राप्त करने के लिए इसे सेटिंग्स से चालू करें।</string>
-    <string name="recorder_transcriptions_about_dialog_text_enabled">लाइव ट्रांसक्रिप्शन मॉडल के साथ सक्रिय है</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">लाइव ट्रांसक्रिप्शन चालू है, लेकिन कोई मॉडल चयनित नहीं है। ट्रांसक्रिप्शन शुरू करने के लिए सेटिंग्स में एक मॉडल चुनें</string>
+    <string name="recorder_transcriptions_status_running">लाइव ट्रांसक्रिप्शन चल रहा है।</string>
+    <string name="recorder_transcriptions_status_off">लाइव ट्रांसक्रिप्शन बंद है।</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">यह मॉडल अब समर्थित नहीं है और ट्रांसक्रिप्शन नहीं करेगा। कृपया सेटिंग्स में कोई दूसरा मॉडल चुनें।</string>
     <string name="stt_models_list_title">प्रतिलेखन मॉडल</string>
     <string name="editor_action_cut_description">कट करने की क्रिया</string>
     <string name="editor_action_crop_description">क्रॉप करने की क्रिया</string>
@@ -303,7 +293,6 @@
     <string name="speech_enhancement_resampler_hint">संवर्धन के लिए ऑडियो को %1$.1f kHz से 48 kHz पर पुनः नमूना किया जा रहा है।</string>
     <string name="speech_enhancement_stereo_unsupported">स्टीरियो रिकॉर्डिंग अभी समर्थित नहीं हैं, इसलिए इस फ़ाइल के लिए संवर्धन छोड़ दिया जाता है।</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
-    <string name="speech_enhancement_model_info_desc">मॉडल जानकारी</string>
     <string name="speech_enhancement_delete_model">मॉडल हटाएँ</string>
     <string name="speech_enhancement_delete_model_message">यह मॉडल को इस डिवाइस से हटा देता है और दोबारा डाउनलोड होने तक संवर्धन बंद कर देता है।</string>
     <string name="speech_enhancement_download_model">मॉडल डाउनलोड करें</string>
@@ -313,7 +302,6 @@
     <string name="speech_enhancement_queued">डाउनलोड की प्रतीक्षा हो रही है…</string>
     <string name="speech_enhancement_download_failed">मॉडल डाउनलोड विफल</string>
     <string name="speech_enhancement_corrupted">सहेजे गए मॉडल फ़ाइलें दूषित हैं, उन्हें फिर से डाउनलोड करें</string>
-    <string name="speech_enhancement_active_chip">संवर्धित</string>
     <string name="speech_enhancement_active_desc">वाक् संवर्धक चालू है</string>
     <string name="speech_enhancement_preset_quiet_room">शांत कमरा</string>
     <string name="speech_enhancement_preset_quiet_room_desc">शांत कमरों और माइक की सिसकारी के लिए हल्का प्रभाव</string>
@@ -348,7 +336,6 @@
     <string name="stt_addon_bundled_desc">ऐप के साथ शामिल · %1$s</string>
     <string name="app_settings_others">अन्य</string>
     <string name="app_settings_on_device_ai">डिवाइस पर AI</string>
-    <string name="app_settings_speech_enhancer_coming_soon">जल्द आ रहा है</string>
     <string name="app_metadata_changelog">बदलाव लॉग</string>
     <string name="app_settings_customization">कस्टमाइज़ेशन</string>
     <string name="app_settings_language">भाषा</string>

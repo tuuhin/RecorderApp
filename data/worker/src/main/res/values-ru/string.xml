@@ -7,6 +7,8 @@
     <string name="stt_model_ready_text">Готово к сохранению</string>
     <string name="stt_model_saved_text">Сохранено</string>
     <string name="stt_model_cleanup_text">Очистка</string>
+    <string name="stt_model_downloaded_text">Модель успешно загружена</string>
+    <string name="stt_model_download_failed_text">Что-то пошло не так, не удалось выполнить операцию</string>
     <string name="trash_cleanup_notification_title">Очистка корзины</string>
     <string name="trash_cleanup_notification_text">Удаление просроченных записей</string>
     <string name="speech_model_download_notification_text">Загрузка модели чёткости речи</string>

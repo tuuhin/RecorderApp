@@ -8,6 +8,8 @@
     <string name="stt_model_ready_text">Prêt à enregistrer</string>
     <string name="stt_model_saved_text">Enregistré</string>
     <string name="stt_model_cleanup_text">Nettoyage</string>
+    <string name="stt_model_downloaded_text">Modèle téléchargé avec succès</string>
+    <string name="stt_model_download_failed_text">Une erreur s’est produite, impossible d’effectuer l’opération</string>
     <string name="trash_cleanup_notification_title">Vidage de la corbeille</string>
     <string name="trash_cleanup_notification_text">Suppression des enregistrements expirés</string>
     <string name="speech_model_download_notification_text">Téléchargement du modèle de clarté vocale</string>

@@ -7,6 +7,8 @@
     <string name="stt_model_ready_text">সংরক্ষণের জন্য প্রস্তুত</string>
     <string name="stt_model_saved_text">সংরক্ষিত</string>
     <string name="stt_model_cleanup_text">পরিষ্কার করা হচ্ছে</string>
+    <string name="stt_model_downloaded_text">মডেল সফলভাবে ডাউনলোড হয়েছে</string>
+    <string name="stt_model_download_failed_text">কিছু ভুল হয়েছে, কাজটি সম্পন্ন করা যায়নি</string>
     <string name="trash_cleanup_notification_title">রিসাইকেল বিন পরিষ্কার করা হচ্ছে</string>
     <string name="trash_cleanup_notification_text">মেয়াদ উত্তীর্ণ রেকর্ডিং মুছে ফেলা হচ্ছে</string>
     <string name="speech_model_download_notification_text">কণ্ঠস্বরের স্বচ্ছতা মডেল ডাউনলোড হচ্ছে</string>

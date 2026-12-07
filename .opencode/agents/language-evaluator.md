@@ -1,8 +1,7 @@
 ---
 description: Evaluates Android translations (including RTL languages) for grammar, context, and layout fit, and adds new language string resources accurately when requested.
 mode: subagent
-model: openrouter/z-ai/glm-5.3-flash
-reasoningEffort: low
+reasoningEffort: medium
 permissions:
     allow:
         - read

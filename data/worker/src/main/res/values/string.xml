@@ -7,6 +7,8 @@
     <string name="stt_model_ready_text">Ready to Save</string>
     <string name="stt_model_saved_text">Saved</string>
     <string name="stt_model_cleanup_text">Cleaning up</string>
+    <string name="stt_model_downloaded_text">Model downloaded successfully</string>
+    <string name="stt_model_download_failed_text">Something went wrong, cannot perform the operation</string>
     <string name="speech_model_download_notification_text">Downloading speech clarity model</string>
     <string name="speech_model_downloading_text">Downloading</string>
     <string name="speech_model_download_cancel_action">Cancel</string>

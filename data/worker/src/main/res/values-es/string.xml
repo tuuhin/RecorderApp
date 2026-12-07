@@ -7,6 +7,8 @@
     <string name="stt_model_ready_text">Listo para guardar</string>
     <string name="stt_model_saved_text">Guardado</string>
     <string name="stt_model_cleanup_text">Limpiando</string>
+    <string name="stt_model_downloaded_text">Modelo descargado correctamente</string>
+    <string name="stt_model_download_failed_text">Algo salió mal, no se puede realizar la operación</string>
     <string name="trash_cleanup_notification_title">Vaciando la papelera</string>
     <string name="trash_cleanup_notification_text">Eliminando grabaciones caducadas</string>
     <string name="speech_model_download_notification_text">Descargando modelo de claridad de voz</string>

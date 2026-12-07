@@ -7,6 +7,8 @@
     <string name="stt_model_ready_text">Kaydedilmeye hazır</string>
     <string name="stt_model_saved_text">Kaydedildi</string>
     <string name="stt_model_cleanup_text">Temizleniyor</string>
+    <string name="stt_model_downloaded_text">Model başarıyla indirildi</string>
+    <string name="stt_model_download_failed_text">Bir sorun oluştu, işlem gerçekleştirilemiyor</string>
     <string name="trash_cleanup_notification_title">Çöp kutusu temizleniyor</string>
     <string name="trash_cleanup_notification_text">Süresi dolan kayıtlar siliniyor</string>
     <string name="speech_model_download_notification_text">Konuşma netliği modeli indiriliyor</string>

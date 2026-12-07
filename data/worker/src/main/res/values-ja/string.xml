@@ -7,6 +7,8 @@
     <string name="stt_model_ready_text">保存の準備ができました</string>
     <string name="stt_model_saved_text">保存しました</string>
     <string name="stt_model_cleanup_text">片付け中</string>
+    <string name="stt_model_downloaded_text">モデルのダウンロードに成功しました</string>
+    <string name="stt_model_download_failed_text">問題が発生しました。操作を実行できません</string>
     <string name="trash_cleanup_notification_title">ゴミ箱を空にする</string>
     <string name="trash_cleanup_notification_text">期限切れの録音を削除中</string>
     <string name="speech_model_download_notification_text">音声明瞭化モデルをダウンロード中</string>

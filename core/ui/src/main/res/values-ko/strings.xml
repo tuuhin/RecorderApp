@@ -115,11 +115,8 @@
     <string name="sort_option_size">파일 크기</string>
     <string name="extras_info">추가 정보</string>
     <string name="turn_off_optimization">녹음이 중단되지 않도록 배터리 최적화를 끄는 것이 좋습니다</string>
-    <string name="cannot_launch_activity">이 인텐트를 실행할 수 없습니다</string>
     <string name="rename_recording_prefix_text">접두사를 변경하면 모든 녹음 이름 앞에 이 텍스트가 추가됩니다</string>
     <string name="recording_settings_change_name_prefix">이름 접두사</string>
-    <string name="app_info_source_code">코드</string>
-    <string name="app_info_author">작성자</string>
     <string name="app_shortcuts_open_last_played">마지막으로 재생한 항목</string>
     <string name="app_shortcuts_open_last_played_text">마지막으로 재생한 오디오 파일을 엽니다</string>
     <string name="app_shortcuts_recordings">녹음</string>
@@ -241,7 +238,6 @@
     <string name="onboarding_page_permission_notification_desc">진행 중인 녹음과 재생 상태를 표시합니다</string>
     <string name="onboarding_page_permission_media">오디오 파일 읽기</string>
     <string name="onboarding_page_permission_media_desc">기기에 있는 오디오 파일을 읽습니다</string>
-    <string name="onboarding_page_title_permissions_extras">이 권한은 앱을 사용하는 동안에도 부여할 수 있으므로, 허용하지 않고 계속할 수 있습니다</string>
     <string name="onboarding_page_permission_all_granted">필요한 권한이 모두 부여되었습니다</string>
     <string name="onboarding_page_feature_title">녹음, 재생, 편집, 정리</string>
     <string name="onboarding_page_feature_desc">녹음하고 다듬어 모든 메모를 한곳에 보관하세요.</string>
@@ -253,21 +249,12 @@
     <string name="onboarding_feature_organize">카테고리와 북마크로 정리하세요</string>
     <string name="onboarding_page_smart_title">스마트 기능, 기기에서 바로</string>
     <string name="onboarding_smart_transcribe">비공개 음성-텍스트 변환</string>
-    <string name="onboarding_smart_transcribe_desc">기기에서 변환됩니다 — 오디오는 휴대전화를 벗어나지 않습니다</string>
     <string name="onboarding_smart_live">실시간 변환</string>
-    <string name="onboarding_smart_live_desc">녹음하는 동안 단어가 나타납니다</string>
     <string name="onboarding_smart_enhance">음성 향상</string>
-    <string name="onboarding_smart_enhance_desc">녹음에서 소음을 제거하고 목소리를 또렷하게 만드세요</string>
     <string name="onboarding_page_smart_desc">변환하고 자막을 달고 정리하세요 — 아무것도 휴대전화를 벗어나지 않습니다.</string>
-    <string name="onboarding_smart_transcript_live">실시간</string>
-    <string name="onboarding_smart_on_device_badge">기기 내</string>
-    <string name="onboarding_smart_transcript_line_1">오늘 아침 회의에서 이어서 —</string>
-    <string name="onboarding_smart_transcript_line_2">이야기하는 동안 모든</string>
-    <string name="onboarding_smart_transcript_line_3">아이디어를 기록해요.</string>
     <string name="onboarding_page_permission_denied_text">일부 권한이 거부되었습니다. 설정에서 언제든지 활성화할 수 있습니다.</string>
     <string name="action_get_started">시작하기</string>
     <string name="action_skip">건너뛰기</string>
-    <string name="action_next">다음</string>
     <string name="action_previous">이전</string>
     <string name="action_continue">계속</string>
     <string name="onboarding_page_welcome_message">%s에 오신 것을 환영합니다</string>
@@ -285,7 +272,10 @@
     <string name="app_settings_extra_option_about">정보</string>
     <string name="recorder_transcriptions_about_dialog_title">실시간 전사</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">실시간 전사가 켜져 있지 않습니다. 녹음 중 실시간 전사를 받으려면 설정에서 켜세요</string>
-    <string name="recorder_transcriptions_about_dialog_text_enabled">실시간 전사가 모델과 함께 실행 중입니다 </string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">실시간 전사가 켜져 있지만 선택된 모델이 없습니다. 전사를 시작하려면 설정에서 모델을 선택하세요</string>
+    <string name="recorder_transcriptions_status_running">실시간 전사가 실행 중입니다.</string>
+    <string name="recorder_transcriptions_status_off">실시간 전사가 꺼져 있습니다.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">이 모델은 더 이상 지원되지 않으며 전사할 수 없습니다. 설정에서 다른 모델을 선택하세요.</string>
     <string name="stt_models_list_title">전사 모델</string>
     <string name="editor_action_cut_description">자르기 동작</string>
     <string name="editor_action_crop_description">크롭 동작</string>
@@ -303,7 +293,6 @@
     <string name="speech_enhancement_resampler_hint">향상을 위해 오디오를 %1$.1f kHz에서 48 kHz로 리샘플링합니다.</string>
     <string name="speech_enhancement_stereo_unsupported">스테레오 녹음은 아직 지원되지 않습니다. 이 파일에는 향상이 적용되지 않습니다.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
-    <string name="speech_enhancement_model_info_desc">모델 정보</string>
     <string name="speech_enhancement_delete_model">모델 삭제</string>
     <string name="speech_enhancement_delete_model_message">이 작업은 이 기기에서 모델을 제거하고 다시 다운로드할 때까지 향상을 끕니다.</string>
     <string name="speech_enhancement_download_model">모델 다운로드</string>
@@ -313,7 +302,6 @@
     <string name="speech_enhancement_queued">다운로드 대기 중…</string>
     <string name="speech_enhancement_download_failed">모델 다운로드 실패</string>
     <string name="speech_enhancement_corrupted">저장된 모델 파일이 손상되었습니다. 다시 다운로드하세요</string>
-    <string name="speech_enhancement_active_chip">향상됨</string>
     <string name="speech_enhancement_active_desc">음성 향상기가 켜져 있습니다</string>
     <string name="speech_enhancement_preset_quiet_room">조용한 방</string>
     <string name="speech_enhancement_preset_quiet_room_desc">조용한 방과 마이크 히스 노이즈에 적합한 가벼운 처리</string>
@@ -348,7 +336,6 @@
     <string name="stt_addon_bundled_desc">앱에 포함됨 · %1$s</string>
     <string name="app_settings_others">기타</string>
     <string name="app_settings_on_device_ai">온디바이스 AI</string>
-    <string name="app_settings_speech_enhancer_coming_soon">곧 출시 예정</string>
     <string name="app_metadata_changelog">변경사항</string>
     <string name="app_settings_customization">맞춤 설정</string>
     <string name="app_settings_language">언어</string>

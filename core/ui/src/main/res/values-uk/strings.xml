@@ -114,11 +114,8 @@
     <string name="sort_option_size">Розмір файлу</string>
     <string name="extras_info">Додаткова інформація</string>
     <string name="turn_off_optimization">Рекомендуємо вимкнути оптимізацію акумулятора, щоб диктофон працював без переривань</string>
-    <string name="cannot_launch_activity">Не вдалося запустити цю дію</string>
     <string name="rename_recording_prefix_text">Зміна префікса додасть цей текст на початок назви кожного запису</string>
     <string name="recording_settings_change_name_prefix">Префікс назви</string>
-    <string name="app_info_source_code">Код</string>
-    <string name="app_info_author">Автор</string>
     <string name="app_shortcuts_open_last_played">Останній відтворений файл</string>
     <string name="app_shortcuts_open_last_played_text">Відкриває останній відтворений аудіофайл</string>
     <string name="app_shortcuts_recordings">Записи</string>
@@ -234,7 +231,6 @@
     <string name="onboarding_page_permission_notification_desc">Показувати активний запис і відтворення аудіо</string>
     <string name="onboarding_page_permission_media">Читання аудіофайлів</string>
     <string name="onboarding_page_permission_media_desc">Читати аудіофайли на пристрої</string>
-    <string name="onboarding_page_title_permissions_extras">Ці дозволи також можна надати під час користування застосунком. Ви можете продовжити, не надаючи їх зараз.</string>
     <string name="onboarding_page_permission_all_granted">Усі потрібні дозволи надано</string>
     <string name="onboarding_page_feature_title">Записуйте, відтворюйте, редагуйте й упорядковуйте</string>
     <string name="onboarding_page_feature_desc">Записуйте, вдосконалюйте та зберігайте кожну нотатку в одному місці.</string>
@@ -246,21 +242,12 @@
     <string name="onboarding_feature_organize">Упорядковуйте за категоріями та закладками</string>
     <string name="onboarding_page_smart_title">Розумні функції — на вашому пристрої</string>
     <string name="onboarding_smart_transcribe">Приватне розпізнавання мовлення</string>
-    <string name="onboarding_smart_transcribe_desc">Обробляється на вашому пристрої — аудіо ніколи не залишає телефон</string>
     <string name="onboarding_smart_live">Розпізнавання в реальному часі</string>
-    <string name="onboarding_smart_live_desc">Дивіться, як з’являються слова під час запису</string>
     <string name="onboarding_smart_enhance">Покращення мовлення</string>
-    <string name="onboarding_smart_enhance_desc">Прибирайте шум і робіть голоси в записах чіткішими</string>
     <string name="onboarding_page_smart_desc">Розшифровуйте, додавайте субтитри й очищуйте — нічого не залишає телефон.</string>
-    <string name="onboarding_smart_transcript_live">Наживо</string>
-    <string name="onboarding_smart_on_device_badge">На пристрої</string>
-    <string name="onboarding_smart_transcript_line_1">Продовжуємо ранкову зустріч —</string>
-    <string name="onboarding_smart_transcript_line_2">запишімо кожну ідею</string>
-    <string name="onboarding_smart_transcript_line_3">прямо під час розмови.</string>
     <string name="onboarding_page_permission_denied_text">Деякі дозволи відхилено. Ви можете ввімкнути їх будь-коли в налаштуваннях.</string>
     <string name="action_get_started">Почати</string>
     <string name="action_skip">Пропустити</string>
-    <string name="action_next">Далі</string>
     <string name="action_previous">Назад</string>
     <string name="action_continue">Продовжити</string>
     <string name="onboarding_page_welcome_message">Вітаємо в %s</string>
@@ -277,7 +264,10 @@
     <string name="app_settings_transcriptions">Транскрипція</string>
     <string name="recorder_transcriptions_about_dialog_title">Транскрипція наживо</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Транскрипцію наживо не ввімкнено. Увімкніть її в налаштуваннях, щоб отримувати транскрипцію під час запису.</string>
-    <string name="recorder_transcriptions_about_dialog_text_enabled">Транскрипція наживо працює з моделлю </string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Транскрипція наживо ввімкнена, але модель не вибрано. Виберіть модель у налаштуваннях, щоб почати транскрипцію</string>
+    <string name="recorder_transcriptions_status_running">Транскрипція наживо виконується.</string>
+    <string name="recorder_transcriptions_status_off">Транскрипцію наживо вимкнено.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Ця модель більше не підтримується й не транскрибуватиме. Будь ласка, виберіть іншу модель у налаштуваннях.</string>
     <string name="stt_models_list_title">Моделі транскрипції</string>
     <string name="editor_action_cut_description">Дія вирізання</string>
     <string name="editor_action_crop_description">Дія обрізання</string>
@@ -302,7 +292,6 @@
     <string name="speech_enhancement_resampler_hint">Повторна дискретизація аудіо з %1$.1f kHz до 48 kHz для покращення.</string>
     <string name="speech_enhancement_stereo_unsupported">Стереозаписи поки не підтримуються. Для цього файлу покращення пропускається.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
-    <string name="speech_enhancement_model_info_desc">Відомості про модель</string>
     <string name="speech_enhancement_delete_model">Видалити модель</string>
     <string name="speech_enhancement_delete_model_message">Модель буде видалено з цього пристрою, а покращення вимкнено до повторного завантаження.</string>
     <string name="speech_enhancement_download_model">Завантажити модель</string>
@@ -312,7 +301,6 @@
     <string name="speech_enhancement_queued">Очікування завантаження…</string>
     <string name="speech_enhancement_download_failed">Не вдалося завантажити модель</string>
     <string name="speech_enhancement_corrupted">Збережені файли моделі пошкоджено, завантажте їх знову</string>
-    <string name="speech_enhancement_active_chip">Покращено</string>
     <string name="speech_enhancement_active_desc">Покращувач мовлення увімкнено</string>
     <string name="speech_enhancement_preset_quiet_room">Тиха кімната</string>
     <string name="speech_enhancement_preset_quiet_room_desc">Легка обробка для тихих приміщень і шипіння мікрофона</string>
@@ -347,7 +335,6 @@
     <string name="stt_addon_bundled_desc">Входить до складу застосунку · %1$s</string>
     <string name="app_settings_others">Інше</string>
     <string name="app_settings_on_device_ai">ШІ на пристрої</string>
-    <string name="app_settings_speech_enhancer_coming_soon">Незабаром</string>
     <string name="app_metadata_changelog">Історія змін</string>
     <string name="app_settings_customization">Персоналізація</string>
     <string name="app_settings_language">Мова</string>

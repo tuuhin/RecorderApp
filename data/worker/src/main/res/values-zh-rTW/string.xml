@@ -7,6 +7,8 @@
     <string name="stt_model_ready_text">準備儲存</string>
     <string name="stt_model_saved_text">已儲存</string>
     <string name="stt_model_cleanup_text">正在清理</string>
+    <string name="stt_model_downloaded_text">模型下載成功</string>
+    <string name="stt_model_download_failed_text">發生問題，無法執行操作</string>
     <string name="trash_cleanup_notification_title">正在清空回收桶</string>
     <string name="trash_cleanup_notification_text">正在刪除過期的錄音</string>
     <string name="speech_model_download_notification_text">正在下載語音清晰度模型</string>

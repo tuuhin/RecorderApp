@@ -129,11 +129,8 @@
     <string name="sort_option_size">File Size</string>
     <string name="extras_info">Extra information</string>
     <string name="turn_off_optimization">Its recommended to turn off battery optimization to run the recorder without any interruptions</string>
-    <string name="cannot_launch_activity">Cannot launch this intent</string>
     <string name="rename_recording_prefix_text">Changing the prefix will add this text as prefix to each of the recording</string>
     <string name="recording_settings_change_name_prefix">Naming Prefix</string>
-    <string name="app_info_source_code">Code</string>
-    <string name="app_info_author">Author</string>
     <string name="app_shortcuts_open_last_played">Last Played Item</string>
     <string name="app_shortcuts_open_last_played_text">Opens the last played audio file</string>
     <string name="app_shortcuts_recordings">Recordings</string>
@@ -257,7 +254,6 @@
     <string name="onboarding_page_permission_notification_desc">Show ongoing recording and playing for the audio</string>
     <string name="onboarding_page_permission_media">Read Audio files</string>
     <string name="onboarding_page_permission_media_desc">Read audio files in the device</string>
-    <string name="onboarding_page_title_permissions_extras">These permission can be also granted as you progress into your app. So you can continue without allowing</string>
     <string name="onboarding_page_permission_all_granted">All required permission granted</string>
     <string name="onboarding_page_feature_title">Record, Play, Edit and Organize</string>
     <string name="onboarding_page_feature_desc">Capture, refine and keep every note in place.</string>
@@ -269,21 +265,12 @@
     <string name="onboarding_feature_organize">Organize with categories and bookmarks</string>
     <string name="onboarding_page_smart_title">Smart features, on your device</string>
     <string name="onboarding_smart_transcribe">Private speech-to-text</string>
-    <string name="onboarding_smart_transcribe_desc">Transcribed on your device — audio never leaves your phone</string>
     <string name="onboarding_smart_live">Live transcription</string>
-    <string name="onboarding_smart_live_desc">See the words appear as you record</string>
     <string name="onboarding_smart_enhance">Speech enhancement</string>
-    <string name="onboarding_smart_enhance_desc">Remove noise and sharpen voices in your recordings</string>
     <string name="onboarding_page_smart_desc">Transcribe, caption and clean up — nothing leaves your phone.</string>
-    <string name="onboarding_smart_transcript_live">Live</string>
-    <string name="onboarding_smart_on_device_badge">On-device</string>
-    <string name="onboarding_smart_transcript_line_1">Picking up from this morning’s</string>
-    <string name="onboarding_smart_transcript_line_2">standup — let’s capture every</string>
-    <string name="onboarding_smart_transcript_line_3">idea as we talk.</string>
     <string name="onboarding_page_permission_denied_text">Some permissions were declined. You can enable them anytime in Settings.</string>
     <string name="action_get_started">Get started</string>
     <string name="action_skip">Skip</string>
-    <string name="action_next">Next</string>
     <string name="action_previous">Previous</string>
     <string name="action_continue">Continue</string>
     <string name="onboarding_page_welcome_message">Welcome to %s</string>
@@ -301,7 +288,10 @@
     <string name="app_settings_extra_option_about">About</string>
     <string name="recorder_transcriptions_about_dialog_title">Live Transcriptions</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Live Transcriptions are not enabled, Turn on from settings to receive live transcription while recording</string>
-    <string name="recorder_transcriptions_about_dialog_text_enabled">Live Transcriptions are running with model </string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Live Transcriptions are enabled, but no model is selected. Pick a model in settings to start transcribing</string>
+    <string name="recorder_transcriptions_status_running">Live Transcriptions are running.</string>
+    <string name="recorder_transcriptions_status_off">Live Transcriptions are turned off.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">This model is no longer supported and won\'t transcribe. Please pick a different model in settings.</string>
     <string name="stt_models_list_title">Transcription Models</string>
     <string name="editor_action_cut_description">Cut action</string>
     <string name="editor_action_crop_description">Crop action</string>
@@ -319,7 +309,6 @@
     <string name="speech_enhancement_resampler_hint">Resampling audio from %1$.1f kHz to 48 kHz for enhancement.</string>
     <string name="speech_enhancement_stereo_unsupported">Stereo recordings are not supported yet — enhancement is skipped for this file.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
-    <string name="speech_enhancement_model_info_desc">Model information</string>
     <string name="speech_enhancement_delete_model">Delete model</string>
     <string name="speech_enhancement_delete_model_message">This removes the model from this device and turns enhancement off until it is downloaded again.</string>
     <string name="speech_enhancement_download_model">Download model</string>
@@ -329,7 +318,6 @@
     <string name="speech_enhancement_queued">Waiting to download…</string>
     <string name="speech_enhancement_download_failed">Model download failed</string>
     <string name="speech_enhancement_corrupted">Stored model files are corrupted, download them again</string>
-    <string name="speech_enhancement_active_chip">Enhanced</string>
     <string name="speech_enhancement_active_desc">Speech Enhancer is on</string>
     <string name="speech_enhancement_preset_quiet_room">Quiet Room</string>
     <string name="speech_enhancement_preset_quiet_room_desc">Light touch for quiet rooms and mic hiss</string>
@@ -359,7 +347,6 @@
     <string name="stt_addon_bundled_desc">Included with the app · %1$s</string>
     <string name="app_settings_others">Others</string>
     <string name="app_settings_on_device_ai">On device AI</string>
-    <string name="app_settings_speech_enhancer_coming_soon">Coming soon</string>
     <string name="app_metadata_changelog">Changelog</string>
     <string name="app_settings_customization">Customization</string>
     <string name="app_settings_language">Language</string>

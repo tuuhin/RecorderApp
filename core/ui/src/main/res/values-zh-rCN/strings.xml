@@ -114,11 +114,8 @@
     <string name="sort_option_size">文件大小</string>
     <string name="extras_info">其他信息</string>
     <string name="turn_off_optimization">建议关闭电池优化，以便录音机不间断运行</string>
-    <string name="cannot_launch_activity">无法启动此操作</string>
     <string name="rename_recording_prefix_text">更改前缀会将此文本添加到每个录音名称的开头</string>
     <string name="recording_settings_change_name_prefix">名称前缀</string>
-    <string name="app_info_source_code">代码</string>
-    <string name="app_info_author">作者</string>
     <string name="app_shortcuts_open_last_played">上次播放的项目</string>
     <string name="app_shortcuts_open_last_played_text">打开上次播放的音频文件</string>
     <string name="app_shortcuts_recordings">录音</string>
@@ -234,7 +231,6 @@
     <string name="onboarding_page_permission_notification_desc">显示正在进行的录音和音频播放</string>
     <string name="onboarding_page_permission_media">读取音频文件</string>
     <string name="onboarding_page_permission_media_desc">读取设备中的音频文件</string>
-    <string name="onboarding_page_title_permissions_extras">您也可以在使用应用的过程中授予这些权限，因此可以暂不允许并继续</string>
     <string name="onboarding_page_permission_all_granted">已授予所有必需的权限</string>
     <string name="onboarding_page_feature_title">录音、播放、编辑和整理</string>
     <string name="onboarding_page_feature_desc">录制、润色并集中保存每一条笔记。</string>
@@ -246,21 +242,12 @@
     <string name="onboarding_feature_organize">用分类和书签进行整理</string>
     <string name="onboarding_page_smart_title">智能功能，尽在您的设备</string>
     <string name="onboarding_smart_transcribe">私密的语音转文字</string>
-    <string name="onboarding_smart_transcribe_desc">在您的设备上转写——音频绝不会离开您的手机</string>
     <string name="onboarding_smart_live">实时转写</string>
-    <string name="onboarding_smart_live_desc">录制时即可看到文字出现</string>
     <string name="onboarding_smart_enhance">语音增强</string>
-    <string name="onboarding_smart_enhance_desc">去除录音中的噪音，让声音更清晰</string>
     <string name="onboarding_page_smart_desc">转写、字幕与降噪——一切都不会离开您的手机。</string>
-    <string name="onboarding_smart_transcript_live">实时</string>
-    <string name="onboarding_smart_on_device_badge">设备内</string>
-    <string name="onboarding_smart_transcript_line_1">接着今天早上的会议 —</string>
-    <string name="onboarding_smart_transcript_line_2">边聊边记录</string>
-    <string name="onboarding_smart_transcript_line_3">每一个想法。</string>
     <string name="onboarding_page_permission_denied_text">部分权限已被拒绝。您可以随时在设置中启用它们。</string>
     <string name="action_get_started">开始使用</string>
     <string name="action_skip">跳过</string>
-    <string name="action_next">下一步</string>
     <string name="action_previous">上一步</string>
     <string name="action_continue">继续</string>
     <string name="onboarding_page_welcome_message">欢迎使用 %s</string>
@@ -277,7 +264,10 @@
     <string name="app_settings_transcriptions">转录</string>
     <string name="recorder_transcriptions_about_dialog_title">实时转录</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">实时转录未启用。请在设置中开启，以便录音时进行实时转录</string>
-    <string name="recorder_transcriptions_about_dialog_text_enabled">正在使用模型进行实时转录：</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">实时转录已启用，但尚未选择模型。请在设置中选择模型以开始转录</string>
+    <string name="recorder_transcriptions_status_running">实时转录正在运行。</string>
+    <string name="recorder_transcriptions_status_off">实时转录已关闭。</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">此模型已不再受支持，将无法转录。请在设置中选择其他模型。</string>
     <string name="stt_models_list_title">转录模型</string>
     <string name="editor_action_cut_description">剪切操作</string>
     <string name="editor_action_crop_description">裁剪操作</string>
@@ -302,7 +292,6 @@
     <string name="speech_enhancement_resampler_hint">正在将音频从 %1$.1f kHz 重采样至 48 kHz 以进行增强。</string>
     <string name="speech_enhancement_stereo_unsupported">暂不支持立体声录音，此文件将跳过增强。</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
-    <string name="speech_enhancement_model_info_desc">模型信息</string>
     <string name="speech_enhancement_delete_model">删除模型</string>
     <string name="speech_enhancement_delete_model_message">此操作会从本设备移除模型，并在重新下载前关闭增强功能。</string>
     <string name="speech_enhancement_download_model">下载模型</string>
@@ -312,7 +301,6 @@
     <string name="speech_enhancement_queued">等待下载…</string>
     <string name="speech_enhancement_download_failed">模型下载失败</string>
     <string name="speech_enhancement_corrupted">已保存的模型文件已损坏，请重新下载</string>
-    <string name="speech_enhancement_active_chip">已增强</string>
     <string name="speech_enhancement_active_desc">语音增强器已开启</string>
     <string name="speech_enhancement_preset_quiet_room">安静房间</string>
     <string name="speech_enhancement_preset_quiet_room_desc">轻微处理，适合安静房间和麦克风底噪</string>
@@ -347,7 +335,6 @@
     <string name="stt_addon_bundled_desc">应用随附 · %1$s</string>
     <string name="app_settings_others">其他</string>
     <string name="app_settings_on_device_ai">设备端 AI</string>
-    <string name="app_settings_speech_enhancer_coming_soon">即将推出</string>
     <string name="app_metadata_changelog">更新日志</string>
     <string name="app_settings_customization">自定义</string>
     <string name="app_settings_language">语言</string>

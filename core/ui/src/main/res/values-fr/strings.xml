@@ -114,11 +114,8 @@
     <string name="sort_option_size">Taille du fichier</string>
     <string name="extras_info">Informations supplémentaires</string>
     <string name="turn_off_optimization">Il est recommandé de désactiver l’optimisation de la batterie pour que l’enregistreur fonctionne sans interruption</string>
-    <string name="cannot_launch_activity">Impossible de lancer cette action</string>
     <string name="rename_recording_prefix_text">La modification du préfixe ajoutera ce texte au début de chaque enregistrement</string>
     <string name="recording_settings_change_name_prefix">Préfixe du nom</string>
-    <string name="app_info_source_code">Code</string>
-    <string name="app_info_author">Auteur</string>
     <string name="app_shortcuts_open_last_played">Dernier élément lu</string>
     <string name="app_shortcuts_open_last_played_text">Ouvre le dernier fichier audio lu</string>
     <string name="app_shortcuts_recordings">Enregistrements</string>
@@ -234,7 +231,6 @@
     <string name="onboarding_page_permission_notification_desc">Afficher l’enregistrement et la lecture audio en cours</string>
     <string name="onboarding_page_permission_media">Lire les fichiers audio</string>
     <string name="onboarding_page_permission_media_desc">Lire les fichiers audio de l’appareil</string>
-    <string name="onboarding_page_title_permissions_extras">Ces autorisations peuvent également être accordées au fil de l’utilisation de l’application. Vous pouvez donc continuer sans les accorder</string>
     <string name="onboarding_page_permission_all_granted">Toutes les autorisations requises sont accordées</string>
     <string name="onboarding_page_feature_title">Enregistrer, lire, modifier et organiser</string>
     <string name="onboarding_page_feature_desc">Capturez, affinez et conservez chaque note.</string>
@@ -246,21 +242,12 @@
     <string name="onboarding_feature_organize">Organisez avec catégories et signets</string>
     <string name="onboarding_page_smart_title">Fonctionnalités intelligentes, sur votre appareil</string>
     <string name="onboarding_smart_transcribe">Transcription vocale privée</string>
-    <string name="onboarding_smart_transcribe_desc">Transcrit sur votre appareil — l’audio ne quitte jamais votre téléphone</string>
     <string name="onboarding_smart_live">Transcription en direct</string>
-    <string name="onboarding_smart_live_desc">Voyez les mots apparaître pendant l’enregistrement</string>
     <string name="onboarding_smart_enhance">Amélioration de la voix</string>
-    <string name="onboarding_smart_enhance_desc">Éliminez le bruit et clarifiez les voix dans vos enregistrements</string>
     <string name="onboarding_page_smart_desc">Transcrivez, sous-titrez et nettoyez — rien ne quitte votre téléphone.</string>
-    <string name="onboarding_smart_transcript_live">En direct</string>
-    <string name="onboarding_smart_on_device_badge">Sur l’appareil</string>
-    <string name="onboarding_smart_transcript_line_1">On reprend la réunion de ce matin —</string>
-    <string name="onboarding_smart_transcript_line_2">capturons chaque idée</string>
-    <string name="onboarding_smart_transcript_line_3">au fil de nos échanges.</string>
     <string name="onboarding_page_permission_denied_text">Certaines autorisations ont été refusées. Vous pouvez les activer à tout moment dans les paramètres.</string>
     <string name="action_get_started">Commencer</string>
     <string name="action_skip">Ignorer</string>
-    <string name="action_next">Suivant</string>
     <string name="action_previous">Précédent</string>
     <string name="action_continue">Continuer</string>
     <string name="onboarding_page_welcome_message">Bienvenue dans %s</string>
@@ -277,7 +264,10 @@
     <string name="app_settings_transcriptions">Transcription</string>
     <string name="recorder_transcriptions_about_dialog_title">Transcriptions en direct</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Les transcriptions en direct ne sont pas activées. Activez-les dans les paramètres pour obtenir une transcription pendant l’enregistrement</string>
-    <string name="recorder_transcriptions_about_dialog_text_enabled">Les transcriptions en direct fonctionnent avec le modèle </string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Les transcriptions en direct sont activées, mais aucun modèle n’est sélectionné. Choisissez un modèle dans les paramètres pour commencer la transcription</string>
+    <string name="recorder_transcriptions_status_running">Les transcriptions en direct sont en cours.</string>
+    <string name="recorder_transcriptions_status_off">Les transcriptions en direct sont désactivées.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Ce modèle n’est plus pris en charge et ne transcrira pas. Veuillez choisir un autre modèle dans les paramètres.</string>
     <string name="stt_models_list_title">Modèles de transcription</string>
     <string name="editor_action_cut_description">Action de découpe</string>
     <string name="editor_action_crop_description">Action de recadrage</string>
@@ -302,7 +292,6 @@
     <string name="speech_enhancement_resampler_hint">Rééchantillonnage de l’audio de %1$.1f kHz vers 48 kHz pour l’amélioration.</string>
     <string name="speech_enhancement_stereo_unsupported">Les enregistrements stéréo ne sont pas encore pris en charge ; l’amélioration est ignorée pour ce fichier.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
-    <string name="speech_enhancement_model_info_desc">Informations sur le modèle</string>
     <string name="speech_enhancement_delete_model">Supprimer le modèle</string>
     <string name="speech_enhancement_delete_model_message">Cela supprime le modèle de cet appareil et désactive l’amélioration jusqu’à ce qu’il soit téléchargé à nouveau.</string>
     <string name="speech_enhancement_download_model">Télécharger le modèle</string>
@@ -312,7 +301,6 @@
     <string name="speech_enhancement_queued">En attente de téléchargement…</string>
     <string name="speech_enhancement_download_failed">Échec du téléchargement du modèle</string>
     <string name="speech_enhancement_corrupted">Les fichiers du modèle enregistrés sont corrompus, téléchargez-les à nouveau</string>
-    <string name="speech_enhancement_active_chip">Amélioré</string>
     <string name="speech_enhancement_active_desc">L’améliorateur de voix est activé</string>
     <string name="speech_enhancement_preset_quiet_room">Pièce calme</string>
     <string name="speech_enhancement_preset_quiet_room_desc">Traitement léger pour les pièces calmes et le souffle du micro</string>
@@ -347,7 +335,6 @@
     <string name="stt_addon_bundled_desc">Inclus avec l’application · %1$s</string>
     <string name="app_settings_others">Autres</string>
     <string name="app_settings_on_device_ai">IA sur l’appareil</string>
-    <string name="app_settings_speech_enhancer_coming_soon">Bientôt disponible</string>
     <string name="app_metadata_changelog">Journal des modifications</string>
     <string name="app_settings_customization">Personnalisation</string>
     <string name="app_settings_language">Langue</string>

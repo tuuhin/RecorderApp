@@ -114,11 +114,8 @@
     <string name="sort_option_size">Kích thước tệp</string>
     <string name="extras_info">Thông tin bổ sung</string>
     <string name="turn_off_optimization">Nên tắt tối ưu hóa pin để máy ghi âm hoạt động không bị gián đoạn</string>
-    <string name="cannot_launch_activity">Không thể khởi chạy intent này</string>
     <string name="rename_recording_prefix_text">Thay đổi tiền tố sẽ thêm văn bản này vào đầu mỗi bản ghi</string>
     <string name="recording_settings_change_name_prefix">Tiền tố tên</string>
-    <string name="app_info_source_code">Mã nguồn</string>
-    <string name="app_info_author">Tác giả</string>
     <string name="app_shortcuts_open_last_played">Mục phát gần nhất</string>
     <string name="app_shortcuts_open_last_played_text">Mở tệp âm thanh được phát gần nhất</string>
     <string name="app_shortcuts_recordings">Bản ghi âm</string>
@@ -240,7 +237,6 @@
     <string name="onboarding_page_permission_notification_desc">Hiện quá trình ghi âm và phát đang diễn ra</string>
     <string name="onboarding_page_permission_media">Đọc tệp âm thanh</string>
     <string name="onboarding_page_permission_media_desc">Đọc tệp âm thanh trên thiết bị</string>
-    <string name="onboarding_page_title_permissions_extras">Các quyền này cũng có thể được cấp khi bạn sử dụng ứng dụng, vì vậy bạn có thể tiếp tục mà không cần cấp</string>
     <string name="onboarding_page_permission_all_granted">Đã cấp tất cả quyền cần thiết</string>
     <string name="onboarding_page_feature_title">Ghi, phát, chỉnh sửa và sắp xếp</string>
     <string name="onboarding_page_feature_desc">Ghi âm, trau chuốt và lưu mọi ghi chú ở một nơi.</string>
@@ -252,21 +248,12 @@
     <string name="onboarding_feature_organize">Sắp xếp bằng danh mục và dấu trang</string>
     <string name="onboarding_page_smart_title">Tính năng thông minh, ngay trên thiết bị của bạn</string>
     <string name="onboarding_smart_transcribe">Chuyển giọng nói thành văn bản riêng tư</string>
-    <string name="onboarding_smart_transcribe_desc">Được chuyển đổi trên thiết bị — âm thanh không bao giờ rời khỏi điện thoại</string>
     <string name="onboarding_smart_live">Chuyển văn bản trực tiếp</string>
-    <string name="onboarding_smart_live_desc">Xem từ ngữ xuất hiện khi bạn ghi âm</string>
     <string name="onboarding_smart_enhance">Tăng cường giọng nói</string>
-    <string name="onboarding_smart_enhance_desc">Loại bỏ tạp âm và làm rõ giọng nói trong bản ghi âm</string>
     <string name="onboarding_page_smart_desc">Chuyển văn bản, tạo phụ đề và làm sạch — không có gì rời khỏi điện thoại.</string>
-    <string name="onboarding_smart_transcript_live">Trực tiếp</string>
-    <string name="onboarding_smart_on_device_badge">Trên thiết bị</string>
-    <string name="onboarding_smart_transcript_line_1">Tiếp tục cuộc họp sáng nay —</string>
-    <string name="onboarding_smart_transcript_line_2">hãy ghi lại mọi ý tưởng</string>
-    <string name="onboarding_smart_transcript_line_3">khi chúng ta trò chuyện.</string>
     <string name="onboarding_page_permission_denied_text">Một số quyền đã bị từ chối. Bạn có thể bật lại bất cứ lúc nào trong Cài đặt.</string>
     <string name="action_get_started">Bắt đầu</string>
     <string name="action_skip">Bỏ qua</string>
-    <string name="action_next">Tiếp</string>
     <string name="action_previous">Trước</string>
     <string name="action_continue">Tiếp tục</string>
     <string name="onboarding_page_welcome_message">Chào mừng đến với %s</string>
@@ -284,7 +271,10 @@
     <string name="app_settings_extra_option_about">Giới thiệu</string>
     <string name="recorder_transcriptions_about_dialog_title">Phiên âm trực tiếp</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Phiên âm trực tiếp chưa được bật. Hãy bật trong cài đặt để nhận phiên âm trực tiếp khi ghi âm</string>
-    <string name="recorder_transcriptions_about_dialog_text_enabled">Phiên âm trực tiếp đang chạy với mô hình </string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Phiên âm trực tiếp đã bật nhưng chưa chọn mô hình. Hãy chọn mô hình trong cài đặt để bắt đầu phiên âm</string>
+    <string name="recorder_transcriptions_status_running">Phiên âm trực tiếp đang chạy.</string>
+    <string name="recorder_transcriptions_status_off">Phiên âm trực tiếp đã tắt.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Mô hình này không còn được hỗ trợ và sẽ không phiên âm. Vui lòng chọn mô hình khác trong cài đặt.</string>
     <string name="stt_models_list_title">Mô hình phiên âm</string>
     <string name="editor_action_cut_description">Thao tác cắt</string>
     <string name="editor_action_crop_description">Thao tác cắt tỉa</string>
@@ -302,7 +292,6 @@
     <string name="speech_enhancement_resampler_hint">Đang lấy mẫu lại âm thanh từ %1$.1f kHz sang 48 kHz để tăng cường.</string>
     <string name="speech_enhancement_stereo_unsupported">Bản ghi stereo chưa được hỗ trợ. Tăng cường bị bỏ qua cho tệp này.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
-    <string name="speech_enhancement_model_info_desc">Thông tin mô hình</string>
     <string name="speech_enhancement_delete_model">Xóa mô hình</string>
     <string name="speech_enhancement_delete_model_message">Thao tác này sẽ xóa mô hình khỏi thiết bị và tắt tính năng tăng cường cho đến khi mô hình được tải xuống lại.</string>
     <string name="speech_enhancement_download_model">Tải xuống mô hình</string>
@@ -312,7 +301,6 @@
     <string name="speech_enhancement_queued">Đang chờ tải xuống…</string>
     <string name="speech_enhancement_download_failed">Tải xuống mô hình thất bại</string>
     <string name="speech_enhancement_corrupted">Tệp mô hình đã lưu bị hỏng, hãy tải xuống lại</string>
-    <string name="speech_enhancement_active_chip">Đã tăng cường</string>
     <string name="speech_enhancement_active_desc">Bộ tăng cường giọng nói đang bật</string>
     <string name="speech_enhancement_preset_quiet_room">Phòng yên tĩnh</string>
     <string name="speech_enhancement_preset_quiet_room_desc">Xử lý nhẹ cho phòng yên tĩnh và tiếng xì của mic</string>
@@ -347,7 +335,6 @@
     <string name="stt_addon_bundled_desc">Đi kèm với ứng dụng · %1$s</string>
     <string name="app_settings_others">Khác</string>
     <string name="app_settings_on_device_ai">AI trên thiết bị</string>
-    <string name="app_settings_speech_enhancer_coming_soon">Sắp ra mắt</string>
     <string name="app_metadata_changelog">Nhật ký thay đổi</string>
     <string name="app_settings_customization">Tùy chỉnh</string>
     <string name="app_settings_language">Ngôn ngữ</string>
