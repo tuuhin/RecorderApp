@@ -20,7 +20,6 @@ void apply_deep_filter(std::span<const std::complex<float>> history, std::size_t
     auto spec_span = spectrum.first(n_freqs);
     auto active_bins = spec_span.first(bins);
 
-    // Zero the relevant bins, then accumulate every filter tap.
     std::ranges::fill(active_bins, std::complex<float>{0.0f, 0.0f});
 
     for (const std::weakly_incrementable auto k : std::views::iota(std::size_t{0}, df_order)) {

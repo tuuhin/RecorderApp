@@ -6,30 +6,30 @@
 namespace dfn::enhancer {
 
 FrameRing::FrameRing(int capacity_frames, int frame_size)
-    : capacity_frames_(capacity_frames), frame_size_(frame_size) {
-    data_.assign(static_cast<std::size_t>(capacity_frames_ * frame_size_),
+    : _capacity_frames(capacity_frames), _frame_size(frame_size) {
+    _data.assign(static_cast<std::size_t>(_capacity_frames * _frame_size),
                  std::complex<float>(0.0f, 0.0f));
 }
 
 void FrameRing::reset() {
-    std::fill(data_.begin(), data_.end(), std::complex<float>(0.0f, 0.0f));
+    std::fill(_data.begin(), _data.end(), std::complex<float>(0.0f, 0.0f));
 }
 
 void FrameRing::push(const std::complex<float>* frame) {
-    if (capacity_frames_ <= 0 || frame_size_ <= 0) {
+    if (_capacity_frames <= 0 || _frame_size <= 0) {
         return;
     }
-    const auto size = static_cast<std::size_t>(frame_size_);
-    if (capacity_frames_ > 1) {
+    const auto size = static_cast<std::size_t>(_frame_size);
+    if (_capacity_frames > 1) {
         std::memmove(
-            data_.data(),
-            data_.data() + size,
-            sizeof(std::complex<float>) * size * static_cast<std::size_t>(capacity_frames_ - 1));
+            _data.data(),
+            _data.data() + size,
+            sizeof(std::complex<float>) * size * static_cast<std::size_t>(_capacity_frames - 1));
     }
     std::copy(frame,
               frame + size,
-              data_.begin() + static_cast<std::ptrdiff_t>(
-                                  static_cast<std::size_t>(capacity_frames_ - 1) * size));
+              _data.begin() + static_cast<std::ptrdiff_t>(
+                                  static_cast<std::size_t>(_capacity_frames - 1) * size));
 }
 
 EnhancerState::EnhancerState(model_config model_config)

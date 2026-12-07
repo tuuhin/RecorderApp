@@ -1,16 +1,7 @@
 #ifndef DFN_DSP_RESAMPLER_H_
 #define DFN_DSP_RESAMPLER_H_
 
-// Streaming band-limited resampler.
-//
-// DeepFilterNet processes at 48 kHz. Input audio frequently arrives at 16 kHz or 44.1 kHz,
-// so the DSP layer provides a streaming resampler that can be applied before enhancement and
-// mirrored on the output path.
-//
-// The implementation is a windowed-sinc (Kaiser) interpolator with per-output weight
-// normalization, which guarantees unity DC gain and identical results regardless of how the
-// input is chunked. No external resampling library is required: the polyphase evaluation is
-// a hand-written 2*16-tap kernel, which keeps the dependency surface minimal.
+// Polyphase windowed-sinc resampler.
 
 #include <cstddef>
 #include <cstdint>
@@ -31,24 +22,16 @@ class Resampler {
 
     void reset() noexcept;
 
-    // Upper bound on the number of samples `process` can write for `input_count` inputs.
     [[nodiscard]] std::size_t max_output_samples(std::size_t input_count) const;
-
-    // Number of output samples produced for `input_count` inputs (rounded to nearest).
     [[nodiscard]] std::size_t output_length(std::size_t input_count) const;
-
-    // Upper bound on the samples `flush` can emit for any stream length: `process` defers
-    // outputs until the kernel tail has arrived, and `flush` releases them.
     [[nodiscard]] std::size_t max_flush_outputs() const;
 
-    // Streams `input` samples, writing as many complete output samples as possible into `out`.
-    // Returns the number of output samples written (never exceeds `out.size()`).
+    // Writes at most `out.size()` samples and returns how many were written.
     std::size_t process(std::span<const float> input, std::span<float> out);
 
-    // Emits the remaining output samples, treating input beyond the end as silence.
+    // Emits the remaining samples, treating input beyond the end as silence.
     std::size_t flush(std::span<float> out);
 
-    // Number of samples pushed so far (for bookkeeping in callers).
     [[nodiscard]] constexpr std::size_t total_input() const noexcept { return _total_input; }
 
    private:
@@ -61,10 +44,8 @@ class Resampler {
     int _output_rate = 0;
     double _ratio = 1.0;  // input_rate / output_rate
 
-    // Precomputed polyphase windowed-sinc kernel: one row of coefficients per sub-sample
-    // phase. Evaluating the Kaiser window and sinc per tap per output sample is far too
-    // expensive for real-time use on device, so the table is built once per instance.
-    std::vector<float> kernel_;
+    // One row of coefficients per sub-sample phase, built once per instance.
+    std::vector<float> _kernel;
 
     std::vector<float> _history;
     std::size_t _history_head = 0;

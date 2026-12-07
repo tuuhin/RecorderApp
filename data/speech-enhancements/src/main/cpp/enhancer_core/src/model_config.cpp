@@ -181,10 +181,7 @@ model_config model_config::from_ini_file(std::string_view path, std::string* err
     std::ostringstream buffer;
     buffer << file.rdbuf();
 
-    if (error != nullptr) {
-        error->clear();
-    }
-
+    if (error != nullptr) error->clear();
     return from_ini_string(buffer.str());
 }
 

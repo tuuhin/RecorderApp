@@ -33,7 +33,7 @@ void RealFft::AlignedBufferDeleter::operator()(float* ptr) const noexcept {
     if (ptr != nullptr) pffft_aligned_free(ptr);
 }
 
-RealFft::RealFft(int fft_size) : fft_size_(fft_size) {
+RealFft::RealFft(int fft_size) : _fft_size(fft_size) {
     validate_fft_size(fft_size);
     _setup.reset(pffft_new_setup(fft_size, PFFFT_REAL));
 
@@ -50,8 +50,8 @@ RealFft::RealFft(int fft_size) : fft_size_(fft_size) {
 }
 
 void RealFft::forward(std::span<const float> input, std::span<std::complex<float>> output) {
-    const auto n = static_cast<std::size_t>(fft_size_);
-    const auto half = static_cast<std::size_t>(fft_size_ / 2);
+    const auto n = static_cast<std::size_t>(_fft_size);
+    const auto half = static_cast<std::size_t>(_fft_size / 2);
     const auto bins = static_cast<std::size_t>(freq_size());
 
     const auto in_span = input.first(n);
@@ -74,8 +74,8 @@ void RealFft::forward(std::span<const float> input, std::span<std::complex<float
 }
 
 void RealFft::backward(std::span<const std::complex<float>> input, std::span<float> output) {
-    const auto n = static_cast<std::size_t>(fft_size_);
-    const auto half = static_cast<std::size_t>(fft_size_ / 2);
+    const auto n = static_cast<std::size_t>(_fft_size);
+    const auto half = static_cast<std::size_t>(_fft_size / 2);
     const auto bins = static_cast<std::size_t>(freq_size());
 
     const auto in_span = input.first(bins);

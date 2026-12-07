@@ -21,7 +21,7 @@ src/main/cpp/
 ├── CMakeLists.txt            single project: Android entry point and host test build
 ├── cmake/Config.cmake        PFFFT, ONNX Runtime, GoogleTest + target setup
 ├── dsp/                      signal processing, no Android / JNI / ONNX
-│   ├── include/              audio_frame, audio_buffer, window, stft, istft, fft,
+│   ├── include/              audio_frame, window, stft, istft, fft,
 │   │                         erb, dsp_features, deep_filter, resampler
 │   ├── src/
 │   └── test/                 GoogleTest suites + reference vectors
@@ -73,6 +73,34 @@ Per hop (`hop_size` = 480 samples, 48 kHz):
 The output is delayed by `latency_samples()` = `lookahead·hop + (fft − hop)` = **1440
 samples (30 ms)**. `EnhancerSession::flush()` pads the tail so an offline stream can be
 delay-compensated.
+
+### Multi-frame calls
+
+`EnhancerOptions::frames_per_call` (default `1`, i.e. the per-hop pipeline above) makes the
+engine analyse and encode `T` hops together, so each graph costs one call per chunk instead of
+one per hop: at `T = 5` the ~8.6 MB of weights are streamed once per 50 ms instead of once per
+10 ms. `model_runner` exposes `run_encoder_frames` / `run_erb_decoder_frames` /
+`run_df_decoder_frames`; their defaults loop the per-frame entry points, so batching never
+changes a result. `onnx_backend_runner` does not override them yet (the multi-frame graphs do
+not exist, see the TODO in `onnx_backend.h`), so at the moment `T > 1` only changes the
+chunking schedule — the per-frame `Run()` count is still the same and there is no speed-up to
+be had until the graphs land.
+
+Everything else stays frame-exact: the rolling windows, the feature normalization and the
+recurrent states advance one hop at a time, and the decoders are only called for the frames
+whose stage needs them (one call per consecutive run). `process_frames` therefore produces
+byte-identical audio to `process_frame`, and `process`/`flush` stay chunk-size agnostic.
+
+`EnhancerSession` buffers `frames_per_call` hops before it emits, which adds `(T − 1)·hop`
+samples to `latency_samples()` (`1440 + (T − 1)·480`). The session emits that delay as a
+silence prefix, so the reported latency is still a constant leading drop and the drain is
+exact. `flush()` rounds the stream up to whole `T`-hop chunks and then pushes the usual three
+tail hops.
+
+`EnhancerOptions::progressive_ramp` (default on, inert at `T = 1`) starts a stream with 1- and
+2-hop chunks before switching to the steady `T`-hop chunks (`1 → 2 → T`, reset by
+`EnhancerSession::reset()`), so the first hop is enhanced as soon as it arrives. It only
+changes the model-call schedule: the concatenated output is identical with and without it.
 
 ## Models
 
@@ -162,7 +190,7 @@ script can also emit the 48 kHz input for the native manager tests:
 ```
 
 PFFFT v1.3.1 is fetched with `FetchContent` and uses NEON on ARM ABIs and SSE on x86 (selected per ABI by PFFFT's own
-probe; nothing is forced). ONNX Runtime 1.32.0 is fetched
+probe; nothing is forced). ONNX Runtime 1.28.2 is fetched
 as the official `onnxruntime-android` AAR from Maven Central, checksum-verified, and
 imported per ABI; the AAR ships `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`.
 
@@ -207,6 +235,8 @@ Engine-only knobs (`EnhancerOptions` in `enhancer_config.h`, not exposed to Kotl
 * `max_db_erb_thresh` (`30` dB) — frames above this bypass enhancement entirely.
 * `max_db_df_thresh` (`20` dB) — frames above this apply ERB gains only; others apply ERB gains + deep filtering.
 * `enable_erb_stage` / `enable_df_stage` (`true`) — turn a stage off, for debugging.
+* `frames_per_call` (`1`) / `progressive_ramp` (`true`) — hops per inference call and the
+  `1 → 2 → T` startup ramp; see *Multi-frame calls* above.
 * `intra_op_threads` / `inter_op_threads` (`1`), `use_nnapi` (`false`) — ONNX Runtime threading and NNAPI.
 
 Adaptive-blend constants (`speech_enhancer_manager.cpp`): `kAdaptiveFullDb` (`5`),

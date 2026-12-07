@@ -1,12 +1,7 @@
 #ifndef DFN_DSP_ISTFT_H_
 #define DFN_DSP_ISTFT_H_
 
-// Streaming inverse short-time Fourier transform with weighted overlap-add.
-//
-// Reference: libDF/src/lib.rs, `frame_synthesis`.
-//
-// Each hop: inverse real FFT (unnormalized), multiply by the synthesis window, add the first
-// hop to the overlap memory, emit it, then fold the remainder into the memory.
+// Streaming inverse STFT with weighted overlap-add. Ref: libDF/src/lib.rs, frame_synthesis.
 
 #include <complex>
 #include <cstddef>
@@ -22,29 +17,28 @@ class Istft {
    public:
     explicit Istft(stft_config config);
 
-    const stft_config& config() const { return stft_config_; }
-    int fft_size() const { return stft_config_.fft_size; }
-    int hop_size() const { return stft_config_.hop_size; }
-    int n_freqs() const { return freq_size(stft_config_.fft_size); }
+    int n_freqs() const { return freq_size(_stft_config.fft_size); }
 
-    const std::vector<float>& window() const { return window_.coefficients; }
+    const std::vector<float>& window() const { return _window.coefficients; }
 
     void reset();
 
     // Consumes one spectrum of n_freqs() bins and writes exactly hop_size() samples.
     void process(const std::complex<float>* spectrum, float* frame);
 
-    // Reconstructs `count` input samples supplied as a spectrogram of `count / hop` frames.
-    // The result is delayed by (fft_size - hop_size) samples; the returned buffer holds
-    // frames * hop_size samples.
+    // Reconstructs `frame_count` frames; the result is delayed by fft_size() - hop_size().
     std::vector<float> synthesize(const std::complex<float>* spectrogram, int frame_count);
 
    private:
-    stft_config stft_config_;
-    analysis_window window_;
-    std::vector<float> synthesis_mem_;
-    std::vector<float> fft_output_;
-    std::unique_ptr<RealFft> fft_;
+    [[nodiscard]] const stft_config& config() const { return _stft_config; }
+    [[nodiscard]] int fft_size() const { return _stft_config.fft_size; }
+    [[nodiscard]] int hop_size() const { return _stft_config.hop_size; }
+
+    stft_config _stft_config;
+    analysis_window _window;
+    std::vector<float> _synthesis_mem;
+    std::vector<float> _fft_output;
+    std::unique_ptr<RealFft> _fft;
 };
 
 }  // namespace dfn::dsp

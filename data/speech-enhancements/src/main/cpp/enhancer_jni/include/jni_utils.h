@@ -50,10 +50,8 @@ inline void translateCurrentException(JNIEnv* env) noexcept {
     }
 }
 
-// Opaque native handles for the speech enhancer. Handles are sequential ids
-// owned by the shared handle_registry_manager, never raw pointer addresses:
-// a stale, reused or forged handle resolves to nothing instead of being
-// reinterpreted as a pointer (type confusion / use-after-free).
+// Sequential handle ids, never pointer addresses, so a stale or forged handle resolves to
+// nothing instead of a use-after-free.
 template <typename SM>
 [[nodiscard]] jlong make_handle(std::shared_ptr<SM> manager) {
     const auto handle = handle_registry_manager<SM>::instance().register_handle(std::move(manager));
@@ -62,8 +60,7 @@ template <typename SM>
     return static_cast<jlong>(handle);
 }
 
-// Owning copy so the manager stays alive for the whole call even if the handle
-// is destroyed concurrently.
+// Owning copy, so the manager outlives a concurrent handle destruction.
 template <typename SM>
 [[nodiscard]] std::shared_ptr<SM> get_manager(jlong handle) {
     if (handle == 0) throw std::invalid_argument("Native speech enhancer handle is null");
@@ -77,8 +74,6 @@ template <typename SM>
 template <typename SM>
 void destroy_handle(jlong handle) noexcept {
     if (handle == 0) return;
-    // Registry entry is erased under the lock; the returned shared_ptr keeps the
-    // destructor outside it and is dropped here.
     (void)handle_registry_manager<SM>::instance().destroy_handle(handle);
 }
 
@@ -93,11 +88,9 @@ void withManager(JNIEnv* env, jlong handle, Fn&& function) noexcept {
     }
 }
 
-// Upper bound on a single enhancement hop (48 kHz * 10 s). This is far above any
-// real chunk and keeps a malformed caller from pinning an unbounded span.
+// Bounds a malformed caller to 48 kHz * 10 s.
 inline constexpr std::size_t kMaxSampleCount = 48000 * 10;
 
-// Reads the caller's direct float buffer into a span.
 [[nodiscard]] inline std::span<const float> read_sample_buffer(JNIEnv* env, jobject samples) {
     if (samples == nullptr) throw std::invalid_argument("samples must not be null");
 
@@ -113,7 +106,6 @@ inline constexpr std::size_t kMaxSampleCount = 48000 * 10;
     return std::span<const float>{address, count};
 }
 
-// Reads the per-call options from the flattened JNI arguments.
 [[nodiscard]] inline dfn::jni::enhance_options read_options(jfloat strength,
                                                             jboolean adaptive_strength,
                                                             jfloat post_filter_beta,
@@ -126,7 +118,6 @@ inline constexpr std::size_t kMaxSampleCount = 48000 * 10;
     return options;
 }
 
-// A zero-copy direct buffer over the manager's retained output.
 [[nodiscard]] inline jobject wrap_result(JNIEnv* env, const std::span<const float> samples) {
     return env->NewDirectByteBuffer(const_cast<float*>(samples.data()),
                                     static_cast<jlong>(samples.size_bytes()));

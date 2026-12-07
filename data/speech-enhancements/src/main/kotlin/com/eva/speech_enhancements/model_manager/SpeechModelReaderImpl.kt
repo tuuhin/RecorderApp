@@ -11,6 +11,8 @@ import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okio.FileSystem
 import okio.HashingSource
@@ -26,6 +28,9 @@ internal class SpeechModelReaderImpl(
 ) {
 
     private val fs: FileSystem = FileSystem.SYSTEM
+
+    private val _lock = Mutex()
+    private val validationCache = mutableMapOf<String, CachedValidation>()
 
     val modelRoot: Path
         get() = context.filesDir.toOkioPath().resolve(MODEL_ROOT_DIR)
@@ -64,14 +69,45 @@ internal class SpeechModelReaderImpl(
         if (model.files.isEmpty()) return@withContext SpeechModelInstalledState.MISSING
 
         val directory = modelDirectory(model)
-        for ((name, sizeBytes, checksumSha256) in model.files) {
+        val fingerprints = mutableListOf<FileFingerprint>()
+        for ((name, sizeBytes) in model.files) {
             val path = directory.resolve(name)
             if (!fs.exists(path)) return@withContext SpeechModelInstalledState.MISSING
-            if (fs.metadata(path).size != sizeBytes) return@withContext SpeechModelInstalledState.CORRUPTED
-            if (!calculateSha256(path).equals(checksumSha256, ignoreCase = true))
-                return@withContext SpeechModelInstalledState.CORRUPTED
+            val metadata = fs.metadata(path)
+            if (metadata.size != sizeBytes) return@withContext SpeechModelInstalledState.CORRUPTED
+            fingerprints += FileFingerprint(
+                name = name,
+                sizeBytes = sizeBytes,
+                lastModifiedMillis = metadata.lastModifiedAtMillis,
+            )
         }
-        return@withContext SpeechModelInstalledState.VALID
+        val fingerprint = ModelFingerprint(
+            modelRoot = modelRoot.toString(),
+            files = fingerprints,
+        )
+
+        val cached = synchronized(_lock) { validationCache[model.id] }
+        if (cached != null && cached.fingerprint == fingerprint) return@withContext cached.state
+
+        val state = verifyChecksums(model, directory)
+        // A re-download builds a fresh staging directory and moves it into place, so the installed
+        // files always get new timestamps and never match a fingerprint cached before the download.
+        _lock.withLock {
+            validationCache[model.id] = CachedValidation(fingerprint, state)
+        }
+        return@withContext state
+    }
+
+    private suspend fun verifyChecksums(
+        model: SpeechModelMetadata,
+        directory: Path,
+    ): SpeechModelInstalledState {
+        for ((name, _, checksumSha256) in model.files) {
+            val path = directory.resolve(name)
+            if (!calculateSha256(path).equals(checksumSha256, ignoreCase = true))
+                return SpeechModelInstalledState.CORRUPTED
+        }
+        return SpeechModelInstalledState.VALID
     }
 
     private suspend fun calculateSha256(path: Path): String = withContext(Dispatchers.Default) {
@@ -91,8 +127,26 @@ internal class SpeechModelReaderImpl(
             if (e is CancellationException) throw e
             Log.e(TAG, "Failed to delete the model directory", e)
             Result.failure(e)
+        } finally {
+            _lock.withLock { validationCache.clear() }
         }
     }
+
+    private data class CachedValidation(
+        val fingerprint: ModelFingerprint,
+        val state: SpeechModelInstalledState,
+    )
+
+    private data class ModelFingerprint(
+        val modelRoot: String,
+        val files: List<FileFingerprint>,
+    )
+
+    private data class FileFingerprint(
+        val name: String,
+        val sizeBytes: Long,
+        val lastModifiedMillis: Long?,
+    )
 
     companion object {
         private const val TAG = "SpeechModelReader"

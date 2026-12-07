@@ -1,24 +1,16 @@
 #ifndef DFN_ENHANCER_ENHANCER_SESSION_H_
 #define DFN_ENHANCER_ENHANCER_SESSION_H_
 
-// Streaming enhancement session: accepts PCM16 or float32 audio in arbitrary chunk sizes
-// and emits enhanced audio in lockstep, delayed by `latency_samples()`.
-//
-//   session.process(chunk, out);   // any number of samples, any chunking
-//   session.flush(out);            // pads the tail and drains the algorithmic latency
-//
-// The concatenation of all emitted samples for a stream is independent of how the input was
-// chunked, and `flush()` always produces exactly `input_samples` (rounded up to a hop) of
-// usable output once the leading `latency_samples()` are dropped.
+// Streaming enhancement session: accepts float32 or PCM16 audio in any chunk size and emits
+// enhanced audio in lockstep, delayed by `latency_samples()`. The output is independent of how
+// the input was chunked.
 
 #include <cstddef>
 #include <cstdint>
-#include <deque>
 #include <memory>
 #include <span>
 #include <vector>
 
-#include "audio_frame.h"
 #include "deepfilter_engine.h"
 #include "enhancer_config.h"
 #include "model_config.h"
@@ -39,14 +31,12 @@ class EnhancerSession {
     EnhancerSession(std::shared_ptr<model_runner> runner, model_config config,
                     EnhancerOptions options = {});
 
-    // Processes float samples; appends the produced samples to `output`.
-    // Returns the number of samples appended.
+    // Appends the produced samples to `output` and returns their count.
     std::size_t process(std::span<const float> input, std::vector<float>& output);
     std::size_t process(const float* input, std::size_t count, std::vector<float>& output) {
         return process(std::span{input, count}, output);
     }
 
-    // PCM16 variants of `process`.
     std::size_t process_pcm16(std::span<const std::int16_t> input,
                               std::vector<std::int16_t>& output);
     std::size_t process_pcm16(const std::int16_t* input, std::size_t count,
@@ -54,30 +44,36 @@ class EnhancerSession {
         return process_pcm16(std::span{input, count}, output);
     }
 
-    // Completes the stream: pads a partial hop and pushes the model/delay tail through the
-    // pipeline. Appends the remaining samples to `output` and returns their count.
+    // Pads a partial final chunk and drains the model / STFT tail into `output`.
     std::size_t flush(std::vector<float>& output);
     std::size_t flush_pcm16(std::vector<std::int16_t>& output);
 
     void reset();
 
-    [[nodiscard]] int latency_samples() const noexcept {
-        return engine_.config().latency_samples();
-    }
-    [[nodiscard]] constexpr const Stats& stats() const noexcept { return stats_; }
-    [[nodiscard]] const model_config& config() const noexcept { return engine_.config(); }
-    [[nodiscard]] DeepFilterEngine& engine() noexcept { return engine_; }
-    [[nodiscard]] const DeepFilterEngine& engine() const noexcept { return engine_; }
-    [[nodiscard]] const std::vector<float>& frame_lsnrs() const noexcept { return frame_lsnrs_; }
+    // Includes the chunking delay.
+    [[nodiscard]] int latency_samples() const noexcept { return _engine.latency_samples(); }
+    [[nodiscard]] constexpr const Stats& stats() const noexcept { return _stats; }
+    [[nodiscard]] const model_config& config() const noexcept { return _engine.config(); }
+    [[nodiscard]] DeepFilterEngine& engine() noexcept { return _engine; }
+    [[nodiscard]] const DeepFilterEngine& engine() const noexcept { return _engine; }
+    [[nodiscard]] const std::vector<float>& frame_lsnrs() const noexcept { return _frame_lsnrs; }
 
    private:
-    void append_frame(std::span<const float> frame, std::vector<float>& output);
+    // One during the progressive ramp, then the configured steady state.
+    [[nodiscard]] std::size_t current_chunk_hops() const noexcept;
+    void advance_chunk_hops() noexcept;
 
-    DeepFilterEngine engine_;
-    dsp::frame_splitter splitter_;
-    std::deque<float> pending_frames_;
-    std::vector<float> frame_lsnrs_;
-    Stats stats_;
+    void run_hops(std::span<const float> input, std::size_t hop_count, std::vector<float>& output);
+    void drain_chunks(std::vector<float>& output);
+    void emit_chunk_delay(std::vector<float>& output);
+
+    DeepFilterEngine _engine;
+    std::vector<float> _pending_frames;
+    std::vector<float> _enhanced_scratch;
+    std::vector<float> _frame_lsnrs;
+    Stats _stats;
+    std::size_t _chunk_hops = 1;
+    bool _delay_emitted = false;
 };
 
 }  // namespace dfn::enhancer

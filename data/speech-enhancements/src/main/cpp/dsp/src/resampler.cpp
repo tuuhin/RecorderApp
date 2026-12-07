@@ -62,12 +62,12 @@ void Resampler::build_kernel() {
 
     const double i0_beta = bessel_i0(kKaiserBeta);
 
-    kernel_.assign(static_cast<std::size_t>(kPhases) * row_length, 0.0f);
+    _kernel.assign(static_cast<std::size_t>(kPhases) * row_length, 0.0f);
 
     for (int phase = 0; phase < kPhases; ++phase) {
         const double d = static_cast<double>(phase) / static_cast<double>(kPhases);
         auto row =
-            std::span{kernel_}.subspan(static_cast<std::size_t>(phase) * row_length, row_length);
+            std::span{_kernel}.subspan(static_cast<std::size_t>(phase) * row_length, row_length);
         double sum = 0.0;
 
         for (int j = -kTaps; j <= kTaps; ++j) {
@@ -184,7 +184,7 @@ float Resampler::interpolate(double position) const {
     const auto phase = static_cast<std::size_t>(
         std::min<long>(kPhases - 1, std::lround(frac * static_cast<double>(kPhases))));
     const auto row_offset = phase * static_cast<std::size_t>(2 * kTaps + 1);
-    const auto* row = kernel_.data() + row_offset;
+    const auto* row = _kernel.data() + row_offset;
 
     double acc = 0.0;
     for (int j = -kTaps; j <= kTaps; ++j) {
