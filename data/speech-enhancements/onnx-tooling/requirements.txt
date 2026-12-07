@@ -1,4 +1,5 @@
-# Dependencies for prepare_models.py (batch -> streaming graph conversion).
+# Dependencies for prepare_models.py (batch -> streaming graph conversion) and
+# optimize_models.py (fusion/pruning of the streaming graphs).
 numpy==2.5.5
 onnx==1.23.2
 onnxruntime==1.32.0
