@@ -37,3 +37,9 @@ if (ANDROID OR DFN_BUILD_TESTS)
     add_subdirectory(enhancer_jni)
 endif ()
 
+# Host-only benchmark. Gated like `dfn_onnx_tests`: it needs a host ONNX Runtime backend, and
+# the extra NOT ANDROID keeps it out of the Android/NDK build unconditionally.
+if (DFN_BUILD_TESTS AND NOT ANDROID AND TARGET onnxruntime)
+    add_subdirectory(benchmark)
+endif ()
+

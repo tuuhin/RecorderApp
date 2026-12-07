@@ -125,3 +125,19 @@ if (DFN_BUILD_TESTS AND NOT TARGET GTest::gtest_main)
     )
     FetchContent_MakeAvailable(googletest)
 endif ()
+
+# Google Benchmark drives the host benchmark (`benchmark/`). Its own test suite would pull a
+# second GoogleTest into the build, so it stays off.
+if (DFN_BUILD_TESTS AND NOT ANDROID AND NOT TARGET benchmark::benchmark)
+    set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "Disable Google Benchmark tests" FORCE)
+    set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "Disable Google Benchmark GTest tests" FORCE)
+    set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "Disable Google Benchmark installation" FORCE)
+    set(BENCHMARK_ENABLE_DOCTESTS OFF CACHE BOOL "Disable Google Benchmark doc tests" FORCE)
+    FetchContent_Declare(
+            googlebenchmark
+            GIT_REPOSITORY https://github.com/google/benchmark.git
+            GIT_TAG v1.10.0
+            GIT_SHALLOW TRUE
+    )
+    FetchContent_MakeAvailable(googlebenchmark)
+endif ()
