@@ -137,6 +137,9 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 onNavigateToEdit = dropUnlessResumed {
                     controller.navigate(PlayerSubGraph.AudioEditorRoute(route.audioId))
                 },
+                onNavigateToTranscriptions = dropUnlessResumed {
+                    controller.navigate(PlayerSubGraph.TranscriptionsRoute(route.audioId))
+                },
                 onRenameItem = { audioId ->
                     if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
                         val dialog = NavDialogs.RenameRecordingDialog(audioId)

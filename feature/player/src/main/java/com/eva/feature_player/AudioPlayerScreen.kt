@@ -71,6 +71,7 @@ internal fun AudioPlayerScreen(
     onOpenSpeechEnhancerSettings: () -> Unit = {},
     navigation: @Composable () -> Unit = {},
     onNavigateToEdit: () -> Unit = {},
+    onNavigateToTranscriptions: () -> Unit = {},
     onRenameItem: (Long) -> Unit = {},
     onNavigateToRecordings: () -> Unit = {},
 ) {
@@ -129,6 +130,7 @@ internal fun AudioPlayerScreen(
                 },
                 onShareOption = { onFileEvent(UserAudioAction.ShareCurrentAudioFile) },
                 onRenameOption = { model -> onRenameItem(model.id) },
+                onTranscriptionsOption = onNavigateToTranscriptions,
                 onToggleFavourite = { model ->
                     onFileEvent(UserAudioAction.ToggleIsFavourite(model))
                 },
