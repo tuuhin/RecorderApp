@@ -16,29 +16,33 @@ import com.eva.transcribe_models.domain.models.STTModelState
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import com.eva.transcribe_native.vad.AndroidVadSegment
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.concurrent.atomics.AtomicInt
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.transformWhile
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toOkioPath
 
-@OptIn(ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalAtomicApi::class)
 internal class TranscriptionResultsProvider(
     private val repository: STTModelsRepository,
     private val engine: TranscriptionEngine,
@@ -54,6 +58,11 @@ internal class TranscriptionResultsProvider(
 
     @Volatile
     private var isPunctuationEnabled = false
+
+    // bookkeeping so finish() can wait for the flushed segment to reach the engine output
+    private val activePipelines = AtomicInt(0)
+    private val forwardedSegments = AtomicInt(0)
+    private val processedSegments = AtomicInt(0)
 
     override suspend fun setUp(modelId: String, sampleRate: Float): Result<Unit> = withContext(ioDispatcher) {
         runCatching {
@@ -95,27 +104,93 @@ internal class TranscriptionResultsProvider(
     }
 
     override fun transcribe(audioFrames: Flow<ShortArray>): Flow<TranscriptionResult> {
-        return _transcribeModelId
-            .flatMapLatest { modelId ->
-                // if model setup is missing we wait with idle
-                if (modelId == null) flow {
-                    emit(TranscriptionResult.Idle)
-                    awaitCancellation()
-                }
-                // else send the rames to pipeline
-                else transcribePipeline(audioFrames)
+        return _transcribeModelId.transformWhile { modelId ->
+            // if model setup is missing we emit idle and keep waiting
+            if (modelId == null) {
+                emit(TranscriptionResult.Idle)
+                true
             }
+            // else send the frames to the pipeline and complete once it is done
+            else {
+                transcribePipeline(audioFrames).collect { emit(it) }
+                false
+            }
+        }
             .flowOn(ioDispatcher)
             .distinctUntilChanged()
+    }
+
+    override suspend fun finish() {
+        if (_transcribeModelId.value == null) {
+            Log.d(TAG, "NO MODEL IS LOADED, SKIPPING FINISH")
+            return
+        }
+        if (activePipelines.load() <= 0) {
+            Log.d(TAG, "NO TRANSCRIPTION FLOW IS ACTIVE, SKIPPING FINISH")
+            return
+        }
+
+        try {
+            voiceDetector.flush()
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            Log.e(TAG, "FAILED TO FLUSH THE VOICE DETECTOR", e)
+            return
+        }
+
+        val drained = withTimeoutOrNull(2.seconds) {
+            var lastForwarded = forwardedSegments.load()
+            var lastProcessed = processedSegments.load()
+            var stableSamples = 0
+            while (stableSamples < 2) {
+                delay(100.milliseconds)
+                val forwarded = forwardedSegments.load()
+                val processed = processedSegments.load()
+                val isStable = forwarded == lastForwarded && processed == lastProcessed && processed >= forwarded
+                stableSamples = if (isStable) stableSamples + 1 else 0
+                lastForwarded = forwarded
+                lastProcessed = processed
+            }
+            true
+        }
+        if (drained == null) Log.w(TAG, "TIMED OUT WAITING FOR THE TRAILING SEGMENT")
     }
 
     private fun transcribePipeline(audioFrames: Flow<ShortArray>): Flow<TranscriptionResult> = channelFlow {
         // engine and vad are ready, the pipeline can start
         trySend(TranscriptionResult.Ready)
+        activePipelines.addAndFetch(1)
 
         // frames are buffered while completed segments are unlimited as engine is slower
         val frames = Channel<ShortArray>(Channel.BUFFERED)
         val segments = Channel<AndroidVadSegment>(Channel.UNLIMITED)
+        val output = this
+
+        suspend fun processCompletedSegment(segment: AndroidVadSegment) {
+            // drop the older frames
+            while (frames.tryReceive().isSuccess) {
+                // draining the buffered frames
+            }
+
+            engine.reset()
+            val result = engine.processSegment(segment.samples.toPcmShorts())
+            engine.reset()
+            send(result.toCompletedResult(segment))
+            processedSegments.addAndFetch(1)
+        }
+
+        // completed speech segments from the vad
+        val vadCollector = launch(start = CoroutineStart.UNDISPATCHED) {
+            try {
+                voiceDetector.vadSegments.collect { segment ->
+                    segments.send(segment)
+                    forwardedSegments.addAndFetch(1)
+                }
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                Log.e(TAG, "FAILED TO FEED THE SEGMENTS TO THE ENGINE", e)
+            }
+        }
 
         // feed the vad and the frame buffer
         launch {
@@ -128,38 +203,42 @@ internal class TranscriptionResultsProvider(
                 if (e is CancellationException) throw e
                 Log.e(TAG, "FAILED TO COLLECT THE AUDIO FRAMES", e)
             }
-        }
-
-        // completed speech segments from the vad
-        launch(start = CoroutineStart.UNDISPATCHED) {
+            // end of input, flush the vad so the trailing segment is not lost
             try {
-                voiceDetector.vadSegments.collect(segments::send)
+                voiceDetector.flush()
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
-                Log.e(TAG, "FAILED TO FEED THE SEGMENTS TO THE ENGINE", e)
+                Log.e(TAG, "FAILED TO FLUSH THE VOICE DETECTOR", e)
             }
+            frames.close()
         }
 
         launch {
             try {
-                while (isActive) {
+                var inputCompleted = false
+                while (isActive && !inputCompleted) {
                     select {
                         // completed segments take priority over the buffered frames
-                        segments.onReceive { segment ->
-                            // drop the older frames
-                            while (true) {
-                                if (frames.tryReceive().isFailure) break
+                        segments.onReceive { segment -> processCompletedSegment(segment) }
+
+                        frames.onReceiveCatching { result ->
+                            val samples = result.getOrNull()
+                            if (samples != null) {
+                                // realtime results will not show transcription with punctuations
+                                send(engine.processSegment(samples).toRealtimeResult())
+                            } else {
+                                // frames are over, drain the trailing segments and complete the flow
+                                while (true) {
+                                    val segment = withTimeoutOrNull(200.milliseconds) {
+                                        segments.receiveCatching().getOrNull()
+                                    } ?: break
+                                    processCompletedSegment(segment)
+                                }
+                                vadCollector.cancel()
+                                segments.close()
+                                output.close()
+                                inputCompleted = true
                             }
-
-                            engine.reset()
-                            val output = engine.processSegment(segment.samples.toPcmShorts())
-                            engine.reset()
-                            send(output.toCompletedResult(segment))
-                        }
-
-                        frames.onReceive { samples ->
-                            // realtime results will not show transcription with punctuations
-                            send(engine.processSegment(samples).toRealtimeResult())
                         }
                     }
                 }
@@ -178,6 +257,8 @@ internal class TranscriptionResultsProvider(
         awaitClose {
             frames.close()
             segments.close()
+            vadCollector.cancel()
+            activePipelines.addAndFetch(-1)
             Log.d(TAG, "CLOSING THE TRANSCRIPTION FLOW")
         }
     }
@@ -294,10 +375,11 @@ internal class TranscriptionResultsProvider(
         private const val PUNCTUATION_ADD_ON = "punctuation"
         private const val HINDI_MODEL_ID = "zipformer-hi-indic-lekhan"
 
+        // regex pattern for tokens
         private val angleBracketTokenRegex = Regex("<[^>]*>")
-        private val danglingLanguageTokenRegex =
-            Regex("[<|]?\\s*(?:hi|ta|te|ur)\\s*\\|?\\s*>", RegexOption.IGNORE_CASE)
+        private val danglingLanguageTokenRegex = Regex("[<|]?\\s*(?:hi|ta|te|ur)\\s*\\|?\\s*>", RegexOption.IGNORE_CASE)
         private val whitespaceRegex = Regex("\\s+")
+
         private const val TAG = "TRANSCRIPTION_RESULTS_PROVIDER"
 
         private fun resolveFileDirectory(uri: String): Path? =

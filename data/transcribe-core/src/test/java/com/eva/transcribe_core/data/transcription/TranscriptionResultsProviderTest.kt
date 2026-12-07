@@ -20,12 +20,17 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import okio.Path.Companion.toOkioPath
 import org.junit.Before
@@ -178,6 +183,76 @@ class TranscriptionResultsProviderTest {
         assertEquals("second", second.segment.text)
         assertEquals(4, engine.resetCount)
         assertEquals(2, engine.processedSamples.size)
+    }
+
+    @Test
+    fun `given provider is not set up then transcribe keeps waiting after idle`() = runTest {
+        val provider = createProvider()
+
+        val results = mutableListOf<TranscriptionResult>()
+        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
+            provider.transcribe(flowOf(ShortArray(8))).collect { results += it }
+        }
+
+        advanceUntilIdle()
+
+        assertEquals(listOf<TranscriptionResult>(TranscriptionResult.Idle), results)
+        assertTrue(job.isActive)
+
+        job.cancel()
+    }
+
+    @Test
+    fun `given finite frames then transcribe completes after emitting the trailing vad segment`() = runTest {
+        val provider = createProvider()
+        setupProvider(provider)
+
+        // both outputs are the same so the assertion does not depend on frame/segment ordering
+        engine.enqueue(TranscriptionEngineOutput.Segment(segmentId = 9L, text = "trailing text"))
+        engine.enqueue(TranscriptionEngineOutput.Segment(segmentId = 9L, text = "trailing text"))
+        voiceDetector.enqueueOnFlush(
+            AndroidVadSegment(startSample = Duration.ZERO, endSample = 1.seconds, samples = floatArrayOf(0f)),
+        )
+
+        val results = provider.transcribe(flowOf(ShortArray(8))).toList()
+
+        // toList returning means the flow completed after the input ended
+        assertEquals(TranscriptionResult.Ready, results.first())
+        val completed = results
+            .filterIsInstance<TranscriptionResult.Success>()
+            .filterNot { it.isRealtime }
+        assertEquals(1, completed.size)
+        assertEquals(TranscriptionSegmentModel(9L, "trailing text"), completed.single().segment)
+        assertEquals(Duration.ZERO..1.seconds, completed.single().segmentDuration)
+        assertEquals(1, voiceDetector.flushCount)
+    }
+
+    @Test
+    fun `given active transcription when finish then the flushed segment is emitted`() = runTest {
+        val provider = createProvider()
+        setupProvider(provider)
+
+        engine.enqueue(TranscriptionEngineOutput.Segment(segmentId = 5L, text = "flushed text"))
+        voiceDetector.enqueueOnFlush(
+            AndroidVadSegment(startSample = 2.seconds, endSample = 4.seconds, samples = floatArrayOf(0f)),
+        )
+
+        val results = mutableListOf<TranscriptionResult>()
+        val job = launch(UnconfinedTestDispatcher(testScheduler)) {
+            provider.transcribe(flow { awaitCancellation() }).collect { results += it }
+        }
+
+        provider.finish()
+
+        job.cancel()
+
+        val flushed = assertIs<TranscriptionResult.Success>(
+            results.last { it is TranscriptionResult.Success },
+        )
+        assertFalse(flushed.isRealtime)
+        assertEquals(TranscriptionSegmentModel(5L, "flushed text"), flushed.segment)
+        assertEquals(2.seconds..4.seconds, flushed.segmentDuration)
+        assertEquals(1, voiceDetector.flushCount)
     }
 
     @Test
@@ -342,12 +417,12 @@ class TranscriptionResultsProviderTest {
         count: Int,
     ): List<TranscriptionResult> = transcribe(frames).take(count).toList()
 
-    private fun createProvider() = TranscriptionResultsProvider(
+    private fun TestScope.createProvider() = TranscriptionResultsProvider(
         repository = FakeSTTModelsRepository(models),
         engine = engine,
         voiceDetector = voiceDetector,
         punctuator = punctuator,
-        ioDispatcher = UnconfinedTestDispatcher(),
+        ioDispatcher = UnconfinedTestDispatcher(testScheduler),
         directoryResolver = { uri -> directories[uri]?.toOkioPath() },
     )
 

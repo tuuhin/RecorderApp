@@ -5,6 +5,7 @@ import com.eva.database.RecorderDataBase
 import com.eva.database.dao.RecordingCategoryDao
 import com.eva.database.dao.RecordingsBookmarkDao
 import com.eva.database.dao.RecordingsMetadataDao
+import com.eva.database.dao.RecordingsTranscriptionDao
 import com.eva.database.dao.STTModelsDao
 import com.eva.database.dao.TrashFileDao
 import dagger.Module
@@ -51,4 +52,9 @@ object DatabaseTestModule {
 	@Singleton
 	fun providesSTTModelsDao(dataBase: RecorderDataBase)
 			: STTModelsDao = dataBase.sTTModelDao()
+
+	@Provides
+	@Singleton
+	fun providesRecordingsTranscriptionDao(dataBase: RecorderDataBase)
+			: RecordingsTranscriptionDao = dataBase.recordingsTranscriptionDao()
 }
