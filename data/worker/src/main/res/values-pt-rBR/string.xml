@@ -14,4 +14,14 @@
     <string name="speech_model_download_notification_text">Baixando modelo de clareza de voz</string>
     <string name="speech_model_downloading_text">Baixando</string>
     <string name="speech_model_download_cancel_action">Cancelar</string>
+    <string name="transcription_worker_notification_title">Gerando transcrição</string>
+    <string name="transcription_worker_notification_text">Transcrevendo a gravação</string>
+    <string name="transcription_worker_cancel_action">Cancelar</string>
+    <string name="transcription_worker_completed_text">Transcrição gerada com sucesso</string>
+    <string name="transcription_worker_failed_text">Não foi possível gerar a transcrição</string>
+    <string name="transcription_worker_invalid_input_text">ID da gravação ou ID do modelo ausente</string>
+    <string name="transcription_worker_file_missing_text">Não foi possível encontrar o arquivo da gravação</string>
+    <string name="transcription_worker_model_missing_text">Não foi possível encontrar o modelo de transcrição</string>
+    <string name="transcription_worker_model_setup_failed_text">Não foi possível configurar o modelo de transcrição</string>
+    <string name="transcription_worker_save_failed_text">Não foi possível salvar a transcrição gerada</string>
 </resources>

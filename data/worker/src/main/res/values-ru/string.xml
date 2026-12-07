@@ -14,4 +14,14 @@
     <string name="speech_model_download_notification_text">Загрузка модели чёткости речи</string>
     <string name="speech_model_downloading_text">Загрузка</string>
     <string name="speech_model_download_cancel_action">Отмена</string>
+    <string name="transcription_worker_notification_title">Создание транскрипции</string>
+    <string name="transcription_worker_notification_text">Транскрибирование записи</string>
+    <string name="transcription_worker_cancel_action">Отмена</string>
+    <string name="transcription_worker_completed_text">Транскрипция успешно создана</string>
+    <string name="transcription_worker_failed_text">Не удалось создать транскрипцию</string>
+    <string name="transcription_worker_invalid_input_text">Отсутствует ID записи или ID модели</string>
+    <string name="transcription_worker_file_missing_text">Не удалось найти файл записи</string>
+    <string name="transcription_worker_model_missing_text">Не удалось найти модель транскрипции</string>
+    <string name="transcription_worker_model_setup_failed_text">Не удалось настроить модель транскрипции</string>
+    <string name="transcription_worker_save_failed_text">Не удалось сохранить созданную транскрипцию</string>
 </resources>

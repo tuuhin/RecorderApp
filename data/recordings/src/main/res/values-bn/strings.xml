@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="categories_create_success">ক্যাটাগরি সফলভাবে তৈরি করা হয়েছে</string>
-  <string name="categories_deleted">ক্যাটাগরিগুলো মুছে ফেলা হয়েছে</string>
   <string name="recordings_add_to_favourite_success">পছন্দের তালিকায় যোগ করা হয়েছে</string>
   <string name="recordings_remove_favourite_failed">পছন্দের তালিকা থেকে সরানো হয়েছে</string>
   <string name="recording_delete_request_success">রেকর্ডিংগুলো সফলভাবে মুছে ফেলা হয়েছে</string>
@@ -11,7 +9,9 @@
   <string name="recording_restore_request_failed">পুনরুদ্ধার ব্যর্থ হয়েছে</string>
   <string name="recording_trash_request_success">রেকর্ডিংগুলো রিসাইকেল বিনে পাঠানো হয়েছে</string>
   <string name="recording_trash_request_failed">রেকর্ডিংগুলো রিসাইকেল বিনে সরানো সম্ভব নয়</string>
-  <string name="categories_updated">রেকর্ডিংগুলো %s ক্যাটাগরিতে সরানো হয়েছে।</string>
 
     <string name="metadata_modify_permission_denied">ফাইলের মেটাডেটা পরিবর্তন করার অনুমতি নেই</string>
+    <string name="categories_create_success">ক্যাটাগরি সফলভাবে তৈরি করা হয়েছে</string>
+    <string name="categories_deleted">ক্যাটাগরিগুলো মুছে ফেলা হয়েছে</string>
+    <string name="categories_updated">রেকর্ডিংগুলো %s ক্যাটাগরিতে সরানো হয়েছে।</string>
 </resources>

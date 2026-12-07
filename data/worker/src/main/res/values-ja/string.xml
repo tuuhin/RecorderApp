@@ -14,4 +14,14 @@
     <string name="speech_model_download_notification_text">音声明瞭化モデルをダウンロード中</string>
     <string name="speech_model_downloading_text">ダウンロード中</string>
     <string name="speech_model_download_cancel_action">キャンセル</string>
+    <string name="transcription_worker_notification_title">文字起こしを生成中</string>
+    <string name="transcription_worker_notification_text">録音を文字起こししています</string>
+    <string name="transcription_worker_cancel_action">キャンセル</string>
+    <string name="transcription_worker_completed_text">文字起こしを生成しました</string>
+    <string name="transcription_worker_failed_text">文字起こしを生成できませんでした</string>
+    <string name="transcription_worker_invalid_input_text">録音 ID またはモデル ID がありません</string>
+    <string name="transcription_worker_file_missing_text">録音ファイルが見つかりません</string>
+    <string name="transcription_worker_model_missing_text">文字起こしモデルが見つかりません</string>
+    <string name="transcription_worker_model_setup_failed_text">文字起こしモデルを設定できません</string>
+    <string name="transcription_worker_save_failed_text">生成した文字起こしを保存できません</string>
 </resources>

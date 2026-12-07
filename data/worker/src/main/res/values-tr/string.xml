@@ -14,4 +14,14 @@
     <string name="speech_model_download_notification_text">Konuşma netliği modeli indiriliyor</string>
     <string name="speech_model_downloading_text">İndiriliyor</string>
     <string name="speech_model_download_cancel_action">İptal</string>
+    <string name="transcription_worker_notification_title">Deşifre oluşturuluyor</string>
+    <string name="transcription_worker_notification_text">Kayıt deşifre ediliyor</string>
+    <string name="transcription_worker_cancel_action">İptal</string>
+    <string name="transcription_worker_completed_text">Deşifre başarıyla oluşturuldu</string>
+    <string name="transcription_worker_failed_text">Deşifre oluşturulamadı</string>
+    <string name="transcription_worker_invalid_input_text">Kayıt kimliği veya model kimliği eksik</string>
+    <string name="transcription_worker_file_missing_text">Kayıt dosyası bulunamıyor</string>
+    <string name="transcription_worker_model_missing_text">Deşifre modeli bulunamıyor</string>
+    <string name="transcription_worker_model_setup_failed_text">Deşifre modeli ayarlanamıyor</string>
+    <string name="transcription_worker_save_failed_text">Oluşturulan deşifre kaydedilemiyor</string>
 </resources>

@@ -14,4 +14,14 @@
     <string name="speech_model_download_notification_text">Mengunduh model kejernihan suara</string>
     <string name="speech_model_downloading_text">Mengunduh</string>
     <string name="speech_model_download_cancel_action">Batal</string>
+    <string name="transcription_worker_notification_title">Membuat transkripsi</string>
+    <string name="transcription_worker_notification_text">Mentranskripsi rekaman</string>
+    <string name="transcription_worker_cancel_action">Batal</string>
+    <string name="transcription_worker_completed_text">Transkripsi berhasil dibuat</string>
+    <string name="transcription_worker_failed_text">Tidak dapat membuat transkripsi</string>
+    <string name="transcription_worker_invalid_input_text">ID rekaman atau ID model tidak ada</string>
+    <string name="transcription_worker_file_missing_text">Tidak dapat menemukan file rekaman</string>
+    <string name="transcription_worker_model_missing_text">Tidak dapat menemukan model transkripsi</string>
+    <string name="transcription_worker_model_setup_failed_text">Tidak dapat menyiapkan model transkripsi</string>
+    <string name="transcription_worker_save_failed_text">Tidak dapat menyimpan transkripsi yang dibuat</string>
 </resources>

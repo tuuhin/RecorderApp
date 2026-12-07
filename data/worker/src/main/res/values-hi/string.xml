@@ -14,4 +14,14 @@
     <string name="speech_model_download_notification_text">वाक् स्पष्टता मॉडल डाउनलोड हो रहा है</string>
     <string name="speech_model_downloading_text">डाउनलोड हो रहा है</string>
     <string name="speech_model_download_cancel_action">रद्द करें</string>
+    <string name="transcription_worker_notification_title">ट्रांसक्रिप्शन बनाया जा रहा है</string>
+    <string name="transcription_worker_notification_text">रिकॉर्डिंग ट्रांसक्राइब की जा रही है</string>
+    <string name="transcription_worker_cancel_action">रद्द करें</string>
+    <string name="transcription_worker_completed_text">ट्रांसक्रिप्शन सफलतापूर्वक बनाया गया</string>
+    <string name="transcription_worker_failed_text">ट्रांसक्रिप्शन नहीं बनाया जा सका</string>
+    <string name="transcription_worker_invalid_input_text">रिकॉर्डिंग आईडी या मॉडल आईडी मौजूद नहीं है</string>
+    <string name="transcription_worker_file_missing_text">रिकॉर्डिंग फ़ाइल नहीं मिल सकी</string>
+    <string name="transcription_worker_model_missing_text">ट्रांसक्रिप्शन मॉडल नहीं मिल सका</string>
+    <string name="transcription_worker_model_setup_failed_text">ट्रांसक्रिप्शन मॉडल सेट अप नहीं हो सका</string>
+    <string name="transcription_worker_save_failed_text">बनाया गया ट्रांसक्रिप्शन सहेजा नहीं जा सका</string>
 </resources>

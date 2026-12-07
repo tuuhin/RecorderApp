@@ -15,4 +15,14 @@
     <string name="speech_model_download_notification_text">Téléchargement du modèle de clarté vocale</string>
     <string name="speech_model_downloading_text">Téléchargement</string>
     <string name="speech_model_download_cancel_action">Annuler</string>
+    <string name="transcription_worker_notification_title">Génération de la transcription</string>
+    <string name="transcription_worker_notification_text">Transcription de l’enregistrement</string>
+    <string name="transcription_worker_cancel_action">Annuler</string>
+    <string name="transcription_worker_completed_text">Transcription générée avec succès</string>
+    <string name="transcription_worker_failed_text">Impossible de générer la transcription</string>
+    <string name="transcription_worker_invalid_input_text">L’identifiant de l’enregistrement ou du modèle est manquant</string>
+    <string name="transcription_worker_file_missing_text">Impossible de trouver le fichier de l’enregistrement</string>
+    <string name="transcription_worker_model_missing_text">Impossible de trouver le modèle de transcription</string>
+    <string name="transcription_worker_model_setup_failed_text">Impossible de configurer le modèle de transcription</string>
+    <string name="transcription_worker_save_failed_text">Impossible d’enregistrer la transcription générée</string>
 </resources>
