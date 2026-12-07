@@ -15,18 +15,18 @@
                 },
                 {
                     "name": "enc.onnx",
-                    "size_bytes": 1954583,
-                    "checksum_sha256": "403e5139ffe581d02ebbffd893d55d41dcda636a33f197dbe6d2435d53570e90"
+                    "size_bytes": 1953934,
+                    "checksum_sha256": "51e936ed28c6711fa8d125f12c9e913294faac4aef4b8df60e5c36f95f569f39"
                 },
                 {
                     "name": "erb_dec.onnx",
-                    "size_bytes": 3293339,
-                    "checksum_sha256": "911b07a1637fa3046f79d0398a44c03a48773405da75b935902e3730c30d5385"
+                    "size_bytes": 3294220,
+                    "checksum_sha256": "93c95baf2ad05b9adacf48a674224af1f9ea70ee4f9b9175b9a0b712c7fdd483"
                 },
                 {
                     "name": "df_dec.onnx",
-                    "size_bytes": 3341525,
-                    "checksum_sha256": "bc7de8974bb3ffe0cf8e86c6c43362a52454b14497469e17be5ed893b00fe9d2"
+                    "size_bytes": 3341419,
+                    "checksum_sha256": "569d4fdc493ecd9c2dd438cd1462e9f44e9d7cafb4a085cd6d35f7451c8f7532"
                 }
             ]
         }
