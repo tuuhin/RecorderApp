@@ -9,6 +9,7 @@ import android.util.Log
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.eva.bookmarks.domain.provider.RecordingBookmarksProvider
+import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
 import com.eva.recorder.R
 import com.eva.recorder.data.VoiceRecorderManager
 import com.eva.recorder.domain.RecorderWidgetInteractor
@@ -16,6 +17,9 @@ import com.eva.recorder.domain.models.RecordedPoint
 import com.eva.recorder.domain.models.RecorderAction
 import com.eva.recorder.domain.models.RecorderState
 import com.eva.transcribe_core.domain.models.TranscriptionResult
+import com.eva.transcribe_models.domain.repository.STTModelsRepository
+import com.eva.transcribe_offline.domain.models.TranscriptionBlockModel
+import com.eva.transcribe_offline.domain.provider.RecordingsTranscriptionProvider
 import com.eva.use_case.usecases.BluetoothScoUseCase
 import com.eva.use_case.usecases.PhoneStateObserverUseCase
 import com.eva.utils.NotificationConstants
@@ -27,6 +31,7 @@ import javax.inject.Inject
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -67,11 +72,24 @@ internal class VoiceRecorderService : LifecycleService() {
     @Inject
     lateinit var notificationHelper: NotificationHelper
 
+    @Inject
+    lateinit var transcriptionSettings: TranscriptionSettingsRepo
+
+    @Inject
+    lateinit var sttModelsRepository: STTModelsRepository
+
+    @Inject
+    lateinit var recordingsTranscriptionProvider: RecordingsTranscriptionProvider
+
     private val binder = LocalBinder()
     private val _bookMarks = MutableStateFlow(emptySet<LocalTime>())
     private val _warnings = Channel<String>(Channel.BUFFERED)
+    private val _transcription = MutableStateFlow<TranscriptionResult>(TranscriptionResult.Idle)
+
+    private val finalTranscriptionList = mutableListOf<TranscriptionResult.Success>()
 
     private var _transcriptSetupJob: Job? = null
+    private var _transcriptCollectionJob: Job? = null
 
     inner class LocalBinder : Binder(), RecorderDataInterface {
 
@@ -91,7 +109,7 @@ internal class VoiceRecorderService : LifecycleService() {
             }
 
         override val transcript: Flow<TranscriptionResult>
-            get() = voiceRecorder.transcription
+            get() = _transcription
 
         override val warnings: Flow<String>
             get() = _warnings.receiveAsFlow()
@@ -205,12 +223,36 @@ internal class VoiceRecorderService : LifecycleService() {
         }
         // on start recording prepare the transcriptions engine
         _transcriptSetupJob = lifecycleScope.launch { voiceRecorder.initTranscriptions() }
+        // single collector of the transcription flow, completed segments are persisted on stop
+        startTranscriptionCollector()
+    }
+
+    private fun startTranscriptionCollector() {
+        finalTranscriptionList.clear()
+        // cancel the job launch and observer
+        _transcriptCollectionJob?.cancel()
+        _transcriptCollectionJob = lifecycleScope.launch {
+            voiceRecorder.transcription.onEach { result ->
+                // update the value and if not realtime add the results
+                _transcription.value = result
+                if (result is TranscriptionResult.Success && !result.isRealtime)
+                    finalTranscriptionList.add(result)
+
+            }.launchIn(this)
+        }
     }
 
     private fun stopTranscriptionJob() {
         // stop should cancel the previous job and clean the transcript instance
         _transcriptSetupJob?.cancel()
         _transcriptSetupJob = null
+
+        _transcriptCollectionJob?.cancel()
+        _transcriptCollectionJob = null
+
+        // reset and clear the list
+        _transcription.value = TranscriptionResult.Idle
+        finalTranscriptionList.clear()
         voiceRecorder.transcriptCleanUp()
     }
 
@@ -265,6 +307,8 @@ internal class VoiceRecorderService : LifecycleService() {
                     clearAndSaveBookMarks(recordingId, timeBeforeSave)
                     // again show the notification
                     notificationHelper.showCompletedNotificationWithIntent(recordingId)
+                    // flush the trailing segment and persist the completed transcriptions
+                    saveCompletedTranscriptions(recordingId)
                 },
                 onFailure = { error ->
                     val message = error.message ?: ""
@@ -281,6 +325,50 @@ internal class VoiceRecorderService : LifecycleService() {
             stopForeground(STOP_FOREGROUND_REMOVE)
             // stop the service
             stopSelf()
+        }
+    }
+
+    private suspend fun saveCompletedTranscriptions(recordingId: Long) {
+        try {
+            // flush out the results
+            voiceRecorder.flushTranscriptions()
+
+            val settings = transcriptionSettings.setting()
+            val modelId = settings.modelId
+            if (!settings.isEnabled || modelId == null) {
+                Log.d(TAG, "TRANSCRIPTION IS DISABLED OR NO MODEL IS SELECTED")
+                return
+            }
+            val segments = finalTranscriptionList.toList()
+            if (segments.isEmpty()) {
+                Log.d(TAG, "NO COMPLETED TRANSCRIPTION SEGMENTS TO SAVE")
+                return
+            }
+
+            val model = sttModelsRepository.readModelByLanguage(modelId).getOrNull()
+            if (model == null) {
+                Log.w(TAG, "UNABLE TO RESOLVE THE TRANSCRIPTION MODEL $modelId")
+                return
+            }
+
+            val blocks = segments.map { success ->
+                val duration = success.segmentDuration
+                TranscriptionBlockModel(
+                    text = success.segment.text,
+                    start = duration?.start ?: Duration.ZERO,
+                    end = duration?.endInclusive ?: Duration.ZERO,
+                )
+            }
+            recordingsTranscriptionProvider.saveTranscription(
+                recordingId = recordingId,
+                modelId = modelId,
+                modelLocale = model.locale,
+                isRealtime = true,
+                blocks = blocks,
+            )
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            Log.e(TAG, "FAILED TO FINISH OR SAVE THE TRANSCRIPTIONS", e)
         }
     }
 

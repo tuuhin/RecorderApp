@@ -26,6 +26,8 @@ dependencies {
     implementation(project(":data:recordings"))
     implementation(project(":data:bookmarks"))
     implementation(project(":data:transcribe-core"))
+    implementation(project(":data:transcribe-model-manager"))
+    implementation(project(":data:transcribe-offline"))
 
     testImplementation(libs.mockk)
 }
