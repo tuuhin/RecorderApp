@@ -171,19 +171,30 @@ internal class ModelDownloadManagerImpl(
         installationDirectory: Path,
         onDownloadState: suspend (ModelDownloadState) -> Unit,
     ) {
-        for ((index, file) in files.withIndex()) {
+        val totalBytes = files.sumOf { it.sizeBytes }
+        var blockStart = 0f
+        var lastPercent = -1
+
+        for ((name, sizeBytes, checksum) in files) {
             currentCoroutineContext().ensureActive()
 
-            val outputPath = installationDirectory.resolve(file.name)
+            val outputPath = installationDirectory.resolve(name)
             outputPath.parent?.let(fs::createDirectories)
 
-            downloadFile(model.downloadURI + file.name, outputPath) { fileFraction ->
-                val overall = ((index + fileFraction) / files.size * 100f).roundToInt()
-                onDownloadState(ModelDownloadState.DownloadProgress(overall.coerceIn(0, 100)))
+            val blockSize = if (totalBytes > 0L) sizeBytes.toFloat() / totalBytes
+            else 1f / files.size
+
+            downloadFile(model.downloadURI + name, outputPath) { fileFraction ->
+                val overall = ((blockStart + fileFraction * blockSize) * 100f).roundToInt()
+                if (overall != lastPercent) {
+                    lastPercent = overall
+                    onDownloadState(ModelDownloadState.DownloadProgress(overall.coerceIn(0, 100)))
+                }
             }
+            blockStart += blockSize
 
             onDownloadState(ModelDownloadState.FileVerification)
-            verifyChecksum(outputPath, file.checksum, file.name)
+            verifyChecksum(outputPath, checksum, name)
         }
     }
 

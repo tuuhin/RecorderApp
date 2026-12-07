@@ -158,6 +158,7 @@ internal class TranscriptionResultsProvider(
                         }
 
                         frames.onReceive { samples ->
+                            // realtime results will not show transcription with punctuations
                             send(engine.processSegment(samples).toRealtimeResult())
                         }
                     }
@@ -235,10 +236,15 @@ internal class TranscriptionResultsProvider(
         val punctuation = repository.readModelByLanguage(PUNCTUATION_ADD_ON)
             .getOrNull()
             ?: return
-        if (!punctuation.isInstalled()) return
+        Log.d(TAG, "PUNCTUATOR CHECK $punctuation")
+        if (!punctuation.isInstalled()) {
+            Log.d(TAG, "PUNCTUATION PROVIDER IS NOT AVAILABLE")
+            return
+        }
 
         val directory = punctuation.localModelURI.asDirectoryOrNull() ?: return
         val initialized = punctuator.initializeFromDirectory(directory.toString())
+        Log.d(TAG, "PUNCTUATOR SETUP SUCCESS :$initialized")
 
         if (!initialized) Log.w(TAG, "PUNCTUATION IS NOT AVAILABLE FOR THIS SESSION")
         isPunctuationEnabled = initialized

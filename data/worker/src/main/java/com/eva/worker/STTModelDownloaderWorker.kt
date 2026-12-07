@@ -2,6 +2,7 @@ package com.eva.worker
 
 import android.content.Context
 import android.content.pm.ServiceInfo
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.hilt.work.HiltWorker
@@ -33,52 +34,44 @@ internal class STTModelDownloaderWorker @AssistedInject constructor(
             )
 
         val notificationMarker = Random.nextInt()
+        var lastProgress = 0
 
         val taskResult = task.downloadAndSaveModel(
             modelId = modelId,
             onDownloadState = { state ->
                 val message = state.toProgressMessage()
-                if (state is ModelDownloadState.DownloadProgress) {
-                    setProgress(
-                        workDataOf(
-                            WorkerParams.WORK_DATA_STT_MODEL_ID to modelId,
-                            WorkerParams.WORK_DATA_WORK_PROGRESS_MESSAGE to message,
-                            WorkerParams.WORK_DATA_WORK_PROGRESS_PERCENTAGE to state.progress,
-                        ),
-                    )
-                } else {
-                    setProgress(
-                        workDataOf(
-                            WorkerParams.WORK_DATA_STT_MODEL_ID to modelId,
-                            WorkerParams.WORK_DATA_WORK_PROGRESS_MESSAGE to message,
-                        ),
-                    )
-                }
-                setForeground(createNotification(state, notificationMarker))
+                if (state is ModelDownloadState.DownloadProgress) lastProgress = state.progress
+                setProgress(
+                    workDataOf(
+                        WorkerParams.WORK_DATA_STT_MODEL_ID to modelId,
+                        WorkerParams.WORK_DATA_WORK_PROGRESS_MESSAGE to message,
+                        WorkerParams.WORK_DATA_WORK_PROGRESS_PERCENTAGE to lastProgress,
+                    ),
+                )
+                setForeground(createNotification(state, notificationMarker, lastProgress))
             },
         )
         if (taskResult.isFailure) {
             val exception = taskResult.exceptionOrNull()
-            val reason = exception?.message ?: "Some unwanted issue happened"
+            Log.e(TAG, "MODEL DOWNLOAD FAILED: $modelId", exception)
             return Result.failure(
                 workDataOf(
                     WorkerParams.WORK_DATA_STT_MODEL_ID to modelId,
-                    WorkerParams.WORK_DATA_SST_MODEL_WORK_FAILED to reason,
+                    WorkerParams.WORK_DATA_SST_MODEL_WORK_FAILED to applicationContext.getString(R.string.stt_model_download_failed_text),
                 ),
             )
         }
 
-        val isSuccess = taskResult.getOrNull() ?: false
         return Result.success(
             workDataOf(
                 WorkerParams.WORK_DATA_STT_MODEL_ID to modelId,
-                WorkerParams.WORK_DATA_SST_MODEL_WORK_SUCCESS to isSuccess,
+                WorkerParams.WORK_DATA_SST_MODEL_WORK_SUCCESS to applicationContext.getString(R.string.stt_model_downloaded_text),
             ),
         )
     }
 
 
-    private fun createNotification(state: ModelDownloadState, notifyId: Int): ForegroundInfo {
+    private fun createNotification(state: ModelDownloadState, notifyId: Int, progress: Int): ForegroundInfo {
 
         val title = applicationContext.getString(R.string.stt_model_download_notification_text)
         val intent = WorkManager.getInstance(applicationContext).createCancelPendingIntent(id)
@@ -109,7 +102,8 @@ internal class STTModelDownloaderWorker @AssistedInject constructor(
                 notification.setProgress(100, progress, false)
             }
 
-            ModelDownloadState.FileVerification -> notification.setProgress(100, 0, true)
+            // keep the bar where the download left it instead of sweeping 0-100 again
+            ModelDownloadState.FileVerification -> notification.setProgress(100, progress.coerceAtMost(100), false)
             else -> notification.setProgress(0, 0, false)
         }
 
@@ -127,5 +121,9 @@ internal class STTModelDownloaderWorker @AssistedInject constructor(
         ModelDownloadState.ModelReadyToSave -> applicationContext.getString(R.string.stt_model_ready_text)
         ModelDownloadState.ModelSaved -> applicationContext.getString(R.string.stt_model_saved_text)
         ModelDownloadState.DownloadCleanUpDone -> applicationContext.getString(R.string.stt_model_cleanup_text)
+    }
+
+    private companion object {
+        private const val TAG = "STTModelDownloaderWorker"
     }
 }

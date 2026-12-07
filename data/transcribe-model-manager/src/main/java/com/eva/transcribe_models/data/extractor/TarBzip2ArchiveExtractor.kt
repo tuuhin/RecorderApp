@@ -54,14 +54,14 @@ internal class TarBzip2ArchiveExtractor(
 
     private fun removeUnlistedFiles(destination: Path, wantedOutputs: Set<String>) {
         val entries = fs.listRecursively(destination).toList()
+        val files = entries.filter { fs.metadataOrNull(it)?.isRegularFile == true }
+        val directories = entries.filter { fs.metadataOrNull(it)?.isDirectory == true }
 
-        entries
-            .filter { fs.metadata(it).isRegularFile }
+        files
             .filter { it.relativeTo(destination).toString() !in wantedOutputs }
             .forEach { runCatching { fs.delete(it) } }
 
-        entries
-            .filter { fs.metadata(it).isDirectory }
+        directories
             .sortedByDescending { it.toString().length }
             .forEach { runCatching { fs.delete(it) } }
     }

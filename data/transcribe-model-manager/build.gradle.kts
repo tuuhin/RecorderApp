@@ -20,7 +20,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     // ktor
     implementation(ktorLibs.client.core)
-    implementation(ktorLibs.client.cio)
+    implementation(ktorLibs.client.okhttp)
     implementation(ktorLibs.client.logging)
     // okio
     implementation(libs.okio)
