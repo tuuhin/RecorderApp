@@ -27,6 +27,7 @@ import com.eva.recorder.utils.DeferredDurationList
 import com.eva.recorder.utils.DeferredRecordedPointList
 import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
+import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.ui.R
 import com.eva.ui.theme.DownloadableFonts
 import com.eva.ui.theme.RecorderAppTheme
@@ -43,7 +44,8 @@ internal fun RecorderContent(
     transcriptions: TranscriptionResult = TranscriptionResult.Idle,
     isStartRecordingEnabled: Boolean = true,
     transcriptionSettings: TranscriptionSettings = TranscriptionSettings(),
-    onNavigateToSettings: () -> Unit = {},
+    selectedModel: STTModel? = null,
+    onNavigateToTranscriptionSettings: () -> Unit = {},
 ) {
     Box(
         modifier = modifier,
@@ -63,7 +65,8 @@ internal fun RecorderContent(
                 onAddBookMark = { onRecorderAction(RecorderAction.AddBookMarkAction) },
                 recorderState = recorderState,
                 transcriptionSettings = transcriptionSettings,
-                onOpenSettings = onNavigateToSettings,
+                selectedModel = selectedModel,
+                onOpenSettings = onNavigateToTranscriptionSettings,
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )
             RecorderAmplitudeGraph(
@@ -132,7 +135,8 @@ private fun RecorderContentWithTranscriptionsPreview() = RecorderAppTheme {
             bookMarksDeferred = { setOf() },
             recordingPointsCallback = { RecorderPreviewFakes.PREVIEW_RECORDER_AMPLITUDE_FLOAT_ARRAY_LARGE },
             onRecorderAction = {},
-            transcriptionSettings = TranscriptionSettings(isEnabled = true),
+            transcriptionSettings = TranscriptionSettings(isEnabled = true, modelId = "zipformer-en"),
+            selectedModel = null,
             transcriptions = TranscriptionResult.Success(
                 segment = TranscriptionSegmentModel(1, "Hello world how are you doing"),
             ),

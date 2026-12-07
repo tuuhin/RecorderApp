@@ -224,9 +224,11 @@ internal class TranscriptionResultsProvider(
 
     private fun stripLanguageToken(text: String): String {
         if (_transcribeModelId.value != HINDI_MODEL_ID) return text.trim()
-        val trimmed = text.trimStart()
-        val token = LANGUAGE_TOKENS.firstOrNull { trimmed.startsWith(it) } ?: return trimmed
-        return trimmed.substring(token.length).trimStart()
+        return text
+            .replace(angleBracketTokenRegex, " ")
+            .replace(danglingLanguageTokenRegex, " ")
+            .replace(whitespaceRegex, " ")
+            .trim()
     }
 
     private suspend fun initializePunctuator() {
@@ -286,7 +288,10 @@ internal class TranscriptionResultsProvider(
         private const val PUNCTUATION_ADD_ON = "punctuation"
         private const val HINDI_MODEL_ID = "zipformer-hi-indic-lekhan"
 
-        private val LANGUAGE_TOKENS = listOf("<hi>", "<ta>", "<te>", "<ur>")
+        private val angleBracketTokenRegex = Regex("<[^>]*>")
+        private val danglingLanguageTokenRegex =
+            Regex("[<|]?\\s*(?:hi|ta|te|ur)\\s*\\|?\\s*>", RegexOption.IGNORE_CASE)
+        private val whitespaceRegex = Regex("\\s+")
         private const val TAG = "TRANSCRIPTION_RESULTS_PROVIDER"
 
         private fun resolveFileDirectory(uri: String): Path? =
