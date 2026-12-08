@@ -181,7 +181,7 @@ performance issues or crashes by [opening an issue](https://github.com/tuuhin/Re
 ## 📄 License
 
 This project is licensed under the **MIT License**. See [LICENCE](LICENCE) for the full text.
-Copyright © 2024 Tuhin Bhowmick.
+Copyright © 2024-2027 Tuhin Bhowmick.
 
 #### Icon credits
 
