@@ -45,6 +45,15 @@ class RecordedPointExtTest {
     }
 
     @Test
+    fun `given single point when reconstructing sequence then keep the point`() {
+        val point = RecordedPoint(timeInMillis = 1_000L, rmsValue = .3f)
+
+        val result = listOf(point).toProperSequence(eachBlockSize = 1_000)
+
+        assertEquals(listOf(point), result)
+    }
+
+    @Test
     fun `given irregular intervals when reconstructing sequence then fill missing slots chronologically`() {
         val points = listOf(
             RecordedPoint(timeInMillis = 1_000L, rmsValue = .1f),

@@ -68,7 +68,7 @@ internal fun List<RecordedPoint>.toProperSequence(eachBlockSize: Int): List<Reco
     // sequential order list check
     for (i in 1..<source.size) {
         if (source[i - 1].timeInMillis >= source[i].timeInMillis)
-            throw IllegalStateException("Recorded points must have strictly increasing timestamps")
+            throw IllegalStateException("Recorded points must have strictly increasing timestamps prev:${source[i - 1].timeInMillis} current:${source[i].timeInMillis}")
     }
 
     return buildList(size * 2) {
@@ -77,8 +77,10 @@ internal fun List<RecordedPoint>.toProperSequence(eachBlockSize: Int): List<Reco
             if (isEmpty() || last().timeInMillis != point.timeInMillis) add(point)
         }
 
+        // seed with the first point so a single-point snapshot is not dropped
         var expected = source[0]
-        var start = expected.timeInMillis
+        var start = expected.timeInMillis + eachBlockSize
+        addDistinct(expected)
 
         for (i in 1 until source.size) {
             val actual = source[i]

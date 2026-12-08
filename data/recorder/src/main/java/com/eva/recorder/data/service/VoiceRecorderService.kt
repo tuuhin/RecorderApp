@@ -38,6 +38,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -46,6 +48,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.sample
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalTime
@@ -86,6 +89,11 @@ internal class VoiceRecorderService : LifecycleService() {
     private val _warnings = Channel<String>(Channel.BUFFERED)
     private val _transcription = MutableStateFlow<TranscriptionResult>(TranscriptionResult.Idle)
 
+    // a lazy collector keeps it a singleton flow and lazy so that it not breaks the initilization part
+    private val _amplitudes: SharedFlow<List<RecordedPoint>> by lazy {
+        voiceRecorder.dataPoints.shareIn(scope = lifecycleScope, started = SharingStarted.Eagerly, replay = 1)
+    }
+
     private val finalTranscriptionList = mutableListOf<TranscriptionResult.Success>()
 
     private var _transcriptSetupJob: Job? = null
@@ -100,7 +108,7 @@ internal class VoiceRecorderService : LifecycleService() {
             get() = voiceRecorder.recorderState
 
         override val amplitudes: Flow<List<RecordedPoint>>
-            get() = voiceRecorder.dataPoints
+            get() = _amplitudes
 
         override val bookMarks: Flow<Set<Duration>>
             get() = _bookMarks.mapLatest { bookMarks ->

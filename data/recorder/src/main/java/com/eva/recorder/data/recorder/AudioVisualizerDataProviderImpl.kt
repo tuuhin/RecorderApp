@@ -66,7 +66,6 @@ internal class AudioVisualizerDataProviderImpl(
 
     private fun appendAndRender(newValue: Float, stopWatchTime: Int): List<RecordedPoint> {
         val snapshot = _lock.withLock {
-
             // don't consider any values changes if stop watch time is 0
             // which means stopwatch is being idle and not started
             if (stopWatchTime == 0) return@withLock emptyList()
@@ -77,13 +76,19 @@ internal class AudioVisualizerDataProviderImpl(
             val entry = ((stopWatchTime / bufferSize) * bufferSize).toLong()
 
             // check the entry time-millis
-            if (_buffer.lastOrNull()?.timeInMillis != entry) {
-                _buffer.addLast(RecordedPoint(entry, newValue))
+            val lastEntry = _buffer.lastOrNull()?.timeInMillis
 
-                // clear the values if it's too long
-                if (_buffer.size >= bufferSize * 3) {
-                    repeat(bufferSize) { _buffer.removeFirst() }
+            when {
+                // check the last entry before adding it to buffer
+                lastEntry == null || entry > lastEntry -> {
+                    _buffer.addLast(RecordedPoint(entry, newValue))
+                    // clear the values if it's too long
+                    if (_buffer.size >= bufferSize * 3) {
+                        repeat(bufferSize) { _buffer.removeFirst() }
+                    }
                 }
+                // not include the entry if proper small to large ordering is not maintained
+                lastEntry > entry -> Log.w(TAG, "IGNORING STALE AMPLITUDE ENTRY last:$lastEntry current:$entry")
             }
 
             // smoothen tha values and normalize it
