@@ -103,7 +103,7 @@ internal fun MoreSettingsTabContent(
                 text = stringResource(R.string.app_settings_on_device_ai),
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.SemiBold,
-                style = MaterialTheme.typography.bodyMediumEmphasized,
+                style = MaterialTheme.typography.titleMediumEmphasized,
             )
             Spacer(modifier = Modifier.height(12.dp))
         }
@@ -179,7 +179,7 @@ internal fun MoreSettingsTabContent(
                 Text(
                     text = stringResource(R.string.app_settings_customization),
                     color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.bodyMediumEmphasized,
+                    style = MaterialTheme.typography.titleMediumEmphasized,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Spacer(modifier = Modifier.height(12.dp))
@@ -233,7 +233,7 @@ internal fun MoreSettingsTabContent(
             Text(
                 text = stringResource(R.string.app_settings_extra_option_about),
                 color = MaterialTheme.colorScheme.primary,
-                style = MaterialTheme.typography.bodyMediumEmphasized,
+                style = MaterialTheme.typography.titleMediumEmphasized,
                 fontWeight = FontWeight.SemiBold,
             )
             Spacer(modifier = Modifier.height(12.dp))

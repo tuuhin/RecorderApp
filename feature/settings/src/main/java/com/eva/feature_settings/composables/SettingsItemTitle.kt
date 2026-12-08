@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -18,23 +19,23 @@ internal fun SettingsItemTitle(
 	title: String,
 	modifier: Modifier = Modifier,
 	text: String? = null,
-	titleStyle: TextStyle = MaterialTheme.typography.titleMedium,
+    titleStyle: TextStyle = MaterialTheme.typography.titleMediumEmphasized,
 	titleColor: Color = MaterialTheme.colorScheme.primary,
-	supportingTextStyle: TextStyle = MaterialTheme.typography.bodyMedium,
+    supportingTextStyle: TextStyle = MaterialTheme.typography.bodyMediumEmphasized,
 	supportingTextColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 	contentPadding: PaddingValues = PaddingValues.Zero,
 ) {
 	Column(
 		modifier = modifier
-			.padding(contentPadding)
-			.wrapContentHeight(),
+            .padding(contentPadding)
+            .wrapContentHeight(),
 		verticalArrangement = Arrangement.spacedBy(4.dp)
 	) {
 		Text(
-			text = title,
-			style = titleStyle,
-			color = titleColor
-		)
+            text = title,
+            style = titleStyle,
+            color = titleColor, fontWeight = FontWeight.SemiBold,
+        )
 		text?.let {
 			Text(
 				text = text,

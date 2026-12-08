@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -59,7 +60,7 @@ internal fun AudioSettingsTabContent(
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         if (!isIgnoreOptimization) {
             item(key = "battery_optimization") {
@@ -69,6 +70,7 @@ internal fun AudioSettingsTabContent(
                         .fillParentMaxWidth()
                         .animateItem(),
                 )
+                Spacer(modifier = Modifier.height(12.dp))
             }
         }
         item {
@@ -84,19 +86,10 @@ internal fun AudioSettingsTabContent(
             )
         }
         item {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             SettingsItemTitle(
                 title = stringResource(id = R.string.recording_settings_quality_title),
                 text = stringResource(id = R.string.recording_settings_quality_text),
-            )
-        }
-        item {
-            AudioQualitySelector(
-                quality = settings.quality,
-                enabled = qualityOptionsEnabled,
-                onQualityChanged = { onEvent(AudioSettingsEvent.OnQualityChange(it)) },
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 12.dp),
             )
         }
         if (!qualityOptionsEnabled) item(key = "lossless_audio_warning") {
@@ -111,7 +104,15 @@ internal fun AudioSettingsTabContent(
             )
         }
         item {
-            Spacer(modifier = Modifier.height(4.dp))
+            AudioQualitySelector(
+                quality = settings.quality,
+                enabled = qualityOptionsEnabled,
+                onQualityChanged = { onEvent(AudioSettingsEvent.OnQualityChange(it)) },
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+        item {
+            Spacer(modifier = Modifier.height(12.dp))
             SettingsItemTitle(
                 title = stringResource(id = R.string.recording_settings_features_title),
                 text = stringResource(id = R.string.recording_settings_features_text),
@@ -129,6 +130,7 @@ internal fun AudioSettingsTabContent(
                     )
                 },
                 onSelect = { onEvent(AudioSettingsEvent.OnStereoModeChange(it)) },
+                shapes = ListItemDefaults.segmentedShapes(0, 5),
             )
         }
         item {
@@ -142,21 +144,22 @@ internal fun AudioSettingsTabContent(
                         contentDescription = stringResource(id = R.string.recording_settings_skip_silences_title),
                     )
                 },
-                onSelect = {
-                    onEvent(AudioSettingsEvent.OnSkipSilencesChange(it))
-                },
+                onSelect = { onEvent(AudioSettingsEvent.OnSkipSilencesChange(it)) },
+                shapes = ListItemDefaults.segmentedShapes(1, 5),
             )
         }
         item {
             PauseRecorderOnCallTile(
-                isPauseRecordingOnIncommingCall = settings.pauseRecordingOnCall,
+                isPauseRecordingOnIncomingCall = settings.pauseRecordingOnCall,
                 onActionEnabledChanged = { onEvent(AudioSettingsEvent.OnPauseRecorderOnCalls(it)) },
+                shapes = ListItemDefaults.segmentedShapes(2, 5),
             )
         }
         item {
             LocationInfoCollectionCard(
                 isAddLocationInfoAllowed = settings.addLocationInfoInRecording,
                 onActionEnabledChanged = { onEvent(AudioSettingsEvent.OnAddLocationEnabled(it)) },
+                shapes = ListItemDefaults.segmentedShapes(3, 5),
             )
         }
         item {
@@ -170,9 +173,8 @@ internal fun AudioSettingsTabContent(
                         contentDescription = stringResource(id = R.string.recording_settings_use_bt_mic),
                     )
                 },
-                onSelect = {
-                    onEvent(AudioSettingsEvent.OnUseBluetoothMicChanged(it))
-                },
+                onSelect = { onEvent(AudioSettingsEvent.OnUseBluetoothMicChanged(it)) },
+                shapes = ListItemDefaults.segmentedShapes(4, 5),
             )
         }
     }

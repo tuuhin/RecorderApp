@@ -86,8 +86,6 @@ internal fun TranscriptionSettingsContent(
         item {
             SettingsItemTitle(
                 title = stringResource(R.string.stt_models_list_title),
-                titleStyle = MaterialTheme.typography.titleMedium,
-                titleColor = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(vertical = 6.dp),
             )
         }
@@ -114,8 +112,6 @@ internal fun TranscriptionSettingsContent(
             SettingsItemTitle(
                 title = stringResource(R.string.stt_addons_section_title),
                 text = stringResource(R.string.stt_addons_section_desc),
-                titleStyle = MaterialTheme.typography.titleMedium,
-                titleColor = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(vertical = 6.dp),
             )
         }

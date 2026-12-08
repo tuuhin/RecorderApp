@@ -4,6 +4,8 @@ import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,9 +22,10 @@ import com.eva.ui.R
 
 @Composable
 internal fun PauseRecorderOnCallTile(
-	isPauseRecordingOnIncommingCall: Boolean,
-	onActionEnabledChanged: (Boolean) -> Unit,
-	modifier: Modifier = Modifier,
+    isPauseRecordingOnIncomingCall: Boolean,
+    onActionEnabledChanged: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    shapes: ListItemShapes = ListItemDefaults.shapes(),
 ) {
 	val context = LocalContext.current
 	var showDialog by remember { mutableStateOf(false) }
@@ -47,7 +50,7 @@ internal fun PauseRecorderOnCallTile(
 	)
 
 	SettingsItemWithSwitch(
-		isSelected = hasPermission && isPauseRecordingOnIncommingCall,
+        isSelected = hasPermission && isPauseRecordingOnIncomingCall,
 		title = stringResource(id = R.string.recording_settings_pause_recorder_on_calls),
 		text = stringResource(id = R.string.recording_settings_pause_recorder_on_call_text),
 		leading = {
@@ -57,6 +60,7 @@ internal fun PauseRecorderOnCallTile(
 			)
 		},
 		modifier = modifier,
+        shapes = shapes,
 		onSelect = { isEnabled ->
 			if (!hasPermission) showDialog = true
 			else onActionEnabledChanged(isEnabled)

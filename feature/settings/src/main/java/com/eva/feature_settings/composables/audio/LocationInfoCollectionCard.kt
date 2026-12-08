@@ -5,6 +5,8 @@ import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,47 +23,49 @@ import com.eva.ui.R
 
 @Composable
 internal fun LocationInfoCollectionCard(
-	isAddLocationInfoAllowed: Boolean,
-	onActionEnabledChanged: (Boolean) -> Unit,
-	modifier: Modifier = Modifier,
+    isAddLocationInfoAllowed: Boolean,
+    onActionEnabledChanged: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    shapes: ListItemShapes = ListItemDefaults.shapes(),
 ) {
-	val context = LocalContext.current
-	var showDialog by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    var showDialog by remember { mutableStateOf(false) }
 
-	var hasPermission by remember(context) {
-		mutableStateOf(context.hasLocationPermission)
-	}
+    var hasPermission by remember(context) {
+        mutableStateOf(context.hasLocationPermission)
+    }
 
-	val launcher = rememberLauncherForActivityResult(
-		contract = ActivityResultContracts.RequestPermission()
-	) { isGranted ->
-		hasPermission = isGranted
-	}
+    val launcher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { isGranted ->
+        hasPermission = isGranted
+    }
 
-	LocationInfoDialog(
-		showDialog = showDialog && !hasPermission,
-		onConfirm = { launcher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) },
-		onDismiss = { showDialog = false },
-	)
+    LocationInfoDialog(
+        showDialog = showDialog && !hasPermission,
+        onConfirm = { launcher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) },
+        onDismiss = { showDialog = false },
+    )
 
-	SettingsItemWithSwitch(
-		isSelected = hasPermission && isAddLocationInfoAllowed,
-		title = stringResource(id = R.string.recording_settings_add_location_info_title),
-		text = stringResource(id = R.string.recording_settings_add_location_info_text),
-		leading = {
-			Icon(
-				painter = painterResource(id = R.drawable.ic_location),
-				contentDescription = stringResource(id = R.string.recording_settings_add_location_info_title),
-			)
-		},
-		modifier = modifier,
-		onSelect = { isEnabled ->
-			if (!hasPermission) showDialog = true
-			else onActionEnabledChanged(isEnabled)
-		},
-	)
+    SettingsItemWithSwitch(
+        isSelected = hasPermission && isAddLocationInfoAllowed,
+        title = stringResource(id = R.string.recording_settings_add_location_info_title),
+        text = stringResource(id = R.string.recording_settings_add_location_info_text),
+        leading = {
+            Icon(
+                painter = painterResource(id = R.drawable.ic_location),
+                contentDescription = stringResource(id = R.string.recording_settings_add_location_info_title),
+            )
+        },
+        shapes = shapes,
+        modifier = modifier,
+        onSelect = { isEnabled ->
+            if (!hasPermission) showDialog = true
+            else onActionEnabledChanged(isEnabled)
+        },
+    )
 }
 
 private val Context.hasLocationPermission: Boolean
-	get() = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
-			PermissionChecker.PERMISSION_GRANTED
+    get() = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) ==
+        PermissionChecker.PERMISSION_GRANTED
