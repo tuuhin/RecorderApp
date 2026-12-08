@@ -34,14 +34,14 @@ RecorderApp treats recording as a complete workflow instead of a single button:
 ## 📷 Screenshots
 
 <p align="center">
-   <img src="./screenshots/recorder_base_framed.png" width="24%" />
+   <img src="screenshots/recorder_base.png" width="24%" />
    <img src="./screenshots/recordings_framed.png" width="24%" />
-   <img src="./screenshots/player_base_framed.png" width="24%" />
-   <img src="./screenshots/app_settings_framed.png" width="24%" />
-   <img src="./screenshots/recordings_search_screen_framed.png" width="24%" />
+   <img src="screenshots/player_base.png" width="24%" />
+   <img src="screenshots/app_settings_audio.png" width="24%" />
+   <img src="screenshots/recordings_search_screen.png" width="24%" />
    <img src="./screenshots/edit_screen_normal.png" width="24%" />
-   <img src="./screenshots/player_bookmarks_framed.png" width="24%" />
-   <img src="./screenshots/app_widget_preview_framed.png" width="24%" />
+   <img src="screenshots/player_bookmarks.png" width="24%" />
+   <img src="screenshots/app_widget_preview.png" width="24%" />
 </p>
 
 For more [screenshots](./screenshots).
@@ -182,9 +182,3 @@ performance issues or crashes by [opening an issue](https://github.com/tuuhin/Re
 
 This project is licensed under the **MIT License**. See [LICENCE](LICENCE) for the full text.
 Copyright © 2024-2027 Tuhin Bhowmick.
-
-#### Icon credits
-
-The onboarding collage illustrations (`ic_illus_*`) use the
-[Solar icon set](https://icon-sets.iconify.design/solar/) by 480 Design, licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sourced via [Iconify](https://iconify.design).
