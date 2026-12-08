@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">About</string>
+    <string name="app_metadata_tagline">Record, transcribe and enhance — everything stays on your device.</string>
+    <string name="app_metadata_version_format">v%1$s</string>
+    <string name="app_metadata_share_app">Share the app</string>
+    <string name="app_metadata_share_app_via">Share RecorderApp via</string>
+    <string name="app_metadata_share_app_text">Check out RecorderApp, a private on-device voice recorder: %1$s</string>
+    <string name="app_metadata_crafted_by">Crafted by</string>
+    <string name="app_metadata_github" translatable="false">GitHub</string>
+    <string name="app_metadata_x" translatable="false">X</string>
+    <string name="app_metadata_changelog_title">What\'s new</string>
+    <string name="app_metadata_help_feedback">Help and feedback</string>
+    <string name="app_metadata_privacy">Privacy</string>
+    <string name="app_metadata_licenses_credits">Licences and credits</string>
+    <string name="help_subtitle">Ask, report a problem, or just say hi</string>
+    <string name="help_email">Email</string>
+    <string name="help_report_a_problem">Report a problem</string>
+    <string name="help_x" translatable="false">X</string>
+    <string name="help_when_you_ask">When you ask</string>
+    <string name="help_include_device_info">Include device info</string>
+    <string name="help_device_info_summary" translatable="false">%1$s · %2$s · Android %3$s · RecorderApp %4$s</string>
+    <string name="help_email_subject">RecorderApp feedback</string>
+    <string name="help_email_body_device_info" translatable="false">\n\nDevice info:\nModel: %1$s\nManufacturer: %2$s\nAndroid: %3$s\nApp: %4$s</string>
+    <string name="help_issue_body_device_info" translatable="false">### Device info\n\n- Model: %1$s\n- Manufacturer: %2$s\n- Android: %3$s\n- App: %4$s</string>
+    <string name="privacy_headline">Nothing leaves your device</string>
+    <string name="privacy_subtitle">Recordings, transcripts and edits stay on your phone — they only leave when you share them.</string>
+    <string name="privacy_permissions_title">Permissions</string>
+    <string name="privacy_permission_microphone_title">Microphone</string>
+    <string name="privacy_permission_microphone_desc">Records audio. Live transcription only listens while you are recording.</string>
+    <string name="privacy_permission_notifications_title">Notifications</string>
+    <string name="privacy_permission_notifications_desc">Shows recording and playback controls, and keeps background recording visible.</string>
+    <string name="privacy_permission_phone_state_title">Phone state</string>
+    <string name="privacy_permission_phone_state_desc">Pauses recording while you are on a call.</string>
+    <string name="privacy_permission_location_title">Location</string>
+    <string name="privacy_permission_location_desc">Optional — tags a recording with where it was made when you enable it.</string>
+    <string name="privacy_permission_audio_title">Audio files</string>
+    <string name="privacy_permission_audio_desc">Finds audio files on your device so you can import and manage them.</string>
+    <string name="privacy_permission_internet_title">Internet</string>
+    <string name="privacy_permission_internet_desc">Only used to download speech models. Audio is never uploaded.</string>
+    <string name="privacy_manage_permissions">Manage permissions</string>
+    <string name="privacy_policy_link">Read the privacy policy</string>
+    <string name="licenses_intro">RecorderApp is built on the shoulders of open source software. Thanks to every maintainer out there.</string>
+    <string name="licenses_credits_title">Credits</string>
+    <string name="licenses_credits_speech_models">Speech models</string>
+    <string name="licenses_credits_speech_models_desc">ZipFormer transcription models provided by k2-fsa</string>
+    <string name="licenses_credits_inference">Inference runtime</string>
+    <string name="licenses_credits_inference_desc">sherpa-onnx and ONNX Runtime for on-device transcription and enhancement</string>
+    <string name="licenses_open_source_title">Open source libraries</string>
+
+</resources>

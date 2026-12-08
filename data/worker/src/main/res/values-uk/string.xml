@@ -7,9 +7,21 @@
     <string name="stt_model_ready_text">Готово до збереження</string>
     <string name="stt_model_saved_text">Збережено</string>
     <string name="stt_model_cleanup_text">Очищення</string>
+    <string name="stt_model_downloaded_text">Модель успішно завантажено</string>
+    <string name="stt_model_download_failed_text">Щось пішло не так, не вдалося виконати операцію</string>
     <string name="trash_cleanup_notification_title">Очищення кошика</string>
     <string name="trash_cleanup_notification_text">Видалення прострочених записів</string>
     <string name="speech_model_download_notification_text">Завантаження моделі чіткості мовлення</string>
     <string name="speech_model_downloading_text">Завантаження</string>
     <string name="speech_model_download_cancel_action">Скасувати</string>
+    <string name="transcription_worker_notification_title">Створення транскрипції</string>
+    <string name="transcription_worker_notification_text">Транскрибування запису</string>
+    <string name="transcription_worker_cancel_action">Скасувати</string>
+    <string name="transcription_worker_completed_text">Транскрипцію успішно створено</string>
+    <string name="transcription_worker_failed_text">Не вдалося створити транскрипцію</string>
+    <string name="transcription_worker_invalid_input_text">Відсутній ID запису або ID моделі</string>
+    <string name="transcription_worker_file_missing_text">Не вдалося знайти файл запису</string>
+    <string name="transcription_worker_model_missing_text">Не вдалося знайти модель транскрипції</string>
+    <string name="transcription_worker_model_setup_failed_text">Не вдалося налаштувати модель транскрипції</string>
+    <string name="transcription_worker_save_failed_text">Не вдалося зберегти створену транскрипцію</string>
 </resources>

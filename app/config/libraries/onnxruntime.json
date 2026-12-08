@@ -1,0 +1,14 @@
+{
+    "uniqueId": "onnxruntime",
+    "artifactVersion": "1.28.2",
+    "name": "ONNX Runtime",
+    "description": "Inference engine for the ZipFormer and DeepFilterNet models.",
+    "website": "https://github.com/microsoft/onnxruntime",
+    "developers": [],
+    "scm": {
+        "url": "https://github.com/microsoft/onnxruntime"
+    },
+    "licenses": [
+        "MIT"
+    ]
+}

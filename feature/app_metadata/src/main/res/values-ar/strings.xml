@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">حول</string>
+    <string name="app_metadata_tagline">سجّل، انسخ وحسّن الصوت — كل شيء يبقى على جهازك.</string>
+    <string name="app_metadata_version_format">الإصدار %1$s</string>
+    <string name="app_metadata_share_app">مشاركة التطبيق</string>
+    <string name="app_metadata_share_app_via">مشاركة RecorderApp عبر</string>
+    <string name="app_metadata_share_app_text">تعرف على RecorderApp، مسجّل صوت خاص يعمل على الجهاز: %1$s</string>
+    <string name="app_metadata_crafted_by">من صنع</string>
+    <string name="app_metadata_changelog_title">ما الجديد</string>
+    <string name="app_metadata_help_feedback">المساعدة والتعليقات</string>
+    <string name="app_metadata_privacy">الخصوصية</string>
+    <string name="app_metadata_licenses_credits">التراخيوس والحقوق</string>
+    <string name="help_subtitle">اسأل، أو أبلّغ عن مشكلة، أو ألقِ التحية فقط</string>
+    <string name="help_email">البريد الإلكتروني</string>
+    <string name="help_report_a_problem">الإبلاغ عن مشكلة</string>
+    <string name="help_when_you_ask">عندما تسأل</string>
+    <string name="help_include_device_info">تضمين معلومات الجهاز</string>
+    <string name="help_email_subject">تعليقات حول RecorderApp</string>
+    <string name="privacy_headline">لا شيء يخرج من جهازك</string>
+    <string name="privacy_subtitle">تبقى التسجيلات والنسخ المكتوبة والتعديلات على هاتفك — ولا تخرج منه إلا عندما تشاركها.</string>
+    <string name="privacy_permissions_title">الأذونات</string>
+    <string name="privacy_permission_microphone_title">الميكروفون</string>
+    <string name="privacy_permission_microphone_desc">لتسجيل الصوت. النسخ المباشر يستمع فقط أثناء التسجيل.</string>
+    <string name="privacy_permission_notifications_title">الإشعارات</string>
+    <string name="privacy_permission_notifications_desc">لإظهار عناصر التحكم في التسجيل والتشغيل، وإبقاء التسجيل في الخلفية مرئياً.</string>
+    <string name="privacy_permission_phone_state_title">حالة الهاتف</string>
+    <string name="privacy_permission_phone_state_desc">لإيقاف التسجيل مؤقتاً أثناء مكالمة.</string>
+    <string name="privacy_permission_location_title">الموقع</string>
+    <string name="privacy_permission_location_desc">اختياري — يضيف موقع إنشاء التسجيل إليه عند تفعيلك له.</string>
+    <string name="privacy_permission_audio_title">الملفات الصوتية</string>
+    <string name="privacy_permission_audio_desc">للعثور على الملفات الصوتية على جهازك واستيرادها وإدارتها.</string>
+    <string name="privacy_permission_internet_title">الإنترنت</string>
+    <string name="privacy_permission_internet_desc">يُستخدم فقط لتنزيل نماذج الكلام. لا يُرفع الصوت أبداً.</string>
+    <string name="privacy_manage_permissions">إدارة الأذونات</string>
+    <string name="privacy_policy_link">قراءة سياسة الخصوصية</string>
+    <string name="licenses_intro">يقف RecorderApp على أكتاف البرمجيات مفتوحة المصدر. شكراً لكل من يحافظ عليها من المطوّرين.</string>
+    <string name="licenses_credits_title">شكر وتقدير</string>
+    <string name="licenses_credits_speech_models">نماذج الكلام</string>
+    <string name="licenses_credits_speech_models_desc">نماذج النسخ ZipFormer المقدَّمة من k2-fsa</string>
+    <string name="licenses_credits_inference">بيئة تشغيل الاستدلال</string>
+    <string name="licenses_credits_inference_desc">sherpa-onnx و ONNX Runtime للنسخ والتحسين على الجهاز</string>
+    <string name="licenses_open_source_title">مكتبات مفتوحة المصدر</string>
+
+</resources>

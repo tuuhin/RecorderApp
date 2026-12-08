@@ -18,35 +18,37 @@ import com.eva.ui.utils.UiEventsHandler
 import com.eva.utils.NavDeepLinks
 
 fun NavGraphBuilder.recorderRoute(navController: NavHostController) =
-	animatedComposable<NavRoutes.VoiceRecorder>(
-		deepLinks = listOf(
-			navDeepLink {
-				uriPattern = NavDeepLinks.RECORDER_DESTINATION_PATTERN
-				action = Intent.ACTION_VIEW
-			},
-		),
-	) {
+    animatedComposable<NavRoutes.VoiceRecorder>(
+        deepLinks = listOf(
+            navDeepLink {
+                uriPattern = NavDeepLinks.RECORDER_DESTINATION_PATTERN
+                action = Intent.ACTION_VIEW
+            },
+        ),
+    ) {
 
-		val viewModel = hiltViewModel<RecorderViewModel>()
+        val viewModel = hiltViewModel<RecorderViewModel>()
 
-		val isRecorderReady by viewModel.isServiceReady.collectAsStateWithLifecycle()
-		val recorderState by viewModel.recorderState.collectAsStateWithLifecycle()
-		val recorderTimer by viewModel.recorderTime.collectAsStateWithLifecycle()
-		val bookMarksSet by viewModel.bookMarksSet.collectAsStateWithLifecycle()
-		val recordingPoints by viewModel.recordingPoints.collectAsStateWithLifecycle()
-		val transcriptionsResult by viewModel.transcriptionsResult.collectAsStateWithLifecycle()
-		val transcriptionSettings by viewModel.transcribeSettings.collectAsStateWithLifecycle()
+        val isRecorderReady by viewModel.isServiceReady.collectAsStateWithLifecycle()
+        val recorderState by viewModel.recorderState.collectAsStateWithLifecycle()
+        val recorderTimer by viewModel.recorderTime.collectAsStateWithLifecycle()
+        val bookMarksSet by viewModel.bookMarksSet.collectAsStateWithLifecycle()
+        val recordingPoints by viewModel.recordingPoints.collectAsStateWithLifecycle()
+        val transcriptionsResult by viewModel.transcriptionsResult.collectAsStateWithLifecycle()
+        val transcriptionSettings by viewModel.transcribeSettings.collectAsStateWithLifecycle()
+        val selectedModel by viewModel.selectedTranscriptionModel.collectAsStateWithLifecycle()
 
-		UiEventsHandler(eventsFlow = viewModel::uiEvent)
+        UiEventsHandler(eventsFlow = viewModel::uiEvent)
 
-		CompositionLocalProvider(
-			LocalSharedTransitionVisibilityScopeProvider provides this
+        CompositionLocalProvider(
+            LocalSharedTransitionVisibilityScopeProvider provides this,
 		) {
-			VoiceRecorderScreen(
+            VoiceRecorderScreen(
 				isRecorderReady = isRecorderReady,
 				recorderState = recorderState,
 				transcriptions = transcriptionsResult,
 				transcriptionSettings = transcriptionSettings,
+                selectedModel = selectedModel,
 				recorderTimer = { recorderTimer },
 				bookMarksSetDeferred = { bookMarksSet },
 				deferredRecordingPoints = { recordingPoints },
@@ -55,6 +57,7 @@ fun NavGraphBuilder.recorderRoute(navController: NavHostController) =
 				onShowRecordings = dropUnlessResumed { navController.navigate(NavRoutes.VoiceRecordings) },
 				onNavigateToBin = dropUnlessResumed { navController.navigate(NavRoutes.TrashRecordings) },
 				onNavigateToSettings = dropUnlessResumed { navController.navigate(NavRoutes.AudioSettings) },
+                onNavigateToTranscriptionSettings = dropUnlessResumed { navController.navigate(NavRoutes.TranscriptionSettings) },
 			)
-		}
-	}
+        }
+    }

@@ -68,8 +68,10 @@ internal fun AudioPlayerScreen(
     onFileEvent: (UserAudioAction) -> Unit = {},
     speechEnhancerState: SpeechEnhancerUIState = SpeechEnhancerUIState(),
     onSpeechEnhancementEvent: (SpeechEnhancerEvents) -> Unit = {},
+    onOpenSpeechEnhancerSettings: () -> Unit = {},
     navigation: @Composable () -> Unit = {},
     onNavigateToEdit: () -> Unit = {},
+    onNavigateToTranscriptions: () -> Unit = {},
     onRenameItem: (Long) -> Unit = {},
     onNavigateToRecordings: () -> Unit = {},
 ) {
@@ -107,6 +109,7 @@ internal fun AudioPlayerScreen(
                     .invokeOnCompletion { showSpeechSheet = false }
             },
             onEvent = onSpeechEnhancementEvent,
+            onOpenSettings = onOpenSpeechEnhancerSettings,
         )
     }
 
@@ -127,6 +130,7 @@ internal fun AudioPlayerScreen(
                 },
                 onShareOption = { onFileEvent(UserAudioAction.ShareCurrentAudioFile) },
                 onRenameOption = { model -> onRenameItem(model.id) },
+                onTranscriptionsOption = onNavigateToTranscriptions,
                 onToggleFavourite = { model ->
                     onFileEvent(UserAudioAction.ToggleIsFavourite(model))
                 },

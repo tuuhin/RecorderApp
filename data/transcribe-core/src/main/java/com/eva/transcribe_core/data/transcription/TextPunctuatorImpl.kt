@@ -68,9 +68,9 @@ internal class TextPunctuatorImpl(
     override suspend fun punctuate(text: String): String? {
         return try {
             withContext(ioDispatcher) { punctuator.processText(text) }
-        } catch (_: Exception) {
-            // don't care about the exception
-            Log.w(TAG, "FAILED TO ADD PUNCTUATIONS TO THE TEXT")
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            Log.w(TAG, "FAILED TO ADD PUNCTUATIONS TO THE TEXT", e)
             null
         }
     }

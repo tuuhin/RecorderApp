@@ -7,9 +7,21 @@
     <string name="stt_model_ready_text">準備儲存</string>
     <string name="stt_model_saved_text">已儲存</string>
     <string name="stt_model_cleanup_text">正在清理</string>
+    <string name="stt_model_downloaded_text">模型下載成功</string>
+    <string name="stt_model_download_failed_text">發生問題，無法執行操作</string>
     <string name="trash_cleanup_notification_title">正在清空回收桶</string>
     <string name="trash_cleanup_notification_text">正在刪除過期的錄音</string>
     <string name="speech_model_download_notification_text">正在下載語音清晰度模型</string>
     <string name="speech_model_downloading_text">正在下載</string>
     <string name="speech_model_download_cancel_action">取消</string>
+    <string name="transcription_worker_notification_title">正在產生轉錄</string>
+    <string name="transcription_worker_notification_text">正在轉錄錄音</string>
+    <string name="transcription_worker_cancel_action">取消</string>
+    <string name="transcription_worker_completed_text">轉錄產生成功</string>
+    <string name="transcription_worker_failed_text">無法產生轉錄</string>
+    <string name="transcription_worker_invalid_input_text">缺少錄音 ID 或模型 ID</string>
+    <string name="transcription_worker_file_missing_text">無法找到錄音檔案</string>
+    <string name="transcription_worker_model_missing_text">無法找到轉錄模型</string>
+    <string name="transcription_worker_model_setup_failed_text">無法設定轉錄模型</string>
+    <string name="transcription_worker_save_failed_text">無法儲存產生的轉錄</string>
 </resources>

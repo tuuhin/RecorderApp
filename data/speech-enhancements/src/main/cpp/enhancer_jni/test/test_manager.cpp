@@ -31,27 +31,27 @@ class temp_model_dir {
    public:
     temp_model_dir() {
         static int counter = 0;
-        path_ = std::filesystem::temp_directory_path() /
+        _path = std::filesystem::temp_directory_path() /
                 ("dfn_manager_test_" + std::to_string(++counter) + "_" +
                  std::to_string(static_cast<long long>(::getpid())));
-        std::filesystem::create_directories(path_);
+        std::filesystem::create_directories(_path);
         for (const char* name : {"config.ini", "enc.onnx", "erb_dec.onnx", "df_dec.onnx"}) {
-            std::ofstream{path_ / name};
+            std::ofstream{_path / name};
         }
     }
 
     ~temp_model_dir() {
         std::error_code ec;
-        std::filesystem::remove_all(path_, ec);
+        std::filesystem::remove_all(_path, ec);
     }
 
     temp_model_dir(const temp_model_dir&) = delete;
     temp_model_dir& operator=(const temp_model_dir&) = delete;
 
-    [[nodiscard]] std::string string() const { return path_.string(); }
+    [[nodiscard]] std::string string() const { return _path.string(); }
 
    private:
-    std::filesystem::path path_;
+    std::filesystem::path _path;
 };
 
 // Deterministic, bandlimited (< 3 kHz) speech-like signal: four tones under a slow AM
@@ -247,6 +247,29 @@ TEST(Manager, FortyEightStrengthZeroIsBitExactWhenAligned) {
 
     // No resampler is involved, so the blend replaces the model output with the input
     // sample-for-sample after the latency drop.
+    for (std::size_t i = 0; i < input.size(); ++i) {
+        ASSERT_FLOAT_EQ(run.returned[i], input[i]) << "index " << i;
+    }
+}
+
+TEST(Manager, FramesPerCallScalesLatencyAndKeepsTheStreamAligned) {
+    temp_model_dir model_dir;
+    const std::vector<float> input = make_signal(2 * 48000 + 13, 48000);
+    const auto options = blended_input_options();
+    constexpr int kFramesPerCall = 5;
+
+    speech_enhancer_manager manager(model_dir.string(), kFramesPerCall);
+    ASSERT_TRUE(manager.prepare(48000));
+    // The chunking delay is part of the reported latency ...
+    ASSERT_EQ(manager.latency_samples(), 1440 + (kFramesPerCall - 1) * 480);
+
+    const aligned_run run = run_aligned(manager, input, 1024, options);
+    ASSERT_EQ(run.returned.size(), input.size());
+    // ... and the blend window as well, otherwise the dropped prefix would misalign the
+    // enhanced stream. Strength 0 replaces every emitted sample with the input at the
+    // reported offset, so any mismatch shows up directly.
+    ASSERT_EQ(run.dropped, 1440u + (kFramesPerCall - 1) * 480u);
+    ASSERT_GE(run.emitted, input.size() + run.dropped);
     for (std::size_t i = 0; i < input.size(); ++i) {
         ASSERT_FLOAT_EQ(run.returned[i], input[i]) << "index " << i;
     }

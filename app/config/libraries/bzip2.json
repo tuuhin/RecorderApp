@@ -1,0 +1,14 @@
+{
+    "uniqueId": "bzip2",
+    "artifactVersion": "1.0.8",
+    "name": "bzip2",
+    "description": "Block-sorting compression linked into the archive pipeline.",
+    "website": "https://sourceware.org/bzip2/",
+    "developers": [],
+    "scm": {
+        "url": "https://sourceware.org/git/?p=bzip2.git"
+    },
+    "licenses": [
+        "bzip2-1.0.6"
+    ]
+}

@@ -171,8 +171,7 @@ void describe_session(Ort::Session& session, std::vector<std::string>& names,
     }
 }
 
-// Precomputed classification of a session's inputs/outputs so the per-frame run
-// loops avoid string comparisons and repeated re-sorting of the state names.
+// Input/output roles, precomputed so the run loops avoid string comparisons.
 enum class io_role : std::uint8_t {
     none,
     feat_erb,
@@ -221,9 +220,7 @@ struct io_binding {
     return io_role::none;
 }
 
-// Maps each declared input/output of a session to a role. Recurrent edges are
-// resolved against `state_names` (the sorted state_in_* names), mirroring the
-// mapping the run loops used to compute inline on every frame.
+// Maps each input/output to a role; recurrent edges resolve against `state_names`.
 [[nodiscard]] std::vector<io_binding> build_bindings(const std::vector<std::string>& names,
                                                      const std::vector<std::string>& state_names,
                                                      bool inputs) {
@@ -292,21 +289,21 @@ struct onnx_backend_runner::Impl {
     std::vector<Ort::Value> enc_inputs_buf, erb_inputs_buf, df_inputs_buf;
 };
 
-onnx_backend_runner::onnx_backend_runner() : impl_(std::make_unique<Impl>()) {}
+onnx_backend_runner::onnx_backend_runner() : _impl(std::make_unique<Impl>()) {}
 
 onnx_backend_runner::~onnx_backend_runner() = default;
 
 const std::vector<tensor>& onnx_backend_runner::encoder_inputs() const noexcept {
-    return impl_->enc_inputs;
+    return _impl->enc_inputs;
 }
 const std::vector<tensor>& onnx_backend_runner::encoder_outputs() const noexcept {
-    return impl_->enc_outputs;
+    return _impl->enc_outputs;
 }
 const std::vector<tensor>& onnx_backend_runner::erb_decoder_inputs() const noexcept {
-    return impl_->erb_inputs;
+    return _impl->erb_inputs;
 }
 const std::vector<tensor>& onnx_backend_runner::df_decoder_inputs() const noexcept {
-    return impl_->df_inputs;
+    return _impl->df_inputs;
 }
 
 std::unique_ptr<onnx_backend_runner> onnx_backend_runner::from_files(
@@ -331,11 +328,11 @@ std::unique_ptr<onnx_backend_runner> onnx_backend_runner::from_files(
         const std::string erb_str{erb_decoder_path};
         const std::string df_str{df_decoder_path};
 
-        backend->impl_->encoder =
+        backend->_impl->encoder =
             std::make_unique<Ort::Session>(shared_env(), enc_str.c_str(), session_options);
-        backend->impl_->erb_decoder =
+        backend->_impl->erb_decoder =
             std::make_unique<Ort::Session>(shared_env(), erb_str.c_str(), session_options);
-        backend->impl_->df_decoder =
+        backend->_impl->df_decoder =
             std::make_unique<Ort::Session>(shared_env(), df_str.c_str(), session_options);
     } catch (const Ort::Exception& exception) {
         if (error != nullptr) {
@@ -343,9 +340,7 @@ std::unique_ptr<onnx_backend_runner> onnx_backend_runner::from_files(
         }
         return nullptr;
     }
-    if (!backend->init(config, error)) {
-        return nullptr;
-    }
+    if (!backend->init(config, error)) return nullptr;
     return backend;
 }
 
@@ -360,11 +355,11 @@ std::unique_ptr<onnx_backend_runner> onnx_backend_runner::from_memory(
         session_options.SetInterOpNumThreads(std::max(1, options.inter_op_threads));
         session_options.SetGraphOptimizationLevel(
             static_cast<GraphOptimizationLevel>(options.graph_optimization_level));
-        backend->impl_->encoder = std::make_unique<Ort::Session>(
+        backend->_impl->encoder = std::make_unique<Ort::Session>(
             shared_env(), encoder.data(), encoder.size(), session_options);
-        backend->impl_->erb_decoder = std::make_unique<Ort::Session>(
+        backend->_impl->erb_decoder = std::make_unique<Ort::Session>(
             shared_env(), erb_decoder.data(), erb_decoder.size(), session_options);
-        backend->impl_->df_decoder = std::make_unique<Ort::Session>(
+        backend->_impl->df_decoder = std::make_unique<Ort::Session>(
             shared_env(), df_decoder.data(), df_decoder.size(), session_options);
     } catch (const Ort::Exception& exception) {
         if (error != nullptr) {
@@ -372,16 +367,14 @@ std::unique_ptr<onnx_backend_runner> onnx_backend_runner::from_memory(
         }
         return nullptr;
     }
-    if (!backend->init(config, error)) {
-        return nullptr;
-    }
+    if (!backend->init(config, error)) return nullptr;
     return backend;
 }
 
 bool onnx_backend_runner::init(const model_config& config, std::string* error) {
     std::string message;
-    impl_->config = config;
-    Impl& impl = *impl_;
+    _impl->config = config;
+    Impl& impl = *_impl;
 
     describe_session(*impl.encoder, impl.enc_in_names, impl.enc_inputs, true);
     describe_session(*impl.encoder, impl.enc_out_names, impl.enc_outputs, false);
@@ -404,7 +397,6 @@ bool onnx_backend_runner::init(const model_config& config, std::string* error) {
         return false;
     };
 
-    // Encoder.
     if (!expect_shape(impl.enc_inputs,
                       "enc",
                       "feat_erb",
@@ -447,7 +439,6 @@ bool onnx_backend_runner::init(const model_config& config, std::string* error) {
         return fail(std::move(message));
     }
 
-    // ERB decoder.
     if (!expect_shape(impl.erb_inputs,
                       "erb_dec",
                       "emb",
@@ -481,7 +472,6 @@ bool onnx_backend_runner::init(const model_config& config, std::string* error) {
         return fail(std::move(message));
     }
 
-    // DF decoder.
     if (!expect_shape(impl.df_inputs,
                       "df_dec",
                       "emb",
@@ -539,8 +529,7 @@ bool onnx_backend_runner::init(const model_config& config, std::string* error) {
     assign_ptrs(impl.df_in_names, impl.df_in_ptrs);
     assign_ptrs(impl.df_out_names, impl.df_out_ptrs);
 
-    // Resolve the recurrent state names and edge roles once, so the per-frame
-    // run loops neither re-sort names nor compare strings on the hot path.
+    // Resolve the state names and edge roles once.
     impl.enc_state_names = state_names(impl.enc_inputs);
     impl.erb_state_names = state_names(impl.erb_inputs);
     impl.df_state_names = state_names(impl.df_inputs);
@@ -569,15 +558,15 @@ bool onnx_backend_runner::init(const model_config& config, std::string* error) {
 }
 
 void onnx_backend_runner::init_state(recurrent_state& state) const {
-    state.encoder = make_zero_state(impl_->enc_inputs);
-    state.erb_decoder = make_zero_state(impl_->erb_inputs);
-    state.df_decoder = make_zero_state(impl_->df_inputs);
+    state.encoder = make_zero_state(_impl->enc_inputs);
+    state.erb_decoder = make_zero_state(_impl->erb_inputs);
+    state.df_decoder = make_zero_state(_impl->df_inputs);
 }
 
 encoder_result onnx_backend_runner::run_encoder(std::span<const float> feat_erb, int window_frames,
                                                 std::span<const float> feat_spec,
                                                 recurrent_state& state) {
-    Impl& impl = *impl_;
+    Impl& impl = *_impl;
     const model_config& cfg = impl.config;
     const auto win = static_cast<std::size_t>(window_frames);
     const auto nb_df = static_cast<std::size_t>(cfg.nb_df);
@@ -674,7 +663,7 @@ encoder_result onnx_backend_runner::run_encoder(std::span<const float> feat_erb,
 
 const std::vector<float>& onnx_backend_runner::run_erb_decoder(const encoder_result& encoder,
                                                                recurrent_state& state) {
-    Impl& impl = *impl_;
+    Impl& impl = *_impl;
     const model_config& cfg = impl.config;
     if (state.erb_decoder.empty()) {
         state.erb_decoder = make_zero_state(impl.erb_inputs);
@@ -751,7 +740,7 @@ const std::vector<float>& onnx_backend_runner::run_erb_decoder(const encoder_res
 const std::vector<float>& onnx_backend_runner::run_df_decoder(std::span<const float> emb_window,
                                                               std::span<const float> c0_window,
                                                               recurrent_state& state) {
-    Impl& impl = *impl_;
+    Impl& impl = *_impl;
     const model_config& cfg = impl.config;
     const int window = dfn::enhancer::model_config::df_decoder_window_frames();
     const auto win = static_cast<std::size_t>(window);

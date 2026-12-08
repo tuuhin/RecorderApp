@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">Tentang</string>
+    <string name="app_metadata_tagline">Rekam, transkripsikan, dan tingkatkan — semuanya tetap di perangkat Anda.</string>
+    <string name="app_metadata_version_format">v%1$s</string>
+    <string name="app_metadata_share_app">Bagikan aplikasi</string>
+    <string name="app_metadata_share_app_via">Bagikan RecorderApp melalui</string>
+    <string name="app_metadata_share_app_text">Lihat RecorderApp, aplikasi perekam suara yang privat di perangkat: %1$s</string>
+    <string name="app_metadata_crafted_by">Dibuat oleh</string>
+    <string name="app_metadata_changelog_title">Yang baru</string>
+    <string name="app_metadata_help_feedback">Bantuan dan masukan</string>
+    <string name="app_metadata_privacy">Privasi</string>
+    <string name="app_metadata_licenses_credits">Lisensi dan kredit</string>
+    <string name="help_subtitle">Ajukan pertanyaan, laporkan masalah, atau sekadar sapa kami</string>
+    <string name="help_email">Email</string>
+    <string name="help_report_a_problem">Laporkan masalah</string>
+    <string name="help_when_you_ask">Saat Anda bertanya</string>
+    <string name="help_include_device_info">Sertakan info perangkat</string>
+    <string name="help_email_subject">Masukan untuk RecorderApp</string>
+    <string name="privacy_headline">Tidak ada yang meninggalkan perangkat Anda</string>
+    <string name="privacy_subtitle">Rekaman, transkripsi, dan hasil edit tetap di ponsel Anda — hanya terkirim saat Anda membagiknya.</string>
+    <string name="privacy_permissions_title">Izin</string>
+    <string name="privacy_permission_microphone_title">Mikrofon</string>
+    <string name="privacy_permission_microphone_desc">Merekam audio. Transkripsi langsung hanya mendengarkan saat Anda merekam.</string>
+    <string name="privacy_permission_notifications_title">Notifikasi</string>
+    <string name="privacy_permission_notifications_desc">Menampilkan kontrol rekam dan putar, serta menjaga perekaman latar belakang tetap terlihat.</string>
+    <string name="privacy_permission_phone_state_title">Status telepon</string>
+    <string name="privacy_permission_phone_state_desc">Menjeda perekaman saat Anda sedang menelepon.</string>
+    <string name="privacy_permission_location_title">Lokasi</string>
+    <string name="privacy_permission_location_desc">Opsional — menandai rekaman dengan lokasi pembuatannya saat Anda mengaktifkannya.</string>
+    <string name="privacy_permission_audio_title">File audio</string>
+    <string name="privacy_permission_audio_desc">Menemukan file audio di perangkat Anda agar dapat diimpor dan dikelola.</string>
+    <string name="privacy_permission_internet_title">Internet</string>
+    <string name="privacy_permission_internet_desc">Hanya digunakan untuk mengunduh model suara. Audio tidak pernah diunggah.</string>
+    <string name="privacy_manage_permissions">Kelola izin</string>
+    <string name="privacy_policy_link">Baca kebijakan privasi</string>
+    <string name="licenses_intro">RecorderApp dibangun di atas bahu perangkat lunak sumber terbuka. Terima kasih kepada semua pengelola di luar sana.</string>
+    <string name="licenses_credits_title">Kredit</string>
+    <string name="licenses_credits_speech_models">Model suara</string>
+    <string name="licenses_credits_speech_models_desc">Model transkripsi ZipFormer yang disediakan oleh k2-fsa</string>
+    <string name="licenses_credits_inference">Runtime inferensi</string>
+    <string name="licenses_credits_inference_desc">sherpa-onnx dan ONNX Runtime untuk transkripsi serta peningkatan di perangkat</string>
+    <string name="licenses_open_source_title">Pustaka sumber terbuka</string>
+
+</resources>

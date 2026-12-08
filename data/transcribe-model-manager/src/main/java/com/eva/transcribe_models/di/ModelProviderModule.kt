@@ -16,7 +16,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import io.ktor.client.HttpClient
-import io.ktor.client.engine.cio.CIO
+import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.logging.ANDROID
 import io.ktor.client.plugins.logging.LogLevel
@@ -35,7 +35,7 @@ internal object ModelProviderModule {
 
     @Provides
     @Singleton
-    fun providesHTTPClient(): HttpClient = HttpClient(CIO) {
+    fun providesHTTPClient(): HttpClient = HttpClient(OkHttp) {
         install(Logging) {
             level = if (BuildConfig.DEBUG) LogLevel.HEADERS else LogLevel.NONE
             logger = Logger.ANDROID
@@ -43,6 +43,13 @@ internal object ModelProviderModule {
         install(HttpTimeout) {
             socketTimeoutMillis = 60_000
             connectTimeoutMillis = 15_000
+        }
+        engine {
+            config {
+                followRedirects(true)
+                followSslRedirects(true)
+                retryOnConnectionFailure(true)
+            }
         }
     }
 

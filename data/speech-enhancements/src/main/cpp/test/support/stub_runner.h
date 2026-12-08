@@ -16,7 +16,7 @@ namespace dfn::test {
 
 class StubRunner : public enhancer::model_runner {
    public:
-    explicit StubRunner(const enhancer::model_config& config) : config_(config) {}
+    explicit StubRunner(const enhancer::model_config& config) : _config(config) {}
 
     void init_state(enhancer::recurrent_state& state) const override {
         state.encoder.assign(1, std::vector<float>(256, 0.0f));
@@ -31,7 +31,7 @@ class StubRunner : public enhancer::model_runner {
         if (state.encoder.empty()) {
             init_state(state);
         }
-        const auto nb_erb = static_cast<std::size_t>(config_.nb_erb);
+        const auto nb_erb = static_cast<std::size_t>(_config.nb_erb);
         float sum = 0.0f;
         for (std::size_t i = 0; i < nb_erb; ++i) {
             sum += feat_erb[(static_cast<std::size_t>(window_frames) - 1) * nb_erb + i];
@@ -44,12 +44,12 @@ class StubRunner : public enhancer::model_runner {
 
         enhancer::encoder_result result;
         result.lsnr = mean * 10.0f;
-        result.e0.assign(static_cast<std::size_t>(config_.conv_ch * config_.nb_erb), 0.0f);
-        result.e1.assign(static_cast<std::size_t>(config_.conv_ch * config_.nb_erb / 2), 0.0f);
-        result.e2.assign(static_cast<std::size_t>(config_.conv_ch * config_.nb_erb / 4), 0.0f);
-        result.e3.assign(static_cast<std::size_t>(config_.conv_ch * config_.nb_erb / 4), 0.0f);
-        result.emb.assign(static_cast<std::size_t>(config_.erb_hidden()), 0.0f);
-        result.c0.assign(static_cast<std::size_t>(config_.conv_ch * config_.nb_df), 0.0f);
+        result.e0.assign(static_cast<std::size_t>(_config.conv_ch * _config.nb_erb), 0.0f);
+        result.e1.assign(static_cast<std::size_t>(_config.conv_ch * _config.nb_erb / 2), 0.0f);
+        result.e2.assign(static_cast<std::size_t>(_config.conv_ch * _config.nb_erb / 4), 0.0f);
+        result.e3.assign(static_cast<std::size_t>(_config.conv_ch * _config.nb_erb / 4), 0.0f);
+        result.emb.assign(static_cast<std::size_t>(_config.erb_hidden()), 0.0f);
+        result.c0.assign(static_cast<std::size_t>(_config.conv_ch * _config.nb_df), 0.0f);
         for (std::size_t i = 0; i < result.emb.size(); ++i) {
             result.emb[i] = mean + static_cast<float>(i % 7) * 0.01f;
         }
@@ -68,11 +68,11 @@ class StubRunner : public enhancer::model_runner {
             init_state(state);
         }
         state.erb_decoder[0][0] += 1.0f;
-        mask_.assign(static_cast<std::size_t>(config_.nb_erb), 0.0f);
-        for (std::size_t i = 0; i < mask_.size(); ++i) {
-            mask_[i] = 0.5f + 0.001f * static_cast<float>(i) + 0.0001f * state.erb_decoder[0][0];
+        _mask.assign(static_cast<std::size_t>(_config.nb_erb), 0.0f);
+        for (std::size_t i = 0; i < _mask.size(); ++i) {
+            _mask[i] = 0.5f + 0.001f * static_cast<float>(i) + 0.0001f * state.erb_decoder[0][0];
         }
-        return mask_;
+        return _mask;
     }
 
     const std::vector<float>& run_df_decoder(std::span<const float> emb_window,
@@ -82,20 +82,20 @@ class StubRunner : public enhancer::model_runner {
             init_state(state);
         }
         state.df_decoder[0][0] += 1.0f;
-        coefs_.assign(static_cast<std::size_t>(config_.df_order * config_.nb_df * 2), 0.0f);
-        for (int k = 0; k < config_.df_order; ++k) {
-            for (int f = 0; f < config_.nb_df; ++f) {
+        _coefs.assign(static_cast<std::size_t>(_config.df_order * _config.nb_df * 2), 0.0f);
+        for (int k = 0; k < _config.df_order; ++k) {
+            for (int f = 0; f < _config.nb_df; ++f) {
                 const std::size_t base =
-                    (static_cast<std::size_t>(k) * static_cast<std::size_t>(config_.nb_df) +
+                    (static_cast<std::size_t>(k) * static_cast<std::size_t>(_config.nb_df) +
                      static_cast<std::size_t>(f)) *
                     2;
-                coefs_[base] = 1.0f / static_cast<float>(k + 1);
-                coefs_[base + 1] = 0.05f * static_cast<float>(f % 3);
+                _coefs[base] = 1.0f / static_cast<float>(k + 1);
+                _coefs[base + 1] = 0.05f * static_cast<float>(f % 3);
             }
         }
         (void)emb_window;
         (void)c0_window;
-        return coefs_;
+        return _coefs;
     }
 
     float encoder_frame_count(const enhancer::recurrent_state& state) const {
@@ -103,9 +103,9 @@ class StubRunner : public enhancer::model_runner {
     }
 
    private:
-    enhancer::model_config config_;
-    std::vector<float> mask_;
-    std::vector<float> coefs_;
+    enhancer::model_config _config;
+    std::vector<float> _mask;
+    std::vector<float> _coefs;
 };
 
 }  // namespace dfn::test

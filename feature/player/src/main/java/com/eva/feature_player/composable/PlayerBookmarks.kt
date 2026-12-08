@@ -50,8 +50,6 @@ private fun PlayerBookMarks(
     isBookmarkActionEnabled: Boolean = true,
     textFieldState: TextFieldValue = TextFieldValue(),
     isBookmarkUpdate: Boolean = false,
-    isSpeechEnhancementActive: Boolean = false,
-    onSpeechEnhancementClick: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
     val bookmarkSheet = rememberBottomSheetState(
@@ -128,34 +126,6 @@ private fun PlayerBookMarks(
                 iconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             ),
         )
-        if (isSpeechEnhancementActive) {
-            SuggestionChip(
-                onClick = onSpeechEnhancementClick,
-                label = {
-                    Text(
-                        text = stringResource(id = R.string.speech_enhancement_active_chip),
-                        style = MaterialTheme.typography.labelMedium,
-                    )
-                },
-                icon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_speech_enhancer),
-                        contentDescription = stringResource(id = R.string.speech_enhancement_active_desc),
-                        modifier = Modifier.size(AssistChipDefaults.IconSize),
-                    )
-                },
-                shape = MaterialTheme.shapes.medium,
-                border = SuggestionChipDefaults.suggestionChipBorder(
-                    enabled = true,
-                    borderColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
-                colors = SuggestionChipDefaults.suggestionChipColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    labelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    iconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
-            )
-        }
         SuggestionChip(
             onClick = { onBookmarkEvent(BookMarkEvents.OpenDialogToCreate) },
             label = {
@@ -194,8 +164,6 @@ internal fun PlayerBookMarks(
     onBookmarkEvent: (BookMarkEvents) -> Unit,
     modifier: Modifier = Modifier,
     isBookmarkActionEnabled: Boolean = true,
-    isSpeechEnhancementActive: Boolean = false,
-    onSpeechEnhancementClick: () -> Unit = {},
 ) {
     PlayerBookMarks(
         bookmarks = bookmarks,
@@ -205,8 +173,6 @@ internal fun PlayerBookMarks(
         isBookmarkUpdate = bookMarkState.isUpdate,
         onBookmarkEvent = onBookmarkEvent,
         isBookmarkActionEnabled = isBookmarkActionEnabled,
-        isSpeechEnhancementActive = isSpeechEnhancementActive,
-        onSpeechEnhancementClick = onSpeechEnhancementClick,
         modifier = modifier.fillMaxWidth(),
     )
 }

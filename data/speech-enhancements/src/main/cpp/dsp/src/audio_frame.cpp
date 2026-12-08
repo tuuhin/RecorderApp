@@ -50,12 +50,12 @@ std::vector<std::int16_t> float_to_pcm16(std::span<const float> input) {
     return output;
 }
 
-frame_splitter::frame_splitter(int hop_size) noexcept : hop_size_(hop_size > 0 ? hop_size : 1) {
-    pending_.reserve(static_cast<std::size_t>(hop_size_) * 2);
+frame_splitter::frame_splitter(int hop_size) noexcept : _hop_size(hop_size > 0 ? hop_size : 1) {
+    _pending.reserve(static_cast<std::size_t>(_hop_size) * 2);
 }
 
 void frame_splitter::reset() noexcept {
-    pending_.clear();
+    _pending.clear();
 }
 
 std::size_t frame_splitter::push(std::span<const float> input, std::vector<float>& frames) {
@@ -63,26 +63,24 @@ std::size_t frame_splitter::push(std::span<const float> input, std::vector<float
         return 0;
     }
 
-    const auto hop = static_cast<std::size_t>(hop_size_);
+    const auto hop = static_cast<std::size_t>(_hop_size);
     std::size_t frames_appended = 0;
     std::size_t consumed = 0;
 
-    // Fill the pending tail first.
-    if (!pending_.empty()) {
-        const std::size_t needed = hop - pending_.size();
+    if (!_pending.empty()) {
+        const std::size_t needed = hop - _pending.size();
         const std::size_t take = std::min(needed, input.size());
         const auto tail = input.first(take);
-        pending_.insert(pending_.end(), tail.begin(), tail.end());
+        _pending.insert(_pending.end(), tail.begin(), tail.end());
         consumed += take;
 
-        if (pending_.size() == hop) {
-            frames.insert(frames.end(), pending_.begin(), pending_.end());
-            pending_.clear();
+        if (_pending.size() == hop) {
+            frames.insert(frames.end(), _pending.begin(), _pending.end());
+            _pending.clear();
             ++frames_appended;
         }
     }
 
-    // Emit complete frames straight from the input buffer.
     while (input.size() - consumed >= hop) {
         const auto chunk = input.subspan(consumed, hop);
         frames.insert(frames.end(), chunk.begin(), chunk.end());
@@ -90,25 +88,24 @@ std::size_t frame_splitter::push(std::span<const float> input, std::vector<float
         ++frames_appended;
     }
 
-    // Keep the remainder for the next call.
     if (consumed < input.size()) {
         const auto rem = input.subspan(consumed);
-        pending_.insert(pending_.end(), rem.begin(), rem.end());
+        _pending.insert(_pending.end(), rem.begin(), rem.end());
     }
 
     return frames_appended;
 }
 
 bool frame_splitter::flush(std::vector<float>& frames) {
-    if (pending_.empty()) {
+    if (_pending.empty()) {
         return false;
     }
 
-    const auto hop = static_cast<std::size_t>(hop_size_);
+    const auto hop = static_cast<std::size_t>(_hop_size);
     const std::size_t offset = frames.size();
-    frames.insert(frames.end(), pending_.begin(), pending_.end());
+    frames.insert(frames.end(), _pending.begin(), _pending.end());
     frames.resize(offset + hop, 0.0f);
-    pending_.clear();
+    _pending.clear();
     return true;
 }
 

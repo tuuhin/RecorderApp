@@ -21,7 +21,10 @@ data class STTModel(
     // Local installation state
     val state: STTModelState = STTModelState.UN_AVAILABLE,
     val localModelURI: String? = null,
-)
+) {
+    val isLegacyModel: Boolean
+        get() = !engine.equals("zipformer", ignoreCase = true)
+}
 
 data class STTModelFile(
     val name: String,

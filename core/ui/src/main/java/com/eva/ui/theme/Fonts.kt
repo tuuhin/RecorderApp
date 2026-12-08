@@ -1,6 +1,7 @@
 package com.eva.ui.theme
 
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.googlefonts.Font
 import androidx.compose.ui.text.googlefonts.GoogleFont
@@ -32,6 +33,12 @@ object DownloadableFonts {
             googleFont = SPLINE_SANS_MONO,
             fontProvider = provider,
             weight = FontWeight.Medium
+        ),
+        Font(
+            googleFont = SPLINE_SANS_MONO,
+            fontProvider = provider,
+            weight = FontWeight.Bold,
+            style = FontStyle.Italic,
         ),
     )
 

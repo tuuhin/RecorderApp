@@ -53,16 +53,19 @@ constexpr float kReferenceReleaseDbPerFrame = 0.05f;
 
 }  // namespace
 
-speech_enhancer_manager::speech_enhancer_manager(std::string model_dir)
+speech_enhancer_manager::speech_enhancer_manager(std::string model_dir, int frames_per_call)
     : _model_dir{[&model_dir]() {
           if (model_dir.empty()) throw std::invalid_argument("Model directory must not be empty");
           std::error_code ec;
           const auto canonical = std::filesystem::weakly_canonical(model_dir, ec);
           return ec ? model_dir : canonical.string();
-      }()} {}
+      }()},
+      _frames_per_call{frames_per_call} {
+    if (frames_per_call < 1) throw std::invalid_argument("frames_per_call must be at least 1");
+}
 
 bool speech_enhancer_manager::prepare(int sample_rate) {
-    const std::scoped_lock lock(mutex_);
+    const std::scoped_lock lock(_mutex);
 
     if (sample_rate <= 0) throw std::invalid_argument("sample rate must be positive");
     if (sample_rate < 8000 || sample_rate > 96000)
@@ -79,8 +82,7 @@ bool speech_enhancer_manager::prepare(int sample_rate) {
     loaded->validate();
     _model_config = std::move(loaded);
 
-    // A sample-rate change reconfigures the mirror; every prepare starts a fresh stream so
-    // re-preparing is idempotent and cannot resume a finished or half-consumed stream.
+    // A rate change reconfigures the mirror; every prepare starts a fresh stream.
     const bool rate_changed = _sample_rate != sample_rate;
     _sample_rate = sample_rate;
     if (rate_changed) {
@@ -104,17 +106,15 @@ bool speech_enhancer_manager::prepare(int sample_rate) {
 }
 
 bool speech_enhancer_manager::reset() {
-    const std::scoped_lock lock(mutex_);
+    const std::scoped_lock lock(_mutex);
 
     _results.clear();
     _blended.clear();
     _stream = stream_state{};
 
-    // reset the resamplers
     if (_resampler_in) _resampler_in->reset();
     if (_resampler_out) _resampler_out->reset();
 
-    // model session not present
     if (!_model_session) return false;
 
     const bool has_consumed_state = _model_session->stats().input_samples > 0;
@@ -124,8 +124,11 @@ bool speech_enhancer_manager::reset() {
 }
 
 int speech_enhancer_manager::latency_samples() {
-    const std::scoped_lock lock(mutex_);
-    const auto latency = config().latency_samples();
+    const std::scoped_lock lock(_mutex);
+    const auto& cfg = config();
+    // The engine buffers (frames_per_call - 1) hops for a full chunk on top of the model
+    // and STFT delay; a session, once created, reports the same value.
+    const int latency = cfg.latency_samples() + (_frames_per_call - 1) * cfg.hop_size;
     if (_sample_rate == 0 || _sample_rate == 48000) return latency;
     // The caller counts stream-rate samples, so the model latency is mapped back.
     const auto multiplier = _sample_rate / 48000.0;
@@ -134,7 +137,7 @@ int speech_enhancer_manager::latency_samples() {
 
 std::span<const float> speech_enhancer_manager::stream_process(std::span<const float> samples,
                                                                const enhance_options& options) {
-    const std::scoped_lock lock(mutex_);
+    const std::scoped_lock lock(_mutex);
 
     if (_stream.finished)
         throw std::logic_error("the stream is already finished; call reset() to start a new one");
@@ -182,7 +185,7 @@ std::span<const float> speech_enhancer_manager::stream_process(std::span<const f
 }
 
 std::span<const float> speech_enhancer_manager::stream_finish(const enhance_options& options) {
-    const std::scoped_lock lock(mutex_);
+    const std::scoped_lock lock(_mutex);
 
     if (_stream.finished)
         throw std::logic_error("the stream is already finished; call reset() to start a new one");
@@ -257,7 +260,6 @@ void speech_enhancer_manager::blend_emitted(std::vector<float>& batch,
         if (blend_adaptive && e >= lookahead_hops) {
             const std::uint64_t frame = e - lookahead_hops;
 
-            // Frame energy of the matching input hop.
             double energy = 0.0;
             std::size_t count = 0;
             for (const std::uint64_t i :
@@ -329,7 +331,6 @@ bool speech_enhancer_manager::validate_model_path() const {
 }
 
 const dfn::enhancer::model_config& speech_enhancer_manager::config() {
-    // Called with mutex_ held.
     if (_model_config) return *_model_config;
 
     _model_config = std::make_shared<dfn::enhancer::model_config>(
@@ -340,7 +341,6 @@ const dfn::enhancer::model_config& speech_enhancer_manager::config() {
 }
 
 void speech_enhancer_manager::ensure_engine() {
-    // Called with mutex_ held.
     if (_model_session) return;
 
     if (!validate_model_path())
@@ -358,7 +358,10 @@ void speech_enhancer_manager::ensure_engine() {
     if (!backend) throw std::runtime_error(error.empty() ? "failed to load" : error);
 
     _model_runner = std::move(backend);
-    _model_session = std::make_shared<dfn::enhancer::EnhancerSession>(_model_runner, config());
+    dfn::enhancer::EnhancerOptions options;
+    options.frames_per_call = _frames_per_call;
+    _model_session =
+        std::make_shared<dfn::enhancer::EnhancerSession>(_model_runner, config(), options);
 }
 
 }  // namespace dfn::jni

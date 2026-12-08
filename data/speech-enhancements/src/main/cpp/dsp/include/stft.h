@@ -1,14 +1,7 @@
 #ifndef DFN_DSP_STFT_H_
 #define DFN_DSP_STFT_H_
 
-// Streaming short-time Fourier transform.
-//
-// Reference: libDF/src/lib.rs, `frame_analysis`.
-//
-// For every hop of input samples the analysis window (length N) slides forward by `hop`.
-// The current frame is windowed, the real FFT is taken and the spectrum is normalized by
-// `analysis_window_norm` (2 * hop / N^2). The effective algorithmic latency of the
-// analysis/synthesis loop is N - hop samples.
+// Streaming STFT. Ref: libDF/src/lib.rs, frame_analysis.
 
 #include <complex>
 #include <cstddef>
@@ -25,18 +18,15 @@ struct stft_config {
     int hop_size = 480;
 };
 
-// Number of non-redundant frequency bins of a real FFT of `fft_size` samples.
 int freq_size(int fft_size);
 
-// Throws std::invalid_argument for configurations the DSP layer cannot represent
-// (non-positive sizes, hop > N/2, or sizes unsupported by the FFT backend).
+// Throws std::invalid_argument for configurations the DSP layer cannot represent.
 void validate_stft_config(const stft_config& config);
 
 class Stft {
    public:
     explicit Stft(stft_config config);
 
-    [[nodiscard]] const stft_config& config() const { return _stft_config; }
     [[nodiscard]] int fft_size() const { return _stft_config.fft_size; }
     [[nodiscard]] int hop_size() const { return _stft_config.hop_size; }
     [[nodiscard]] int n_freqs() const { return freq_size(_stft_config.fft_size); }
@@ -49,13 +39,13 @@ class Stft {
     // Consumes exactly hop_size() samples and writes n_freqs() complex bins.
     void process(const float* frame, std::complex<float>* spectrum);
 
-    // Analyzes every complete frame of `signal` (trailing partial hop is dropped), starting
-    // from the current streaming state. Returns the spectrogram as consecutive frames,
-    // each holding n_freqs() complex bins.
+    // Analyzes every complete frame of `signal`; returns `frame_count * n_freqs()` bins.
     std::vector<std::complex<float>> analyze(const float* signal, std::size_t count,
                                              int* frame_count = nullptr);
 
    private:
+    [[nodiscard]] const stft_config& config() const { return _stft_config; }
+
     stft_config _stft_config;
     analysis_window _analysis_window;
     std::vector<float> _input;

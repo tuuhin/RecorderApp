@@ -9,9 +9,7 @@ import androidx.compose.animation.shrinkOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,7 +24,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PlainTooltip
@@ -57,9 +55,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.graphics.shapes.CornerRounding
-import androidx.graphics.shapes.RoundedPolygon
-import androidx.graphics.shapes.star
 import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe_models.domain.models.STTModelState
@@ -87,7 +82,6 @@ internal fun STTModelOptionCard(
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     disabledContainerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
 ) {
-
     val context = LocalContext.current
 
     val formattedSize = remember(sttModel.model.archiveSize) {
@@ -95,14 +89,6 @@ internal fun STTModelOptionCard(
     }
 
     var showDialog by remember { mutableStateOf(false) }
-
-    val polygonShape = remember {
-        RoundedPolygon.star(
-            numVerticesPerRadius = 9,
-            radius = .8f,
-            rounding = CornerRounding(radius = .5f, smoothing = .4f),
-        )
-    }
 
     val cardContainerColor = if (enabled && isSelected) selectedContainerColor
     else if (enabled) containerColor
@@ -128,18 +114,16 @@ internal fun STTModelOptionCard(
             enter = slideInHorizontally() + scaleIn(),
             exit = slideOutHorizontally() + shrinkOut(),
         ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .background(
-                        color = if (enabled) cardContainerColor else disabledContainerColor,
-                        shape = MaterialShapes.Clover8Leaf.toShape(),
-                    ),
-                contentAlignment = Alignment.Center,
+            Surface(
+                shape = MaterialShapes.Square.toShape(),
+                color = if (enabled) MaterialTheme.colorScheme.secondaryContainer else disabledContainerColor,
+                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(42.dp),
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_check_plain),
                     contentDescription = "Model selected",
+                    modifier = Modifier.padding(8.dp),
                     tint = contentColorFor(if (enabled) cardContainerColor else disabledContainerColor),
                 )
             }
@@ -237,7 +221,7 @@ internal fun STTModelOptionCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        LinearProgressIndicator(
+                        LinearWavyProgressIndicator(
                             progress = sttModel.progress,
                             modifier = Modifier.weight(1f),
                         )

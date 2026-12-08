@@ -7,9 +7,21 @@
     <string name="stt_model_ready_text">저장 준비 완료</string>
     <string name="stt_model_saved_text">저장됨</string>
     <string name="stt_model_cleanup_text">정리 중</string>
+    <string name="stt_model_downloaded_text">모델이 성공적으로 다운로드되었습니다</string>
+    <string name="stt_model_download_failed_text">문제가 발생하여 작업을 수행할 수 없습니다</string>
     <string name="trash_cleanup_notification_title">휴지통 비우기</string>
     <string name="trash_cleanup_notification_text">만료된 녹음 제거 중</string>
     <string name="speech_model_download_notification_text">음성 선명도 모델 다운로드 중</string>
     <string name="speech_model_downloading_text">다운로드 중</string>
     <string name="speech_model_download_cancel_action">취소</string>
+    <string name="transcription_worker_notification_title">전사 생성 중</string>
+    <string name="transcription_worker_notification_text">녹음을 전사하는 중</string>
+    <string name="transcription_worker_cancel_action">취소</string>
+    <string name="transcription_worker_completed_text">전사가 생성되었습니다</string>
+    <string name="transcription_worker_failed_text">전사를 생성할 수 없습니다</string>
+    <string name="transcription_worker_invalid_input_text">녹음 ID 또는 모델 ID가 없습니다</string>
+    <string name="transcription_worker_file_missing_text">녹음 파일을 찾을 수 없습니다</string>
+    <string name="transcription_worker_model_missing_text">전사 모델을 찾을 수 없습니다</string>
+    <string name="transcription_worker_model_setup_failed_text">전사 모델을 설정할 수 없습니다</string>
+    <string name="transcription_worker_save_failed_text">생성된 전사를 저장할 수 없습니다</string>
 </resources>

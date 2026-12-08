@@ -7,9 +7,21 @@
     <string name="stt_model_ready_text">সংরক্ষণের জন্য প্রস্তুত</string>
     <string name="stt_model_saved_text">সংরক্ষিত</string>
     <string name="stt_model_cleanup_text">পরিষ্কার করা হচ্ছে</string>
+    <string name="stt_model_downloaded_text">মডেল সফলভাবে ডাউনলোড হয়েছে</string>
+    <string name="stt_model_download_failed_text">কিছু ভুল হয়েছে, কাজটি সম্পন্ন করা যায়নি</string>
     <string name="trash_cleanup_notification_title">রিসাইকেল বিন পরিষ্কার করা হচ্ছে</string>
     <string name="trash_cleanup_notification_text">মেয়াদ উত্তীর্ণ রেকর্ডিং মুছে ফেলা হচ্ছে</string>
     <string name="speech_model_download_notification_text">কণ্ঠস্বরের স্বচ্ছতা মডেল ডাউনলোড হচ্ছে</string>
     <string name="speech_model_downloading_text">ডাউনলোড হচ্ছে</string>
     <string name="speech_model_download_cancel_action">বাতিল করুন</string>
+    <string name="transcription_worker_notification_title">ট্রান্সক্রিপশন তৈরি হচ্ছে</string>
+    <string name="transcription_worker_notification_text">রেকর্ডিং ট্রান্সক্রিপ্ট করা হচ্ছে</string>
+    <string name="transcription_worker_cancel_action">বাতিল করুন</string>
+    <string name="transcription_worker_completed_text">ট্রান্সক্রিপশন সফলভাবে তৈরি হয়েছে</string>
+    <string name="transcription_worker_failed_text">ট্রান্সক্রিপশন তৈরি করা যায়নি</string>
+    <string name="transcription_worker_invalid_input_text">রেকর্ডিং আইডি বা মডেল আইডি অনুপস্থিত</string>
+    <string name="transcription_worker_file_missing_text">রেকর্ডিং ফাইলটি খুঁজে পাওয়া যায়নি</string>
+    <string name="transcription_worker_model_missing_text">ট্রান্সক্রিপশন মডেলটি খুঁজে পাওয়া যায়নি</string>
+    <string name="transcription_worker_model_setup_failed_text">ট্রান্সক্রিপশন মডেল সেটআপ করা যায়নি</string>
+    <string name="transcription_worker_save_failed_text">তৈরি করা ট্রান্সক্রিপশন সংরক্ষণ করা যায়নি</string>
 </resources>

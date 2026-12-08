@@ -1,0 +1,14 @@
+{
+    "uniqueId": "sherpa-onnx",
+    "artifactVersion": "2.0.3",
+    "name": "sherpa-onnx",
+    "description": "On-device speech recognition runtime powering live transcription.",
+    "website": "https://github.com/k2-fsa/sherpa-onnx",
+    "developers": [],
+    "scm": {
+        "url": "https://github.com/k2-fsa/sherpa-onnx"
+    },
+    "licenses": [
+        "Apache-2.0"
+    ]
+}

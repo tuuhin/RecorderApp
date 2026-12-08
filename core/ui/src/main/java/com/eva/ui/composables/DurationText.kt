@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import java.time.Instant
 import java.time.ZoneOffset
@@ -26,6 +27,7 @@ fun DurationText(
 	formatToLocale: Boolean = true,
 	fontFamily: FontFamily? = null,
 	fontWeight: FontWeight? = null,
+    fontStyle: FontStyle? = null,
 ) {
 	val locale = remember(formatToLocale) { if (formatToLocale) Locale.getDefault() else Locale.US }
 
@@ -44,6 +46,7 @@ fun DurationText(
 		color = color,
 		style = style,
 		fontFamily = fontFamily,
-		fontWeight = fontWeight
+        fontWeight = fontWeight,
+        fontStyle = fontStyle,
 	)
 }

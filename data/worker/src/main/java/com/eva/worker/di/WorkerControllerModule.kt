@@ -1,9 +1,11 @@
 package com.eva.worker.di
 
 import android.content.Context
+import androidx.work.WorkManager
 import com.eva.worker.controller.STTModelDeleteController
 import com.eva.worker.controller.STTModelDownloadController
 import com.eva.worker.controller.SpeechModelDownloadController
+import com.eva.worker.controller.TranscriptionGenerationController
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -29,4 +31,9 @@ internal object WorkerControllerModule {
     @ViewModelScoped
     fun providesSpeechModelDownloadController(@ApplicationContext context: Context): SpeechModelDownloadController =
         SpeechModelDownloadController(context)
+
+    @Provides
+    @ViewModelScoped
+    fun providesTranscriptionGenerationController(@ApplicationContext context: Context): TranscriptionGenerationController =
+        TranscriptionGenerationController(WorkManager.getInstance(context))
 }

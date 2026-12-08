@@ -21,7 +21,7 @@ src/main/cpp/
 ├── CMakeLists.txt            single project: Android entry point and host test build
 ├── cmake/Config.cmake        PFFFT, ONNX Runtime, GoogleTest + target setup
 ├── dsp/                      signal processing, no Android / JNI / ONNX
-│   ├── include/              audio_frame, audio_buffer, window, stft, istft, fft,
+│   ├── include/              audio_frame, window, stft, istft, fft,
 │   │                         erb, dsp_features, deep_filter, resampler
 │   ├── src/
 │   └── test/                 GoogleTest suites + reference vectors
@@ -73,6 +73,34 @@ Per hop (`hop_size` = 480 samples, 48 kHz):
 The output is delayed by `latency_samples()` = `lookahead·hop + (fft − hop)` = **1440
 samples (30 ms)**. `EnhancerSession::flush()` pads the tail so an offline stream can be
 delay-compensated.
+
+### Multi-frame calls
+
+`EnhancerOptions::frames_per_call` (default `1`, i.e. the per-hop pipeline above) makes the
+engine analyse and encode `T` hops together, so each graph costs one call per chunk instead of
+one per hop: at `T = 5` the ~8.6 MB of weights are streamed once per 50 ms instead of once per
+10 ms. `model_runner` exposes `run_encoder_frames` / `run_erb_decoder_frames` /
+`run_df_decoder_frames`; their defaults loop the per-frame entry points, so batching never
+changes a result. `onnx_backend_runner` does not override them yet (the multi-frame graphs do
+not exist, see the TODO in `onnx_backend.h`), so at the moment `T > 1` only changes the
+chunking schedule — the per-frame `Run()` count is still the same and there is no speed-up to
+be had until the graphs land.
+
+Everything else stays frame-exact: the rolling windows, the feature normalization and the
+recurrent states advance one hop at a time, and the decoders are only called for the frames
+whose stage needs them (one call per consecutive run). `process_frames` therefore produces
+byte-identical audio to `process_frame`, and `process`/`flush` stay chunk-size agnostic.
+
+`EnhancerSession` buffers `frames_per_call` hops before it emits, which adds `(T − 1)·hop`
+samples to `latency_samples()` (`1440 + (T − 1)·480`). The session emits that delay as a
+silence prefix, so the reported latency is still a constant leading drop and the drain is
+exact. `flush()` rounds the stream up to whole `T`-hop chunks and then pushes the usual three
+tail hops.
+
+`EnhancerOptions::progressive_ramp` (default on, inert at `T = 1`) starts a stream with 1- and
+2-hop chunks before switching to the steady `T`-hop chunks (`1 → 2 → T`, reset by
+`EnhancerSession::reset()`), so the first hop is enhanced as soon as it arrives. It only
+changes the model-call schedule: the concatenated output is identical with and without it.
 
 ## Models
 
@@ -162,7 +190,7 @@ script can also emit the 48 kHz input for the native manager tests:
 ```
 
 PFFFT v1.3.1 is fetched with `FetchContent` and uses NEON on ARM ABIs and SSE on x86 (selected per ABI by PFFFT's own
-probe; nothing is forced). ONNX Runtime 1.32.0 is fetched
+probe; nothing is forced). ONNX Runtime 1.28.2 is fetched
 as the official `onnxruntime-android` AAR from Maven Central, checksum-verified, and
 imported per ABI; the AAR ships `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`.
 
@@ -207,6 +235,8 @@ Engine-only knobs (`EnhancerOptions` in `enhancer_config.h`, not exposed to Kotl
 * `max_db_erb_thresh` (`30` dB) — frames above this bypass enhancement entirely.
 * `max_db_df_thresh` (`20` dB) — frames above this apply ERB gains only; others apply ERB gains + deep filtering.
 * `enable_erb_stage` / `enable_df_stage` (`true`) — turn a stage off, for debugging.
+* `frames_per_call` (`1`) / `progressive_ramp` (`true`) — hops per inference call and the
+  `1 → 2 → T` startup ramp; see *Multi-frame calls* above.
 * `intra_op_threads` / `inter_op_threads` (`1`), `use_nnapi` (`false`) — ONNX Runtime threading and NNAPI.
 
 Adaptive-blend constants (`speech_enhancer_manager.cpp`): `kAdaptiveFullDb` (`5`),
@@ -217,3 +247,85 @@ speech-reference estimate releases.
 There is no setting that removes all background and also leaves the speech untouched: the
 suppression character is a property of the model. Aggressive settings (attenuation limit off,
 `strength = 1.0`) clean hard but gate/pump; gentle settings keep more noise.
+
+## Benchmarking
+
+`dfn_benchmark` (`benchmark/`) is a **host-only** executable built on
+[Google Benchmark](https://github.com/google/benchmark): it needs a desktop ONNX Runtime
+distribution and is never part of the Android build. CMake only creates the target when
+`DFN_BUILD_TESTS=ON` and the `onnxruntime` imported target exists, i.e. the same gate as
+`dfn_onnx_tests`.
+
+It drives the production `speech_enhancer_manager` exactly like the JNI bridge (`prepare` →
+`stream_process` → `stream_finish`) over a WAV file, so it measures the real DSP + inference
+path, not a synthetic loop.
+
+```
+benchmark/
+├── CMakeLists.txt
+├── include/dfn/benchmark/
+│   ├── args.h       # dfn flags; everything else is forwarded to Google Benchmark
+│   ├── peak_rss.h   # getrusage helper Google Benchmark does not provide
+│   ├── pipeline.h   # chunk modes and one prepare → process → finish pass
+│   └── wav.h        # mono PCM16/float32 WAV reader
+└── src/
+    ├── args.cpp
+    ├── main.cpp     # benchmark registration, counters, run
+    ├── pipeline.cpp
+    └── wav.cpp
+```
+
+```bash
+cmake -S src/main/cpp -B build/dfn-host-benchmark -DCMAKE_BUILD_TYPE=Release -DDFN_BUILD_TESTS=ON \
+  -DDFN_ONNXRUNTIME_ROOT=<ORT host distribution>      # include/ + lib/libonnxruntime.*
+cmake --build build/dfn-host-benchmark --parallel 8
+
+build/dfn-host-benchmark/benchmark/dfn_benchmark \
+  --model-dir <config.ini + enc.onnx + erb_dec.onnx + df_dec.onnx> \
+  --wav speech48.wav --passes 5 --json results.json
+```
+
+| Option          | Meaning                                                                                                  |
+|-----------------|----------------------------------------------------------------------------------------------------------|
+| `--model-dir`   | Directory with `config.ini`, `enc.onnx`, `erb_dec.onnx`, `df_dec.onnx`. `DFN_MODEL_DIR` is the fallback. |
+| `--wav`         | Mono 16-bit PCM or 32-bit float WAV, any sample rate; the manager resamples internally.                  |
+| `--passes`      | Warm iterations per chunking mode (default `3`).                                                         |
+| `--frames`      | Frames per call (default `1`). **Recorded as context only** — the pipeline decodes one frame per call.   |
+| `--profile`     | Accepted but not wired yet (see below).                                                                  |
+| `--json <file>` | Shorthand for `--benchmark_out=<file> --benchmark_out_format=json`; the file is Google Benchmark JSON.   |
+
+Any other flag is a Google Benchmark flag and is passed through untouched — `--benchmark_filter`,
+`--benchmark_min_time`, `--benchmark_repetitions`, `--benchmark_format`, `--benchmark_out` all
+work as documented upstream.
+
+### What is measured
+
+Two benchmarks are registered per chunking mode, `dfn/cold/<mode>` and `dfn/warm/<mode>`:
+
+* `cold` runs **one** iteration on a fresh manager, so it includes the model load and the first
+  ONNX Runtime allocations.
+* `warm` runs `--passes` iterations and is what a long-lived playback instance pays.
+
+Each iteration is a full `prepare()` → `stream_process()` → `stream_finish()` session. Two
+chunking modes are measured: the whole file in one call and, at 48 kHz, 480-sample calls (one
+hop) — the gap between them is the per-call overhead.
+
+Google Benchmark supplies `real_time` and `cpu_time` per iteration plus its own statistics; the
+only clock left in this repository is the one behind the `speed` counter. The dfn-specific
+results ride along as counters, which appear in both the console table and the JSON:
+
+| Counter           | Meaning                                                                                                                                        |
+|-------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| `speed`           | Realtime factor as *audio seconds per wall second* (`12.3` is 12.3× faster than realtime).                                                     |
+| `calls`           | `stream_process()` calls in one pass, `stream_finish()` excluded.                                                                              |
+| `latency_samples` | Linear delay reported by the manager for the prepared rate.                                                                                    |
+| `output_samples`  | Samples returned by the pass; must equal `input + latency`, see `drain_ok`.                                                                    |
+| `drain_ok`        | `1` when the output length matches `input + latency`, `0` otherwise.                                                                           |
+| `deterministic`   | `1` when every warm iteration produced bit-identical output.                                                                                   |
+| `peak_rss_mb`     | `getrusage(RUSAGE_SELF).ru_maxrss`, normalised to MB; `context.peak_rss_unit` says whether the platform reported bytes (macOS) or KiB (Linux). |
+
+ONNX Runtime session profiling is not plumbed through the stack yet (`speech_enhancer_manager`
+builds `onnx_backend_runner::Options{}` and that struct has no profiling field), so `--profile`
+prints `profiling not wired yet` and the run continues unchanged. Wiring it needs a profile-file
+string on `onnx_backend_runner::Options` + `Ort::SessionOptions::EnableProfiling` before the
+sessions are created, exposed on the manager.

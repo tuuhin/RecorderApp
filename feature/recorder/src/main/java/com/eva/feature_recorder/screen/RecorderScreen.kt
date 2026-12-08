@@ -21,26 +21,29 @@ import com.eva.recorder.domain.models.RecorderState
 import com.eva.recorder.utils.DeferredDurationList
 import com.eva.recorder.utils.DeferredRecordedPointList
 import com.eva.transcribe_core.domain.models.TranscriptionResult
+import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.ui.R
 import com.eva.ui.utils.LocalSnackBarProvider
 import kotlinx.datetime.LocalTime
 
 @Composable
 internal fun VoiceRecorderScreen(
-	isRecorderReady: Boolean,
-	recorderState: RecorderState,
-	recorderTimer: () -> LocalTime,
-	deferredRecordingPoints: DeferredRecordedPointList,
-	bookMarksSetDeferred: DeferredDurationList,
-	onRecorderAction: (RecorderAction) -> Unit,
-	onScreenEvent: (RecorderScreenEvent) -> Unit,
-	onShowRecordings: () -> Unit,
-	onNavigateToSettings: () -> Unit,
-	onNavigateToBin: () -> Unit,
-	modifier: Modifier = Modifier,
+    isRecorderReady: Boolean,
+    recorderState: RecorderState,
+    recorderTimer: () -> LocalTime,
+    deferredRecordingPoints: DeferredRecordedPointList,
+    bookMarksSetDeferred: DeferredDurationList,
+    onRecorderAction: (RecorderAction) -> Unit,
+    onScreenEvent: (RecorderScreenEvent) -> Unit,
+    onShowRecordings: () -> Unit,
+    onNavigateToSettings: () -> Unit,
+    onNavigateToBin: () -> Unit,
+    modifier: Modifier = Modifier,
+    onNavigateToTranscriptionSettings: () -> Unit = {},
     transcriptions: TranscriptionResult = TranscriptionResult.Idle,
-	transcriptionSettings: TranscriptionSettings = TranscriptionSettings(),
-	navigation: @Composable () -> Unit = {},
+    transcriptionSettings: TranscriptionSettings = TranscriptionSettings(),
+    selectedModel: STTModel? = null,
+    navigation: @Composable () -> Unit = {},
 ) {
 
 	val snackBarHostState = LocalSnackBarProvider.current
@@ -80,17 +83,18 @@ internal fun VoiceRecorderScreen(
 			)
 		) {
 			RecorderContent(
-				timer = recorderTimer,
-				recorderState = recorderState,
-				recordingPointsCallback = deferredRecordingPoints,
-				bookMarksDeferred = bookMarksSetDeferred,
-				onRecorderAction = onRecorderAction,
-				isStartRecordingEnabled = isRecorderReady,
-				transcriptions = transcriptions,
-				transcriptionSettings = transcriptionSettings,
-				onNavigateToSettings = onNavigateToSettings,
-				modifier = Modifier.fillMaxSize()
-			)
+                timer = recorderTimer,
+                recorderState = recorderState,
+                recordingPointsCallback = deferredRecordingPoints,
+                bookMarksDeferred = bookMarksSetDeferred,
+                onRecorderAction = onRecorderAction,
+                isStartRecordingEnabled = isRecorderReady,
+                transcriptions = transcriptions,
+                transcriptionSettings = transcriptionSettings,
+                selectedModel = selectedModel,
+                onNavigateToTranscriptionSettings = onNavigateToTranscriptionSettings,
+                modifier = Modifier.fillMaxSize(),
+            )
 		}
 	}
 }

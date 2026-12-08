@@ -95,10 +95,8 @@ Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_processNative(
 
 extern "C" JNIEXPORT jobject JNICALL
 Java_com_eva_speech_1enhancements_ClearSpeechEnhancerImpl_finishNative(
-    JNIEnv* env, jobject, jlong handle, jfloat strength,
-                                                                   jboolean adaptive_strength,
-                                                                   jfloat post_filter_beta,
-                                                                   jfloat attenuation_limit_db) {
+    JNIEnv* env, jobject, jlong handle, jfloat strength, jboolean adaptive_strength,
+    jfloat post_filter_beta, jfloat attenuation_limit_db) {
     jobject result = nullptr;
 
     LOG_DEBUG(

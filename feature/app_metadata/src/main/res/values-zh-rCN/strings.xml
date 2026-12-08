@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">关于</string>
+    <string name="app_metadata_tagline">录音、转写并增强——一切都在您的设备上完成。</string>
+    <string name="app_metadata_version_format">版本 %1$s</string>
+    <string name="app_metadata_share_app">分享应用</string>
+    <string name="app_metadata_share_app_via">通过以下方式分享 RecorderApp</string>
+    <string name="app_metadata_share_app_text">来看看 RecorderApp，一款注重隐私的设备内录音应用：%1$s</string>
+    <string name="app_metadata_crafted_by">开发者</string>
+    <string name="app_metadata_changelog_title">更新日志</string>
+    <string name="app_metadata_help_feedback">帮助与反馈</string>
+    <string name="app_metadata_privacy">隐私</string>
+    <string name="app_metadata_licenses_credits">许可与致谢</string>
+    <string name="help_subtitle">提问、报告问题，或只是打个招呼</string>
+    <string name="help_email">电子邮件</string>
+    <string name="help_report_a_problem">报告问题</string>
+    <string name="help_when_you_ask">您提问时</string>
+    <string name="help_include_device_info">包含设备信息</string>
+    <string name="help_email_subject">RecorderApp 反馈</string>
+    <string name="privacy_headline">没有任何数据离开您的设备</string>
+    <string name="privacy_subtitle">录音、转写和编辑内容都保存在您的手机上——只有在您主动分享时才会离开。</string>
+    <string name="privacy_permissions_title">权限</string>
+    <string name="privacy_permission_microphone_title">麦克风</string>
+    <string name="privacy_permission_microphone_desc">用于录制音频。实时转写仅在您录音时进行监听。</string>
+    <string name="privacy_permission_notifications_title">通知</string>
+    <string name="privacy_permission_notifications_desc">显示录音和播放控制，并让后台录音保持可见。</string>
+    <string name="privacy_permission_phone_state_title">电话状态</string>
+    <string name="privacy_permission_phone_state_desc">在您通话时暂停录音。</string>
+    <string name="privacy_permission_location_title">位置</string>
+    <string name="privacy_permission_location_desc">可选——开启后为录音标记录制地点。</string>
+    <string name="privacy_permission_audio_title">音频文件</string>
+    <string name="privacy_permission_audio_desc">查找设备上的音频文件，以便导入和管理。</string>
+    <string name="privacy_permission_internet_title">网络</string>
+    <string name="privacy_permission_internet_desc">仅用于下载语音模型。音频绝不会被上传。</string>
+    <string name="privacy_manage_permissions">管理权限</string>
+    <string name="privacy_policy_link">阅读隐私政策</string>
+    <string name="licenses_intro">RecorderApp 的构建离不开开源软件的支持。感谢每一位维护者。</string>
+    <string name="licenses_credits_title">致谢</string>
+    <string name="licenses_credits_speech_models">语音模型</string>
+    <string name="licenses_credits_speech_models_desc">由 k2-fsa 提供的 ZipFormer 转写模型</string>
+    <string name="licenses_credits_inference">推理运行时</string>
+    <string name="licenses_credits_inference_desc">sherpa-onnx 与 ONNX Runtime，用于设备内转写和增强</string>
+    <string name="licenses_open_source_title">开源库</string>
+</resources>

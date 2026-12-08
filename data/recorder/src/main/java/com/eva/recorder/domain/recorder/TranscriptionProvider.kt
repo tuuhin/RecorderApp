@@ -9,5 +9,7 @@ interface TranscriptionProvider {
 
 	suspend fun initTranscriptions()
 
+    suspend fun flushTranscriptions()
+
 	fun transcriptCleanUp()
 }

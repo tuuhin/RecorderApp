@@ -51,5 +51,7 @@ internal class TranscriptionProviderImpl(
 		transcriptor.setUp(currentModel)
 	}
 
+    override suspend fun flushTranscriptions() = transcriptor.finish()
+
     override fun transcriptCleanUp() = transcriptor.close()
 }

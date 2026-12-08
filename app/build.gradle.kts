@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.recorderapp.hilt)
     alias(libs.plugins.recorderapp.compose.compiler)
     alias(libs.plugins.androidx.baselineprofile)
+    alias(libs.plugins.aboutlibraries)
 }
 
 android {
@@ -33,6 +34,8 @@ android {
     }
 
     androidResources {
+        // will auto generate and add locale config
+        generateLocaleConfig = true
         localeFilters.addAll(
             setOf(
                 "bn", "hi", "tr", "es", "de",
@@ -100,6 +103,12 @@ kotlin {
     }
 }
 
+aboutLibraries {
+    collect {
+        configPath = file("config")
+    }
+}
+
 baselineProfile {
     // one merged profile for every variant (release + benchmark),
     // output to src/main/generated/baselineProfiles
@@ -114,6 +123,7 @@ dependencies {
     implementation(libs.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)
     // profile
+    implementation(libs.coil.core)
     implementation(libs.androidx.profileinstaller)
 
     implementation(project(":core:utils"))
@@ -124,12 +134,14 @@ dependencies {
     implementation(project(":data:recordings"))
     implementation(project(":feature:categories"))
     implementation(project(":feature:player"))
+    implementation(project(":feature:transcriptions"))
     implementation(project(":feature:recorder"))
     implementation(project(":feature:recordings"))
     implementation(project(":feature:editor"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:widget"))
     implementation(project(":feature:onboarding"))
+    implementation(project(":feature:app_metadata"))
     // android testing
     androidTestImplementation(libs.androidx.runner)
     // baseline profile producer module

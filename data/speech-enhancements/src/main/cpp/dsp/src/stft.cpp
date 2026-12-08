@@ -18,17 +18,14 @@ int freq_size(int fft_size) {
 
 void validate_stft_config(const stft_config& config) {
     constexpr int min_fft_size = 32;
-    // ensure its correct size
     if (config.fft_size < min_fft_size || config.fft_size % min_fft_size != 0)
         throw std::invalid_argument(std::format(
             "StftConfig.fft_size must be a positive multiple of {} (PFFFT requirement), got {}",
             min_fft_size,
             config.fft_size));
 
-    // ensure corrected hop size
     if (config.hop_size <= 0) throw std::invalid_argument("StftConfig.hop_size must be positive");
 
-    // fft size is greater than hop
     if (2 * config.hop_size > config.fft_size)
         throw std::invalid_argument(
             "StftConfig.hop_size must not exceed fft_size / 2 (upstream asserts "

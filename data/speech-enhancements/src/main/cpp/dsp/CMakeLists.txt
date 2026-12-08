@@ -1,7 +1,6 @@
 add_library(dsp STATIC
         src/fft.cpp
         src/audio_frame.cpp
-        src/audio_buffer.cpp
         src/window.cpp
         src/stft.cpp
         src/istft.cpp

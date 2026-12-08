@@ -1,0 +1,30 @@
+plugins {
+    alias(libs.plugins.recorderapp.android.library)
+    alias(libs.plugins.recorderapp.hilt)
+    alias(libs.plugins.recorderapp.compose.compiler)
+}
+
+android {
+    namespace = "com.eva.feature_transcriptions"
+    buildFeatures {
+        compose = true
+    }
+}
+
+dependencies {
+    //navigation
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+
+    //core
+    implementation(project(":core:ui"))
+    implementation(project(":core:utils"))
+    implementation(project(":data:transcribe-offline"))
+
+    //data
+    implementation(project(":data:worker"))
+    implementation(project(":data:transcribe-model-manager"))
+    implementation(project(":data:datastore"))
+    implementation(project(":data:recordings"))
+}

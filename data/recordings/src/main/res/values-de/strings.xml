@@ -1,6 +1,4 @@
 <resources>
-    <string name="categories_create_success">Kategorie erfolgreich erstellt</string>
-    <string name="categories_deleted">Kategorien gelöscht</string>
     <string name="recordings_add_to_favourite_success">Favoriten markiert</string>
     <string name="recordings_remove_favourite_failed">Favoriten entfernt</string>
     <string name="recording_delete_request_success">Aufnahmen erfolgreich gelöscht</string>
@@ -10,6 +8,8 @@
     <string name="recording_restore_request_failed">Wiederherstellung fehlgeschlagen</string>
     <string name="recording_trash_request_success">Aufnahmen in den Papierkorb verschoben</string>
     <string name="recording_trash_request_failed">Aufnahmen können nicht in den Papierkorb verschoben werden</string>
-    <string name="categories_updated">Aufnahmen in die Kategorie %s verschoben.</string>
     <string name="metadata_modify_permission_denied">Keine Berechtigung zum Ändern der Dateimetadaten</string>
+    <string name="categories_create_success">Kategorie erfolgreich erstellt</string>
+    <string name="categories_deleted">Kategorien gelöscht</string>
+    <string name="categories_updated">Aufnahmen in die Kategorie %s verschoben.</string>
 </resources>

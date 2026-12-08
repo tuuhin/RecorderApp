@@ -131,8 +131,14 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,
                 speechEnhancerState = speechEnhancementState,
                 onSpeechEnhancementEvent = speechEnhancementViewModel::onEvent,
+                onOpenSpeechEnhancerSettings = dropUnlessResumed {
+                    controller.navigate(NavRoutes.SpeechEnhancementSettings)
+                },
                 onNavigateToEdit = dropUnlessResumed {
                     controller.navigate(PlayerSubGraph.AudioEditorRoute(route.audioId))
+                },
+                onNavigateToTranscriptions = dropUnlessResumed {
+                    controller.navigate(PlayerSubGraph.TranscriptionsRoute(route.audioId))
                 },
                 onRenameItem = { audioId ->
                     if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {

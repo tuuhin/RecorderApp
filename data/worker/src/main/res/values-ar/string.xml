@@ -6,9 +6,21 @@
     <string name="stt_model_ready_text">جاهز للحفظ</string>
     <string name="stt_model_saved_text">تم الحفظ</string>
     <string name="stt_model_cleanup_text">جارٍ التنظيف</string>
+    <string name="stt_model_downloaded_text">تم تنزيل النموذج بنجاح</string>
+    <string name="stt_model_download_failed_text">حدث خطأ ما، لا يمكن تنفيذ العملية</string>
     <string name="trash_cleanup_notification_title">جارٍ إفراغ المهملات</string>
     <string name="trash_cleanup_notification_text">جارٍ حذف التسجيلات المنتهية</string>
     <string name="speech_model_download_notification_text">جارٍ تنزيل نموذج وضوح الكلام</string>
     <string name="speech_model_downloading_text">جارٍ التنزيل</string>
     <string name="speech_model_download_cancel_action">إلغاء</string>
+    <string name="transcription_worker_notification_title">جارٍ إنشاء النسخ</string>
+    <string name="transcription_worker_notification_text">جارٍ نسخ التسجيل</string>
+    <string name="transcription_worker_cancel_action">إلغاء</string>
+    <string name="transcription_worker_completed_text">تم إنشاء النسخ بنجاح</string>
+    <string name="transcription_worker_failed_text">تعذّر إنشاء النسخ</string>
+    <string name="transcription_worker_invalid_input_text">معرّف التسجيل أو معرّف النموذج مفقود</string>
+    <string name="transcription_worker_file_missing_text">تعذّر العثور على ملف التسجيل</string>
+    <string name="transcription_worker_model_missing_text">تعذّر العثور على نموذج النسخ</string>
+    <string name="transcription_worker_model_setup_failed_text">تعذّر إعداد نموذج النسخ</string>
+    <string name="transcription_worker_save_failed_text">تعذّر حفظ النسخ المُنشأ</string>
 </resources>

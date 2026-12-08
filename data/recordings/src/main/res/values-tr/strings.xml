@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="categories_create_success">Kategori Başarıyla Oluşturuldu</string>
-  <string name="categories_deleted">Silinen Kategoriler</string>
   <string name="recordings_add_to_favourite_success">Favorilere eklendi</string>
   <string name="recordings_remove_favourite_failed">Favorilerden kaldırıldı</string>
   <string name="recording_delete_request_success">Kayıtlar Başarıyla Silindi</string>
@@ -11,6 +9,8 @@
   <string name="recording_restore_request_failed">Geri yükleme başarısız oldu</string>
   <string name="recording_trash_request_success">Kayıtlar Çöp Kutusuna Taşındı</string>
   <string name="recording_trash_request_failed">Kayıtlar çöp kutusuna taşınamadı</string>
-    <string name="categories_updated">Kayıtlar %s kategorisine taşındı.</string>
     <string name="metadata_modify_permission_denied">Dosya meta verilerini değiştirme izni yok</string>
+    <string name="categories_create_success">Kategori Başarıyla Oluşturuldu</string>
+    <string name="categories_deleted">Silinen Kategoriler</string>
+    <string name="categories_updated">Kayıtlar %s kategorisine taşındı.</string>
 </resources>

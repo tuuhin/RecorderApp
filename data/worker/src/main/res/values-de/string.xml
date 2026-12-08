@@ -7,9 +7,21 @@
     <string name="stt_model_ready_text">Bereit zum Speichern</string>
     <string name="stt_model_saved_text">Gespeichert</string>
     <string name="stt_model_cleanup_text">Wird aufgeräumt</string>
+    <string name="stt_model_downloaded_text">Modell erfolgreich heruntergeladen</string>
+    <string name="stt_model_download_failed_text">Etwas ist schiefgelaufen, der Vorgang kann nicht ausgeführt werden</string>
     <string name="trash_cleanup_notification_title">Papierkorb wird geleert</string>
     <string name="trash_cleanup_notification_text">Abgelaufene Aufnahmen werden entfernt</string>
     <string name="speech_model_download_notification_text">Sprachklarheitsmodell wird heruntergeladen</string>
     <string name="speech_model_downloading_text">Wird heruntergeladen</string>
     <string name="speech_model_download_cancel_action">Abbrechen</string>
+    <string name="transcription_worker_notification_title">Transkription wird erstellt</string>
+    <string name="transcription_worker_notification_text">Aufnahme wird transkribiert</string>
+    <string name="transcription_worker_cancel_action">Abbrechen</string>
+    <string name="transcription_worker_completed_text">Transkription erfolgreich erstellt</string>
+    <string name="transcription_worker_failed_text">Transkription konnte nicht erstellt werden</string>
+    <string name="transcription_worker_invalid_input_text">Aufnahme-ID oder Modell-ID fehlt</string>
+    <string name="transcription_worker_file_missing_text">Die Aufnahmedatei kann nicht gefunden werden</string>
+    <string name="transcription_worker_model_missing_text">Das Transkriptionsmodell kann nicht gefunden werden</string>
+    <string name="transcription_worker_model_setup_failed_text">Das Transkriptionsmodell kann nicht eingerichtet werden</string>
+    <string name="transcription_worker_save_failed_text">Die erstellte Transkription kann nicht gespeichert werden</string>
 </resources>

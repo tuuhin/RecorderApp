@@ -4,8 +4,6 @@ package com.eva.feature_recorder.composable
 import androidx.compose.animation.animateBounds
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -28,6 +26,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
 
+
 @Composable
 internal fun TranscriptionSegmentText(
     segmentModel: TranscriptionSegmentModel?,
@@ -35,12 +34,25 @@ internal fun TranscriptionSegmentText(
     fontFamily: FontFamily = FontFamily.Default,
     baseColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     finalColor: Color = MaterialTheme.colorScheme.primary,
+    maxVisibleCharacters: Int = 80,
 ) {
     val whitespaceRegex = remember { Regex("\\s+") }
 
     val words = segmentModel?.text?.trim()?.split(whitespaceRegex)
         ?.filterNot { it.isBlank() }
         ?: emptyList()
+
+    val firstVisibleIndex = remember(words) {
+        var remaining = maxVisibleCharacters
+        var start = words.size
+        for (index in words.lastIndex downTo 0) {
+            val cost = words[index].length + if (start == words.size) 0 else 1
+            if (cost > remaining) break
+            remaining -= cost
+            start = index
+        }
+        start
+    }
 
     val segmentId by remember(segmentModel) {
         derivedStateOf { segmentModel?.segmentId ?: -1 }
@@ -53,8 +65,10 @@ internal fun TranscriptionSegmentText(
             verticalArrangement = Arrangement.Bottom,
             maxItemsInEachRow = 8,
         ) {
-            words.forEachIndexed { index, word ->
+            loop@ for ((index, word) in words.withIndex()) {
                 key(segmentId, index) {
+                    val isVisible = index >= firstVisibleIndex
+                    if (!isVisible) continue@loop
                     val isLatestWord = index == words.lastIndex
 
                     val color by animateColorAsState(
@@ -73,12 +87,7 @@ internal fun TranscriptionSegmentText(
                         modifier = Modifier
                             .animateBounds(
                                 lookaheadScope = this@LookaheadScope,
-                                boundsTransform = { _, _ ->
-                                    spring(
-                                        dampingRatio = Spring.DampingRatioNoBouncy,
-                                        stiffness = Spring.StiffnessHigh,
-                                    )
-                                },
+                                boundsTransform = { _, _ -> tween(durationMillis = 50, easing = FastOutSlowInEasing) },
                             )
                             .padding(horizontal = 2.dp),
                     )

@@ -31,8 +31,8 @@ std::unique_ptr<onnx_backend_runner> onnx_backend_runner::from_files(
     (void)df_decoder_path;
     (void)options;
     auto runner = std::unique_ptr<onnx_backend_runner>(new onnx_backend_runner());
-    runner->impl_ = std::make_unique<Impl>();
-    runner->impl_->stub = std::make_unique<dfn::test::StubRunner>(config);
+    runner->_impl = std::make_unique<Impl>();
+    runner->_impl->stub = std::make_unique<dfn::test::StubRunner>(config);
     if (error != nullptr) error->clear();
     return runner;
 }
@@ -40,22 +40,22 @@ std::unique_ptr<onnx_backend_runner> onnx_backend_runner::from_files(
 encoder_result onnx_backend_runner::run_encoder(std::span<const float> feat_erb, int window_frames,
                                                 std::span<const float> feat_spec,
                                                 recurrent_state& state) {
-    return impl_->stub->run_encoder(feat_erb, window_frames, feat_spec, state);
+    return _impl->stub->run_encoder(feat_erb, window_frames, feat_spec, state);
 }
 
 const std::vector<float>& onnx_backend_runner::run_erb_decoder(const encoder_result& encoder,
                                                                recurrent_state& state) {
-    return impl_->stub->run_erb_decoder(encoder, state);
+    return _impl->stub->run_erb_decoder(encoder, state);
 }
 
 const std::vector<float>& onnx_backend_runner::run_df_decoder(std::span<const float> emb_window,
                                                               std::span<const float> c0_window,
                                                               recurrent_state& state) {
-    return impl_->stub->run_df_decoder(emb_window, c0_window, state);
+    return _impl->stub->run_df_decoder(emb_window, c0_window, state);
 }
 
 void onnx_backend_runner::init_state(recurrent_state& state) const {
-    impl_->stub->init_state(state);
+    _impl->stub->init_state(state);
 }
 
 bool onnx_backend_runner::init(const model_config& config, std::string* error) {

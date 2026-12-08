@@ -182,3 +182,9 @@ performance issues or crashes by [opening an issue](https://github.com/tuuhin/Re
 
 This project is licensed under the **MIT License**. See [LICENCE](LICENCE) for the full text.
 Copyright © 2024 Tuhin Bhowmick.
+
+#### Icon credits
+
+The onboarding collage illustrations (`ic_illus_*`) use the
+[Solar icon set](https://icon-sets.iconify.design/solar/) by 480 Design, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sourced via [Iconify](https://iconify.design).

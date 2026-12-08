@@ -1,0 +1,14 @@
+{
+    "uniqueId": "lz4",
+    "artifactVersion": "1.10.0",
+    "name": "LZ4",
+    "description": "Fast lossless compression for backups and archives.",
+    "website": "https://github.com/lz4/lz4",
+    "developers": [],
+    "scm": {
+        "url": "https://github.com/lz4/lz4"
+    },
+    "licenses": [
+        "BSD-2-Clause"
+    ]
+}

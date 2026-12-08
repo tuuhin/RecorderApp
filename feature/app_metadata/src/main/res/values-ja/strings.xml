@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">情報</string>
+    <string name="app_metadata_tagline">録音、文字起こし、音声強調 — すべてデバイス内に保持されます。</string>
+    <string name="app_metadata_version_format">v%1$s</string>
+    <string name="app_metadata_share_app">アプリを共有</string>
+    <string name="app_metadata_share_app_via">RecorderAppを共有</string>
+    <string name="app_metadata_share_app_text">プライバシー重視のデバイス内ボイスレコーダー、RecorderAppをチェックしてください: %1$s</string>
+    <string name="app_metadata_crafted_by">作成者</string>
+    <string name="app_metadata_changelog_title">最新情報</string>
+    <string name="app_metadata_help_feedback">ヘルプとフィードバック</string>
+    <string name="app_metadata_privacy">プライバシー</string>
+    <string name="app_metadata_licenses_credits">ライセンスとクレジット</string>
+    <string name="help_subtitle">質問、問題の報告、またはご挨拶をどうぞ</string>
+    <string name="help_email">メール</string>
+    <string name="help_report_a_problem">問題を報告</string>
+    <string name="help_when_you_ask">お問い合わせの際</string>
+    <string name="help_include_device_info">デバイス情報を含める</string>
+    <string name="help_email_subject">RecorderApp フィードバック</string>
+    <string name="privacy_headline">データはデバイスから出ません</string>
+    <string name="privacy_subtitle">録音、文字起こし、編集内容はすべてスマートフォン内に保持されます — 共有したときだけ外部に出ます。</string>
+    <string name="privacy_permissions_title">権限</string>
+    <string name="privacy_permission_microphone_title">マイク</string>
+    <string name="privacy_permission_microphone_desc">音声を録音します。ライブ文字起こしは録音中のみ動作します。</string>
+    <string name="privacy_permission_notifications_title">通知</string>
+    <string name="privacy_permission_notifications_desc">録音と再生のコントロールを表示し、バックグラウンド録音を見えるようにします。</string>
+    <string name="privacy_permission_phone_state_title">通話状態</string>
+    <string name="privacy_permission_phone_state_desc">通話中は録音を一時停止します。</string>
+    <string name="privacy_permission_location_title">位置情報</string>
+    <string name="privacy_permission_location_desc">オプション — 有効にすると、録音した場所をタグとして記録します。</string>
+    <string name="privacy_permission_audio_title">オーディオファイル</string>
+    <string name="privacy_permission_audio_desc">デバイス内のオーディオファイルを検索し、インポートや管理ができるようにします。</string>
+    <string name="privacy_permission_internet_title">インターネット</string>
+    <string name="privacy_permission_internet_desc">音声モデルのダウンロードにのみ使用します。音声がアップロードされることはありません。</string>
+    <string name="privacy_manage_permissions">権限を管理</string>
+    <string name="privacy_policy_link">プライバシーポリシーを読む</string>
+    <string name="licenses_intro">RecorderAppはオープンソースソフトウェアの上に成り立っています。すべてのメンテナーに感謝します。</string>
+    <string name="licenses_credits_title">クレジット</string>
+    <string name="licenses_credits_speech_models">音声モデル</string>
+    <string name="licenses_credits_speech_models_desc">k2-fsaによるZipFormer文字起こしモデル</string>
+    <string name="licenses_credits_inference">推論ランタイム</string>
+    <string name="licenses_credits_inference_desc">デバイス内での文字起こしと音声強調のためのsherpa-onnxとONNX Runtime</string>
+    <string name="licenses_open_source_title">オープンソースライブラリ</string>
+
+</resources>

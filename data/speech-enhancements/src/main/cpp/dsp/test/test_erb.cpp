@@ -54,9 +54,12 @@ TEST(ErbFilterbank, MatchesUpstreamBandWidths) {
 }
 
 TEST(ErbFilterbank, RejectsInvalidArguments) {
-    EXPECT_THROW(erb_band_widths(0, kFftSize, kErbBands, 2), std::invalid_argument);
-    EXPECT_THROW(erb_band_widths(kSampleRate, 0, kErbBands, 2), std::invalid_argument);
-    EXPECT_THROW(erb_band_widths(kSampleRate, kFftSize, 0, 2), std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(erb_band_widths(0, kFftSize, kErbBands, 2)),
+                 std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(erb_band_widths(kSampleRate, 0, kErbBands, 2)),
+                 std::invalid_argument);
+    EXPECT_THROW(static_cast<void>(erb_band_widths(kSampleRate, kFftSize, 0, 2)),
+                 std::invalid_argument);
 }
 
 TEST(ErbFilterbank, ZeroInputProducesZeroBands) {

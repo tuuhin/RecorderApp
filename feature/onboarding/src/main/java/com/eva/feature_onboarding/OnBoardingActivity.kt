@@ -28,76 +28,76 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class OnBoardingActivity : ComponentActivity() {
 
-	private val viewmodel by viewModels<OnBoardingViewmodel>()
+    private val viewmodel by viewModels<OnBoardingViewmodel>()
 
-	override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
 
-		val splash = installSplashScreen()
-		super.onCreate(savedInstanceState)
+        val splash = installSplashScreen()
+        super.onCreate(savedInstanceState)
 
-		// set enable edge to edge normally
-		enableEdgeToEdge()
+        // set enable edge to edge normally
+        enableEdgeToEdge()
         window.isNavigationBarContrastEnforced = false
-		// set activity transitions
-		setTransitions()
+        // set activity transitions
+        setTransitions()
 
-		splash.setKeepOnScreenCondition {
-			val boardingState = viewmodel.boardingState.value
-			boardingState == OnBoardingState.UNKNOWN ||
-					boardingState == OnBoardingState.SHOW_CONTENT
-		}
+        splash.setKeepOnScreenCondition {
+            val boardingState = viewmodel.boardingState.value
+            boardingState == OnBoardingState.UNKNOWN ||
+                boardingState == OnBoardingState.SHOW_CONTENT
+        }
 
-		// on splash complete again enable edge to edge
-		splash.animateOnExit(onAnimationEnd = { enableEdgeToEdge() })
+        // on splash complete again enable edge to edge
+        splash.animateOnExit(onAnimationEnd = { enableEdgeToEdge() })
 
-		lifecycleScope.launch {
-			repeatOnLifecycle(Lifecycle.State.STARTED) {
-				viewmodel.boardingState.collectLatest { state ->
-					if (state == OnBoardingState.SHOW_CONTENT)
-						startMainActivityAndFinishCurrent()
-				}
-			}
-		}
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewmodel.boardingState.collectLatest { state ->
+                    if (state == OnBoardingState.SHOW_CONTENT)
+                        startMainActivityAndFinishCurrent()
+                }
+            }
+        }
 
-		setContent {
-			RecorderAppTheme {
-				Surface(color = MaterialTheme.colorScheme.background) {
-					OnboardingScreen(onContinueToApp = viewmodel::onSetShowFalse)
-				}
-			}
-		}
-	}
+        setContent {
+            RecorderAppTheme {
+                Surface(color = MaterialTheme.colorScheme.background) {
+                    OnboardingScreen(onContinueToApp = viewmodel::onSetShowFalse)
+                }
+            }
+        }
+    }
 
-	private fun startMainActivityAndFinishCurrent() {
-		try {
-			val intent = Intent().apply {
-				setClassName(applicationContext, IntentConstants.MAIN_ACTIVITY)
-				flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-			}
-			startActivity(intent)
-			// finish onboarding activity
-			finish()
-		} catch (e: Exception) {
-			e.printStackTrace()
-		}
-	}
+    private fun startMainActivityAndFinishCurrent() {
+        try {
+            val intent = Intent().apply {
+                setClassName(applicationContext, IntentConstants.MAIN_ACTIVITY)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(intent)
+            // finish onboarding activity
+            finish()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
 
-	@Suppress("DEPRECATION")
-	private fun setTransitions() {
+    @Suppress("DEPRECATION")
+    private fun setTransitions() {
 
-		window.requestFeature(Window.FEATURE_ACTIVITY_TRANSITIONS)
+        window.requestFeature(Window.FEATURE_ACTIVITY_TRANSITIONS)
 
-		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-			overrideActivityTransition(
-				OVERRIDE_TRANSITION_CLOSE,
-				R.anim.activity_enter_transition,
-				R.anim.activity_exit_transition
-			)
-		} else {
-			overridePendingTransition(
-				R.anim.activity_enter_transition,
-				R.anim.activity_exit_transition
-			)
-		}
-	}
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            overrideActivityTransition(
+                OVERRIDE_TRANSITION_CLOSE,
+                R.anim.activity_enter_transition,
+                R.anim.activity_exit_transition,
+            )
+        } else {
+            overridePendingTransition(
+                R.anim.activity_enter_transition,
+                R.anim.activity_exit_transition,
+            )
+        }
+    }
 }

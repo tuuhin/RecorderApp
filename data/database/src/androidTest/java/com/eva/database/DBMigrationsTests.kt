@@ -252,6 +252,43 @@ class DBMigrationsTests {
     }
 
     @Test
+    fun migrate_10_to_11_creates_transcription_tables_keeping_existing_rows() = runTest {
+        deleteTestDatabase()
+
+        var db = testHelper.createDatabase(10).apply {
+            execSQL("INSERT INTO recording_meta_data (RECORDING_ID, IS_FAVOURITE) VALUES (1, 0)")
+        }
+        db.close()
+
+        db = testHelper.runMigrationsAndValidate(11)
+        advanceUntilIdle()
+
+        assertThat(db.countOf("recording_meta_data")).isEqualTo(1L)
+        assertThat(db.countOf("recording_transcription")).isEqualTo(0L)
+        assertThat(db.countOf("recording_transcription_blocks")).isEqualTo(0L)
+
+        db.execSQL(
+            "INSERT INTO recording_transcription " +
+                "(RECORDING_ID, MODEL_ID, MODEL_LOCALE, TRANSCRIPTION_SOURCE, TRANSCRIPTION_STATUS, CREATED_AT) " +
+                "VALUES (1, 'model-1', 'en-in', 1, 0, 12345)",
+        )
+        db.execSQL(
+            "INSERT INTO recording_transcription_blocks " +
+                "(TRANSCRIPTION_ID, BLOCK_TEXT, BLOCK_START_MS, BLOCK_END_MS, BLOCK_ORDER) " +
+                "VALUES (1, 'hello', 0, 1000, 0)",
+        )
+
+        db.prepare(
+            "SELECT BLOCK_TEXT, BLOCK_ORDER FROM recording_transcription_blocks",
+        ).use { statement ->
+            assertThat(statement.step()).isTrue()
+            assertThat(statement.getText(0)).isEqualTo("hello")
+            assertThat(statement.getLong(1)).isEqualTo(0L)
+        }
+        db.close()
+    }
+
+    @Test
     fun migrate_1_to_8_end_to_end_preserves_data() = runTest {
         deleteTestDatabase()
 

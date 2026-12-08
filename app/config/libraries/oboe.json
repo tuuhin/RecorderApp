@@ -1,0 +1,14 @@
+{
+    "uniqueId": "oboe",
+    "artifactVersion": "1.11.0",
+    "name": "Oboe",
+    "description": "Low-latency audio input and output for recording and playback.",
+    "website": "https://github.com/google/oboe",
+    "developers": [],
+    "scm": {
+        "url": "https://github.com/google/oboe"
+    },
+    "licenses": [
+        "Apache-2.0"
+    ]
+}

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">Sobre</string>
+    <string name="app_metadata_tagline">Grave, transcreva e aprimore — tudo fica no seu dispositivo.</string>
+    <string name="app_metadata_version_format">v%1$s</string>
+    <string name="app_metadata_share_app">Compartilhar o app</string>
+    <string name="app_metadata_share_app_via">Compartilhar o RecorderApp via</string>
+    <string name="app_metadata_share_app_text">Confira o RecorderApp, um gravador de voz privado que funciona no dispositivo: %1$s</string>
+    <string name="app_metadata_crafted_by">Criado por</string>
+    <string name="app_metadata_changelog_title">Novidades</string>
+    <string name="app_metadata_help_feedback">Ajuda e feedback</string>
+    <string name="app_metadata_privacy">Privacidade</string>
+    <string name="app_metadata_licenses_credits">Licenças e créditos</string>
+    <string name="help_subtitle">Pergunte, relate um problema ou apenas diga olá</string>
+    <string name="help_email">E-mail</string>
+    <string name="help_report_a_problem">Relatar um problema</string>
+    <string name="help_when_you_ask">Quando você pede ajuda</string>
+    <string name="help_include_device_info">Incluir informações do dispositivo</string>
+    <string name="help_email_subject">Feedback do RecorderApp</string>
+    <string name="privacy_headline">Nada sai do seu dispositivo</string>
+    <string name="privacy_subtitle">Gravações, transcrições e edições ficam no seu celular — só saem quando você as compartilha.</string>
+    <string name="privacy_permissions_title">Permissões</string>
+    <string name="privacy_permission_microphone_title">Microfone</string>
+    <string name="privacy_permission_microphone_desc">Grava áudio. A transcrição ao vivo só escuta enquanto você está gravando.</string>
+    <string name="privacy_permission_notifications_title">Notificações</string>
+    <string name="privacy_permission_notifications_desc">Exibe controles de gravação e reprodução e mantém a gravação em segundo plano visível.</string>
+    <string name="privacy_permission_phone_state_title">Estado do telefone</string>
+    <string name="privacy_permission_phone_state_desc">Pausa a gravação enquanto você está em uma chamada.</string>
+    <string name="privacy_permission_location_title">Localização</string>
+    <string name="privacy_permission_location_desc">Opcional — marca a gravação com o local em que foi feita quando você ativa esse recurso.</string>
+    <string name="privacy_permission_audio_title">Arquivos de áudio</string>
+    <string name="privacy_permission_audio_desc">Encontra arquivos de áudio no seu dispositivo para você importá-los e gerenciá-los.</string>
+    <string name="privacy_permission_internet_title">Internet</string>
+    <string name="privacy_permission_internet_desc">Usada apenas para baixar modelos de fala. O áudio nunca é enviado.</string>
+    <string name="privacy_manage_permissions">Gerenciar permissões</string>
+    <string name="privacy_policy_link">Ler a política de privacidade</string>
+    <string name="licenses_intro">O RecorderApp é construído sobre os ombros do software de código aberto. Obrigado a todos os mantenedores de lá.</string>
+    <string name="licenses_credits_title">Créditos</string>
+    <string name="licenses_credits_speech_models">Modelos de fala</string>
+    <string name="licenses_credits_speech_models_desc">Modelos de transcrição ZipFormer fornecidos pela k2-fsa</string>
+    <string name="licenses_credits_inference">Runtime de inferência</string>
+    <string name="licenses_credits_inference_desc">sherpa-onnx e ONNX Runtime para transcrição e aprimoramento no dispositivo</string>
+    <string name="licenses_open_source_title">Bibliotecas de código aberto</string>
+</resources>

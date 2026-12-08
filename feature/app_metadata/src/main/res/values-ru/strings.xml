@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">О приложении</string>
+    <string name="app_metadata_tagline">Записывайте, расшифровывайте и улучшайте аудио — всё остаётся на вашем устройстве.</string>
+    <string name="app_metadata_version_format">версия %1$s</string>
+    <string name="app_metadata_share_app">Поделиться приложением</string>
+    <string name="app_metadata_share_app_via">Поделиться RecorderApp через</string>
+    <string name="app_metadata_share_app_text">Посмотрите RecorderApp — приватный диктофон, работающий на устройстве: %1$s</string>
+    <string name="app_metadata_crafted_by">Разработано</string>
+    <string name="app_metadata_changelog_title">Что нового</string>
+    <string name="app_metadata_help_feedback">Справка и отзывы</string>
+    <string name="app_metadata_privacy">Конфиденциальность</string>
+    <string name="app_metadata_licenses_credits">Лицензии и благодарности</string>
+    <string name="help_subtitle">Задайте вопрос, сообщите о проблеме или просто поздоровайтесь</string>
+    <string name="help_email">Электронная почта</string>
+    <string name="help_report_a_problem">Сообщить о проблеме</string>
+    <string name="help_when_you_ask">К вашему обращению</string>
+    <string name="help_include_device_info">Прикладывать сведения об устройстве</string>
+    <string name="help_email_subject">Отзыв о RecorderApp</string>
+    <string name="privacy_headline">Ничего не покидает ваше устройство</string>
+    <string name="privacy_subtitle">Записи, транскрипции и правки остаются на вашем телефоне и покидают его только когда вы делитесь ими.</string>
+    <string name="privacy_permissions_title">Разрешения</string>
+    <string name="privacy_permission_microphone_title">Микрофон</string>
+    <string name="privacy_permission_microphone_desc">Записывает аудио. Распознавание в реальном времени слушает только во время записи.</string>
+    <string name="privacy_permission_notifications_title">Уведомления</string>
+    <string name="privacy_permission_notifications_desc">Показывает элементы управления записью и воспроизведением, а также держит фоновую запись на виду.</string>
+    <string name="privacy_permission_phone_state_title">Состояние телефона</string>
+    <string name="privacy_permission_phone_state_desc">Приостанавливает запись, пока вы говорите по телефону.</string>
+    <string name="privacy_permission_location_title">Местоположение</string>
+    <string name="privacy_permission_location_desc">Необязательно — добавляет к записи место, где она была сделана, если вы включите эту функцию.</string>
+    <string name="privacy_permission_audio_title">Аудиофайлы</string>
+    <string name="privacy_permission_audio_desc">Находит аудиофайлы на устройстве, чтобы вы могли импортировать их и управлять ими.</string>
+    <string name="privacy_permission_internet_title">Интернет</string>
+    <string name="privacy_permission_internet_desc">Используется только для загрузки речевых моделей. Аудио никогда не выгружается.</string>
+    <string name="privacy_manage_permissions">Управлять разрешениями</string>
+    <string name="privacy_policy_link">Прочитать политику конфиденциальности</string>
+    <string name="licenses_intro">RecorderApp создан на основе открытого исходного кода. Спасибо каждому из сопровождающих.</string>
+    <string name="licenses_credits_title">Благодарности</string>
+    <string name="licenses_credits_speech_models">Модели транскрипции</string>
+    <string name="licenses_credits_speech_models_desc">Модели транскрипции ZipFormer предоставлены k2-fsa</string>
+    <string name="licenses_credits_inference">Среда выполнения инференса</string>
+    <string name="licenses_credits_inference_desc">sherpa-onnx и ONNX Runtime для транскрипции и улучшения речи на устройстве</string>
+    <string name="licenses_open_source_title">Библиотеки с открытым исходным кодом</string>
+
+</resources>

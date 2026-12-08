@@ -19,7 +19,7 @@ dependencyResolutionManagement {
 	}
 	versionCatalogs{
 		create("ktorLibs") {
-            from("io.ktor:ktor-version-catalog:3.6.1")
+            from("io.ktor:ktor-version-catalog:3.6.2")
 		}
 	}
 }
@@ -33,6 +33,7 @@ include(":core:utils")
 // data layer
 include(":data:location")
 include(":data:interactions")
+include(":data:inapp-language")
 include(":data:datastore")
 include(":data:database")
 include(":data:player")
@@ -45,6 +46,7 @@ include(":data:transcribe-native")
 include(":data:recorder-native")
 include(":data:worker")
 include(":data:bookmarks")
+include(":data:transcribe-offline")
 include(":data:categories")
 include(":data:use_case")
 include(":data:compression")
@@ -56,11 +58,13 @@ include(":feature:settings")
 include(":feature:categories")
 include(":feature:recordings")
 include(":feature:player")
+include(":feature:transcriptions")
 include(":feature:widget")
 include(":feature:editor")
 include(":data:editor")
 include(":feature:player-shared")
 include(":feature:onboarding")
+include(":feature:app_metadata")
 // testing commons
 include(":testing:runtime")
 // benchmarking commons

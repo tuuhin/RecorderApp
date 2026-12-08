@@ -1,0 +1,14 @@
+{
+    "uniqueId": "flac",
+    "artifactVersion": "1.5.0",
+    "name": "FLAC",
+    "description": "Lossless audio codec used for FLAC recordings.",
+    "website": "https://xiph.org/flac/",
+    "developers": [],
+    "scm": {
+        "url": "https://github.com/xiph/flac"
+    },
+    "licenses": [
+        "BSD-3-Clause"
+    ]
+}

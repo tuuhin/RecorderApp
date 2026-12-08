@@ -10,15 +10,9 @@ internal data class SpeechEnhancerUIState(
     val settings: SpeechEnhancementSettings = SpeechEnhancementSettings(),
     val modelStatus: SpeechModelInstalledState = SpeechModelInstalledState.MISSING,
     val modelInfo: SpeechEnhancerModelMetadata? = null,
-    val downloadState: SpeechModelDownloadState = SpeechModelDownloadState.Idle,
 ) {
     val isModelReady: Boolean
-        get() = modelStatus == SpeechModelInstalledState.VALID ||
-            downloadState == SpeechModelDownloadState.Downloaded
-
-    val isDownloadInProgress: Boolean
-        get() = downloadState is SpeechModelDownloadState.Preparing ||
-            downloadState is SpeechModelDownloadState.Running
+        get() = modelStatus == SpeechModelInstalledState.VALID
 
     companion object {
         const val APPLICABLE_SAMPLE_RATE = 48_000

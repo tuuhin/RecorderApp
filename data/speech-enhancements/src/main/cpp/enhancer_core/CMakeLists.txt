@@ -32,6 +32,7 @@ endif ()
 if (DFN_BUILD_TESTS)
     # Orchestration and streaming tests (no ONNX Runtime required).
     add_executable(dfn_enhancer_tests
+            test/test_batching.cpp
             test/test_model_config.cpp
             test/test_enhancer_session.cpp
             test/test_streaming.cpp
