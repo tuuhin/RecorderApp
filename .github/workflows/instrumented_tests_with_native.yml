@@ -17,7 +17,7 @@ concurrency:
 jobs:
     instrumented-tests-native:
         runs-on: ubuntu-24.04-arm
-        timeout-minutes: 60
+        timeout-minutes: 90
 
         strategy:
             fail-fast: false
@@ -49,10 +49,7 @@ jobs:
                     echo "org.gradle.daemon=true" >> ~/.gradle/gradle.properties
 
             -   name: Enable KVM
-                run: |
-                    echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-                    sudo udevadm control --reload-rules
-                    sudo udevadm trigger --name-match=kvm
+                run: bash .github/scripts/enable-kvm.sh
 
             -   name: Install uv
                 run: |
@@ -84,6 +81,8 @@ jobs:
                     target: ${{ matrix.target }}
                     arch: ${{ matrix.arch }}
                     force-avd-creation: false
+                    disable-linux-hw-accel: auto
+                    emulator-boot-timeout: 1200
                     emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
                     disable-animations: false
                     script: echo "Generated AVD snapshot for caching."
@@ -95,41 +94,14 @@ jobs:
                     target: ${{ matrix.target }}
                     arch: ${{ matrix.arch }}
                     force-avd-creation: false
+                    disable-linux-hw-accel: auto
+                    emulator-boot-timeout: 1200
                     emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
                     disable-animations: true
-                    script: |
-                        adb devices
-                        set +e
-                        # The speech-enhancements run includes SpeechEnhancerBenchmarkTests (the DFN3
-                        # chunk-size sprint reported under the DFN_BENCH tag), so it is not invoked
-                        # separately with --tests.
-                        ./gradlew \
-                            :data:recorder-native:connectedDebugAndroidTest \
-                            :data:speech-enhancements:connectedDebugAndroidTest \
-                            :data:compression:connectedDebugAndroidTest \
-                            :data:archiver:connectedDebugAndroidTest \
-                            --continue --stacktrace
-                        tests_status=$?
-
-                        # The benchmark writes dfn_benchmark.json into the instrumentation's external
-                        # files dir; run-as works because the test APKs are debuggable.
-                        mkdir -p build/dfn-benchmark
-                        for pkg in com.eva.speech_enhancements.test \
-                            "$(adb shell pm list instrumentation | tr -d '\r' | awk -F'[:/]' '/speech/ {print $2; exit}')"; do
-                            [ -n "$pkg" ] || continue
-                            adb exec-out run-as "$pkg" \
-                                cat "/sdcard/Android/data/$pkg/files/dfn_benchmark.json" \
-                                > build/dfn-benchmark/dfn_benchmark.json 2>/dev/null
-                            if [ -s build/dfn-benchmark/dfn_benchmark.json ]; then
-                                echo "Pulled dfn_benchmark.json from $pkg"
-                                break
-                            fi
-                        done
-                        if [ ! -s build/dfn-benchmark/dfn_benchmark.json ]; then
-                            echo "No dfn_benchmark.json on the device; the benchmark may have been skipped."
-                        fi
-
-                        exit $tests_status
+                    # The emulator runner executes every script line in its own `sh -c`, so all
+                    # multi-line logic (including `\` continuations) must live in a single line or
+                    # a dedicated script.
+                    script: bash .github/scripts/run-native-instrumented-tests.sh
 
             -   name: Upload benchmark report
                 if: always()

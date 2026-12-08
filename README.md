@@ -88,17 +88,9 @@ and playback experience:
 
 ## 🆕 What's New
 
-**RecorderApp 1.6.0-beta01** builds on 1.5.0 with improvements across transcription, audio
-visualization, recording and editing:
-
-- Preview real-time, on-device speech-to-text with downloadable speech models, plus improved download
-  progress and reliability.
-- Added Turkish, German and Spanish localizations.
-- Improved audio visualizations, including more accurate decoding and cached visualization data.
-- Improved editor validation, recorder service lifecycle handling and bookmark timing feedback.
-- Added support for opening audio links and `audio/*` content from other apps.
-- Updated build tooling and dependencies, expanded automated tests, and added benchmarking and
-  baseline-profile groundwork.
+RecorderApp is under active development. See [CHANGELOG.md](CHANGELOG.md) for the changes in every
+release, and the [releases page](https://github.com/tuuhin/RecorderApp/releases) for downloadable
+builds.
 
 ## 🛠️ Getting Started
 
