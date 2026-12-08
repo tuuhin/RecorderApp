@@ -15,5 +15,5 @@ object ApplicationInfo {
     // mail and others
     const val APP_DEV_NAME = "Tuhin Bhowmick"
     const val SUPPORT_EMAIL: String = "tuhinbhowmick2513@gmail.com"
-    const val PRIVACY_POLICY_LINK: String = "https://recorderapp.app/privacy"
+    const val PRIVACY_POLICY_LINK: String = "https://tuuhin.github.io/RecorderApp/privacy.html"
 }

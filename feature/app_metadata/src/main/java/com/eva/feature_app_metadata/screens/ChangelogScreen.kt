@@ -27,7 +27,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import androidx.compose.ui.unit.dp
 import com.eva.feature_app_metadata.R
 import com.eva.feature_app_metadata.composables.rememberAppVersionName
 import com.eva.feature_app_metadata.models.ChangelogEntry
@@ -71,7 +70,7 @@ internal fun ChangelogScreen(
                 top = scPadding.calculateTopPadding() + dimensionResource(UiR.dimen.sc_padding_secondary),
                 bottom = scPadding.calculateBottomPadding() + dimensionResource(UiR.dimen.sc_padding_secondary),
             ),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
         ) {
             if (model.new.isNotEmpty()) {
                 item {
