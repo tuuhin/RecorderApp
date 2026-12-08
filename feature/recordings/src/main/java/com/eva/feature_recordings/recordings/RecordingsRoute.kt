@@ -1,13 +1,8 @@
 package com.eva.feature_recordings.recordings
 
 import android.content.Intent
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -17,7 +12,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.navDeepLink
 import com.eva.feature_recordings.handlers.TrashItemRequestHandler
-import com.eva.ui.R
+import com.eva.ui.navigation.BackArrow
 import com.eva.ui.navigation.NavDialogs
 import com.eva.ui.navigation.NavRoutes
 import com.eva.ui.navigation.PlayerSubGraph
@@ -92,18 +87,7 @@ fun NavGraphBuilder.recordingsRoute(controller: NavController) =
                         controller.navigate(route)
                     }
                 },
-                navigation = {
-                    if (controller.previousBackStackEntry?.destination?.route != null) {
-                        IconButton(
-                            onClick = dropUnlessResumed(block = controller::popBackStack),
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                                contentDescription = stringResource(R.string.back_arrow),
-                            )
-                        }
-                    }
-                },
+                navigation = { controller.BackArrow() },
             )
         }
     }

@@ -2,14 +2,9 @@ package com.eva.feature_player
 
 import android.content.Intent
 import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -28,9 +23,9 @@ import com.eva.player_shared.PlayerMetadataViewmodel
 import com.eva.player_shared.PlayerVisualizerViewmodel
 import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
 import com.eva.player_shared.factory.PlayerVisualizerViewmodelFactory
-import com.eva.ui.R
 import com.eva.ui.animation.SharedElementTransitionKeys
 import com.eva.ui.animation.sharedBoundsWrapper
+import com.eva.ui.navigation.BackArrow
 import com.eva.ui.navigation.NavDialogs
 import com.eva.ui.navigation.NavRoutes
 import com.eva.ui.navigation.PlayerSubGraph
@@ -151,18 +146,7 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                         popUpTo<PlayerSubGraph.AudioPlayerRoute>()
                     }
                 },
-                navigation = {
-                    if (controller.previousBackStackEntry?.destination?.route != null) {
-                        IconButton(
-                            onClick = dropUnlessResumed(block = controller::popBackStack),
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                                contentDescription = stringResource(R.string.back_arrow),
-                            )
-                        }
-                    }
-                },
+                navigation = { controller.BackArrow() },
                 modifier = Modifier.sharedBoundsWrapper(
                     key = SharedElementTransitionKeys.recordSharedEntryContainer(route.audioId),
                     resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,

@@ -2,14 +2,8 @@ package com.eva.feature_app_metadata
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.RawRes
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -25,9 +19,9 @@ import com.eva.feature_app_metadata.utils.AppIntentActions
 import com.eva.feature_app_metadata.utils.AppIntentLauncherContract
 import com.eva.feature_app_metadata.utils.AppIntentRequest
 import com.eva.ui.navigation.AppMetadataSubGraph
+import com.eva.ui.navigation.BackArrow
 import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
-import com.eva.ui.R as UiR
 
 fun NavGraphBuilder.appMetadataNavGraph(
     controller: NavController,
@@ -51,14 +45,14 @@ fun NavGraphBuilder.appMetadataNavGraph(
                 onNavigateToLicenses = { controller.navigate(AppMetadataSubGraph.LicensesRoute) },
                 onOpenGithub = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_GITHUB_PROFILE)) },
                 onOpenX = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_X_PROFILE)) },
-                navigation = { MetadataBackNavigation(controller) },
+                navigation = { controller.BackArrow() },
             )
         }
     }
     composable<AppMetadataSubGraph.ChangelogRoute> {
         CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
             ChangelogScreen(
-                navigation = { MetadataBackNavigation(controller) },
+                navigation = { controller.BackArrow() },
             )
         }
     }
@@ -89,7 +83,7 @@ fun NavGraphBuilder.appMetadataNavGraph(
                     )
                 },
                 onMessageOnX = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_X_PROFILE)) },
-                navigation = { MetadataBackNavigation(controller) },
+                navigation = { controller.BackArrow() },
             )
         }
     }
@@ -103,7 +97,7 @@ fun NavGraphBuilder.appMetadataNavGraph(
             PrivacyScreen(
                 onOpenAppSettings = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_APP_SETTINGS)) },
                 onOpenPrivacyPolicy = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_PRIVACY_POLICY)) },
-                navigation = { MetadataBackNavigation(controller) },
+                navigation = { controller.BackArrow() },
             )
         }
     }
@@ -113,18 +107,8 @@ fun NavGraphBuilder.appMetadataNavGraph(
         CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
             LicensesScreen(
                 libraries = libraries,
-                navigation = { MetadataBackNavigation(controller) },
+                navigation = { controller.BackArrow() },
             )
         }
-    }
-}
-
-@Composable
-private fun MetadataBackNavigation(controller: NavController) {
-    IconButton(onClick = dropUnlessResumed(block = controller::popBackStack)) {
-        Icon(
-            painter = painterResource(R.drawable.ic_arrow_back),
-            contentDescription = stringResource(UiR.string.back_arrow),
-        )
     }
 }
