@@ -46,6 +46,7 @@ internal fun AudioSettingsScreen(
     onNavigateToSpeechEnhancement: () -> Unit = {},
     onNavigateToAbout: () -> Unit = {},
     onNavigateToChangelog: () -> Unit = {},
+    onNavigateToAppearance: () -> Unit = {},
     appLanguages: ImmutableList<AppLanguage> = persistentListOf(),
     selectedLanguageTag: String? = null,
     onLanguageSelected: (String?) -> Unit = {},
@@ -94,6 +95,7 @@ internal fun AudioSettingsScreen(
                     appLanguages = appLanguages,
                     selectedLanguageTag = selectedLanguageTag,
                     onLanguageSelected = onLanguageSelected,
+                    onNavigateToAppearance = onNavigateToAppearance,
                     modifier = Modifier.fillMaxSize(),
                 )
             },

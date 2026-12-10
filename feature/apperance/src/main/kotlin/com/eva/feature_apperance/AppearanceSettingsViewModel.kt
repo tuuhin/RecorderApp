@@ -1,7 +1,6 @@
 package com.eva.feature_apperance
 
 import androidx.compose.ui.graphics.toArgb
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eva.datastore.domain.repository.AppearanceSettingsRepository
 import com.eva.feature_apperance.models.toDomainStyle
@@ -9,8 +8,12 @@ import com.eva.feature_apperance.models.toDomainTheme
 import com.eva.feature_apperance.models.toUIModel
 import com.eva.feature_apperance.state.AppearanceSettingsEvent
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
+import com.eva.ui.viewmodel.AppViewModel
+import com.eva.ui.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -19,7 +22,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class AppearanceSettingsViewModel @Inject constructor(
     private val repository: AppearanceSettingsRepository,
-) : ViewModel() {
+) : AppViewModel() {
 
     val settings = repository.settingsFlow
         .map { it.toUIModel().copy(isSetupDone = true) }
@@ -28,6 +31,9 @@ class AppearanceSettingsViewModel @Inject constructor(
             started = SharingStarted.Lazily,
             initialValue = UIAppearanceSettingsModel(),
         )
+
+    override val uiEvent: SharedFlow<UIEvents>
+        field = MutableSharedFlow<UIEvents>()
 
     fun onEvent(event: AppearanceSettingsEvent) = viewModelScope.launch {
         when (event) {
@@ -39,6 +45,7 @@ class AppearanceSettingsViewModel @Inject constructor(
             is AppearanceSettingsEvent.OnPaletteStyleChange -> repository.onPaletteStyleChange(event.style.toDomainStyle)
             is AppearanceSettingsEvent.OnDynamicColorChange -> repository.onDynamicColorChange(event.isEnabled)
             is AppearanceSettingsEvent.OnAmoledPaletteChange -> repository.onAmoledPaletteChange(event.isEnabled)
+            AppearanceSettingsEvent.OnImageDecodeError -> uiEvent.emit(UIEvents.ShowToast("Failed to read image"))
         }
     }
 }
