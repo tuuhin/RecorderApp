@@ -5,12 +5,14 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.dataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
+import com.eva.datastore.data.serializers.AppearanceSettingsSerializer
 import com.eva.datastore.data.serializers.FileSettingsSerializer
 import com.eva.datastore.data.serializers.RecorderSettingsSerializer
 import com.eva.datastore.data.serializers.RecordingsListOrderSerializer
 import com.eva.datastore.data.serializers.SpeechEnhancementSettingsSerializer
 import com.eva.datastore.data.serializers.TranscriptionSettingsSerializer
 import com.eva.datastore.domain.DataStoreProvider
+import com.eva.datastore.proto.AppearanceSettingsProto
 import com.eva.datastore.proto.FileSettingsProto
 import com.eva.datastore.proto.RecorderSettingsProto
 import com.eva.datastore.proto.RecordingListSettingsProto
@@ -46,6 +48,11 @@ private val Context.speechEnhancementSettings: DataStore<SpeechEnhancementSettin
     serializer = SpeechEnhancementSettingsSerializer,
 )
 
+private val Context.appearanceSettings: DataStore<AppearanceSettingsProto> by dataStore(
+    fileName = DataStoreConstants.APPEARANCE_SETTINGS_FILE_NAME,
+    serializer = AppearanceSettingsSerializer,
+)
+
 internal class DefaultDataStoreProvider(private val context: Context) : DataStoreProvider {
 
 	override val preferencesDataStore: DataStore<Preferences>
@@ -65,6 +72,9 @@ internal class DefaultDataStoreProvider(private val context: Context) : DataStor
 
     override val speechEnhancementSettingsDataStore: DataStore<SpeechEnhancementSettingsProto>
         get() = context.speechEnhancementSettings
+
+    override val appearanceSettingsDataStore: DataStore<AppearanceSettingsProto>
+        get() = context.appearanceSettings
 
 	override suspend fun cleanUp() = Unit
 
