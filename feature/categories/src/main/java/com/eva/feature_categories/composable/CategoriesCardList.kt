@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -51,51 +52,51 @@ internal fun CategoriesCardList(
 	}
 
 	ListLoadingAnimation(
-		isLoaded = isLoaded,
-		items = categories,
-		contentPadding = contentPadding,
-		modifier = modifier,
-		onDataReady = {
-			LazyColumn(
-				modifier = Modifier.fillMaxSize(),
-				verticalArrangement = Arrangement.spacedBy(6.dp)
-			) {
-				itemsIndexed(
-					items = categories,
-					key = keys,
-					contentType = contentType
-				) { _, category ->
-					ExtendedCategoryCard(
-						category = category,
-						onDelete = { onDelete(category) },
-						onEdit = { onEdit(category) },
-						modifier = Modifier
-							.fillMaxWidth()
-							.animateItem(),
-					)
-				}
-			}
-		},
-		onNoItems = {
-			Column(
-				modifier = Modifier.fillMaxSize(),
-				verticalArrangement = Arrangement.Center,
-				horizontalAlignment = Alignment.CenterHorizontally
-			) {
-				Image(
-					painter = painterResource(id = R.drawable.ic_category),
-					contentDescription = stringResource(R.string.no_categories_found),
-					colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.secondary)
-				)
-				Spacer(modifier = Modifier.height(20.dp))
-				Text(
-					text = stringResource(R.string.no_categories_found),
-					style = MaterialTheme.typography.titleMedium,
-					color = MaterialTheme.colorScheme.tertiary
-				)
-			}
-		}
-	)
+        isLoaded = isLoaded,
+        items = categories,
+        contentPadding = contentPadding,
+        modifier = modifier,
+        onDataReady = {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+            ) {
+                itemsIndexed(
+                    items = categories,
+                    key = keys,
+                    contentType = contentType
+                ) { _, category ->
+                    ExtendedCategoryCard(
+                        category = category,
+                        onDelete = { onDelete(category) },
+                        onEdit = { onEdit(category) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .animateItem(),
+                    )
+                }
+            }
+        },
+        onNoItems = {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_category),
+                    contentDescription = stringResource(R.string.no_categories_found),
+                    colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.secondary)
+                )
+                Spacer(modifier = Modifier.height(20.dp))
+                Text(
+                    text = stringResource(R.string.no_categories_found),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.tertiary
+                )
+            }
+        },
+    )
 }
 
 @PreviewLightDark
