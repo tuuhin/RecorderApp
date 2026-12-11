@@ -1,0 +1,68 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  current?: 'home' | 'privacy' | 'terms';
+}
+
+const { current } = Astro.props;
+
+const links = [
+  { key: 'home', label: 'Home', href: url() },
+  { key: 'privacy', label: 'Privacy', href: url('privacy.html') },
+  { key: 'terms', label: 'Terms', href: url('terms.html') },
+] as const;
+---
+
+<header class="border-b border-ink/60">
+  <div
+    class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-5 sm:px-8"
+  >
+    <a href={url()} class="flex items-center gap-3 no-underline hover:no-underline">
+      <span
+        class="grid size-9 shrink-0 place-items-center rounded-[9px] border border-ink/70 bg-[#f1ffe8] shadow-[2px_2px_0_rgba(27,26,23,0.3)]"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          class="size-5"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M18.24,16A8,8 0,0 1,5.76 16" stroke="#406836" stroke-width="1.6"></path>
+          <path d="M12,19L12,21" stroke="#406836" stroke-width="1.6"></path>
+          <path
+            d="M12,15h0a4,4 0,0 1,-4 -4V7a4,4 0,0 1,4 -4h0a4,4 0,0 1,4 4v4A4,4 0,0 1,12 15Z"
+            stroke="#246A4B"
+            stroke-width="1.6"></path>
+        </svg>
+      </span>
+      <span class="font-hand text-[1.45rem] leading-none tracking-[0.01em] text-ink sm:text-[1.6rem]">
+        RecorderApp
+      </span>
+    </a>
+
+    <nav aria-label="Site" class="flex items-center gap-4 font-bold sm:gap-8">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="link-nav"
+            aria-current={current === link.key ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="https://github.com/tuuhin/RecorderApp"
+        rel="noopener"
+        class="link-nav hidden sm:inline-flex"
+      >
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>

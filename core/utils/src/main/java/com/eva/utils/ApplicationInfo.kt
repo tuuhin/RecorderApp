@@ -5,7 +5,7 @@ object ApplicationInfo {
     const val PROJECT_AUTHOR_LINK: String = "https://github.com/tuuhin/"
     const val GITHUB_PROJECT_LINK: String = "https://github.com/tuuhin/RecorderApp"
     const val PROJECT_NEW_ISSUE_LINK: String = "$GITHUB_PROJECT_LINK/issues/new"
-    const val SHARE_LINK: String = "https://github.com/tuuhin/RecorderApp/releases/tag/v1.5.0"
+    const val SHARE_LINK: String = "https://github.com/tuuhin/RecorderApp/releases/latest"
     const val GITHUB_MY_PROFILE_IMAGE_RAW = "https://avatars.githubusercontent.com/u/86889946"
 
     // x

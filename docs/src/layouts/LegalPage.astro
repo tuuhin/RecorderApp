@@ -1,0 +1,52 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  heading: string;
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  current: 'privacy' | 'terms';
+}
+
+const { heading, title, description, ogTitle, ogDescription, current } = Astro.props;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  current={current}
+>
+  <div class="mx-auto max-w-6xl px-6 pt-14 pb-4 sm:px-8 sm:pt-20">
+    <article class="max-w-4xl">
+    <p class="font-type text-[0.6rem] uppercase tracking-[0.26em] text-ink/55">RecorderApp</p>
+    <h1 class="mt-3 font-hand text-[2.7rem] leading-[0.95] sm:text-[3.3rem]">{heading}</h1>
+    <span class="rule-hand"></span>
+
+    <dl class="indicia scrap relative">
+      <span class="tape -top-3 left-1/2 w-20 -translate-x-1/2 rotate-[-2deg]" aria-hidden="true"
+      ></span>
+      <dt>App</dt>
+      <dd>RecorderApp (<code>com.eva.recorderapp</code>) for Android</dd>
+      <dt>Developer</dt>
+      <dd>Tuhin Bhowmick</dd>
+      <dt>Effective date</dt>
+      <dd>December 8, 2026</dd>
+      <dt>Contact</dt>
+      <dd><a href="mailto:tuhinbhowmick2513@gmail.com">tuhinbhowmick2513@gmail.com</a></dd>
+    </dl>
+
+    <div class="prose-paper">
+      <slot />
+    </div>
+
+    <p class="mt-14 border-t border-ink/15 pt-6">
+      <a class="link-ink" href={url()}>← Back to the home page</a>
+    </p>
+    </article>
+  </div>
+</BaseLayout>

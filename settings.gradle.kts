@@ -1,27 +1,27 @@
 pluginManagement {
-	includeBuild("build-logic")
-	repositories {
-		google {
-			content {
-				includeGroupByRegex("com\\.android.*")
-				includeGroupByRegex("com\\.google.*")
-				includeGroupByRegex("androidx.*")
-			}
-		}
-		mavenCentral()
-		gradlePluginPortal()
-	}
+    includeBuild("build-logic")
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+                includeGroupByRegex("androidx.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 dependencyResolutionManagement {
-	repositories {
-		google()
-		mavenCentral()
-	}
-	versionCatalogs{
-		create("ktorLibs") {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    versionCatalogs {
+        create("ktorLibs") {
             from("io.ktor:ktor-version-catalog:3.6.2")
-		}
-	}
+        }
+    }
 }
 
 rootProject.name = "RecorderApp"
@@ -65,6 +65,7 @@ include(":data:editor")
 include(":feature:player-shared")
 include(":feature:onboarding")
 include(":feature:app_metadata")
+include(":feature:apperance")
 // testing commons
 include(":testing:runtime")
 // benchmarking commons

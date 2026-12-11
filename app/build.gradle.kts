@@ -142,6 +142,7 @@ dependencies {
     implementation(project(":feature:widget"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:app_metadata"))
+    implementation(project(":feature:apperance"))
     // android testing
     androidTestImplementation(libs.androidx.runner)
     // baseline profile producer module

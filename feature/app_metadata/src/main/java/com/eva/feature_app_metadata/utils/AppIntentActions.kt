@@ -27,6 +27,7 @@ internal enum class AppIntentActions {
             val text = context.getString(R.string.app_metadata_share_app_text, ApplicationInfo.SHARE_LINK)
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
+                putExtra(Intent.EXTRA_TITLE, "RecorderApp")
                 putExtra(Intent.EXTRA_TEXT, text)
             }
             Intent.createChooser(shareIntent, context.getString(R.string.app_metadata_share_app_via))

@@ -13,6 +13,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.eva.feature_app_metadata.appMetadataNavGraph
+import com.eva.feature_apperance.appearanceSettingsRoute
 import com.eva.feature_categories.routes.categoryPickerRoute
 import com.eva.feature_categories.routes.createOrEditCategoryRoute
 import com.eva.feature_categories.routes.manageRecordingCategories
@@ -63,6 +64,7 @@ fun AppNavHost(
                 settingsRoute(controller = navController)
                 transcriptionSettingsRoute(navController)
                 speechEnhancementSettingsRoute(navController)
+                appearanceSettingsRoute(navController)
                 categoryPickerRoute(controller = navController)
                 createOrEditCategoryRoute(controller = navController)
                 //dialogs

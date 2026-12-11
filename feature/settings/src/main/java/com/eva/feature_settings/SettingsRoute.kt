@@ -44,6 +44,7 @@ fun NavGraphBuilder.settingsRoute(controller: NavController) = composable<NavRou
             onNavigateToSpeechEnhancement = { controller.navigate(NavRoutes.SpeechEnhancementSettings) },
             onNavigateToAbout = { controller.navigate(AppMetadataSubGraph.AboutRoute) },
             onNavigateToChangelog = { controller.navigate(AppMetadataSubGraph.ChangelogRoute) },
+            onNavigateToAppearance = { controller.navigate(NavRoutes.AppearanceSettings) },
             appLanguages = appLanguageViewModel.languages,
             selectedLanguageTag = selectedLanguageTag,
             onLanguageSelected = appLanguageViewModel::onLanguageSelected,
