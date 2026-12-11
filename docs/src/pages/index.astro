@@ -1,0 +1,265 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+
+const releases = 'https://github.com/tuuhin/RecorderApp/releases';
+const repo = 'https://github.com/tuuhin/RecorderApp';
+const issues = 'https://github.com/tuuhin/RecorderApp/issues';
+
+const features = [
+  {
+    n: '01',
+    title: 'Any codec you like',
+    body: 'AAC, AMR and Opus at several quality levels, or lossless FLAC and WAV when fidelity matters more than file size.',
+    tint: 'bg-sheet',
+    tape: '-top-3 left-7 rotate-2',
+    rotate: 'md:-rotate-1',
+  },
+  {
+    n: '02',
+    title: 'Records in the background',
+    body: 'Keep capturing while you switch apps or lock the screen, with controls right in the notification. Incoming calls are handled automatically.',
+    tint: 'bg-sage',
+    tape: '-top-3 left-1/2 w-16 -translate-x-1/2 rotate-[-3deg]',
+    rotate: 'md:rotate-[0.6deg]',
+  },
+  {
+    n: '03',
+    title: 'On-device transcription',
+    body: 'ZipFormer speech models download once, then run fully offline with voice-activity detection and punctuation.',
+    tint: 'bg-butter',
+    tape: '-top-3 right-8 rotate-3',
+    rotate: 'md:-rotate-[1.2deg]',
+  },
+  {
+    n: '04',
+    title: 'Listen, edit, organise',
+    body: 'A built-in player, a trim and cut editor, categories, and timestamped bookmarks that export to CSV.',
+    tint: 'bg-sheet',
+    tape: '-left-8 top-12 rotate-90',
+    rotate: 'md:rotate-1',
+  },
+  {
+    n: '05',
+    title: 'Noise reduction',
+    body: 'Optional DeepFilterNet speech enhancement, processed locally on your device.',
+    tint: 'bg-blush',
+    tape: '-right-8 top-12 rotate-90',
+    rotate: 'md:-rotate-[0.6deg]',
+  },
+  {
+    n: '06',
+    title: 'Private by design',
+    body: 'Home-screen widgets, 20+ languages, and a plain-English privacy policy. Your recordings are yours.',
+    tint: 'bg-sheet',
+    tape: '-top-3 left-1/2 w-20 -translate-x-1/2 rotate-[-2deg]',
+    rotate: 'md:rotate-[0.8deg]',
+  },
+] as const;
+---
+
+<BaseLayout
+  current="home"
+  title="RecorderApp — a private, offline audio recorder for Android"
+  description="RecorderApp — a fully-featured, open-source audio recorder for Android. Record, transcribe, and enhance — everything stays on your device."
+  ogDescription="A private, offline-first audio recorder for Android. Record, transcribe, and enhance — everything stays on your device."
+>
+  <!-- Hero -->
+  <section class="mx-auto max-w-6xl px-6 pt-12 pb-6 sm:px-8 sm:pt-16">
+    <div class="grid items-start gap-16 lg:grid-cols-[1.02fr_1fr] lg:items-center lg:gap-14">
+      <div class="relative">
+        <div class="drop-shadow-[0_20px_24px_rgba(27,26,23,0.2)]">
+          <div class="kraft tear-y px-8 py-12 sm:px-12 sm:py-14">
+            <span class="tape -top-3 left-12 w-24 -rotate-2 sm:left-16" aria-hidden="true"></span>
+
+            <h1 class="mt-2 font-hand text-[2.6rem] leading-[0.95] sm:text-[3.3rem]">
+              Just another fully functional recorder app
+            </h1>
+            <span class="rule-hand"></span>
+
+            <ul
+              class="mt-6 max-w-[25rem] space-y-1.5 font-type text-[0.86rem] leading-[1.75] text-ink/85"
+            >
+              <li class="flex gap-2.5">
+                <span class="text-ink/45" aria-hidden="true">—</span>Lossless audio recording
+                support
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-ink/45" aria-hidden="true">—</span>Built-in player
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-ink/45" aria-hidden="true">—</span>Recordings file management
+              </li>
+              <li class="flex gap-2.5">
+                <span class="text-ink/45" aria-hidden="true">—</span>Editor with transcription and
+                speech enhancer
+              </li>
+            </ul>
+
+            <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a class="btn-ink" href={releases} rel="noopener">
+                Download on GitHub <span aria-hidden="true">→</span>
+              </a>
+              <a class="link-ink" href={repo} rel="noopener">Read the source</a>
+            </div>
+
+            <ul
+              class="mt-9 flex flex-wrap gap-x-5 gap-y-1.5 font-type text-[0.62rem] uppercase tracking-[0.16em] text-ink/70"
+            >
+              <li>MIT Licence</li>
+              <li>Android 10+</li>
+              <li>Kotlin &amp; Compose</li>
+              <li>Offline-first</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[27rem] lg:mt-2 lg:max-w-none">
+        <div class="flex items-start justify-end pr-1">
+          <figure
+            class="polaroid relative z-20 -mr-4 mt-16 w-[44%] -rotate-[4deg] sm:-mr-6 sm:w-[46%] sm:-rotate-[5deg]"
+          >
+            <span class="tape -top-3 right-3 w-16 -rotate-3" aria-hidden="true"></span>
+            <img
+              src={url('assets/screenshots/player.webp')}
+              alt="The RecorderApp player screen with playback controls and bookmark markers"
+              width="520"
+              height="962"
+              loading="eager"
+              fetchpriority="auto"
+              decoding="async"
+            />
+            <figcaption
+              class="mt-2 text-center font-type text-[0.55rem] uppercase tracking-[0.2em] text-ink-soft"
+            >
+              The player
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid relative z-10 w-[60%] rotate-1 sm:w-[62%] sm:rotate-2">
+            <span
+              class="tape -top-3 left-1/2 w-[64%] -translate-x-1/2 rotate-2"
+              aria-hidden="true"></span
+            >
+            <img
+              src={url('assets/screenshots/recorder.webp')}
+              alt="The RecorderApp recording screen with a live waveform and the record button"
+              width="520"
+              height="962"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <figcaption
+              class="mt-2 text-center font-type text-[0.55rem] uppercase tracking-[0.2em] text-ink-soft"
+            >
+              The recorder
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-paper relative z-30 mt-9 w-full -rotate-[1.2deg] px-5 py-4">
+          <span class="tape -top-3 left-7 w-14 -rotate-3" aria-hidden="true"></span>
+          <p class="font-hand text-[1.32rem] leading-[1.15]">
+            “Audio never leaves the phone — transcription, editing and playback all run locally.”
+          </p>
+          <p class="mt-2 font-type text-[0.56rem] uppercase tracking-[0.2em] text-ink-soft">
+            The in-app privacy screen
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="mx-auto max-w-6xl px-6 pt-14 sm:px-8 sm:pt-20" aria-labelledby="features-heading">
+    <div
+      class="flex flex-col items-start gap-2 border-b border-ink/25 pb-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4"
+    >
+      <h2 id="features-heading" class="font-hand text-[2.1rem] font-bold leading-[0.95] sm:text-[2.4rem]">
+        What it can do
+      </h2>
+      <a class="link-ink" href={repo} rel="noopener">Read the README →</a>
+    </div>
+
+    <ul class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((feature) => (
+          <li class={`relative ${feature.rotate}`}>
+            <span class={`tape ${feature.tape}`} aria-hidden="true" />
+            <div class="h-full drop-shadow-[0_14px_16px_rgba(27,26,23,0.18)]">
+              <article class={`scrap-torn tear-all h-full px-6 py-6 ${feature.tint}`}>
+                <p class="font-type text-[0.58rem] uppercase tracking-[0.24em] text-ink/45">
+                  {feature.n}
+                </p>
+                <h3 class="mt-2 font-hand text-[1.55rem] leading-[1.05]">{feature.title}</h3>
+                <p class="mt-3 font-type text-[0.8rem] leading-[1.85] text-ink/80">{feature.body}</p>
+              </article>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- CTA band -->
+  <section class="relative mt-24" aria-labelledby="cta-heading">
+    <div class="drop-shadow-[0_16px_18px_rgba(27,26,23,0.16)]">
+      <div class="band-peach tear-y">
+        <div
+          class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 sm:px-8 md:grid-cols-[1.25fr_0.85fr] md:gap-16 md:py-20"
+        >
+          <div>
+            <p class="font-type text-[0.62rem] uppercase tracking-[0.26em] text-ink/65">
+              No cloud · No account
+            </p>
+            <h2 id="cta-heading" class="mt-4 font-hand text-[2.3rem] leading-[0.98] sm:text-[2.8rem]">
+              Everything stays<br />on your device.
+            </h2>
+            <p class="mt-5 max-w-[30rem] font-type text-[0.86rem] leading-[1.95] text-ink/85">
+              No accounts, no ads, no analytics, no trackers. Pick a codec, record in the background,
+              trim and tag, transcribe, then play it back — all of it running on the phone in your hand.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a class="btn-ink" href={releases} rel="noopener">
+                Get the app <span aria-hidden="true">→</span>
+              </a>
+              <a class="link-ink" href={issues} rel="noopener">Report an issue</a>
+            </div>
+          </div>
+
+          <div class="relative mx-auto w-full max-w-[20rem] rotate-[1.6deg] md:mx-0">
+            <span class="tape -top-3 right-8 w-16 rotate-3" aria-hidden="true"></span>
+            <div class="sticky-note">
+              <p class="font-hand text-[1.9rem] leading-[0.95]">Get the app</p>
+              <p
+                class="mt-3 border-t border-ink/15 pt-3 font-type text-[0.68rem] uppercase leading-[1.7] tracking-[0.1em] text-ink-soft"
+              >
+                Free and open source. Android 10 and up — no accounts, no ads.
+              </p>
+              <a class="btn-ink mt-5 w-full justify-center" href={releases} rel="noopener">
+                GitHub Releases
+              </a>
+              <p class="mt-3 font-type text-[0.6rem] uppercase tracking-[0.14em] text-ink/50">
+                Or build it yourself from source.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legal links -->
+  <section class="mx-auto max-w-6xl px-6 pt-16 pb-12 text-center sm:px-8">
+    <p class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-hand text-[1.5rem]">
+      <a class="no-underline hover:underline" href={url('privacy.html')}>Privacy Policy</a>
+      <span class="text-ink/30" aria-hidden="true">·</span>
+      <a class="no-underline hover:underline" href={url('terms.html')}>Terms of Service</a>
+    </p>
+    <p class="mt-5 font-type text-[0.62rem] uppercase tracking-[0.2em] text-ink/55">
+      This site sets no cookies, runs no analytics and loads no tracking scripts.
+    </p>
+  </section>
+</BaseLayout>

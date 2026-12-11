@@ -1,0 +1,53 @@
+---
+import { url } from '../lib/url';
+
+const year = '2024–2026';
+---
+
+<footer class="mt-14 border-t border-ink/60 bg-paper-deep/35">
+  <div
+    class="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:px-8 md:grid-cols-[1.3fr_0.7fr_0.7fr_1.1fr]"
+  >
+    <div>
+      <p class="font-hand text-[1.75rem] leading-none text-ink">RecorderApp</p>
+      <p class="mt-4 max-w-[16rem] font-type text-[0.72rem] leading-[1.8] text-ink-soft">
+        © {year} Tuhin Bhowmick.<br />Source under the{' '}
+        <a href="https://github.com/tuuhin/RecorderApp/blob/main/LICENCE" rel="noopener"
+          >MIT License</a
+        >.
+      </p>
+    </div>
+
+    <nav aria-label="Project" class="font-type text-[0.78rem] leading-[2.1]">
+      <h2 class="mb-2 font-type text-[0.62rem] uppercase tracking-[0.22em] text-ink-soft">
+        Project
+      </h2>
+      <ul class="space-y-1">
+        <li><a class="no-underline hover:underline" href="https://github.com/tuuhin/RecorderApp/releases" rel="noopener">Releases</a></li>
+        <li><a class="no-underline hover:underline" href="https://github.com/tuuhin/RecorderApp" rel="noopener">Source code</a></li>
+        <li><a class="no-underline hover:underline" href="https://github.com/tuuhin/RecorderApp/issues" rel="noopener">Report an issue</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Elsewhere" class="font-type text-[0.78rem] leading-[2.1]">
+      <h2 class="mb-2 font-type text-[0.62rem] uppercase tracking-[0.22em] text-ink-soft">
+        Elsewhere
+      </h2>
+      <ul class="space-y-1">
+        <li><a class="no-underline hover:underline" href="https://x.com/tuuhin_" rel="noopener">X / Twitter</a></li>
+        <li><a class="no-underline hover:underline" href="mailto:tuhinbhowmick2513@gmail.com">Email</a></li>
+        <li><a class="no-underline hover:underline" href={url('privacy.html')}>Privacy</a></li>
+        <li><a class="no-underline hover:underline" href={url('terms.html')}>Terms</a></li>
+      </ul>
+    </nav>
+
+    <div class="relative mt-2 md:mt-0 md:self-end">
+      <div class="relative rotate-[1.4deg]">
+        <span class="tape -top-3 left-6 w-16 rotate-[-4deg]" aria-hidden="true"></span>
+        <p class="scrap px-5 py-4 font-hand text-[1.45rem] leading-[1.05] text-ink">
+          Keep the sounds<br />worth keeping.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
