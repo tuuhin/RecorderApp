@@ -9,13 +9,13 @@ import com.eva.feature_recordings.recordings.state.SelectableRecordings
 import com.eva.feature_recordings.recordings.state.toSelectableRecordings
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.models.TrashRecordingModel
+import java.time.LocalDateTime
+import kotlin.random.Random
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.datetime.toKotlinLocalDateTime
-import java.time.LocalDateTime
-import kotlin.random.Random
-import kotlin.time.Duration.Companion.minutes
 
 internal object RecordingsPreviewFakes {
 
@@ -53,7 +53,7 @@ internal object RecordingsPreviewFakes {
 
 	val FAKE_VOICE_RECORDINGS_SELECTED =
 		List(10) { FAKE_VOICE_RECORDING_MODEL }.toSelectableRecordings()
-			.map { record -> record.copy(isSelected = Random.Default.nextBoolean()) }.toImmutableList()
+            .map { record -> record.copy(isSelected = Random.nextBoolean()) }.toImmutableList()
 
 
 	val FAKE_CATEGORY_WITH_COLOR_AND_TYPE = RecordingCategoryModel(
