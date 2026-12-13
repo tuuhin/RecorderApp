@@ -5,12 +5,9 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingToolbarDefaults
@@ -48,7 +45,6 @@ internal fun RecordingsBinScreenFloatingActionBar(
     onDelete: () -> Unit,
     isVisible: Boolean,
     modifier: Modifier = Modifier,
-    windowInsets: WindowInsets = BottomAppBarDefaults.windowInsets,
 ) {
     val motionScheme = MaterialTheme.motionScheme
     val vibrantColors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(
@@ -66,9 +62,7 @@ internal fun RecordingsBinScreenFloatingActionBar(
         ),
         exit = slideOutVertically(motionScheme.slowEffectsSpec()) { height -> height } +
             scaleOut(transformOrigin = TransformOrigin(.5f, 1f)),
-        modifier = modifier
-            .windowInsetsPadding(windowInsets)
-            .offset(y = -FloatingToolbarDefaults.ScreenOffset),
+        modifier = modifier.offset(y = -FloatingToolbarDefaults.ScreenOffset),
     ) {
         HorizontalFloatingToolbar(
             expanded = true,
