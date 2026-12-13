@@ -36,70 +36,71 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object RecordingsProviderModule {
 
-	@Provides
-	@Singleton
-	fun providesAudioExtractor(
-		@ApplicationContext context: Context,
-		locationProvider: LocationAddressProvider,
-	): AudioInfoExtractor = AudioInfoExtractorImpl(context, locationProvider)
+    @Provides
+    @Singleton
+    fun providesAudioExtractor(
+        @ApplicationContext context: Context,
+        locationProvider: LocationAddressProvider,
+    ): AudioInfoExtractor = AudioInfoExtractorImpl(context, locationProvider)
 
-	@Provides
-	@Singleton
-	fun providesRecordingsProvider(
-		@ApplicationContext context: Context,
-		fileSettingsRepo: RecorderFileSettingsRepo,
-	): VoiceRecordingsProvider = VoiceRecordingsProviderImpl(context, fileSettingsRepo)
+    @Provides
+    @Singleton
+    fun providesRecordingsProvider(
+        @ApplicationContext context: Context,
+        fileSettingsRepo: RecorderFileSettingsRepo,
+    ): VoiceRecordingsProvider = VoiceRecordingsProviderImpl(context, fileSettingsRepo)
 
-	@Provides
-	@Singleton
-	fun providesTrashedRecordingsProvider(
-		@ApplicationContext context: Context,
-		trashMetaData: TrashFileDao,
-		metadataDao: RecordingsMetadataDao,
-	): TrashRecordingsProvider = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-		TrashRecordingsProviderImpl(context = context, recordingsDao = metadataDao)
-	else TrashRecordingsProviderApi29Impl(
-		context = context,
-		trashMediaDao = trashMetaData,
-		recordingsDao = metadataDao
-	)
+    @Provides
+    @Singleton
+    fun providesTrashedRecordingsProvider(
+        @ApplicationContext context: Context,
+        trashMetaData: TrashFileDao,
+        metadataDao: RecordingsMetadataDao,
+        fileSettingsRepo: RecorderFileSettingsRepo,
+    ): TrashRecordingsProvider = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+        TrashRecordingsProviderImpl(context = context, recordingsDao = metadataDao, fileSettingsRepo = fileSettingsRepo)
+    else TrashRecordingsProviderApi29Impl(
+        context = context,
+        trashMediaDao = trashMetaData,
+        recordingsDao = metadataDao,
+    )
 
-	@Provides
-	@Singleton
-	fun providesSecondaryProvider(
-		@ApplicationContext context: Context,
-		recordingsMetadataDao: RecordingsMetadataDao,
-	): RecordingsSecondaryDataProvider =
-		RecordingSecondaryDataProviderImpl(context = context, recordingsDao = recordingsMetadataDao)
+    @Provides
+    @Singleton
+    fun providesSecondaryProvider(
+        @ApplicationContext context: Context,
+        recordingsMetadataDao: RecordingsMetadataDao,
+    ): RecordingsSecondaryDataProvider =
+        RecordingSecondaryDataProviderImpl(context = context, recordingsDao = recordingsMetadataDao)
 
-	@Provides
-	@Singleton
-	fun providesPlayerFileProvider(
-		@ApplicationContext context: Context,
-		extractor: AudioInfoExtractor,
-	): PlayerFileProvider = PlayerFileProviderImpl(context, extractor)
+    @Provides
+    @Singleton
+    fun providesPlayerFileProvider(
+        @ApplicationContext context: Context,
+        extractor: AudioInfoExtractor,
+    ): PlayerFileProvider = PlayerFileProviderImpl(context, extractor)
 
 
-	@Provides
-	@Singleton
-	fun providesRecorderFileProvider(
-		@ApplicationContext context: Context,
-		recordingsDao: RecordingsMetadataDao,
-		settings: RecorderFileSettingsRepo,
-		tagWriter: AudioTagWriter,
-	): RecorderFileProvider = RecorderFileProviderImpl(context, recordingsDao, settings, tagWriter)
+    @Provides
+    @Singleton
+    fun providesRecorderFileProvider(
+        @ApplicationContext context: Context,
+        recordingsDao: RecordingsMetadataDao,
+        settings: RecorderFileSettingsRepo,
+        tagWriter: AudioTagWriter,
+    ): RecorderFileProvider = RecorderFileProviderImpl(context, recordingsDao, settings, tagWriter)
 
-	@Provides
-	@Singleton
-	fun providesWidgetInteractor(@ApplicationContext context: Context): RecordingWidgetInteractor =
-		RecordingWidgetInteractorImpl(context)
+    @Provides
+    @Singleton
+    fun providesWidgetInteractor(@ApplicationContext context: Context): RecordingWidgetInteractor =
+        RecordingWidgetInteractorImpl(context)
 
-	@Provides
-	@Singleton
-	fun providesStorageInfoProvider(@ApplicationContext context: Context): StorageInfoProvider =
-		StorageInfoProviderImpl(context)
+    @Provides
+    @Singleton
+    fun providesStorageInfoProvider(@ApplicationContext context: Context): StorageInfoProvider =
+        StorageInfoProviderImpl(context)
 
-	@Provides
-	@Singleton
-	fun providesAudioTagWriter(): AudioTagWriter = AudioTagWriterImpl()
+    @Provides
+    @Singleton
+    fun providesAudioTagWriter(): AudioTagWriter = AudioTagWriterImpl()
 }

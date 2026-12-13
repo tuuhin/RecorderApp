@@ -5,6 +5,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -24,6 +26,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -52,6 +56,8 @@ internal fun TrashRecordingsCard(
     shapes: ListItemShapes = ListItemDefaults.shapes(),
 ) {
     val resources = LocalResources.current
+    val context = LocalContext.current
+    val isInspectionMode = LocalInspectionMode.current
     val motionScheme = MaterialTheme.motionScheme
 
     val expiryDateText = remember(trashRecording.expiresAt) {
@@ -59,8 +65,24 @@ internal fun TrashRecordingsCard(
         resources.getString(R.string.recording_info_expires_at, readableText)
     }
 
+    val otherAppText = remember(trashRecording.owner, context) {
+        if (isInspectionMode || trashRecording.owner == context.packageName) return@remember null
+        trashRecording.owner ?: resources.getString(R.string.other_app_subtitle)
+    }
+
     ListItem(
-        supportingContent = { Text(text = expiryDateText) },
+        supportingContent = {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(text = expiryDateText)
+                otherAppText?.let { text ->
+                    Text(
+                        text = text,
+                        style = MaterialTheme.typography.labelMediumEmphasized,
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
+                }
+            }
+        },
         leadingContent = {
             AnimatedContent(
                 targetState = isSelectable,

@@ -24,6 +24,7 @@ import com.eva.ui.viewmodel.UIEvents
 import com.eva.use_case.usecases.RecordingsFromCategoriesUseCase
 import com.eva.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -31,8 +32,8 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
@@ -42,260 +43,253 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 internal class RecordingsViewmodel @Inject constructor(
-	private val recordingsFromCategoriesUseCase: RecordingsFromCategoriesUseCase,
-	private val trashProvider: TrashRecordingsProvider,
-	private val categoriesProvider: RecordingCategoryProvider,
-	private val secondaryDataProvider: RecordingsSecondaryDataProvider,
-	private val shareUtils: ShareRecordingsUtil,
-	private val recordingListPreferences: RecordingListPreferencesRepo,
+    private val recordingsFromCategoriesUseCase: RecordingsFromCategoriesUseCase,
+    private val trashProvider: TrashRecordingsProvider,
+    private val categoriesProvider: RecordingCategoryProvider,
+    private val secondaryDataProvider: RecordingsSecondaryDataProvider,
+    private val shareUtils: ShareRecordingsUtil,
+    private val recordingListPreferences: RecordingListPreferencesRepo,
 ) : AppViewModel() {
 
-	val sortInfo = recordingListPreferences.listPreferencesOrder
-		.map {
-			UIRecordingSortInfo(
-				identifier = it.sortOrder.toUIOrder(),
-				sortDirection = if (it.isAsc) UISortOrder.ASC else UISortOrder.DESC
-			)
-		}.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.Eagerly,
-			initialValue = UIRecordingSortInfo()
-		)
+    val sortInfo = recordingListPreferences.listPreferencesOrder
+        .map {
+            UIRecordingSortInfo(
+                identifier = it.sortOrder.toUIOrder(),
+                sortDirection = if (it.isAsc) UISortOrder.ASC else UISortOrder.DESC,
+            )
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(8_000L),
+            initialValue = UIRecordingSortInfo(),
+        )
 
-	private val _selectedCategory = MutableStateFlow(RecordingCategoryModel.ALL_CATEGORY)
-	val selectedCategory = _selectedCategory.asStateFlow()
+    private val _selectedCategory = MutableStateFlow(RecordingCategoryModel.ALL_CATEGORY)
+    val selectedCategory = _selectedCategory.asStateFlow()
 
-	private val _recordings = MutableStateFlow(emptyList<SelectableRecordings>())
-	val recordings = combine(_recordings, sortInfo, transform = ::sortedResults)
-		.map { it.toImmutableList() }
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(5000),
-			initialValue = persistentListOf()
-		)
+    private val _recordings = MutableStateFlow(emptyList<SelectableRecordings>())
+    val recordings = combine(_recordings, sortInfo, transform = ::sortedResults)
+        .map { it.toImmutableList() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = persistentListOf(),
+        )
 
-	private val _categories = MutableStateFlow(emptyList<RecordingCategoryModel>())
-	val categories = _categories
-		.map { categories -> categories.toImmutableList() }
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(5000),
-			initialValue = persistentListOf()
-		)
+    private val _categories = MutableStateFlow(emptyList<RecordingCategoryModel>())
+    val categories = _categories
+        .map { categories -> categories.toImmutableList() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = persistentListOf(),
+        )
 
-	private val _isRecordingsLoaded = MutableStateFlow(false)
-	private val _isCategoriesLoaded = MutableStateFlow(false)
+    private val _isRecordingsLoaded = MutableStateFlow(false)
+    private val _isCategoriesLoaded = MutableStateFlow(false)
 
-	val isLoaded = combine(_isRecordingsLoaded, _isCategoriesLoaded) { isRecordings, isCategories ->
-		isRecordings && isCategories
-	}.stateIn(
-		scope = viewModelScope,
-		started = SharingStarted.Eagerly,
-		initialValue = false
-	)
+    val isLoaded = combine(_isRecordingsLoaded, _isCategoriesLoaded) { isRecordings, isCategories ->
+        isRecordings && isCategories
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(10_000L),
+        initialValue = false,
+    )
 
-	private val selectedRecordings: List<RecordedVoiceModel>
-		get() = _recordings.value.filter(SelectableRecordings::isSelected)
-			.map(SelectableRecordings::recording)
+    private val selectedRecordings: List<RecordedVoiceModel>
+        get() = _recordings.value.filter(SelectableRecordings::isSelected)
+            .map(SelectableRecordings::recording)
 
-	private val _trashRecordingEvent = MutableSharedFlow<DeleteOrTrashRequestEvent>()
-	val trashRequestEvent: SharedFlow<DeleteOrTrashRequestEvent>
-		get() = _trashRecordingEvent.asSharedFlow()
+    val trashRequestEvent: SharedFlow<DeleteOrTrashRequestEvent>
+        field = MutableSharedFlow<DeleteOrTrashRequestEvent>()
 
-	private val _uiEvents = MutableSharedFlow<UIEvents>()
-	override val uiEvent: SharedFlow<UIEvents>
-		get() = _uiEvents.asSharedFlow()
+    override val uiEvent: SharedFlow<UIEvents>
+        field = MutableSharedFlow()
 
-	private fun populateRecordings() {
-		if (isLoaded.value) return
-		// prepare the categories on a different coroutine
-		viewModelScope.launch { populateRecordingCategories() }
-		// populate the records according to requirements
-		viewModelScope.launch { readRecordingsFromCategory() }
-	}
+    private fun populateRecordings() {
+        if (isLoaded.value) return
+        // prepare the categories on a different coroutine
+        viewModelScope.launch { populateRecordingCategories() }
+        // populate the records according to requirements
+        viewModelScope.launch { readRecordingsFromCategory() }
+    }
 
-	// Load all the recordings categories
-	private suspend fun populateRecordingCategories() {
-		categoriesProvider.recordingCategoryAsResourceFlow.collect { res ->
-			when (res) {
-				Resource.Loading -> _isCategoriesLoaded.update { false }
-				is Resource.Error -> {
-					val message = res.message ?: res.error.message ?: "SOME ERROR"
-					_uiEvents.emit(UIEvents.ShowSnackBar(message = message))
-				}
+    // Load all the recordings categories
+    private suspend fun populateRecordingCategories() {
+        categoriesProvider.recordingCategoryAsResourceFlow.collect { res ->
+            when (res) {
+                Resource.Loading -> _isCategoriesLoaded.update { false }
+                is Resource.Error -> {
+                    val message = res.message ?: res.error.message ?: "SOME ERROR"
+                    uiEvent.emit(UIEvents.ShowSnackBar(message = message))
+                }
 
-				is Resource.Success -> _categories.update { res.data }
-			}
-			_isCategoriesLoaded.update { true }
-		}
-	}
+                is Resource.Success -> _categories.update { res.data }
+            }
+            _isCategoriesLoaded.update { true }
+        }
+    }
 
-	@OptIn(ExperimentalCoroutinesApi::class)
-	private suspend fun readRecordingsFromCategory() {
-		_selectedCategory.flatMapLatest(recordingsFromCategoriesUseCase::invoke)
-			.collect { res ->
-				when (res) {
-					Resource.Loading -> _isRecordingsLoaded.update { false }
-					is Resource.Error -> {
-						val message = res.message ?: res.error.message ?: "SOME ERROR"
-						_uiEvents.emit(
-							UIEvents.ShowSnackBarWithActions(
-								message = message,
-								actionText = "Retry",
-								action = ::populateRecordings
-							)
-						)
-					}
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun readRecordingsFromCategory() = viewModelScope.launch {
+        _selectedCategory.flatMapLatest(recordingsFromCategoriesUseCase::invoke)
+            .catch { _ -> uiEvent.emit(UIEvents.ShowToast("Failed to read categories")) }
+            .onEach { res ->
+                when (res) {
+                    Resource.Loading -> _isRecordingsLoaded.update { false }
+                    is Resource.Error -> {
+                        val message = res.message ?: res.error.message ?: "SOME ERROR"
+                        uiEvent.emit(
+                            UIEvents.ShowSnackBarWithActions(
+                                message = message,
+                                actionText = "Retry",
+                                action = ::populateRecordings,
+                            ),
+                        )
+                    }
 
-					is Resource.Success -> _recordings.update { res.data.toSelectableRecordings() }
-				}
-				_isRecordingsLoaded.update { true }
-			}
-	}
-
-
-	fun onScreenEvent(event: RecordingScreenEvent) {
-		when (event) {
-			is RecordingScreenEvent.OnRecordingSelectOrUnSelect -> toggleRecordingSelection(event.recording)
-			RecordingScreenEvent.OnSelectAllRecordings -> onSelectOrUnSelectAllRecordings(true)
-			RecordingScreenEvent.OnUnSelectAllRecordings -> onSelectOrUnSelectAllRecordings(false)
-			RecordingScreenEvent.OnSelectedItemTrashRequest -> onTrashSelectedRecordings()
-
-			RecordingScreenEvent.ShareSelectedRecordings -> shareSelectedRecordings()
-			RecordingScreenEvent.PopulateRecordings -> populateRecordings()
-			is RecordingScreenEvent.OnCategoryChanged -> _selectedCategory.update { event.categoryModel }
-			RecordingScreenEvent.OnToggleFavourites -> onToggleFavourites()
-			is RecordingScreenEvent.OnPostTrashRequest -> viewModelScope.launch {
-				_uiEvents.emit(UIEvents.ShowToast(event.message))
-			}
-			is RecordingScreenEvent.OnSortOptionChange -> viewModelScope.launch {
-				recordingListPreferences.setSortOrder(event.sort.domainOrder)
-			}
-
-			is RecordingScreenEvent.OnSortOrderChange -> viewModelScope.launch {
-				recordingListPreferences.setIsAscending(event.order.isAsc)
-			}
-		}
-	}
-
-	private fun onSelectOrUnSelectAllRecordings(select: Boolean = false) {
-		_recordings.update { recordings ->
-			recordings.map { record -> record.copy(isSelected = select) }
-		}
-	}
-
-	private fun onTrashSelectedRecordings() {
-		// request for trash item
-		trashProvider.createTrashRecordings(selectedRecordings)
-			.onEach { result ->
-				when (result) {
-					is Resource.Error -> {
-						val error = result.error
-						if (error is SecurityException) {
-							val trashList = result.data ?: emptyList()
-							// on security exception handle the case
-							handleSecurityExceptionToTrash(error, trashList)
-							return@onEach
-						}
-						val message = result.error.message ?: result.message
-						?: "Cannot move items to trash"
-
-						viewModelScope.launch {
-							_uiEvents.emit(UIEvents.ShowSnackBar(message))
-						}
-					}
-
-					is Resource.Success -> {
-						val message = result.message ?: "Moved items to trash"
-						viewModelScope.launch {
-							_uiEvents.emit(UIEvents.ShowToast(message))
-						}
-					}
-
-					else -> {}
-				}
-			}
-			.onCompletion { onSelectOrUnSelectAllRecordings(false) }
-			.launchIn(viewModelScope)
-	}
+                    is Resource.Success -> _recordings.update { res.data.toSelectableRecordings() }
+                }
+                _isRecordingsLoaded.update { true }
+            }.launchIn(this)
+    }
 
 
-	private fun onToggleFavourites() = viewModelScope.launch {
-		val isAllSelectedFavourite = selectedRecordings.all(RecordedVoiceModel::isFavorite)
+    fun onScreenEvent(event: RecordingScreenEvent) {
+        when (event) {
+            is RecordingScreenEvent.OnRecordingSelectOrUnSelect -> toggleRecordingSelection(event.recording)
+            RecordingScreenEvent.OnSelectAllRecordings -> onSelectOrUnSelectAllRecordings(true)
+            RecordingScreenEvent.OnUnSelectAllRecordings -> onSelectOrUnSelectAllRecordings(false)
+            RecordingScreenEvent.OnSelectedItemTrashRequest -> onTrashSelectedRecordings()
 
-		val result = if (isAllSelectedFavourite) {
-			val selection = selectedRecordings.map { record -> record.copy(isFavorite = false) }
-			// unset favourite
-			secondaryDataProvider.favouriteRecordingsBulk(selection, false)
-		} else {
-			val favouriteSelection = selectedRecordings.filterNot(RecordedVoiceModel::isFavorite)
-				.map { record -> record.copy(isFavorite = true) }
-			// set favourite
-			secondaryDataProvider.favouriteRecordingsBulk(favouriteSelection, true)
-		}
+            RecordingScreenEvent.ShareSelectedRecordings -> shareSelectedRecordings()
+            RecordingScreenEvent.PopulateRecordings -> populateRecordings()
+            is RecordingScreenEvent.OnCategoryChanged -> _selectedCategory.update { event.categoryModel }
+            RecordingScreenEvent.OnToggleFavourites -> onToggleFavourites()
+            is RecordingScreenEvent.OnPostTrashRequest -> viewModelScope.launch {
+                uiEvent.emit(UIEvents.ShowToast(event.message))
+            }
 
-		when (result) {
-			is Resource.Error -> {
-				val message = result.message ?: result.error.message ?: "Error"
-				_uiEvents.emit(UIEvents.ShowSnackBar(message))
-			}
+            is RecordingScreenEvent.OnSortOptionChange -> viewModelScope.launch {
+                recordingListPreferences.setSortOrder(event.sort.domainOrder)
+            }
 
-			is Resource.Success -> {
-				val message = result.message ?: "Added to Favourites"
-				_uiEvents.emit(UIEvents.ShowSnackBar(message))
-			}
+            is RecordingScreenEvent.OnSortOrderChange -> viewModelScope.launch {
+                recordingListPreferences.setIsAscending(event.order.isAsc)
+            }
+        }
+    }
 
-			else -> {}
-		}
-	}
+    private fun onSelectOrUnSelectAllRecordings(select: Boolean = false) {
+        _recordings.update { recordings ->
+            recordings.map { record -> record.copy(isSelected = select) }
+        }
+    }
+
+    private fun onTrashSelectedRecordings() {
+        // request for trash item
+        trashProvider.createTrashRecordings(selectedRecordings)
+            .catch { _ -> uiEvent.emit(UIEvents.ShowToast("Failed to trash recording")) }
+            .onEach { result ->
+                when (result) {
+                    is Resource.Error -> {
+                        val error = result.error
+                        val pendingTrash = result.data?.toList() ?: emptyList()
+                        if (error is SecurityException && pendingTrash.isNotEmpty()) {
+                            // on security exception ask for the permission to trash them
+                            requestTrashPermission(error, pendingTrash)
+                            return@onEach
+                        }
+                        val message = result.error.message ?: result.message
+                        ?: "Cannot move items to trash"
+
+                        viewModelScope.launch {
+                            uiEvent.emit(UIEvents.ShowSnackBar(message))
+                        }
+                    }
+
+                    is Resource.Success -> {
+                        val message = result.message ?: "Moved items to trash"
+                        viewModelScope.launch {
+                            uiEvent.emit(UIEvents.ShowToast(message))
+                        }
+                    }
+
+                    else -> {}
+                }
+            }
+            .onCompletion { onSelectOrUnSelectAllRecordings(false) }
+            .launchIn(viewModelScope)
+    }
 
 
-	private fun handleSecurityExceptionToTrash(
-		error: SecurityException,
-		recordingsToTrash: Collection<RecordedVoiceModel>,
-		isEnabled: Boolean = false,
-	) {
-		if (recordingsToTrash.isEmpty() || !isEnabled) return
-		if (error !is RecoverableSecurityException) return
+    private fun onToggleFavourites() = viewModelScope.launch {
+        val isAllSelectedFavourite = selectedRecordings.all(RecordedVoiceModel::isFavorite)
 
-		viewModelScope.launch {
-			val request = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-				DeleteOrTrashRequestEvent.OnTrashRequest(recordingsToTrash)
-			} else {
-				val pendingIntent = error.userAction.actionIntent
-				val senderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+        val result = if (isAllSelectedFavourite) {
+            val selection = selectedRecordings.map { record -> record.copy(isFavorite = false) }
+            // unset favourite
+            secondaryDataProvider.favouriteRecordingsBulk(selection, false)
+        } else {
+            val favouriteSelection = selectedRecordings.filterNot(RecordedVoiceModel::isFavorite)
+                .map { record -> record.copy(isFavorite = true) }
+            // set favourite
+            secondaryDataProvider.favouriteRecordingsBulk(favouriteSelection, true)
+        }
 
-				DeleteOrTrashRequestEvent.OnTrashRequest(
-					recordings = recordingsToTrash,
-					intentSenderRequest = senderRequest
-				)
-			}
-			_trashRecordingEvent.emit(request)
-		}
-	}
+        when (result) {
+            is Resource.Error -> {
+                val message = result.message ?: result.error.message ?: "Error"
+                uiEvent.emit(UIEvents.ShowSnackBar(message))
+            }
 
-	private fun toggleRecordingSelection(recording: RecordedVoiceModel) {
-		_recordings.update { recordings ->
-			recordings.map { record ->
-				if (record.recording == recording)
-					record.copy(isSelected = !record.isSelected)
-				else record
-			}
-		}
-	}
+            is Resource.Success -> {
+                val message = result.message ?: "Added to Favourites"
+                uiEvent.emit(UIEvents.ShowSnackBar(message))
+            }
 
-	private fun shareSelectedRecordings() = viewModelScope.launch {
-		when (val result = shareUtils.shareAudioFiles(selectedRecordings)) {
-			is Resource.Error -> {
-				val message = result.message ?: "SOME ERROR SHARING RECORDING"
-				_uiEvents.emit(UIEvents.ShowToast(message))
-			}
+            else -> {}
+        }
+    }
 
-			else -> {}
-		}
-	}
+
+    private fun requestTrashPermission(error: SecurityException, recordingsToTrash: List<RecordedVoiceModel>) {
+        if (recordingsToTrash.isEmpty()) return
+
+        viewModelScope.launch {
+            val request = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                DeleteOrTrashRequestEvent.OnTrashRequest(recordingsToTrash)
+            } else {
+                // below R the request can only be raised from the recoverable exception
+                val exception = error as? RecoverableSecurityException ?: return@launch
+                val pendingIntent = exception.userAction.actionIntent
+                val senderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+                DeleteOrTrashRequestEvent.OnTrashRequest(recordingsToTrash, intentSenderRequest = senderRequest)
+            }
+            trashRequestEvent.emit(request)
+        }
+    }
+
+    private fun toggleRecordingSelection(recording: RecordedVoiceModel) {
+        _recordings.update { recordings ->
+            recordings.map { record ->
+                if (record.recording == recording)
+                    record.copy(isSelected = !record.isSelected)
+                else record
+            }
+        }
+    }
+
+    private fun shareSelectedRecordings() = viewModelScope.launch {
+        when (val result = shareUtils.shareAudioFiles(selectedRecordings)) {
+            is Resource.Error -> {
+                val message = result.message ?: "SOME ERROR SHARING RECORDING"
+                uiEvent.emit(UIEvents.ShowToast(message))
+            }
+
+            else -> {}
+        }
+    }
 }

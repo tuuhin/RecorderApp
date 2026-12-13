@@ -14,173 +14,167 @@ import com.eva.ui.viewmodel.AppViewModel
 import com.eva.ui.viewmodel.UIEvents
 import com.eva.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @HiltViewModel
 internal class RecordingsBinViewmodel @Inject constructor(
-	private val provider: TrashRecordingsProvider,
+    private val provider: TrashRecordingsProvider,
 ) : AppViewModel() {
 
-	private val _trashedRecordings = MutableStateFlow(emptyList<SelectableTrashRecordings>())
-	val trashRecordings = _trashedRecordings
-		.map { it.toImmutableList() }
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(5000),
-			initialValue = persistentListOf()
-		)
+    private val _trashedRecordings = MutableStateFlow(emptyList<SelectableTrashRecordings>())
+    val trashRecordings = _trashedRecordings
+        .map { it.toImmutableList() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(10_000),
+            initialValue = persistentListOf(),
+        )
 
-	private val selectedRecordings: List<TrashRecordingModel>
-		get() = _trashedRecordings.value
-			.filter(SelectableTrashRecordings::isSelected)
-			.map(SelectableTrashRecordings::trashRecording)
-
-
-	private val _isRecordingsLoaded = MutableStateFlow(false)
-	val isLoaded = _isRecordingsLoaded.asStateFlow()
-
-	private val _uiEvents = MutableSharedFlow<UIEvents>()
-	override val uiEvent: SharedFlow<UIEvents>
-		get() = _uiEvents.asSharedFlow()
-
-	private val _deleteEvents = MutableSharedFlow<DeleteOrTrashRequestEvent>()
-	val deleteRequestEvent: SharedFlow<DeleteOrTrashRequestEvent>
-		get() = _deleteEvents.asSharedFlow()
+    private val selectedRecordings: List<TrashRecordingModel>
+        get() = _trashedRecordings.value
+            .filter(SelectableTrashRecordings::isSelected)
+            .map(SelectableTrashRecordings::trashRecording)
 
 
-	private fun populateRecordings() {
-		// recordings are already loaded no need to again add a collector
-		if (_isRecordingsLoaded.value) return
+    private val _isRecordingsLoaded = MutableStateFlow(false)
+    val isLoaded = _isRecordingsLoaded.asStateFlow()
 
-		// recordings flow collector
-		provider.trashedRecordingsFlow
-			.onEach { res ->
-				when (res) {
-					Resource.Loading -> _isRecordingsLoaded.update { false }
-					is Resource.Error -> {
-						val message = res.message ?: res.error.message ?: "SOME ERROR"
-						_uiEvents.emit(UIEvents.ShowSnackBar(message = message))
-					}
+    override val uiEvent: SharedFlow<UIEvents>
+        field = MutableSharedFlow<UIEvents>()
 
-					is Resource.Success -> {
-						val new = res.data.toSelectableRecordings()
-						_trashedRecordings.update { new }
-					}
-				}
-				_isRecordingsLoaded.update { true }
-			}.launchIn(viewModelScope)
-	}
-
-	fun onScreenEvent(event: TrashRecordingScreenEvent) {
-		when (event) {
-			TrashRecordingScreenEvent.PopulateTrashRecordings -> populateRecordings()
-			TrashRecordingScreenEvent.OnSelectTrashRecording -> onSelectOrUnSelectAll(true)
-			TrashRecordingScreenEvent.OnUnSelectTrashRecording -> onSelectOrUnSelectAll(false)
-			TrashRecordingScreenEvent.OnSelectItemDeleteForeEver -> onPermanentDelete()
-			TrashRecordingScreenEvent.OnSelectItemRestore -> onRecordingsRestore()
-			is TrashRecordingScreenEvent.OnRecordingSelectOrUnSelect -> onToggleSelection(event.recording)
-			is TrashRecordingScreenEvent.OnPostDeleteRequest -> viewModelScope.launch {
-				_uiEvents.emit(UIEvents.ShowToast(event.message))
-			}
-		}
-	}
-
-	private fun onSelectOrUnSelectAll(select: Boolean = false) {
-		_trashedRecordings.update { recordings ->
-			recordings.map { record -> record.copy(isSelected = select) }
-		}
-	}
-
-	private fun onRecordingsRestore() = viewModelScope.launch {
-		when (val result = provider.restoreRecordingsFromTrash(selectedRecordings)) {
-			is Resource.Error -> {
-				val message = result.message ?: "Cannot restore items"
-				_uiEvents.emit(UIEvents.ShowSnackBar(message))
-			}
-
-			is Resource.Success -> {
-				val message = result.message ?: "Items restored"
-				_uiEvents.emit(UIEvents.ShowToast(message))
-			}
-
-			else -> {}
-		}
-	}
-
-	private fun onPermanentDelete() {
-		provider.permanentlyDeleteRecordingsInTrash(selectedRecordings)
-			.onEach { result ->
-				when (result) {
-					is Resource.Error -> {
-						val error = result.error
-						if (error is SecurityException) {
-							val trashList = result.data ?: emptyList()
-							// on security exception handle the case
-							handleSecurityExceptionToDelete(error, trashList)
-							return@onEach
-						}
-						val message =
-							result.error.message ?: result.message ?: "Cannot delete items"
-						_uiEvents.emit(UIEvents.ShowSnackBar(message))
-					}
-
-					is Resource.Success -> {
-						val message = result.message ?: "Items deleted successfully"
-						_uiEvents.emit(UIEvents.ShowToast(message))
-					}
-
-					else -> {}
-				}
-			}.launchIn(viewModelScope)
-
-	}
-
-	private fun handleSecurityExceptionToDelete(
-		error: SecurityException,
-		recordingsToDelete: Collection<TrashRecordingModel>,
-		isEnabled: Boolean = false,
-	) {
-		if (recordingsToDelete.isEmpty() || !isEnabled) return
-		if (error !is RecoverableSecurityException) return
-
-		viewModelScope.launch {
-			val request = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-				DeleteOrTrashRequestEvent.OnDeleteRequest(recordingsToDelete)
-			} else {
-				// TODO: Check the workflow for android 10 or below
-				val pendingIntent = error.userAction.actionIntent
-				val request = IntentSenderRequest.Builder(pendingIntent).build()
-				DeleteOrTrashRequestEvent.OnDeleteRequest(
-					trashRecordings = selectedRecordings,
-					intentSenderRequest = request
-				)
-			}
-			_deleteEvents.emit(request)
-		}
-	}
+    val deleteRequestEvent: SharedFlow<DeleteOrTrashRequestEvent>
+        field = MutableSharedFlow<DeleteOrTrashRequestEvent>()
 
 
-	private fun onToggleSelection(recording: TrashRecordingModel) {
-		_trashedRecordings.update { recordings ->
-			recordings.map { record ->
-				if (record.trashRecording == recording)
-					record.copy(isSelected = !record.isSelected)
-				else record
-			}
-		}
-	}
+    private fun populateRecordings() {
+        // recordings are already loaded no need to again add a collector
+        if (_isRecordingsLoaded.value) return
+
+        // recordings flow collector
+        provider.trashedRecordingsFlow
+            .catch { _ -> uiEvent.emit(UIEvents.ShowToast("Cannot read recordings")) }
+            .onEach { res ->
+                when (res) {
+                    Resource.Loading -> _isRecordingsLoaded.update { false }
+                    is Resource.Error -> {
+                        val message = res.message ?: res.error.message ?: "SOME ERROR"
+                        uiEvent.emit(UIEvents.ShowSnackBar(message = message))
+                    }
+
+                    is Resource.Success -> {
+                        val new = res.data.toSelectableRecordings()
+                        _trashedRecordings.update { new }
+                    }
+                }
+                _isRecordingsLoaded.update { true }
+            }.launchIn(viewModelScope)
+    }
+
+    fun onScreenEvent(event: TrashRecordingScreenEvent) {
+        when (event) {
+            TrashRecordingScreenEvent.PopulateTrashRecordings -> populateRecordings()
+            TrashRecordingScreenEvent.OnSelectTrashRecording -> onSelectOrUnSelectAll(true)
+            TrashRecordingScreenEvent.OnUnSelectTrashRecording -> onSelectOrUnSelectAll(false)
+            TrashRecordingScreenEvent.OnSelectItemDeleteForeEver -> onPermanentDelete()
+            TrashRecordingScreenEvent.OnSelectItemRestore -> onRecordingsRestore()
+            is TrashRecordingScreenEvent.OnRecordingSelectOrUnSelect -> onToggleSelection(event.recording)
+            is TrashRecordingScreenEvent.OnPostDeleteRequest -> viewModelScope.launch {
+                uiEvent.emit(UIEvents.ShowToast(event.message))
+            }
+        }
+    }
+
+    private fun onSelectOrUnSelectAll(select: Boolean = false) {
+        _trashedRecordings.update { recordings ->
+            recordings.map { record -> record.copy(isSelected = select) }
+        }
+    }
+
+    private fun onRecordingsRestore() = viewModelScope.launch {
+        when (val result = provider.restoreRecordingsFromTrash(selectedRecordings)) {
+            is Resource.Error -> {
+                val message = result.message ?: "Cannot restore items"
+                uiEvent.emit(UIEvents.ShowSnackBar(message))
+            }
+
+            is Resource.Success -> {
+                val message = result.message ?: "Items restored"
+                uiEvent.emit(UIEvents.ShowToast(message))
+            }
+
+            else -> {}
+        }
+    }
+
+    private fun onPermanentDelete() {
+        provider.permanentlyDeleteRecordingsInTrash(selectedRecordings)
+            .catch { _ -> uiEvent.emit(UIEvents.ShowToast("Failed to delete recordings")) }
+            .onEach { result ->
+                when (result) {
+                    is Resource.Error -> {
+                        val error = result.error
+                        val pendingDelete = result.data ?: emptyList()
+                        if (error is SecurityException && pendingDelete.isNotEmpty()) {
+                            // on security exception ask for the permission to delete them
+                            requestDeletePermission(error, pendingDelete)
+                            return@onEach
+                        }
+                        val message =
+                            result.error.message ?: result.message ?: "Cannot delete items"
+                        uiEvent.emit(UIEvents.ShowSnackBar(message))
+                    }
+
+                    is Resource.Success -> {
+                        val message = result.message ?: "Items deleted successfully"
+                        uiEvent.emit(UIEvents.ShowToast(message))
+                    }
+
+                    else -> {}
+                }
+            }.launchIn(viewModelScope)
+
+    }
+
+    private fun requestDeletePermission(error: SecurityException, recordings: List<TrashRecordingModel>) {
+        if (recordings.isEmpty()) return
+
+        viewModelScope.launch {
+            val request = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                DeleteOrTrashRequestEvent.OnDeleteRequest(recordings)
+            } else {
+                // below R the request can only be raised from the recoverable exception
+                val exception = error as? RecoverableSecurityException ?: return@launch
+                val pendingIntent = exception.userAction.actionIntent
+                val senderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+
+                DeleteOrTrashRequestEvent.OnDeleteRequest(recordings, intentSenderRequest = senderRequest)
+            }
+            deleteRequestEvent.emit(request)
+        }
+    }
+
+
+    private fun onToggleSelection(recording: TrashRecordingModel) {
+        _trashedRecordings.update { recordings ->
+            recordings.map { record ->
+                if (record.trashRecording == recording)
+                    record.copy(isSelected = !record.isSelected)
+                else record
+            }
+        }
+    }
 }
