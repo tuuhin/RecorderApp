@@ -44,4 +44,7 @@ dependencies {
 	implementation(project(":data:recorder"))
 	implementation(project(":data:recordings"))
 	implementation(project(":data:use_case"))
+
+    //testing
+    androidTestImplementation(libs.androidx.glance.appwidget.testing)
 }

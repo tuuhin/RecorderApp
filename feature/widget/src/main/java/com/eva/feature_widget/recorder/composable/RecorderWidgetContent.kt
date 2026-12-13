@@ -1,6 +1,5 @@
 package com.eva.feature_widget.recorder.composable
 
-import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,12 +43,7 @@ internal fun RecorderWidgetContent(
 ) {
 	val context = LocalContext.current
 
-	val background = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
-		GlanceTheme.colors.widgetBackground
-	else GlanceTheme.colors.background
-
 	Scaffold(
-		backgroundColor = background,
 		modifier = modifier,
 		horizontalPadding = 12.dp
 	) {
