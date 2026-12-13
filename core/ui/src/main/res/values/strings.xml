@@ -428,4 +428,5 @@
     <string name="sharing_bookmarks">Sharing bookmarks</string>
     <string name="widget_recordings_preview_name" translatable="false">Recording_001</string>
     <string name="widget_recordings_preview_duration" translatable="false">00:00</string>
+    <string name="search_via_mic">Search with mic</string>
 </resources>

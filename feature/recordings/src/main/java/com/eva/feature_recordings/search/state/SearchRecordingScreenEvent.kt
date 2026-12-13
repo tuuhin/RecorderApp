@@ -8,5 +8,4 @@ internal sealed interface SearchRecordingScreenEvent {
 		SearchRecordingScreenEvent
 
 	data class OnVoiceSearchResults(val results: List<String>) : SearchRecordingScreenEvent
-	data class OnQueryChange(val text: String) : SearchRecordingScreenEvent
 }
