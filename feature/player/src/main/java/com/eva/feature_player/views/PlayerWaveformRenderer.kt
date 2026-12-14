@@ -4,6 +4,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.text.TextPaint
 import android.graphics.Typeface
 import android.util.Log
 import android.util.TypedValue
@@ -72,12 +74,36 @@ internal class PlayerWaveformRenderer(private val context: Context) {
     private var bitmapHeight = 0
     private var timelineKey: TimelineKey? = null
     private var graphKey: GraphKey? = null
+
+    private val graphPaint = Paint().apply {
+        strokeCap = Paint.Cap.ROUND
+        isAntiAlias = true
+    }
+    private val timelineThickPaint = Paint().apply {
+        strokeCap = Paint.Cap.ROUND
+        isAntiAlias = true
+    }
+    private val timelineLightPaint = Paint().apply {
+        strokeCap = Paint.Cap.ROUND
+        isAntiAlias = true
+    }
+    private val timelineTextPaint = TextPaint().apply {
+        isAntiAlias = true
+        textAlign = Paint.Align.CENTER
+    }
+    private val bookMarkPaint = Paint().apply {
+        strokeCap = Paint.Cap.ROUND
+        isAntiAlias = true
+        style = Paint.Style.FILL
+    }
+    private val pointerPaint = Paint().apply {
+        strokeCap = Paint.Cap.ROUND
+        isAntiAlias = true
+    }
+    private val scrollBucketPx = dpToPx(SCROLL_BUCKET_DP)
+
     private val bookmarkDrawable by lazy {
-        ResourcesCompat.getDrawable(
-            context.resources,
-            R.drawable.ic_bookmark,
-            null,
-        )
+        ResourcesCompat.getDrawable(context.resources, R.drawable.ic_bookmark, null)
     }
 
     fun resize(width: Int, height: Int) {
@@ -99,6 +125,7 @@ internal class PlayerWaveformRenderer(private val context: Context) {
     fun draw(canvas: Canvas, state: WaveformRenderState) {
         if (canvas.width <= 0 || canvas.height <= 0) return
         resize(canvas.width, canvas.height)
+
         val width = canvas.width
         val spikesWidth = width.toFloat() / RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
         val sampleDuration = RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE.toLong()
@@ -106,6 +133,9 @@ internal class PlayerWaveformRenderer(private val context: Context) {
         val sampleCount = maxOf(state.data.size.toLong(), durationSamples)
         val contentWidth = sampleCount.toDouble() * spikesWidth
         val translation = (width * 0.5 - state.padding.left - contentWidth * state.playRatio).toFloat()
+        val bucketIndex = floor(translation / scrollBucketPx).toLong()
+        val quantizedTranslation = bucketIndex * scrollBucketPx
+        val remainder = translation - quantizedTranslation
         val spacing = spikesWidth / sampleDuration
         val margin = dpToPx(64f)
         val startMs = floor((-translation - state.padding.left - margin) / spacing).toLong().coerceAtLeast(0)
@@ -115,17 +145,19 @@ internal class PlayerWaveformRenderer(private val context: Context) {
         val endIndex =
             ceil((width - translation - state.padding.left + margin) / spikesWidth).toInt().coerceIn(0, state.data.size)
         val gap = (spikesWidth - dpToPx(1.5f)).let { if (it > 0f) it else dpToPx(2f) }
+        val graphClipLeft = state.padding.left - dpToPx(10f)
 
         canvas.drawColor(state.style.background)
+
         val newTimelineKey = TimelineKey(
-            width,
-            canvas.height,
-            state.durationMs,
-            state.playRatio,
-            sampleCount,
-            state.bookmarks,
-            state.style,
-            state.padding,
+            width = width,
+            height = canvas.height,
+            duration = state.durationMs,
+            samples = sampleCount,
+            bookmarks = state.bookmarks,
+            style = state.style,
+            padding = state.padding,
+            translation = bucketIndex,
         )
         val timeline = timelineBitmap
         if (timeline == null) {
@@ -133,10 +165,18 @@ internal class PlayerWaveformRenderer(private val context: Context) {
         } else {
             if (timelineKey != newTimelineKey) {
                 timeline.eraseColor(Color.TRANSPARENT)
-                drawTimeline(Canvas(timeline), state, translation, spikesWidth, startMs, endMs)
+                drawTimeline(Canvas(timeline), state, quantizedTranslation, spikesWidth, startMs, endMs)
                 timelineKey = newTimelineKey
             }
-            canvas.drawBitmap(timeline, 0f, 0f, null)
+            canvas.drawBitmap(timeline, remainder, 0f, null)
+            if (remainder > 0f) {
+                val patchEndMs =
+                    ceil((remainder + dpToPx(24f) - state.padding.left - translation) / spacing).toLong()
+                if (patchEndMs >= 0L) {
+                    val patchStartMs = floor((-dpToPx(24f) - state.padding.left - translation) / spacing).toLong()
+                    drawTimeline(canvas, state, translation, spikesWidth, patchStartMs.coerceAtLeast(0), patchEndMs)
+                }
+            }
         }
 
         val newGraphKey = GraphKey(
@@ -144,28 +184,45 @@ internal class PlayerWaveformRenderer(private val context: Context) {
             height = canvas.height,
             data = state.data,
             duration = state.durationMs,
-            ratio = state.playRatio,
             style = state.style,
             padding = state.padding,
+            translation = bucketIndex,
         )
         val graph = graphBitmap
-        if (graph == null) {
-            drawWaveform(canvas, state, translation, spikesWidth, gap, startIndex, endIndex)
-        } else {
-            if (graphKey != newGraphKey) {
-                graph.eraseColor(Color.TRANSPARENT)
-                drawWaveform(Canvas(graph), state, translation, spikesWidth, gap, startIndex, endIndex)
-                graphKey = newGraphKey
+        canvas.withClip(
+            left = graphClipLeft,
+            top = 0f,
+            right = width - state.padding.right + dpToPx(10f),
+            bottom = canvas.height.toFloat(),
+        ) {
+            if (graph == null) drawWaveform(this, state, translation, spikesWidth, gap, startIndex, endIndex)
+            else {
+                if (graphKey != newGraphKey) {
+                    graph.eraseColor(Color.TRANSPARENT)
+                    drawWaveform(Canvas(graph), state, quantizedTranslation, spikesWidth, gap, startIndex, endIndex)
+                    graphKey = newGraphKey
+                }
+                drawBitmap(graph, remainder, 0f, null)
+                if (remainder > 0f) {
+                    val patchEndIndex =
+                        ceil((graphClipLeft + remainder - state.padding.left - translation) / spikesWidth).toInt()
+                    if (patchEndIndex > 0) {
+                        val patchStartIndex =
+                            floor((graphClipLeft - state.padding.left - translation) / spikesWidth).toInt()
+                        drawWaveform(this, state, translation, spikesWidth, gap, patchStartIndex, patchEndIndex)
+                    }
+                }
             }
-            canvas.drawBitmap(graph, 0f, 0f, null)
         }
+
         canvas.drawTrackPointer(
-            width * .5f,
-            state.style.pointerColor,
-            spikesWidth,
-            spikesWidth,
-            state.padding.top,
-            state.padding.bottom,
+            xAxis = width * .5f,
+            color = state.style.pointerColor,
+            radius = spikesWidth,
+            strokeWidth = spikesWidth,
+            topPadding = state.padding.top,
+            bottomPadding = state.padding.bottom,
+            paint = pointerPaint,
         )
     }
 
@@ -196,6 +253,10 @@ internal class PlayerWaveformRenderer(private val context: Context) {
                 leftPadding = state.padding.left,
                 visibleStartMillis = startMs,
                 visibleEndMillis = endMs,
+                paintThick = timelineThickPaint,
+                paintLight = timelineLightPaint,
+                textPaint = timelineTextPaint,
+                bookMarkPaint = bookMarkPaint,
             )
         }
     }
@@ -209,23 +270,19 @@ internal class PlayerWaveformRenderer(private val context: Context) {
         start: Int,
         end: Int,
     ) {
-        canvas.withClip(
-            left = state.padding.left - dpToPx(10f), top = 0f,
-            right = canvas.width - state.padding.right + dpToPx(10f), bottom = canvas.height.toFloat(),
-        ) {
-            withTranslation(translation) {
-                drawGraph(
-                    state.data,
-                    gap,
-                    spikesWidth,
-                    state.style.plotColor,
-                    sourceStartIdx = start,
-                    sourceEndIdx = end,
-                    topPadding = state.padding.top,
-                    bottomPadding = state.padding.bottom,
-                    leftPadding = state.padding.left,
-                )
-            }
+        canvas.withTranslation(translation) {
+            drawGraph(
+                state.data,
+                gap,
+                spikesWidth,
+                state.style.plotColor,
+                sourceStartIdx = start,
+                sourceEndIdx = end,
+                topPadding = state.padding.top,
+                bottomPadding = state.padding.bottom,
+                leftPadding = state.padding.left,
+                paint = graphPaint,
+            )
         }
     }
 
@@ -248,16 +305,18 @@ internal class PlayerWaveformRenderer(private val context: Context) {
     }
 
     private data class TimelineKey(
-        val width: Int, val height: Int, val duration: Long, val ratio: Float, val samples: Long,
+        val width: Int, val height: Int, val duration: Long, val samples: Long,
         val bookmarks: List<Int>, val style: WaveformStyle, val padding: WaveformPadding,
+        val translation: Long,
     )
 
-    private class GraphKey(
-        val width: Int, val height: Int, val data: FloatArray, val duration: Long, val ratio: Float,
-        val style: WaveformStyle, val padding: WaveformPadding,
+    private data class GraphKey(
+        val width: Int, val height: Int, val data: FloatArray, val duration: Long,
+        val style: WaveformStyle, val padding: WaveformPadding, val translation: Long,
     )
 
     private companion object {
         const val MAX_BITMAP_PIXELS = 4_000_000L
+        const val SCROLL_BUCKET_DP = 24f
     }
 }

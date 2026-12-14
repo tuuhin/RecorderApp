@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import androidx.annotation.OptIn
+import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.CommandButton
@@ -81,10 +82,12 @@ internal class AudioPlayerMediaCallBacks(private val context: Context) : MediaSe
     ): ListenableFuture<SessionResult> {
         when (customCommand.customAction) {
             PlayerSessionCommands.FORWARD_BY_1SEC -> {
-                val newPos = session.player.currentPosition + 1000
-                val finalSeekPos = if (newPos <= session.player.duration)
-                    newPos else session.player.duration
-                session.player.seekTo(finalSeekPos)
+                val player = session.player
+                // ensuring we are in limits
+                val durationMs = player.duration.takeIf { it != C.TIME_UNSET && it > 0 }
+                val newPos = player.currentPosition + 1000
+                val finalSeekPos = durationMs?.let { newPos.coerceAtMost(it) } ?: newPos.coerceAtLeast(0)
+                player.seekTo(finalSeekPos)
             }
 
             PlayerSessionCommands.REWIND_BY_1SEC -> {

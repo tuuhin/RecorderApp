@@ -45,7 +45,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -243,7 +242,9 @@ internal class AudioVisualizerImpl(
 
     override fun cleanUp(owner: VisualizerSession) {
         val request = invalidateOwner(owner) ?: return
-        runBlocking { releaseOwnedRequest(request) }
+        // release on a background dispatcher, the caller (main) must not block on the codec teardown
+        _scope.launch { releaseOwnedRequest(request) }
+            .invokeOnCompletion { Log.d(TAG, "VISUALIZER OWNER RELEASED") }
     }
 
     override suspend fun cleanUpAndAwait(owner: VisualizerSession) {
