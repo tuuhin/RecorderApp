@@ -14,6 +14,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.ui.theme.RecorderAppTheme
 import kotlin.time.Duration
@@ -29,14 +32,18 @@ fun PlayerTrackSlider2(
     enabled: Boolean = true,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
+    val lifecycleOwner = LocalLifecycleOwner.current
+
     val state = remember {
-        SliderState(value = trackData().playRatio, trackRange = 0f..1f)
+        SliderState(value = 0f, trackRange = 0f..1f)
     }
 
     // update the track ratio when changed
-    LaunchedEffect(state) {
-        snapshotFlow { trackData().playRatio }
-            .collectLatest { value -> state.value = value }
+    LaunchedEffect(state, lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            snapshotFlow { trackData().playRatio }
+                .collectLatest { value -> state.value = value }
+        }
     }
 
     Slider(

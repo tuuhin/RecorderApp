@@ -1,42 +1,53 @@
 package com.eva.feature_player.bookmarks.composable
 
-import androidx.compose.foundation.Image
+import androidx.compose.animation.CapturedAnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.contentColorFor
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
@@ -44,153 +55,212 @@ import androidx.compose.ui.unit.dp
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
 import com.eva.ui.R
+import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun AudioBookmarksList(
-	bookmarks: ImmutableList<AudioBookmarkModel>,
-	onEditBookMark: (AudioBookmarkModel) -> Unit,
-	onDeleteBookMark: (AudioBookmarkModel) -> Unit,
-	modifier: Modifier = Modifier,
-	onExportBookmarks: () -> Unit = {},
-	contentPadding: PaddingValues = PaddingValues(),
+internal fun AudioBookmarkSheet(
+    isShown: Boolean,
+    onDismiss: () -> Unit,
+    onExportBookmarks: () -> Unit,
+    bookmarks: ImmutableList<AudioBookmarkModel>,
+    onEditBookMark: (AudioBookmarkModel) -> Unit,
+    onDeleteBookMark: (AudioBookmarkModel) -> Unit,
+    modifier: Modifier = Modifier,
+    sheetState: SheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    ),
+    contentPadding: PaddingValues = PaddingValues.Zero,
 ) {
-	val isLocalInspectionMode = LocalInspectionMode.current
+    val scope = rememberCoroutineScope()
 
-	val keys: ((Int, AudioBookmarkModel) -> Any)? = remember {
-		if (isLocalInspectionMode) null
-		else { _, device -> device.bookMarkId }
-	}
+    if (!isShown) return
 
-	val contentType: ((Int, AudioBookmarkModel) -> Any?) = remember {
-		{ _, _ -> AudioBookmarkModel::class.simpleName }
-	}
-
-	val canExportBookmarks by remember(bookmarks) {
-		derivedStateOf { bookmarks.isNotEmpty() }
-	}
-
-	Column(
-		modifier = modifier
-			.padding(contentPadding)
-			.sizeIn(minHeight = dimensionResource(R.dimen.bottom_sheet_min_height)),
-		verticalArrangement = Arrangement.spacedBy(2.dp)
-	) {
-		Row(
-			modifier = Modifier.fillMaxWidth(),
-			horizontalArrangement = Arrangement.SpaceBetween,
-			verticalAlignment = Alignment.CenterVertically
-		) {
-			Text(
-				text = stringResource(R.string.bookmarks_list_title),
-				style = MaterialTheme.typography.headlineMedium,
-				color = MaterialTheme.colorScheme.primary,
-			)
-
-			TooltipBox(
-				positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-					TooltipAnchorPosition.Below
-				),
-				tooltip = {
-					PlainTooltip {
-						Text(text = stringResource(R.string.bookmark_action_export))
-					}
-				},
-				state = rememberTooltipState()
-			) {
-				IconButton(
-					onClick = onExportBookmarks,
-					enabled = canExportBookmarks,
-					colors = IconButtonDefaults.iconButtonColors(contentColor = MaterialTheme.colorScheme.primary)
-				) {
-					Icon(
-						painter = painterResource(R.drawable.ic_export),
-						contentDescription = stringResource(R.string.bookmark_action_export)
-					)
-				}
-			}
-		}
-		LazyColumn(
-			verticalArrangement = Arrangement.spacedBy(4.dp),
-			contentPadding = PaddingValues(vertical = 4.dp)
-		) {
-			if (bookmarks.isNotEmpty()) {
-				itemsIndexed(
-					items = bookmarks,
-					key = keys,
-					contentType = contentType
-				) { _, bookmark ->
-					AudioBookMarkCard(
-						bookmark = bookmark,
-						onDelete = { onDeleteBookMark(bookmark) },
-						onEdit = { onEditBookMark(bookmark) },
-						modifier = Modifier
-							.fillMaxWidth()
-							.animateItem()
-					)
-				}
-			} else {
-				item(key = "absent_items") {
-					NoBookmarksPlaceHolder(modifier = Modifier
-						.padding(top = 40.dp)
-						.animateItem())
-				}
-			}
-		}
-	}
+    ModalBottomSheet(
+        sheetState = sheetState,
+        onDismissRequest = onDismiss,
+        tonalElevation = 2.dp,
+        modifier = modifier,
+    ) {
+        AudioBookmarksListContent(
+            bookmarks = bookmarks,
+            contentPadding = contentPadding,
+            onDeleteBookMark = onDeleteBookMark,
+            onEditBookMark = onEditBookMark,
+            onExportBookmarks = onExportBookmarks,
+            onDismiss = {
+                scope.launch { sheetState.hide() }
+                    .invokeOnCompletion { onDismiss() }
+            },
+        )
+    }
 }
 
 @Composable
-private fun NoBookmarksPlaceHolder(modifier: Modifier = Modifier) {
-	Column(
-		verticalArrangement = Arrangement.spacedBy(6.dp),
-		horizontalAlignment = Alignment.CenterHorizontally,
-		modifier = modifier
-	) {
-		Image(
-			painter = painterResource(R.drawable.ic_bookmark),
-			contentDescription = stringResource(R.string.no_bookmarks_found),
-			colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.secondary),
-			modifier = Modifier.size(64.dp)
-		)
-		Spacer(modifier = Modifier.height(4.dp))
-		Text(
-			text = stringResource(R.string.no_bookmarks_found),
-			style = MaterialTheme.typography.bodyLarge,
-			color = MaterialTheme.colorScheme.onSurfaceVariant
-		)
-		Text(
-			text = stringResource(R.string.no_bookmarks_found_desc),
-			style = MaterialTheme.typography.bodyMedium,
-			color = MaterialTheme.colorScheme.onSurfaceVariant,
-			textAlign = TextAlign.Center
-		)
-	}
+private fun AudioBookmarksListContent(
+    bookmarks: ImmutableList<AudioBookmarkModel>,
+    onEditBookMark: (AudioBookmarkModel) -> Unit,
+    onDeleteBookMark: (AudioBookmarkModel) -> Unit,
+    modifier: Modifier = Modifier,
+    onDismiss: () -> Unit = {},
+    onExportBookmarks: () -> Unit = {},
+    contentPadding: PaddingValues = PaddingValues(),
+) {
+    val isLocalInspectionMode = LocalInspectionMode.current
+
+    val keys: ((Int, AudioBookmarkModel) -> Any)? = remember {
+        if (isLocalInspectionMode) null
+        else { _, device -> device.bookMarkId }
+    }
+
+    val contentType: ((Int, AudioBookmarkModel) -> Any?) = remember {
+        { _, _ -> AudioBookmarkModel::class.simpleName }
+    }
+
+    val canExportBookmarks by remember(bookmarks) {
+        derivedStateOf { bookmarks.isNotEmpty() }
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(contentPadding),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        SheetTitleBar(
+            title = "Bookmarks",
+            subtitle = "List of marked bookmarks",
+            onDismiss = onDismiss,
+        )
+        Box(
+            modifier = Modifier.padding(vertical = 8.dp),
+        ) {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
+                if (canExportBookmarks) {
+                    itemsIndexed(
+                        items = bookmarks,
+                        key = keys,
+                        contentType = contentType,
+                    ) { idx, bookmark ->
+                        AudioBookMarkCard(
+                            bookmark = bookmark,
+                            onDelete = { onDeleteBookMark(bookmark) },
+                            onEdit = { onEditBookMark(bookmark) },
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            selectedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            shape = ListItemDefaults.segmentedShapes(idx, bookmarks.size),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .animateItem(),
+                        )
+                    }
+                    item {
+                        Spacer(
+                            modifier = Modifier
+                                .height(56.dp)
+                                .fillMaxWidth()
+                                .animateItem(),
+                        )
+                    }
+                } else {
+                    item(key = "absent_items") {
+                        EmptyBookmarksList(
+                            modifier = Modifier
+                                .sizeIn(minHeight = dimensionResource(R.dimen.bottom_sheet_min_height))
+                                .animateItem(),
+                        )
+                    }
+                }
+            }
+            ExportRecordingsButton(
+                isVisible = canExportBookmarks,
+                onExportBookmarks = onExportBookmarks,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ExportRecordingsButton(
+    onExportBookmarks: () -> Unit,
+    isVisible: Boolean,
+    modifier: Modifier = Modifier,
+    containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
+) {
+    val motionScheme = MaterialTheme.motionScheme
+
+    CapturedAnimatedVisibility(
+        visible = isVisible,
+        enter = slideInVertically(animationSpec = motionScheme.defaultEffectsSpec()) + fadeIn(),
+        exit = slideOutVertically(animationSpec = motionScheme.fastSpatialSpec()) + fadeOut(),
+        modifier = modifier,
+    ) {
+        TooltipBox(
+            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+                TooltipAnchorPosition.Above,
+            ),
+            tooltip = {
+                PlainTooltip {
+                    Text(text = stringResource(R.string.bookmark_action_export))
+                }
+            },
+            state = rememberTooltipState(),
+        ) {
+            Button(
+                onClick = onExportBookmarks,
+                shapes = ButtonDefaults.shapes(
+                    pressedShape = ButtonDefaults.mediumPressedShape,
+                    shape = ButtonDefaults.shape,
+                ),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = containerColor,
+                    contentColor = contentColorFor(containerColor),
+                ),
+                contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, true),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_export),
+                    contentDescription = "Export bookmarks",
+                    modifier = Modifier.size(ButtonDefaults.IconSize),
+                )
+                Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+                Text(
+                    text = stringResource(R.string.bookmark_action_export),
+                    style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
+                )
+            }
+        }
+    }
 }
 
 private class BooksMarksListPreviewParams :
-	CollectionPreviewParameterProvider<ImmutableList<AudioBookmarkModel>>(
-		listOf(
-			BookmarksPreviewFakes.FAKE_BOOKMARKS_LIST,
-			persistentListOf()
-		)
-	)
+    CollectionPreviewParameterProvider<ImmutableList<AudioBookmarkModel>>(
+        listOf(
+            BookmarksPreviewFakes.FAKE_BOOKMARKS_LIST,
+            persistentListOf(),
+        ),
+    )
 
 @PreviewLightDark
 @Composable
-private fun AudioBookMarksList(
-	@PreviewParameter(BooksMarksListPreviewParams::class)
-	bookmarks: ImmutableList<AudioBookmarkModel>,
+private fun AudioBookMarksListContent(
+    @PreviewParameter(BooksMarksListPreviewParams::class)
+    bookmarks: ImmutableList<AudioBookmarkModel>,
 ) = RecorderAppTheme {
-	Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-		AudioBookmarksList(
-			bookmarks = bookmarks,
-			onDeleteBookMark = {},
-			onEditBookMark = {},
-			contentPadding = PaddingValues(12.dp)
-		)
-	}
+    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+        AudioBookmarksListContent(
+            bookmarks = bookmarks,
+            onDeleteBookMark = {},
+            onEditBookMark = {},
+            contentPadding = PaddingValues(12.dp),
+        )
+    }
 }

@@ -95,7 +95,10 @@ internal fun AudioPlayerScreen(
         contentLoadState = loadState,
         sheetState = sheetState,
         showBottomSheet = showBottomSheet,
-        onSheetDismiss = { showBottomSheet = false },
+        onSheetDismiss = {
+            scope.launch { sheetState.hide() }
+                .invokeOnCompletion { showBottomSheet = false }
+        },
     )
 
     if (loadState is ContentLoadState.Content) {

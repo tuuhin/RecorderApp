@@ -10,7 +10,6 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.SuggestionChipDefaults
@@ -30,7 +29,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.window.DialogProperties
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.feature_player.bookmarks.composable.AddBookmarkDialogContent
-import com.eva.feature_player.bookmarks.composable.AudioBookmarksList
+import com.eva.feature_player.bookmarks.composable.AudioBookmarkSheet
 import com.eva.feature_player.bookmarks.state.BookMarkEvents
 import com.eva.feature_player.bookmarks.state.CreateBookmarkState
 import com.eva.player.domain.model.PlayerTrackData
@@ -59,20 +58,19 @@ private fun PlayerBookMarks(
 
     var isSheetOpen by remember { mutableStateOf(false) }
 
-    if (isSheetOpen) {
-        ModalBottomSheet(
-            sheetState = bookmarkSheet,
-            onDismissRequest = { isSheetOpen = false },
-        ) {
-            AudioBookmarksList(
-                bookmarks = bookmarks,
-                onExportBookmarks = { onBookmarkEvent(BookMarkEvents.OnExportBookMarkPoints) },
-                onEditBookMark = { onBookmarkEvent(BookMarkEvents.OpenDialogToEdit(it)) },
-                onDeleteBookMark = { onBookmarkEvent(BookMarkEvents.OnDeleteBookmark(it)) },
-                contentPadding = PaddingValues(all = dimensionResource(id = R.dimen.bottom_sheet_padding_lg)),
-            )
-        }
-    }
+    AudioBookmarkSheet(
+        isShown = bookmarkSheet.isVisible || isSheetOpen,
+        onDismiss = { isSheetOpen = false },
+        bookmarks = bookmarks,
+        onExportBookmarks = { onBookmarkEvent(BookMarkEvents.OnExportBookMarkPoints) },
+        onEditBookMark = { onBookmarkEvent(BookMarkEvents.OpenDialogToEdit(it)) },
+        onDeleteBookMark = { onBookmarkEvent(BookMarkEvents.OnDeleteBookmark(it)) },
+        contentPadding = PaddingValues(
+            start = dimensionResource(R.dimen.sc_padding),
+            end = dimensionResource(R.dimen.sc_padding),
+            bottom = dimensionResource(R.dimen.sc_padding_secondary),
+        ),
+    )
 
     if (showCreateDialog) {
         BasicAlertDialog(

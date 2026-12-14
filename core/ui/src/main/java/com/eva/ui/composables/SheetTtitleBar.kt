@@ -1,0 +1,79 @@
+package com.eva.ui.composables
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.contentColorFor
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun SheetTitleBar(
+    title: String,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    titleStyle: TextStyle = MaterialTheme.typography.headlineSmallEmphasized,
+    subtitleStyle: TextStyle = MaterialTheme.typography.titleSmallEmphasized,
+    titleColor: Color = MaterialTheme.colorScheme.primary,
+    subtitleColor: Color = MaterialTheme.colorScheme.onSurface,
+    iconContainerColor: Color = MaterialTheme.colorScheme.primary,
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(
+                text = title,
+                style = titleStyle,
+                color = titleColor,
+            )
+            subtitle?.let {
+                Text(
+                    text = it,
+                    style = subtitleStyle,
+                    color = subtitleColor,
+                )
+            } ?: Spacer(modifier = Modifier.height(20.dp))
+        }
+        IconButton(
+            onClick = onDismiss,
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = iconContainerColor,
+                contentColor = contentColorFor(iconContainerColor),
+            ),
+            modifier = Modifier
+                .minimumInteractiveComponentSize()
+                .size(IconButtonDefaults.smallContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
+            shapes = IconButtonDefaults.shapes(
+                shape = IconButtonDefaults.extraSmallRoundShape,
+                pressedShape = IconButtonDefaults.extraSmallPressedShape,
+            ),
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Close,
+                contentDescription = "sheet_close_action",
+            )
+        }
+    }
+}

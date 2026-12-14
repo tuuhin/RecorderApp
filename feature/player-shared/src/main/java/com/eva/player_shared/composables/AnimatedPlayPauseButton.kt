@@ -2,14 +2,10 @@ package com.eva.player_shared.composables
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseInBounce
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -28,8 +24,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -44,6 +42,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eva.ui.R
 import com.eva.ui.theme.RecorderAppTheme
+
 
 @Composable
 fun AnimatedPlayPauseButton(
@@ -61,10 +60,24 @@ fun AnimatedPlayPauseButton(
     val buttonContainerColor = if (enabled) containerColor else disabledColor
 
     val motionScheme = MaterialTheme.motionScheme
+    val rotation = remember { Animatable(initialValue = 0f) }
 
-    val infiniteTransition = rememberInfiniteTransition(
-        label = "Infinite transition for rotating shape",
-    )
+    LaunchedEffect(isPlaying) {
+        if (!isPlaying) return@LaunchedEffect
+        // wait until we get a new frame
+        var lastFrameTime = withFrameNanos { it }
+        while (true) {
+            // again wait for a new frame
+            val next = withFrameNanos { frameTime ->
+                val deltaMillis = (frameTime - lastFrameTime) / 1_000_000f
+                lastFrameTime = frameTime
+                // we check the delta in millis and update the value
+                (rotation.value + (deltaMillis * 360f / 10_000f)) % 360f
+            }
+            // we snap based on the frame rate so no animations
+            rotation.snapTo(next)
+        }
+    }
 
     val progress by animateFloatAsState(
         targetValue = if (isPlaying) 1f else 0f,
@@ -92,16 +105,6 @@ fun AnimatedPlayPauseButton(
         )
     }
 
-    val rotation by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 360f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(8_000, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "Amount of rotation for the play button",
-    )
-
     Surface(
         onClick = { if (isPlaying) onPause() else onPlay() },
         enabled = enabled,
@@ -110,7 +113,7 @@ fun AnimatedPlayPauseButton(
         modifier = modifier.graphicsLayer {
             clip = true
             shape = morphShape
-            rotationZ = rotation * progress
+            rotationZ = rotation.value * progress
             scaleX = scaleProgress
             scaleY = scaleProgress
         },
@@ -136,14 +139,14 @@ fun AnimatedPlayPauseButton(
                         contentDescription = stringResource(R.string.recorder_action_pause),
                         modifier = Modifier
                             .size(32.dp)
-                            .graphicsLayer { rotationZ = -rotation * progress },
+                            .graphicsLayer { rotationZ = -rotation.value * progress },
                     )
                 else Icon(
                     painter = painterResource(id = R.drawable.ic_play),
                     contentDescription = stringResource(R.string.recorder_action_resume),
                     modifier = Modifier
                         .size(32.dp)
-                        .graphicsLayer { rotationZ = -rotation * progress },
+                        .graphicsLayer { rotationZ = -rotation.value * progress },
                 )
             }
         }
