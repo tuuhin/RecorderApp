@@ -6,6 +6,6 @@ import dagger.assisted.AssistedFactory
 @AssistedFactory
 interface PlayerVisualizerViewmodelFactory {
 
-    fun create(audioId: Long): PlayerVisualizerViewmodel
+    fun create(audioId: Long, mediaUri: String? = null): PlayerVisualizerViewmodel
 }
 

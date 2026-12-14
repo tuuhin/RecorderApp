@@ -6,6 +6,5 @@ import dagger.assisted.AssistedFactory
 @AssistedFactory
 interface PlayerMetadataViewmodelFactory {
 
-    fun create(audioId: Long): PlayerMetadataViewmodel
+    fun create(audioId: Long, mediaURI: String? = null): PlayerMetadataViewmodel
 }
-

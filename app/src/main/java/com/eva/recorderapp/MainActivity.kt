@@ -2,9 +2,11 @@ package com.eva.recorderapp
 
 import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.Window
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -17,29 +19,37 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavHostController
 import com.eva.feature_apperance.AppearanceSettingsViewModel
 import com.eva.feature_apperance.models.isDark
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
 import com.eva.recorderapp.composable.RecorderAppTheme
 import com.eva.recorderapp.navigation.AppNavHost
+import com.eva.recordings.domain.models.IncomingAudioFile
+import com.eva.recordings.domain.provider.IncomingAudioResolver
 import com.eva.ui.R
 import com.eva.ui.activity.animateOnExit
+import com.eva.ui.navigation.NavRoutes
+import com.eva.ui.navigation.PlayerSubGraph
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    @Inject
+    lateinit var incomingAudioResolver: IncomingAudioResolver
+
     private var navController: NavHostController? = null
 
     private val settingsViewmodel: AppearanceSettingsViewModel by viewModels()
-
     private val settings = MutableStateFlow(UIAppearanceSettingsModel())
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -90,10 +100,8 @@ class MainActivity : ComponentActivity() {
                         onSetController = { controller ->
                             // set nav controller
                             if (navController == null) navController = controller
-                            // handle the incoming intent if available via deep links
-                            if (intent != null && intent.data != null) {
-                                navController?.handleDeepLink(intent)
-                            }
+                            // handle the incoming intent if available via deep links or for audio files
+                            handleIncomingIntent(intent)
                         },
                     )
                 }
@@ -102,9 +110,11 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun observeAppearanceSettings() = lifecycleScope.launch {
-        settingsViewmodel.settings.onEach { settings ->
-            this@MainActivity.settings.value = settings
-        }.launchIn(this)
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            settingsViewmodel.settings.collectLatest { settings ->
+                this@MainActivity.settings.value = settings
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -112,7 +122,42 @@ class MainActivity : ComponentActivity() {
         // set the intent
         setIntent(intent)
         // handle deeplink
-        navController?.handleDeepLink(intent)
+        handleIncomingIntent(intent)
+    }
+
+    private fun handleIncomingIntent(incomingIntent: Intent?) {
+        val controller = navController ?: return
+        if (incomingIntent == null || incomingIntent.action != Intent.ACTION_VIEW) return
+
+        // the same intent is delivered again when the activity is recreated, failsafe
+        if (incomingIntent.getBooleanExtra(EXTRA_INCOMING_INTENT_HANDLED, false)) return
+        incomingIntent.putExtra(EXTRA_INCOMING_INTENT_HANDLED, true)
+
+        // check if the nav-controller can handle it directly
+        if (controller.handleDeepLink(incomingIntent)) return
+
+        val uri = incomingIntent.data ?: return
+        openIncomingAudioFile(uri)
+    }
+
+    private fun openIncomingAudioFile(uri: Uri) = lifecycleScope.launch {
+        val uriString = uri.toString()
+
+        val nextRoute = when (val resolution = incomingAudioResolver.resolve(uriString)) {
+            is IncomingAudioFile.MediaStoreFile ->
+                PlayerSubGraph.AudioPlayerRoute(audioId = resolution.audioId, appActionsEnabled = true)
+
+            is IncomingAudioFile.Unindexed ->
+                PlayerSubGraph.AudioPlayerRoute(audioId = -1, appActionsEnabled = false, mediaURI = resolution.uri)
+
+            IncomingAudioFile.Unavailable -> null
+        }
+
+        if (nextRoute != null) navController?.navigate(nextRoute)
+        else {
+            Toast.makeText(this@MainActivity, R.string.unable_to_open_audio_file, Toast.LENGTH_LONG).show()
+            navController?.navigate(NavRoutes.VoiceRecordings) { launchSingleTop = true }
+        }
     }
 
     @Suppress("DEPRECATION")
@@ -132,5 +177,9 @@ class MainActivity : ComponentActivity() {
                 R.anim.activity_exit_transition,
             )
         }
+    }
+
+    companion object {
+        private const val EXTRA_INCOMING_INTENT_HANDLED = "EXTRA_INCOMING_INTENT_HANDLED"
     }
 }

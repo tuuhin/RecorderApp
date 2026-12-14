@@ -11,6 +11,7 @@ import com.eva.location.domain.utils.parseLocationFromString
 import com.eva.recordings.domain.models.MediaMetaDataInfo
 import com.eva.recordings.domain.provider.AudioInfoExtractor
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.withContext
@@ -18,12 +19,13 @@ import kotlinx.coroutines.withContext
 class AudioInfoExtractorImpl(
     private val context: Context,
     private val addressProvider: LocationAddressProvider,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : AudioInfoExtractor {
 
     override suspend fun extractMediaData(uri: String): MediaMetaDataInfo? {
         val audioFileUri = uri.toUri()
 
-        return withContext(Dispatchers.IO) {
+        return withContext(ioDispatcher) {
             val extractor = MediaExtractor()
             val retriever = MediaMetadataRetriever()
             try {

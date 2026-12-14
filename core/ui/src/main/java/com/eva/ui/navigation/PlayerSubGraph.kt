@@ -15,6 +15,7 @@ sealed interface PlayerSubGraph {
     data class AudioPlayerRoute(
         @SerialName("audioId") val audioId: Long,
         @SerialName("actions") val appActionsEnabled: Boolean = false,
+        @SerialName("uri") val mediaURI: String? = null,
     ) :
         PlayerSubGraph
 

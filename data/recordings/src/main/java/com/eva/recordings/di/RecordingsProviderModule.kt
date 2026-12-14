@@ -9,6 +9,7 @@ import com.eva.location.domain.repository.LocationAddressProvider
 import com.eva.recordings.data.RecordingWidgetInteractorImpl
 import com.eva.recordings.data.provider.AudioInfoExtractorImpl
 import com.eva.recordings.data.provider.AudioTagWriterImpl
+import com.eva.recordings.data.provider.IncomingAudioResolverImpl
 import com.eva.recordings.data.provider.PlayerFileProviderImpl
 import com.eva.recordings.data.provider.RecorderFileProviderImpl
 import com.eva.recordings.data.provider.RecordingSecondaryDataProviderImpl
@@ -18,6 +19,7 @@ import com.eva.recordings.data.provider.TrashRecordingsProviderImpl
 import com.eva.recordings.data.provider.VoiceRecordingsProviderImpl
 import com.eva.recordings.domain.provider.AudioInfoExtractor
 import com.eva.recordings.domain.provider.AudioTagWriter
+import com.eva.recordings.domain.provider.IncomingAudioResolver
 import com.eva.recordings.domain.provider.PlayerFileProvider
 import com.eva.recordings.domain.provider.RecorderFileProvider
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
@@ -79,6 +81,12 @@ object RecordingsProviderModule {
         @ApplicationContext context: Context,
         extractor: AudioInfoExtractor,
     ): PlayerFileProvider = PlayerFileProviderImpl(context, extractor)
+
+    @Provides
+    @Singleton
+    fun providesIncomingAudioResolver(
+        @ApplicationContext context: Context,
+    ): IncomingAudioResolver = IncomingAudioResolverImpl(context)
 
 
     @Provides
