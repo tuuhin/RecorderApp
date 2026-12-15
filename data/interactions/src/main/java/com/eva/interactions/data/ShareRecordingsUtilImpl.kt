@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import androidx.core.net.toUri
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.bookmarks.domain.exceptions.ExportBookMarksFailedException
@@ -100,6 +101,36 @@ internal class ShareRecordingsUtilImpl(
             e.printStackTrace()
             Resource.Error(e)
         }
+    }
+
+    override fun shareFile(uri: String, mimeType: String): Result<Unit> {
+        val contentUri = uri.toUri()
+
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            setDataAndType(contentUri, mimeType)
+            putExtra(Intent.EXTRA_STREAM, contentUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+
+        val picker = Intent.createChooser(intent, context.getString(R.string.share_intent_choose_title))
+            .apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+
+        return try {
+            context.startActivity(picker)
+            Result.success(Unit)
+        } catch (_: ActivityNotFoundException) {
+            Log.w(TAG, "CANNOT FIND ANY ACTIVITY TO COMPLETE THE REQUEST")
+            Result.failure(IllegalStateException("No Activity found to share content with"))
+        } catch (e: Exception) {
+            Log.e(TAG, "FAILED TO SHARE FILE", e)
+            Result.failure(e)
+        }
+    }
+
+    companion object {
+        private const val TAG = "ShareContentProvider"
     }
 
 }
