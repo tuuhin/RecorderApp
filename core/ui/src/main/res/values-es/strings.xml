@@ -95,7 +95,7 @@
     <string name="app_settings_common">Ajustes</string>
     <string name="recording_item_prefix_label">Prefijo de grabación</string>
     <string name="recording_settings_file_format_title">Nombres de archivo</string>
-    <string name="recording_settings_file_format_text">Elige una estrategia para nombrar archivos; por ahora puede ser la hora actual o un contador</string>
+    <string name="recording_settings_file_format_text">Elige una estrategia para nombrar los archivos: la hora actual o el número de grabaciones</string>
     <string name="recording_settings_pause_recorder_on_calls">Pausar grabadora</string>
     <string name="recording_settings_pause_recorder_on_call_text">Pausar la grabadora cuando entre una llamada</string>
     <string name="storage_statistics">Almacenamiento</string>
@@ -154,7 +154,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">Las llamadas entrantes pueden distorsionar el contenido de la grabación. Permite pausar la grabación cuando entre una llamada</string>
     <string name="audio_metadata_file_location">Grabado en</string>
     <string name="recording_settings_file_allow_external_read">Mostrar grabaciones de otras aplicaciones</string>
-    <string name="recording_settings_file_allow_external_read_text">Permitir mostrar grabaciones de otras aplicaciones</string>
+    <string name="recording_settings_file_allow_external_read_text">Permitir mostrar grabaciones de voz de otras aplicaciones</string>
     <string name="write_request_accepted">Solicitud de escritura aceptada</string>
     <string name="write_request_rejected">Rechazada</string>
     <string name="other_app_subtitle">Otra aplicación</string>
@@ -244,7 +244,7 @@
     <string name="recorder_transcriptions_about_dialog_title">Transcripciones en directo</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Las transcripciones en directo no están activadas. Actívalas en los ajustes para recibir transcripciones mientras grabas</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Las transcripciones en directo están activadas, pero no hay ningún modelo seleccionado. Elige un modelo en los ajustes para empezar a transcribir</string>
-    <string name="recorder_transcriptions_status_running">Las transcripciones en directo están en marcha.</string>
+    <string name="recorder_transcriptions_status_enabled">La transcripción en directo está activada y se iniciará automáticamente al comenzar a grabar</string>
     <string name="recorder_transcriptions_status_off">Las transcripciones en directo están desactivadas.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">Este modelo ya no es compatible y no transcribirá. Elige otro modelo en los ajustes.</string>
     <string name="stt_models_list_title">Modelos de transcripción</string>
@@ -266,7 +266,7 @@
     <string name="menu_option_speech_enhancement">Mejorador de voz</string>
     <string name="speech_enhancement_sheet_title">Mejorador de voz</string>
     <string name="speech_enhancement_experimental_label">Experimental</string>
-    <string name="speech_enhancement_desc">Elimina el ruido de fondo de esta grabación mientras se reproduce. El archivo original nunca se modifica.</string>
+    <string name="speech_enhancement_desc">Elimina el ruido blanco de esta grabación en tiempo real.</string>
     <string name="speech_enhancement_resampler_hint">Remuestreando el audio de %1$.1f kHz a 48 kHz para la mejora.</string>
     <string name="speech_enhancement_stereo_unsupported">Las grabaciones en estéreo aún no son compatibles; se omite la mejora en este archivo.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -437,4 +437,6 @@
     <string name="stt_model_state_update_available">Actualización disponible</string>
     <string name="stt_model_locale_label">"Idioma: "</string>
     <string name="stt_model_size_label">"Tamaño: "</string>
+    <string name="action_play">Reproducir</string>
+    <string name="app_language_sheet_text">Selecciona el idioma predeterminado de la aplicación</string>
 </resources>

@@ -95,7 +95,7 @@
     <string name="app_settings_common">Paramètres</string>
     <string name="recording_item_prefix_label">Préfixe d’enregistrement</string>
     <string name="recording_settings_file_format_title">Nommage des fichiers</string>
-    <string name="recording_settings_file_format_text">Choisissez une stratégie de nommage : l’heure actuelle ou un compteur</string>
+    <string name="recording_settings_file_format_text">Choisissez une stratégie de nommage des fichiers : l’heure actuelle ou le nombre d’enregistrements</string>
     <string name="recording_settings_pause_recorder_on_calls">Mettre l’enregistreur en pause</string>
     <string name="recording_settings_pause_recorder_on_call_text">Mettre l’enregistreur en pause lors d’un appel entrant</string>
     <string name="storage_statistics">Stockage</string>
@@ -154,7 +154,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">Les appels entrants peuvent altérer le contenu de l’enregistrement. Autorisez la mise en pause de l’enregistrement lors d’un appel entrant</string>
     <string name="audio_metadata_file_location">Enregistré à</string>
     <string name="recording_settings_file_allow_external_read">Afficher les enregistrements d’autres applications</string>
-    <string name="recording_settings_file_allow_external_read_text">Autoriser l’affichage des enregistrements d’autres applications</string>
+    <string name="recording_settings_file_allow_external_read_text">Autoriser l’affichage des enregistrements vocaux d’autres applications</string>
     <string name="write_request_accepted">Demande d’écriture acceptée</string>
     <string name="write_request_rejected">Refusée</string>
     <string name="other_app_subtitle">Autre application</string>
@@ -244,7 +244,7 @@
     <string name="recorder_transcriptions_about_dialog_title">Transcriptions en direct</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Les transcriptions en direct ne sont pas activées. Activez-les dans les paramètres pour obtenir une transcription pendant l’enregistrement</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Les transcriptions en direct sont activées, mais aucun modèle n’est sélectionné. Choisissez un modèle dans les paramètres pour commencer la transcription</string>
-    <string name="recorder_transcriptions_status_running">Les transcriptions en direct sont en cours.</string>
+    <string name="recorder_transcriptions_status_enabled">La transcription en direct est activée et démarrera automatiquement au début de l’enregistrement</string>
     <string name="recorder_transcriptions_status_off">Les transcriptions en direct sont désactivées.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">Ce modèle n’est plus pris en charge et ne transcrira pas. Veuillez choisir un autre modèle dans les paramètres.</string>
     <string name="stt_models_list_title">Modèles de transcription</string>
@@ -266,7 +266,7 @@
     <string name="menu_option_speech_enhancement">Améliorateur de voix</string>
     <string name="speech_enhancement_sheet_title">Améliorateur de voix</string>
     <string name="speech_enhancement_experimental_label">Expérimental</string>
-    <string name="speech_enhancement_desc">Supprime le bruit de fond de cet enregistrement pendant la lecture. Le fichier d’origine n’est jamais modifié.</string>
+    <string name="speech_enhancement_desc">Supprime le bruit blanc de cet enregistrement en temps réel.</string>
     <string name="speech_enhancement_resampler_hint">Rééchantillonnage de l’audio de %1$.1f kHz vers 48 kHz pour l’amélioration.</string>
     <string name="speech_enhancement_stereo_unsupported">Les enregistrements stéréo ne sont pas encore pris en charge ; l’amélioration est ignorée pour ce fichier.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -437,4 +437,6 @@
     <string name="stt_model_state_update_available">Mise à jour disponible</string>
     <string name="stt_model_locale_label">"Langue : "</string>
     <string name="stt_model_size_label">"Taille : "</string>
+    <string name="action_play">Lire</string>
+    <string name="app_language_sheet_text">Sélectionne la langue par défaut de l’application</string>
 </resources>

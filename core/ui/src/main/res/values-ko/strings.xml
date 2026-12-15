@@ -96,7 +96,7 @@
     <string name="app_settings_common">설정</string>
     <string name="recording_item_prefix_label">녹음 접두사</string>
     <string name="recording_settings_file_format_title">파일 이름 지정</string>
-    <string name="recording_settings_file_format_text">파일 이름 지정 방식을 선택하세요. 현재는 현재 시간 또는 번호를 사용할 수 있습니다</string>
+    <string name="recording_settings_file_format_text">파일 이름 지정 방식을 선택하세요. 현재 시간 또는 녹음 횟수를 기준으로 지정할 수 있습니다</string>
     <string name="recording_settings_pause_recorder_on_calls">녹음기 일시정지</string>
     <string name="recording_settings_pause_recorder_on_call_text">전화가 걸려오면 녹음기를 일시정지합니다</string>
     <string name="storage_statistics">저장소</string>
@@ -156,7 +156,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">전화가 걸려오면 녹음 내용이 왜곡될 수 있습니다. 전화 수신 시 녹음을 일시정지하도록 권한을 허용하세요</string>
     <string name="audio_metadata_file_location">녹음 위치</string>
     <string name="recording_settings_file_allow_external_read">다른 앱의 녹음 표시</string>
-    <string name="recording_settings_file_allow_external_read_text">다른 앱의 녹음을 표시하도록 허용합니다</string>
+    <string name="recording_settings_file_allow_external_read_text">다른 앱의 음성 녹음을 표시하도록 허용합니다</string>
     <string name="write_request_accepted">쓰기 요청이 승인되었습니다</string>
     <string name="write_request_rejected">거부됨</string>
     <string name="other_app_subtitle">다른 앱</string>
@@ -251,7 +251,7 @@
     <string name="recorder_transcriptions_about_dialog_title">실시간 전사</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">실시간 전사가 켜져 있지 않습니다. 녹음 중 실시간 전사를 받으려면 설정에서 켜세요</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">실시간 전사가 켜져 있지만 선택된 모델이 없습니다. 전사를 시작하려면 설정에서 모델을 선택하세요</string>
-    <string name="recorder_transcriptions_status_running">실시간 전사가 실행 중입니다.</string>
+    <string name="recorder_transcriptions_status_enabled">실시간 전사가 켜져 있으며 녹음이 시작되면 자동으로 시작됩니다</string>
     <string name="recorder_transcriptions_status_off">실시간 전사가 꺼져 있습니다.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">이 모델은 더 이상 지원되지 않으며 전사할 수 없습니다. 설정에서 다른 모델을 선택하세요.</string>
     <string name="stt_models_list_title">전사 모델</string>
@@ -267,7 +267,7 @@
     <string name="menu_option_speech_enhancement">음성 향상기</string>
     <string name="speech_enhancement_sheet_title">음성 향상기</string>
     <string name="speech_enhancement_experimental_label">실험적</string>
-    <string name="speech_enhancement_desc">재생 중 이 녹음에서 배경 소음을 제거합니다. 원본 파일은 절대 변경되지 않습니다.</string>
+    <string name="speech_enhancement_desc">이 녹음에서 화이트 노이즈를 실시간으로 제거합니다.</string>
     <string name="speech_enhancement_resampler_hint">향상을 위해 오디오를 %1$.1f kHz에서 48 kHz로 리샘플링합니다.</string>
     <string name="speech_enhancement_stereo_unsupported">스테레오 녹음은 아직 지원되지 않습니다. 이 파일에는 향상이 적용되지 않습니다.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -438,4 +438,6 @@
     <string name="stt_model_state_update_available">업데이트 가능</string>
     <string name="stt_model_locale_label">"로캘: "</string>
     <string name="stt_model_size_label">"크기: "</string>
+    <string name="action_play">재생</string>
+    <string name="app_language_sheet_text">앱의 기본 언어를 선택합니다</string>
 </resources>

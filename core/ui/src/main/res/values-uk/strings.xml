@@ -95,7 +95,7 @@
     <string name="app_settings_common">Налаштування</string>
     <string name="recording_item_prefix_label">Префікс запису</string>
     <string name="recording_settings_file_format_title">Іменування файлів</string>
-    <string name="recording_settings_file_format_text">Виберіть спосіб іменування файлів: поточний час або лічильник.</string>
+    <string name="recording_settings_file_format_text">Виберіть спосіб іменування файлів: поточний час або кількість записів.</string>
     <string name="recording_settings_pause_recorder_on_calls">Призупиняти диктофон</string>
     <string name="recording_settings_pause_recorder_on_call_text">Призупиняти запис під час вхідного дзвінка</string>
     <string name="storage_statistics">Сховище</string>
@@ -154,7 +154,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">Вхідні дзвінки можуть спотворити запис. Надайте дозвіл, щоб призупиняти запис під час вхідного дзвінка.</string>
     <string name="audio_metadata_file_location">Записано в</string>
     <string name="recording_settings_file_allow_external_read">Показувати записи інших застосунків</string>
-    <string name="recording_settings_file_allow_external_read_text">Дозволити показ записів інших застосунків</string>
+    <string name="recording_settings_file_allow_external_read_text">Дозволити показ голосових записів інших застосунків</string>
     <string name="write_request_accepted">Запит на запис прийнято</string>
     <string name="write_request_rejected">Відхилено</string>
     <string name="other_app_subtitle">Інший застосунок</string>
@@ -244,7 +244,7 @@
     <string name="recorder_transcriptions_about_dialog_title">Транскрипція наживо</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Транскрипцію наживо не ввімкнено. Увімкніть її в налаштуваннях, щоб отримувати транскрипцію під час запису.</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Транскрипція наживо ввімкнена, але модель не вибрано. Виберіть модель у налаштуваннях, щоб почати транскрипцію</string>
-    <string name="recorder_transcriptions_status_running">Транскрипція наживо виконується.</string>
+    <string name="recorder_transcriptions_status_enabled">Транскрипція наживо увімкнена та почнеться автоматично з початком запису.</string>
     <string name="recorder_transcriptions_status_off">Транскрипцію наживо вимкнено.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">Ця модель більше не підтримується й не транскрибуватиме. Будь ласка, виберіть іншу модель у налаштуваннях.</string>
     <string name="stt_models_list_title">Моделі транскрипції</string>
@@ -266,7 +266,7 @@
     <string name="menu_option_speech_enhancement">Покращувач мовлення</string>
     <string name="speech_enhancement_sheet_title">Покращувач мовлення</string>
     <string name="speech_enhancement_experimental_label">Експериментально</string>
-    <string name="speech_enhancement_desc">Видаляє фоновий шум із цього запису під час відтворення. Оригінальний файл ніколи не змінюється.</string>
+    <string name="speech_enhancement_desc">Видаляє білий шум із цього запису в реальному часі.</string>
     <string name="speech_enhancement_resampler_hint">Повторна дискретизація аудіо з %1$.1f kHz до 48 kHz для покращення.</string>
     <string name="speech_enhancement_stereo_unsupported">Стереозаписи поки не підтримуються. Для цього файлу покращення пропускається.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -437,4 +437,6 @@
     <string name="stt_model_state_update_available">Доступне оновлення</string>
     <string name="stt_model_locale_label">"Мова: "</string>
     <string name="stt_model_size_label">"Розмір: "</string>
+    <string name="action_play">Відтворити</string>
+    <string name="app_language_sheet_text">Визначає мову застосунку за замовчуванням</string>
 </resources>

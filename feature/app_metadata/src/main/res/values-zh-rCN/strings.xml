@@ -4,8 +4,6 @@
     <string name="app_metadata_tagline">录音、转写并增强——一切都在您的设备上完成。</string>
     <string name="app_metadata_version_format">版本 %1$s</string>
     <string name="app_metadata_share_app">分享应用</string>
-    <string name="app_metadata_share_app_via">通过以下方式分享 RecorderApp</string>
-    <string name="app_metadata_share_app_text">来看看 RecorderApp，一款注重隐私的设备内录音应用：%1$s</string>
     <string name="app_metadata_crafted_by">开发者</string>
     <string name="app_metadata_changelog_title">更新日志</string>
     <string name="app_metadata_help_feedback">帮助与反馈</string>
@@ -16,7 +14,6 @@
     <string name="help_report_a_problem">报告问题</string>
     <string name="help_when_you_ask">您提问时</string>
     <string name="help_include_device_info">包含设备信息</string>
-    <string name="help_email_subject">RecorderApp 反馈</string>
     <string name="privacy_headline">没有任何数据离开您的设备</string>
     <string name="privacy_subtitle">录音、转写和编辑内容都保存在您的手机上——只有在您主动分享时才会离开。</string>
     <string name="privacy_permissions_title">权限</string>
@@ -41,4 +38,5 @@
     <string name="licenses_credits_inference">推理运行时</string>
     <string name="licenses_credits_inference_desc">sherpa-onnx 与 ONNX Runtime，用于设备内转写和增强</string>
     <string name="licenses_open_source_title">开源库</string>
+    <string name="app_metadata_sponsors">赞助项目</string>
 </resources>

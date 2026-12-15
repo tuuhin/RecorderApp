@@ -93,7 +93,7 @@
     <string name="app_settings_files">Dosyalar</string>
     <string name="app_settings_common">Ayarlar</string>
     <string name="recording_settings_file_format_title">Dosya Adlandırma</string>
-    <string name="recording_settings_file_format_text">Dosya adları için bir adlandırma stratejisi seçin; şimdilik geçerli zaman veya bir sayaç olabilir</string>
+    <string name="recording_settings_file_format_text">Dosya adları için bir adlandırma stratejisi seçin (geçerli zaman veya kayıt sayısına göre)</string>
     <string name="recording_settings_pause_recorder_on_calls">Kaydediciyi Duraklat</string>
     <string name="recording_settings_pause_recorder_on_call_text">Gelen aramalarda kaydediciyi duraklat</string>
     <string name="storage_statistics">Depolama</string>
@@ -152,7 +152,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">Gelen aramalar kaydın içeriğini bozabilir. Gelen aramalarda kaydı duraklatmak için izin verin</string>
     <string name="audio_metadata_file_location">Kayıt konumu</string>
     <string name="recording_settings_file_allow_external_read">Diğer uygulama kayıtlarını göster</string>
-    <string name="recording_settings_file_allow_external_read_text">Diğer uygulamaların kayıtlarını göstermeye izin ver</string>
+    <string name="recording_settings_file_allow_external_read_text">Diğer uygulamaların ses kayıtlarını göstermeye izin ver</string>
     <string name="write_request_accepted">Yazma isteği kabul edildi</string>
     <string name="write_request_rejected">Reddedildi</string>
     <string name="other_app_subtitle">Diğer Uygulama</string>
@@ -234,7 +234,7 @@
     <string name="recorder_transcriptions_about_dialog_title">Canlı Deşifre</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Canlı Deşifre etkin değil; kayıt sırasında canlı deşifre almak için ayarlardan açın</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Canlı Deşifre etkin, ancak hiçbir model seçili değil. Deşifreye başlamak için ayarlardan bir model seçin</string>
-    <string name="recorder_transcriptions_status_running">Canlı Deşifre çalışıyor.</string>
+    <string name="recorder_transcriptions_status_enabled">Canlı deşifre açık ve kayıt başladığında otomatik olarak başlayacak.</string>
     <string name="recorder_transcriptions_status_off">Canlı Deşifre kapalı.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">Bu model artık desteklenmiyor ve deşifre yapmayacak. Lütfen ayarlardan farklı bir model seçin.</string>
     <string name="delete_stt_model_dialog_text">Deşifre modelini silmek istediğinizden emin misiniz? Bunu silmek gerçek zamanlı deşifre yapılmasını engeller</string>
@@ -267,7 +267,7 @@
     <string name="menu_option_speech_enhancement">Konuşma İyileştirici</string>
     <string name="speech_enhancement_sheet_title">Konuşma İyileştirici</string>
     <string name="speech_enhancement_experimental_label">Deneysel</string>
-    <string name="speech_enhancement_desc">Bu kayıttaki arka plan gürültüsünü oynatma sırasında kaldırır. Orijinal dosya asla değiştirilmez.</string>
+    <string name="speech_enhancement_desc">Bu kayıttaki beyaz gürültüyü gerçek zamanlı olarak kaldırır.</string>
     <string name="speech_enhancement_resampler_hint">İyileştirme için ses %1$.1f kHz’den 48 kHz’e yeniden örnekleniyor.</string>
     <string name="speech_enhancement_stereo_unsupported">Stereo kayıtlar henüz desteklenmiyor; bu dosya için iyileştirme atlanıyor.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -438,4 +438,6 @@
     <string name="stt_model_state_update_available">Güncelleme Mevcut</string>
     <string name="stt_model_locale_label">"Dil: "</string>
     <string name="stt_model_size_label">"Boyut: "</string>
+    <string name="action_play">Oynat</string>
+    <string name="app_language_sheet_text">Uygulama için varsayılan dili seçer</string>
 </resources>

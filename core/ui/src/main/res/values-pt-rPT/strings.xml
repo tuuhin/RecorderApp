@@ -95,7 +95,7 @@
     <string name="app_settings_common">Definições</string>
     <string name="recording_item_prefix_label">Prefixo da gravação</string>
     <string name="recording_settings_file_format_title">Nomes dos ficheiros</string>
-    <string name="recording_settings_file_format_text">Escolha uma estratégia para dar nomes aos ficheiros: hora atual ou contador</string>
+    <string name="recording_settings_file_format_text">Escolha uma estratégia para dar nomes aos ficheiros: hora atual ou número de gravações</string>
     <string name="recording_settings_pause_recorder_on_calls">Pausar gravador</string>
     <string name="recording_settings_pause_recorder_on_call_text">Pausar o gravador ao receber uma chamada</string>
     <string name="storage_statistics">Armazenamento</string>
@@ -154,7 +154,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">As chamadas recebidas podem distorcer o conteúdo da gravação. Permita que a gravação seja pausada quando receber uma chamada.</string>
     <string name="audio_metadata_file_location">Gravado em</string>
     <string name="recording_settings_file_allow_external_read">Mostrar gravações de outras aplicações</string>
-    <string name="recording_settings_file_allow_external_read_text">Permitir a apresentação de gravações de outras aplicações</string>
+    <string name="recording_settings_file_allow_external_read_text">Permitir a apresentação de gravações de voz de outras aplicações</string>
     <string name="write_request_accepted">Pedido de escrita aceite</string>
     <string name="write_request_rejected">Rejeitado</string>
     <string name="other_app_subtitle">Outra aplicação</string>
@@ -244,7 +244,7 @@
     <string name="recorder_transcriptions_about_dialog_title">Transcrições em tempo real</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">As transcrições em tempo real não estão ativadas. Ative-as nas definições para obter transcrições durante a gravação.</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">As transcrições em tempo real estão ativadas, mas não há nenhum modelo selecionado. Escolha um modelo nas definições para começar a transcrever</string>
-    <string name="recorder_transcriptions_status_running">As transcrições em tempo real estão em curso.</string>
+    <string name="recorder_transcriptions_status_enabled">A transcrição em tempo real está ativada e será iniciada automaticamente quando a gravação começar.</string>
     <string name="recorder_transcriptions_status_off">As transcrições em tempo real estão desativadas.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">Este modelo já não é suportado e não irá transcrever. Escolha outro modelo nas definições.</string>
     <string name="stt_models_list_title">Modelos de transcrição</string>
@@ -266,7 +266,7 @@
     <string name="menu_option_speech_enhancement">Melhorador da voz</string>
     <string name="speech_enhancement_sheet_title">Melhorador da voz</string>
     <string name="speech_enhancement_experimental_label">Experimental</string>
-    <string name="speech_enhancement_desc">Remove o ruído de fundo desta gravação durante a reprodução. O ficheiro original nunca é modificado.</string>
+    <string name="speech_enhancement_desc">Remove o ruído branco desta gravação em tempo real.</string>
     <string name="speech_enhancement_resampler_hint">A reamostrar o áudio de %1$.1f kHz para 48 kHz para o melhoramento.</string>
     <string name="speech_enhancement_stereo_unsupported">As gravações em estéreo ainda não são suportadas. O melhoramento é ignorado para este ficheiro.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -437,4 +437,6 @@
     <string name="stt_model_state_update_available">Atualização disponível</string>
     <string name="stt_model_locale_label">"Idioma: "</string>
     <string name="stt_model_size_label">"Tamanho: "</string>
+    <string name="action_play">Reproduzir</string>
+    <string name="app_language_sheet_text">Seleciona o idioma predefinido da aplicação</string>
 </resources>

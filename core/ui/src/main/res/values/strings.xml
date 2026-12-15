@@ -111,7 +111,7 @@
     <string name="app_settings_common">Settings</string>
     <string name="recording_item_prefix_label">Recording prefix</string>
     <string name="recording_settings_file_format_title">File Naming</string>
-    <string name="recording_settings_file_format_text">Pick a naming strategy file names, for now it can be either the current time or a count</string>
+    <string name="recording_settings_file_format_text">Pick a naming strategy file names,(based on current time or recordings count)</string>
     <string name="recording_settings_name_format_date_time" translatable="false">%s_2022–12–31–00:00:00</string>
     <string name="recording_settings_name_format_count" translatable="false">%s_001</string>
     <string name="recording_settings_pause_recorder_on_calls">Pause Recorder</string>
@@ -173,7 +173,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">Incoming calls can distort the content of the recording. Allow permission to pause the recording on incomming call</string>
     <string name="audio_metadata_file_location">Recorded at</string>
     <string name="recording_settings_file_allow_external_read">Show other app recordings</string>
-    <string name="recording_settings_file_allow_external_read_text">Allow to show other app recordings</string>
+    <string name="recording_settings_file_allow_external_read_text">Allow to show other app voice recordings</string>
     <string name="write_request_accepted">Write request accepted</string>
     <string name="write_request_rejected">Rejected</string>
     <string name="other_app_subtitle">Other App</string>
@@ -270,7 +270,7 @@
     <string name="recorder_transcriptions_about_dialog_title">Live Transcriptions</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Live Transcriptions are not enabled, Turn on from settings to receive live transcription while recording</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Live Transcriptions are enabled, but no model is selected. Pick a model in settings to start transcribing</string>
-    <string name="recorder_transcriptions_status_running">Live Transcriptions are running.</string>
+    <string name="recorder_transcriptions_status_enabled">Live transcription is on and will start automatically when recording begins</string>
     <string name="recorder_transcriptions_status_off">Live Transcriptions are turned off.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">This model is no longer supported and won\'t transcribe. Please pick a different model in settings.</string>
     <string name="stt_models_list_title">Transcription Models</string>
@@ -286,7 +286,7 @@
     <string name="menu_option_speech_enhancement">Speech Enhancer</string>
     <string name="speech_enhancement_sheet_title">Speech Enhancer</string>
     <string name="speech_enhancement_experimental_label">Experimental</string>
-    <string name="speech_enhancement_desc">Removes background noise from this recording while it plays. The original file is never modified.</string>
+    <string name="speech_enhancement_desc">Removes white noise from this recording in realtime.</string>
     <string name="speech_enhancement_resampler_hint">Resampling audio from %1$.1f kHz to 48 kHz for enhancement.</string>
     <string name="speech_enhancement_stereo_unsupported">Stereo recordings are not supported yet — enhancement is skipped for this file.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -454,4 +454,6 @@
     <string name="stt_model_state_update_available">Update Available</string>
     <string name="stt_model_locale_label">"Locale: "</string>
     <string name="stt_model_size_label">"Size: "</string>
+    <string name="action_play">Play</string>
+    <string name="app_language_sheet_text">Selects default language for the app</string>
 </resources>

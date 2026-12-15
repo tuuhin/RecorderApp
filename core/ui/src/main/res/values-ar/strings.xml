@@ -95,7 +95,7 @@
     <string name="app_settings_common">الإعدادات</string>
     <string name="recording_item_prefix_label">بادئة التسجيل</string>
     <string name="recording_settings_file_format_title">تسمية الملفات</string>
-    <string name="recording_settings_file_format_text">اختر طريقة تسمية الملفات؛ يمكنك حالياً استخدام الوقت الحالي أو رقم متسلسل</string>
+    <string name="recording_settings_file_format_text">اختر استراتيجية لتسمية الملفات (بناءً على الوقت الحالي أو عدد التسجيلات)</string>
     <string name="recording_settings_pause_recorder_on_calls">إيقاف التسجيل مؤقتاً</string>
     <string name="recording_settings_pause_recorder_on_call_text">إيقاف التسجيل مؤقتاً عند ورود مكالمة</string>
     <string name="storage_statistics">التخزين</string>
@@ -155,7 +155,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">قد تؤدي المكالمات الواردة إلى تشويه محتوى التسجيل. اسمح بالإذن لإيقاف التسجيل مؤقتاً عند ورود مكالمة</string>
     <string name="audio_metadata_file_location">تم التسجيل في</string>
     <string name="recording_settings_file_allow_external_read">إظهار تسجيلات التطبيقات الأخرى</string>
-    <string name="recording_settings_file_allow_external_read_text">السماح بإظهار تسجيلات التطبيقات الأخرى</string>
+    <string name="recording_settings_file_allow_external_read_text">السماح بإظهار تسجيلات الصوت من التطبيقات الأخرى</string>
     <string name="write_request_accepted">تم قبول طلب الكتابة</string>
     <string name="write_request_rejected">تم الرفض</string>
     <string name="other_app_subtitle">تطبيق آخر</string>
@@ -250,7 +250,7 @@
     <string name="recorder_transcriptions_about_dialog_title">النسخ المباشر</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">النسخ المباشر غير مفعّل. فعّله من الإعدادات لتلقي النسخ المباشر أثناء التسجيل</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">النسخ المباشر مفعّل، لكن لم يتم اختيار أي نموذج. اختر نموذجًا من الإعدادات لبدء النسخ</string>
-    <string name="recorder_transcriptions_status_running">النسخ المباشر قيد التشغيل.</string>
+    <string name="recorder_transcriptions_status_enabled">النسخ المباشر مفعّل وسيبدأ تلقائياً عند بدء التسجيل</string>
     <string name="recorder_transcriptions_status_off">النسخ المباشر متوقف.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">لم يعد هذا النموذج مدعومًا ولن يقوم بالنسخ. يرجى اختيار نموذج مختلف من الإعدادات.</string>
     <string name="stt_models_list_title">نماذج النسخ</string>
@@ -266,7 +266,7 @@
     <string name="menu_option_speech_enhancement">مُحسِّن الكلام</string>
     <string name="speech_enhancement_sheet_title">مُحسِّن الكلام</string>
     <string name="speech_enhancement_experimental_label">تجريبي</string>
-    <string name="speech_enhancement_desc">يزيل ضجيج الخلفية من هذا التسجيل أثناء تشغيله. لا يتم تعديل الملف الأصلي أبداً.</string>
+    <string name="speech_enhancement_desc">يزيل الضجيج الأبيض من هذا التسجيل في الوقت الفعلي.</string>
     <string name="speech_enhancement_resampler_hint">إعادة أخذ عينات الصوت من %1$.1f kHz إلى 48 kHz لتحسين الكلام.</string>
     <string name="speech_enhancement_stereo_unsupported">التسجيلات الستيريو غير مدعومة بعد، لذا سيتم تخطي التحسين لهذا الملف.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -437,4 +437,6 @@
     <string name="stt_model_state_update_available">يتوفر تحديث</string>
     <string name="stt_model_locale_label">"اللغة: "</string>
     <string name="stt_model_size_label">"الحجم: "</string>
+    <string name="action_play">تشغيل</string>
+    <string name="app_language_sheet_text">يحدد اللغة الافتراضية للتطبيق</string>
 </resources>

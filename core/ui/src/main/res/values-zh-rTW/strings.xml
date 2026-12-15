@@ -95,7 +95,7 @@
     <string name="app_settings_common">設定</string>
     <string name="recording_item_prefix_label">錄音檔名前綴</string>
     <string name="recording_settings_file_format_title">檔案命名</string>
-    <string name="recording_settings_file_format_text">選擇檔案命名方式：目前時間或計數</string>
+    <string name="recording_settings_file_format_text">選擇檔案命名方式：依目前時間或錄音數量</string>
     <string name="recording_settings_pause_recorder_on_calls">暫停錄音機</string>
     <string name="recording_settings_pause_recorder_on_call_text">來電時暫停錄音</string>
     <string name="storage_statistics">儲存空間</string>
@@ -154,7 +154,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">來電可能會影響錄音內容。允許來電時暫停錄音</string>
     <string name="audio_metadata_file_location">錄製位置</string>
     <string name="recording_settings_file_allow_external_read">顯示其他應用程式的錄音</string>
-    <string name="recording_settings_file_allow_external_read_text">允許顯示其他應用程式的錄音</string>
+    <string name="recording_settings_file_allow_external_read_text">允許顯示其他應用程式的語音錄音</string>
     <string name="write_request_accepted">已接受寫入要求</string>
     <string name="write_request_rejected">已拒絕</string>
     <string name="other_app_subtitle">其他應用程式</string>
@@ -244,7 +244,7 @@
     <string name="recorder_transcriptions_about_dialog_title">即時轉錄</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">尚未啟用即時轉錄。請前往設定開啟，以便在錄音時進行即時轉錄</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">即時轉錄已啟用，但尚未選擇模型。請在設定中選擇模型以開始轉錄</string>
-    <string name="recorder_transcriptions_status_running">即時轉錄正在執行。</string>
+    <string name="recorder_transcriptions_status_enabled">即時轉錄已開啟，將在開始錄音時自動啟動。</string>
     <string name="recorder_transcriptions_status_off">即時轉錄已關閉。</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">此模型已不再支援，將無法轉錄。請在設定中選擇其他模型。</string>
     <string name="stt_models_list_title">轉錄模型</string>
@@ -266,7 +266,7 @@
     <string name="menu_option_speech_enhancement">語音增強器</string>
     <string name="speech_enhancement_sheet_title">語音增強器</string>
     <string name="speech_enhancement_experimental_label">實驗性</string>
-    <string name="speech_enhancement_desc">播放此錄音時移除背景噪音。原始檔案永不修改。</string>
+    <string name="speech_enhancement_desc">即時移除此錄音中的白噪音。</string>
     <string name="speech_enhancement_resampler_hint">正在將音訊從 %1$.1f kHz 重新取樣至 48 kHz 以進行增強。</string>
     <string name="speech_enhancement_stereo_unsupported">尚不支援立體聲錄音，此檔案將略過增強。</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -437,4 +437,6 @@
     <string name="stt_model_state_update_available">有可用更新</string>
     <string name="stt_model_locale_label">"語言區域: "</string>
     <string name="stt_model_size_label">"大小: "</string>
+    <string name="action_play">播放</string>
+    <string name="app_language_sheet_text">選擇應用程式的預設語言</string>
 </resources>

@@ -4,8 +4,8 @@
     <string name="app_metadata_tagline">Record, transcribe and enhance — everything stays on your device.</string>
     <string name="app_metadata_version_format">v%1$s</string>
     <string name="app_metadata_share_app">Share the app</string>
-    <string name="app_metadata_share_app_via">Share RecorderApp via</string>
-    <string name="app_metadata_share_app_text">Check out RecorderApp, a private on-device voice recorder: %1$s</string>
+    <string name="app_metadata_share_app_via" translatable="false">Share RecorderApp via</string>
+    <string name="app_metadata_share_app_text" translatable="false">Check out RecorderApp, a private on-device voice recorder: %1$s</string>
     <string name="app_metadata_crafted_by">Crafted by</string>
     <string name="app_metadata_github" translatable="false">GitHub</string>
     <string name="app_metadata_x" translatable="false">X</string>
@@ -20,7 +20,7 @@
     <string name="help_when_you_ask">When you ask</string>
     <string name="help_include_device_info">Include device info</string>
     <string name="help_device_info_summary" translatable="false">%1$s · %2$s · Android %3$s · RecorderApp %4$s</string>
-    <string name="help_email_subject">RecorderApp feedback</string>
+    <string name="help_email_subject" translatable="false">RecorderApp feedback</string>
     <string name="help_email_body_device_info" translatable="false">\n\nDevice info:\nModel: %1$s\nManufacturer: %2$s\nAndroid: %3$s\nApp: %4$s</string>
     <string name="help_issue_body_device_info" translatable="false">### Device info\n\n- Model: %1$s\n- Manufacturer: %2$s\n- Android: %3$s\n- App: %4$s</string>
     <string name="privacy_headline">Nothing leaves your device</string>
@@ -47,5 +47,6 @@
     <string name="licenses_credits_inference">Inference runtime</string>
     <string name="licenses_credits_inference_desc">sherpa-onnx and ONNX Runtime for on-device transcription and enhancement</string>
     <string name="licenses_open_source_title">Open source libraries</string>
+    <string name="app_metadata_sponsors">Sponsor project</string>
 
 </resources>

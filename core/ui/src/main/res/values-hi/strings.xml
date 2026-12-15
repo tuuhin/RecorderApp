@@ -96,7 +96,7 @@
     <string name="app_settings_common">सेटिंग्स</string>
     <string name="recording_item_prefix_label">रिकॉर्डिंग उपसर्ग</string>
     <string name="recording_settings_file_format_title">फ़ाइल नामकरण</string>
-    <string name="recording_settings_file_format_text">फ़ाइल नाम के लिए रणनीति चुनें, यह वर्तमान समय या एक काउंट हो सकता है</string>
+    <string name="recording_settings_file_format_text">फ़ाइल नाम के लिए एक नामकरण रणनीति चुनें (वर्तमान समय या रिकॉर्डिंग की संख्या के आधार पर)</string>
     <string name="recording_settings_pause_recorder_on_calls">रिकॉर्डर रोकें</string>
     <string name="recording_settings_pause_recorder_on_call_text">आने वाली कॉल पर रिकॉर्डर रोकें</string>
     <string name="storage_statistics">स्टोरेज</string>
@@ -155,7 +155,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">आने वाली कॉल रिकॉर्डिंग को प्रभावित कर सकती है। कॉल आने पर रिकॉर्डिंग को रोकने की अनुमति दें।</string>
     <string name="audio_metadata_file_location">यहाँ रिकॉर्ड किया गया</string>
     <string name="recording_settings_file_allow_external_read">अन्य ऐप रिकॉर्डिंग दिखाएँ</string>
-    <string name="recording_settings_file_allow_external_read_text">अन्य ऐप रिकॉर्डिंग दिखाने की अनुमति दें</string>
+    <string name="recording_settings_file_allow_external_read_text">अन्य ऐप की वॉइस रिकॉर्डिंग दिखाने की अनुमति दें</string>
     <string name="write_request_accepted">लिखने का अनुरोध स्वीकार किया गया</string>
     <string name="write_request_rejected">अस्वीकृत</string>
     <string name="other_app_subtitle">अन्य ऐप</string>
@@ -245,7 +245,7 @@
     <string name="recorder_transcriptions_about_dialog_title">लाइव ट्रांसक्रिप्शन</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">लाइव ट्रांसक्रिप्शन चालू नहीं है, रिकॉर्डिंग के दौरान लाइव ट्रांसक्रिप्शन प्राप्त करने के लिए इसे सेटिंग्स से चालू करें।</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">लाइव ट्रांसक्रिप्शन चालू है, लेकिन कोई मॉडल चयनित नहीं है। ट्रांसक्रिप्शन शुरू करने के लिए सेटिंग्स में एक मॉडल चुनें</string>
-    <string name="recorder_transcriptions_status_running">लाइव ट्रांसक्रिप्शन चल रहा है।</string>
+    <string name="recorder_transcriptions_status_enabled">लाइव ट्रांसक्रिप्शन चालू है और रिकॉर्डिंग शुरू होते ही स्वतः शुरू हो जाएगा।</string>
     <string name="recorder_transcriptions_status_off">लाइव ट्रांसक्रिप्शन बंद है।</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">यह मॉडल अब समर्थित नहीं है और ट्रांसक्रिप्शन नहीं करेगा। कृपया सेटिंग्स में कोई दूसरा मॉडल चुनें।</string>
     <string name="stt_models_list_title">प्रतिलेखन मॉडल</string>
@@ -267,7 +267,7 @@
     <string name="menu_option_speech_enhancement">वाक् संवर्धक</string>
     <string name="speech_enhancement_sheet_title">वाक् संवर्धक</string>
     <string name="speech_enhancement_experimental_label">प्रायोगिक</string>
-    <string name="speech_enhancement_desc">चलाते समय इस रिकॉर्डिंग से पृष्ठभूमि का शोर हटाता है। मूल फ़ाइल कभी नहीं बदली जाती।</string>
+    <string name="speech_enhancement_desc">इस रिकॉर्डिंग से व्हाइट नॉइज़ को रियल-टाइम में हटाता है।</string>
     <string name="speech_enhancement_resampler_hint">संवर्धन के लिए ऑडियो को %1$.1f kHz से 48 kHz पर पुनः नमूना किया जा रहा है।</string>
     <string name="speech_enhancement_stereo_unsupported">स्टीरियो रिकॉर्डिंग अभी समर्थित नहीं हैं, इसलिए इस फ़ाइल के लिए संवर्धन छोड़ दिया जाता है।</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -438,4 +438,6 @@
     <string name="stt_model_state_update_available">अपडेट उपलब्ध</string>
     <string name="stt_model_locale_label">"भाषा: "</string>
     <string name="stt_model_size_label">"आकार: "</string>
+    <string name="action_play">चलाएँ</string>
+    <string name="app_language_sheet_text">ऐप के लिए डिफ़ॉल्ट भाषा चुनें</string>
 </resources>

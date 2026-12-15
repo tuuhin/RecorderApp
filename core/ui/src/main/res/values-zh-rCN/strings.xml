@@ -95,7 +95,7 @@
     <string name="app_settings_common">设置</string>
     <string name="recording_item_prefix_label">录音前缀</string>
     <string name="recording_settings_file_format_title">文件命名</string>
-    <string name="recording_settings_file_format_text">选择命名方式：当前时间或计数</string>
+    <string name="recording_settings_file_format_text">选择文件命名方式：按当前时间或录音数量</string>
     <string name="recording_settings_pause_recorder_on_calls">暂停录音机</string>
     <string name="recording_settings_pause_recorder_on_call_text">来电时暂停录音</string>
     <string name="storage_statistics">存储空间</string>
@@ -154,7 +154,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">来电可能会影响录音内容。允许来电时暂停录音</string>
     <string name="audio_metadata_file_location">录制于</string>
     <string name="recording_settings_file_allow_external_read">显示其他应用的录音</string>
-    <string name="recording_settings_file_allow_external_read_text">允许显示其他应用的录音</string>
+    <string name="recording_settings_file_allow_external_read_text">允许显示其他应用的语音录音</string>
     <string name="write_request_accepted">写入请求已接受</string>
     <string name="write_request_rejected">已拒绝</string>
     <string name="other_app_subtitle">其他应用</string>
@@ -244,7 +244,7 @@
     <string name="recorder_transcriptions_about_dialog_title">实时转录</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">实时转录未启用。请在设置中开启，以便录音时进行实时转录</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">实时转录已启用，但尚未选择模型。请在设置中选择模型以开始转录</string>
-    <string name="recorder_transcriptions_status_running">实时转录正在运行。</string>
+    <string name="recorder_transcriptions_status_enabled">实时转录已开启，将在开始录音时自动启动。</string>
     <string name="recorder_transcriptions_status_off">实时转录已关闭。</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">此模型已不再受支持，将无法转录。请在设置中选择其他模型。</string>
     <string name="stt_models_list_title">转录模型</string>
@@ -266,7 +266,7 @@
     <string name="menu_option_speech_enhancement">语音增强器</string>
     <string name="speech_enhancement_sheet_title">语音增强器</string>
     <string name="speech_enhancement_experimental_label">实验性</string>
-    <string name="speech_enhancement_desc">播放此录音时去除背景噪声。原始文件永不修改。</string>
+    <string name="speech_enhancement_desc">实时去除此录音中的白噪声。</string>
     <string name="speech_enhancement_resampler_hint">正在将音频从 %1$.1f kHz 重采样至 48 kHz 以进行增强。</string>
     <string name="speech_enhancement_stereo_unsupported">暂不支持立体声录音，此文件将跳过增强。</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -437,4 +437,6 @@
     <string name="stt_model_state_update_available">有可用更新</string>
     <string name="stt_model_locale_label">"语言区域: "</string>
     <string name="stt_model_size_label">"大小: "</string>
+    <string name="action_play">播放</string>
+    <string name="app_language_sheet_text">选择应用的默认语言</string>
 </resources>
