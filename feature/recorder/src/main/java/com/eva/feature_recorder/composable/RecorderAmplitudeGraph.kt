@@ -45,11 +45,11 @@ internal fun RecorderAmplitudeGraph(
 	timelineFontFamily: FontFamily = FontFamily.Monospace,
 	timelineTextColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 	containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
-	shape: Shape = MaterialTheme.shapes.small,
+    shape: Shape = MaterialTheme.shapes.large,
 	contentPadding: PaddingValues = PaddingValues(
-		horizontal = dimensionResource(id = R.dimen.graph_card_padding),
-		vertical = dimensionResource(R.dimen.graph_card_padding_other)
-	),
+        horizontal = dimensionResource(id = R.dimen.graph_card_horizontal),
+        vertical = dimensionResource(R.dimen.graph_card_padding_vertical),
+    ),
 ) {
 	val textMeasurer = rememberTextMeasurer()
 	val bookMarkDrawable = painterResource(R.drawable.ic_bookmark)
@@ -61,70 +61,70 @@ internal fun RecorderAmplitudeGraph(
 	) {
 		Spacer(
 			modifier = Modifier
-				.padding(paddingValues = contentPadding)
-				.defaultMinSize(minHeight = dimensionResource(id = R.dimen.line_graph_min_height))
-				.drawWithCache {
-					val blockSize = RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
-					val centerYAxis = size.height / 2
+                .padding(paddingValues = contentPadding)
+                .defaultMinSize(minHeight = dimensionResource(id = R.dimen.line_graph_min_height))
+                .drawWithCache {
+                    val blockSize = RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
+                    val centerYAxis = size.height / 2
 
-					val spikesWidth = size.width / RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
-					val spikesGap = (spikesWidth - 1.5.dp.toPx()).let { amt ->
-						if (amt >= 0f) amt else 2.dp.toPx()
-					}
+                    val spikesWidth = size.width / RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
+                    val spikesGap = (spikesWidth - 1.5.dp.toPx()).let { amt ->
+                        if (amt >= 0f) amt else 2.dp.toPx()
+                    }
 
-					onDrawBehind {
+                    onDrawBehind {
 
-						val result = recoderPointsCallback()
-						val actualResult = result.takeWhile { !it.isPaddingPoint }
+                        val result = recoderPointsCallback()
+                        val actualResult = result.takeWhile { !it.isPaddingPoint }
 
-						val rmsData = actualResult.map { it.rmsValue }
-						val timelineInMillis = result.map { it.timeInMillis }
+                        val rmsData = actualResult.map { it.rmsValue }
+                        val timelineInMillis = result.map { it.timeInMillis }
 
-						val translateAmount = if (actualResult.size <= blockSize) 0f
-						else (blockSize - actualResult.size) * spikesWidth
+                        val translateAmount = if (actualResult.size <= blockSize) 0f
+                        else (blockSize - actualResult.size) * spikesWidth
 
-						val bookmarksToDraw = if (timelineInMillis.isNotEmpty()) {
-							// min is required not to draw extra lines and max ensures it doesn't
-							// cross the line
-							val range = timelineInMillis.min()..<timelineInMillis.max()
+                        val bookmarksToDraw = if (timelineInMillis.isNotEmpty()) {
+                            // min is required not to draw extra lines and max ensures it doesn't
+                            // cross the line
+                            val range = timelineInMillis.min()..<timelineInMillis.max()
 
-							bookMarksDeferred()
-								.filter { time -> time.inWholeMilliseconds in range }
-								.map { it.inWholeMilliseconds }
-						}
-						// otherwise its empty
-						else emptyList()
+                            bookMarksDeferred()
+                                .filter { time -> time.inWholeMilliseconds in range }
+                                .map { it.inWholeMilliseconds }
+                        }
+                        // otherwise its empty
+                        else emptyList()
 
-						// clipping ensure we don't draw extras
-						clipRect(right = size.width + 5.dp.toPx()) {
-							translate(left = translateAmount) {
-								drawAmplitudeGraph(
-									amplitudes = rmsData,
-									spikesGap = spikesGap,
-									centerYAxis = centerYAxis,
-									spikesWidth = spikesWidth,
-									barColor = chartColor,
-								)
-							}
-						}
-						translate(translateAmount) {
-							drawRecorderTimeline(
-								image = bookMarkDrawable,
-								timelineInMillis = timelineInMillis,
-								bookMarks = bookmarksToDraw,
-								textMeasurer = textMeasurer,
-								spikesWidth = spikesWidth,
-								strokeWidthThick = 2.dp.toPx(),
-								strokeWidthLight = 1.25.dp.toPx(),
-								bookMarkColor = bookMarkColor,
-								outlineColor = timelineColor,
-								outlineVariant = timelineColorVariant,
-								textStyle = timelineTextStyle.copy(fontFamily = timelineFontFamily),
-								textColor = timelineTextColor
-							)
-						}
-					}
-				},
+                        // clipping ensure we don't draw extras
+                        clipRect(right = size.width + 5.dp.toPx()) {
+                            translate(left = translateAmount) {
+                                drawAmplitudeGraph(
+                                    amplitudes = rmsData,
+                                    spikesGap = spikesGap,
+                                    centerYAxis = centerYAxis,
+                                    spikesWidth = spikesWidth,
+                                    barColor = chartColor,
+                                )
+                            }
+                        }
+                        translate(translateAmount) {
+                            drawRecorderTimeline(
+                                image = bookMarkDrawable,
+                                timelineInMillis = timelineInMillis,
+                                bookMarks = bookmarksToDraw,
+                                textMeasurer = textMeasurer,
+                                spikesWidth = spikesWidth,
+                                strokeWidthThick = 2.dp.toPx(),
+                                strokeWidthLight = 1.25.dp.toPx(),
+                                bookMarkColor = bookMarkColor,
+                                outlineColor = timelineColor,
+                                outlineVariant = timelineColorVariant,
+                                textStyle = timelineTextStyle.copy(fontFamily = timelineFontFamily),
+                                textColor = timelineTextColor
+                            )
+                        }
+                    }
+                },
 		)
 	}
 }

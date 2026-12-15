@@ -176,8 +176,8 @@ internal fun AudioEditorScreen(
                         onClipConfigChange = { onEvent(EditorScreenEvent.OnClipConfigChange(it)) },
                         modifier = Modifier.fillMaxWidth(),
                         contentPadding = PaddingValues(
-                            horizontal = dimensionResource(R.dimen.graph_card_padding),
-                            vertical = dimensionResource(R.dimen.graph_card_padding_other),
+                            horizontal = dimensionResource(R.dimen.graph_card_horizontal),
+                            vertical = dimensionResource(R.dimen.graph_card_padding_vertical),
                         ),
                     )
                     AudioClipChipRow(

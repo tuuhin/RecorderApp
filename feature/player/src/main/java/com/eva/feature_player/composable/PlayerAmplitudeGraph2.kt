@@ -126,8 +126,8 @@ internal fun PlayerAmplitudeGraph2(
     onSeekEnd: () -> Unit = {},
     shape: Shape = MaterialTheme.shapes.small,
     contentPadding: PaddingValues = PaddingValues(
-        horizontal = dimensionResource(id = R.dimen.graph_card_padding),
-        vertical = dimensionResource(id = R.dimen.graph_card_padding_other),
+        horizontal = dimensionResource(id = R.dimen.graph_card_horizontal),
+        vertical = dimensionResource(id = R.dimen.graph_card_padding_vertical),
     ),
 ) {
     val totalDuration by remember(trackData) { derivedStateOf { trackData().total } }

@@ -1,18 +1,23 @@
 package com.eva.feature_recorder.composable
 
-
 import androidx.compose.animation.animateBounds
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlexAlignContent
+import androidx.compose.foundation.layout.FlexAlignItems
+import androidx.compose.foundation.layout.FlexBox
+import androidx.compose.foundation.layout.FlexDirection
+import androidx.compose.foundation.layout.FlexJustifyContent
+import androidx.compose.foundation.layout.FlexWrap
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -26,15 +31,14 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
 
-
 @Composable
 internal fun TranscriptionSegmentText(
     segmentModel: TranscriptionSegmentModel?,
     modifier: Modifier = Modifier,
     fontFamily: FontFamily = FontFamily.Default,
-    baseColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    baseColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
     finalColor: Color = MaterialTheme.colorScheme.primary,
-    maxVisibleCharacters: Int = 80,
+    maxVisibleCharacters: Int = 60,
 ) {
     val whitespaceRegex = remember { Regex("\\s+") }
 
@@ -59,11 +63,17 @@ internal fun TranscriptionSegmentText(
     }
 
     LookaheadScope {
-        FlowRow(
-            modifier = modifier,
-            horizontalArrangement = Arrangement.Center,
-            verticalArrangement = Arrangement.Bottom,
-            maxItemsInEachRow = 8,
+        FlexBox(
+            config = {
+                direction(FlexDirection.Row)
+                wrap(FlexWrap.Wrap)
+                justifyContent(FlexJustifyContent.Center)
+                alignItems(FlexAlignItems.Center)
+                alignContent(FlexAlignContent.Center)
+                rowGap(4.dp)
+                columnGap(4.dp)
+            },
+            modifier = modifier.fillMaxWidth(),
         ) {
             loop@ for ((index, word) in words.withIndex()) {
                 key(segmentId, index) {
@@ -71,25 +81,42 @@ internal fun TranscriptionSegmentText(
                     if (!isVisible) continue@loop
                     val isLatestWord = index == words.lastIndex
 
+                    val alpha = remember { Animatable(0f) }
+                    LaunchedEffect(Unit) {
+                        alpha.animateTo(
+                            targetValue = 1f,
+                            animationSpec = tween(
+                                durationMillis = 240,
+                                easing = FastOutSlowInEasing,
+                            ),
+                        )
+                    }
+
                     val color by animateColorAsState(
                         targetValue = if (isLatestWord) finalColor else baseColor,
-                        animationSpec = tween(durationMillis = 120, easing = FastOutSlowInEasing),
+                        animationSpec = tween(
+                            durationMillis = 320,
+                            easing = FastOutSlowInEasing,
+                        ),
                         label = "wordColor",
                     )
 
                     BasicText(
                         text = word,
-                        style = MaterialTheme.typography.bodyLargeEmphasized.copy(
+                        style = MaterialTheme.typography.bodyLarge.copy(
                             fontFamily = fontFamily,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Medium,
                         ),
-                        color = { color },
-                        modifier = Modifier
-                            .animateBounds(
-                                lookaheadScope = this@LookaheadScope,
-                                boundsTransform = { _, _ -> tween(durationMillis = 50, easing = FastOutSlowInEasing) },
-                            )
-                            .padding(horizontal = 2.dp),
+                        color = { color.copy(alpha = color.alpha * alpha.value) },
+                        modifier = Modifier.animateBounds(
+                            lookaheadScope = this@LookaheadScope,
+                            boundsTransform = { _, _ ->
+                                tween(
+                                    durationMillis = 220,
+                                    easing = FastOutSlowInEasing,
+                                )
+                            },
+                        ),
                     )
                 }
             }
@@ -105,6 +132,8 @@ fun TranscriptionSegmentTextPreview() = Surface {
             -1L,
             "Some segment line",
         ),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(60.dp),
     )
 }

@@ -1,33 +1,26 @@
 package com.eva.feature_recorder.composable
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
+import androidx.compose.animation.CapturedAnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RichTooltip
+import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.SplitButtonDefaults
+import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -40,162 +33,180 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.eva.ui.R
 import com.eva.ui.animation.SharedElementTransitionKeys
 import com.eva.ui.animation.sharedBoundsWrapper
 import com.eva.ui.theme.RecorderAppTheme
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
 internal fun RecorderTopBar(
-	showActions: Boolean,
-	modifier: Modifier = Modifier,
-	onNavigateToBin: () -> Unit = {},
-	onNavigateToSettings: () -> Unit = {},
-	onNavigateToRecordings: () -> Unit = {},
-	navigation: @Composable () -> Unit = {},
-	onAddBookMark: () -> Unit = {},
-	colors: TopAppBarColors = TopAppBarDefaults
-		.topAppBarColors(actionIconContentColor = MaterialTheme.colorScheme.primary),
+    showActions: Boolean,
+    modifier: Modifier = Modifier,
+    onNavigateToBin: () -> Unit = {},
+    onNavigateToSettings: () -> Unit = {},
+    onNavigateToRecordings: () -> Unit = {},
+    navigation: @Composable () -> Unit = {},
+    colors: TopAppBarColors = TopAppBarDefaults.topAppBarColors(actionIconContentColor = MaterialTheme.colorScheme.primary),
 ) {
-	var showDropDown by remember { mutableStateOf(false) }
-
-	TopAppBar(
-		title = { Text(text = stringResource(id = R.string.recorder_top_bar_title)) },
-		navigationIcon = navigation,
-		actions = {
-			AnimatedContent(
-				targetState = showActions,
-				label = "Is normal action visible",
-				transitionSpec = { bookMarksButtonAnimation() },
-				contentAlignment = Alignment.BottomCenter,
-				modifier = Modifier.widthIn(min = 60.dp)
-			) { isNormal ->
-				if (isNormal) {
-					TextButton(
-						onClick = onNavigateToRecordings,
-						modifier = Modifier.sharedBoundsWrapper(key = SharedElementTransitionKeys.RECORDINGS_LIST_SHARED_BOUNDS)
-					) {
-						Text(
-							text = stringResource(id = R.string.show_recordings_list),
-							fontWeight = FontWeight.SemiBold
-						)
-					}
-				} else {
-					TooltipBox(
-						positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-							TooltipAnchorPosition.Below
-						),
-						tooltip = {
-							RichTooltip {
-								Text(text = stringResource(R.string.bookmark_tooltip_text))
-							}
-						},
-						state = rememberTooltipState()
-					) {
-						TextButton(onClick = onAddBookMark) {
-							Text(
-								text = stringResource(id = R.string.add_recording_bookmark),
-								fontWeight = FontWeight.SemiBold
-							)
-						}
-					}
-				}
-			}
-			AnimatedVisibility(
-				visible = showActions,
-				enter = slideInHorizontally() + fadeIn(),
-				exit = slideOutHorizontally() + fadeOut()
-			) {
-				Box {
-					IconButton(
-						onClick = { showDropDown = !showDropDown },
-					) {
-						Icon(
-							imageVector = Icons.Default.MoreVert,
-							contentDescription = stringResource(id = R.string.menu_more_option)
-						)
-					}
-					DropdownMenu(
-						expanded = showDropDown,
-						onDismissRequest = { showDropDown = false },
-						shape = MaterialTheme.shapes.medium
-					) {
-						DropdownMenuItem(
-							text = { Text(text = stringResource(id = R.string.menu_option_recycle_bin)) },
-							onClick = {
-								onNavigateToBin()
-								showDropDown = false
-							},
-							leadingIcon = {
-								Icon(
-									painter = painterResource(id = R.drawable.ic_delete),
-									contentDescription = stringResource(id = R.string.menu_option_recycle_bin)
-								)
-							},
-						)
-						DropdownMenuItem(
-							text = { Text(text = stringResource(id = R.string.menu_option_settings)) },
-							onClick = {
-								onNavigateToSettings()
-								showDropDown = false
-							},
-							leadingIcon = {
-								Icon(
-									painter = painterResource(id = R.drawable.ic_settings),
-									contentDescription = stringResource(id = R.string.menu_option_settings)
-								)
-							},
-						)
-					}
-				}
-			}
-		},
-		colors = colors,
-		modifier = modifier,
-	)
+    TopAppBar(
+        title = { Text(text = stringResource(id = R.string.recorder_top_bar_title)) },
+        navigationIcon = navigation,
+        actions = {
+            RecorderTopBarActions(
+                showActions = showActions,
+                onNavigateToBin = onNavigateToBin,
+                onNavigateToSettings = onNavigateToSettings,
+                onNavigateToRecordings = onNavigateToRecordings,
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+        },
+        colors = colors,
+        modifier = modifier,
+    )
 }
-
-private fun bookMarksButtonAnimation(): ContentTransform {
-
-	val slideAnimation = spring<IntOffset>(
-		dampingRatio = Spring.DampingRatioLowBouncy,
-		stiffness = Spring.StiffnessLow
-	)
-
-	val fadeAnimation = tween<Float>(durationMillis = 400, easing = FastOutSlowInEasing)
-
-	return slideInHorizontally(slideAnimation) + scaleIn(fadeAnimation) togetherWith
-			slideOutHorizontally(slideAnimation) + fadeOut(fadeAnimation)
-}
-
-private class BooleanPreviewParams :
-	CollectionPreviewParameterProvider<Boolean>(listOf(true, false))
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RecorderTopBarActions(
+    showActions: Boolean,
+    modifier: Modifier = Modifier,
+    onNavigateToBin: () -> Unit = {},
+    onNavigateToSettings: () -> Unit = {},
+    onNavigateToRecordings: () -> Unit = {},
+) {
+    val motionScheme = MaterialTheme.motionScheme
+
+    var showDropDown by remember { mutableStateOf(false) }
+    val menuBarIconRotate: Float by animateFloatAsState(
+        targetValue = if (showDropDown) 180f else 0f,
+        label = "Trailing Icon Rotation",
+    )
+
+    CapturedAnimatedVisibility(
+        visible = showActions,
+        label = "Is normal action visible",
+        enter = slideInHorizontally(motionScheme.defaultEffectsSpec()) { width -> width / 2 } +
+            scaleIn(animationSpec = motionScheme.defaultSpatialSpec(), initialScale = .4f),
+        exit = slideOutHorizontally(motionScheme.defaultEffectsSpec()) { width -> width / 2 } +
+            fadeOut(targetAlpha = .2f),
+        modifier = modifier,
+    ) {
+        SplitButtonLayout(
+            leadingButton = {
+                TooltipBox(
+                    positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+                        TooltipAnchorPosition.Below,
+                    ),
+                    tooltip = {
+                        PlainTooltip {
+                            Text(text = stringResource(id = R.string.show_recordings_list))
+                        }
+                    },
+                    state = rememberTooltipState(),
+                ) {
+                    SplitButtonDefaults.LeadingButton(
+                        onClick = onNavigateToRecordings,
+                        modifier = Modifier.sharedBoundsWrapper(key = SharedElementTransitionKeys.RECORDINGS_LIST_SHARED_BOUNDS),
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.show_recordings_list),
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                    }
+                }
+            },
+            trailingButton = {
+                Box {
+                    TooltipBox(
+                        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+                            TooltipAnchorPosition.Below,
+                        ),
+                        tooltip = {
+                            PlainTooltip {
+                                Text(text = stringResource(id = R.string.menu_more_option))
+                            }
+                        },
+                        state = rememberTooltipState(),
+                    ) {
+                        SplitButtonDefaults.TrailingButton(
+                            checked = showDropDown,
+                            onCheckedChange = { showDropDown = it },
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_keyboard_arrow_down),
+                                modifier =
+                                    Modifier
+                                        .size(SplitButtonDefaults.TrailingIconSize)
+                                        .graphicsLayer() { this.rotationZ = menuBarIconRotate },
+                                contentDescription = null,
+                            )
+                        }
+                    }
+                    DropdownMenu(
+                        expanded = showDropDown,
+                        onDismissRequest = { showDropDown = false },
+                        shape = MaterialTheme.shapes.medium,
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(text = stringResource(id = R.string.menu_option_recycle_bin)) },
+                            onClick = {
+                                onNavigateToBin()
+                                showDropDown = false
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_delete),
+                                    contentDescription = stringResource(id = R.string.menu_option_recycle_bin),
+                                )
+                            },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(text = stringResource(id = R.string.menu_option_settings)) },
+                            onClick = {
+                                onNavigateToSettings()
+                                showDropDown = false
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_settings),
+                                    contentDescription = stringResource(id = R.string.menu_option_settings),
+                                )
+                            },
+                        )
+                    }
+                }
+            },
+        )
+
+    }
+}
+
+
+private class BooleanPreviewParams :
+    CollectionPreviewParameterProvider<Boolean>(listOf(true, false))
+
 @PreviewLightDark
 @Composable
 private fun RecorderTopBarPreview(
-	@PreviewParameter(BooleanPreviewParams::class)
-	showActions: Boolean,
+    @PreviewParameter(BooleanPreviewParams::class)
+    showActions: Boolean,
 ) = RecorderAppTheme {
-	RecorderTopBar(
-		showActions = showActions,
-		navigation = {
-			Icon(
-				imageVector = Icons.AutoMirrored.Default.ArrowBack,
-				contentDescription = ""
-			)
-		},
-	)
+    RecorderTopBar(
+        showActions = showActions,
+        navigation = {
+            Icon(
+                imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                contentDescription = "",
+            )
+        },
+    )
 }

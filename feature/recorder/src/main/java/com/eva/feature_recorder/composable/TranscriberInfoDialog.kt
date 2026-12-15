@@ -8,16 +8,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
+import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -65,64 +67,79 @@ internal fun TranscriptionsDialog(
     val modelId = transcriptionSettings.modelId
     val isLegacyModel = selectedModel != null && selectedModel.isLegacyModel
 
-    AlertDialog(
+    BasicAlertDialog(
         onDismissRequest = onDismiss,
-        confirmButton = {
-            Button(
-                onClick = onOpenSettings,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
+        modifier = modifier,
+        properties = properties,
+    ) {
+        Surface(
+            shape = shape,
+            tonalElevation = tonalElevation,
+            color = containerColor,
+            contentColor = contentColorFor(containerColor),
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Text(stringResource(R.string.action_open_settings))
-            }
-        },
-        title = { Text(text = stringResource(R.string.recorder_transcriptions_about_dialog_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                when (modelId) {
-                    null if transcriptionSettings.isEnabled ->
-                        Text(stringResource(R.string.recorder_transcriptions_about_dialog_text_no_model_selected))
-
-                    null ->
-                        Text(stringResource(R.string.recorder_transcriptions_about_dialog_text_not_enabled))
-
-                    else -> {
-                        val running = transcriptionSettings.isEnabled && !isLegacyModel
-                        Text(
-                            stringResource(
-                                if (running) R.string.recorder_transcriptions_status_running
-                                else R.string.recorder_transcriptions_status_off,
-                            ),
-                        )
-                        AnimatedVisibility(selectedModel != null) {
-                            if (selectedModel == null) return@AnimatedVisibility
-                            SelectedModelCard(
-                                model = selectedModel,
-                                isLegacy = isLegacyModel,
-                            )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_stt),
+                        contentDescription = null,
+                        tint = iconContentColor,
+                        modifier = Modifier.size(32.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.recorder_transcriptions_about_dialog_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = titleContentColor,
+                    )
+                }
+                CompositionLocalProvider(LocalContentColor provides textContentColor) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        when (modelId) {
+                            null if transcriptionSettings.isEnabled -> Text(text = stringResource(R.string.recorder_transcriptions_about_dialog_text_no_model_selected))
+                            null -> Text(text = stringResource(R.string.recorder_transcriptions_about_dialog_text_not_enabled))
+                            else -> {
+                                val running = transcriptionSettings.isEnabled && !isLegacyModel
+                                Text(
+                                    text = stringResource(
+                                        if (running) R.string.recorder_transcriptions_status_running
+                                        else R.string.recorder_transcriptions_status_off,
+                                    ),
+                                )
+                                AnimatedVisibility(selectedModel != null) {
+                                    if (selectedModel == null) return@AnimatedVisibility
+                                    SelectedModelCard(
+                                        model = selectedModel,
+                                        isLegacy = isLegacyModel,
+                                    )
+                                }
+                                if (isLegacyModel) LegacyModelNotice()
+                            }
                         }
-                        if (isLegacyModel) LegacyModelNotice()
+                    }
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                ) {
+                    Button(
+                        onClick = onOpenSettings,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                        ),
+                    ) {
+                        Text(stringResource(R.string.action_open_settings))
                     }
                 }
             }
-        },
-        icon = {
-            Icon(
-                painter = painterResource(R.drawable.ic_stt),
-                contentDescription = null, modifier = Modifier.size(32.dp),
-            )
-        },
-        modifier = modifier,
-        shape = shape,
-        tonalElevation = tonalElevation,
-        containerColor = containerColor,
-        textContentColor = textContentColor,
-        titleContentColor = titleContentColor,
-        iconContentColor = iconContentColor,
-        properties = properties,
-    )
+        }
+    }
 }
 
 @Composable

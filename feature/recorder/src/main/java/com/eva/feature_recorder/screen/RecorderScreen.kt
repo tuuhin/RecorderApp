@@ -67,7 +67,6 @@ internal fun VoiceRecorderScreen(
 				onNavigateToRecordings = onShowRecordings,
 				onNavigateToSettings = onNavigateToSettings,
 				onNavigateToBin = onNavigateToBin,
-				onAddBookMark = { onRecorderAction(RecorderAction.AddBookMarkAction) },
 				navigation = navigation
 			)
 		},

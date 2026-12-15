@@ -15,11 +15,14 @@ import com.eva.ui.viewmodel.UIEvents
 import com.eva.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNot
@@ -29,7 +32,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
-import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalTime
@@ -42,12 +45,12 @@ internal class RecorderViewModel @Inject constructor(
     sttModelsRepository: STTModelsRepository,
 ) : AppViewModel() {
 
-    private val _uiEvents = MutableSharedFlow<UIEvents>()
     override val uiEvent: SharedFlow<UIEvents>
-        get() = _uiEvents.onStart { observeRecordingWarnings() }
-            .shareIn(scope = viewModelScope, started = SharingStarted.WhileSubscribed(5_000L), replay = 1)
+        field = MutableSharedFlow<UIEvents>()
 
     val isServiceReady: StateFlow<Boolean> = recorderService.isConnectionReady
+        .onStart { observeRecordingWarnings() }
+        .stateIn(scope = viewModelScope, started = SharingStarted.Eagerly, initialValue = false)
 
     val recorderState = recorderService.recorderState
         .stateIn(
@@ -78,16 +81,17 @@ internal class RecorderViewModel @Inject constructor(
         )
 
 
-    @OptIn(ExperimentalCoroutinesApi::class)
+    @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
     val transcriptionsResult = recorderService.recorderState
         .flatMapLatest { state ->
             if (!state.isRecording) flowOf(TranscriptionResult.Idle)
             else recorderService.transcriptions
                 .filterNot { it is TranscriptionResult.Success && !it.isRealtime }
+                .sample(TRANSCRIPTION_UI_SAMPLE_PERIOD_MS)
         }
         .stateIn(
             scope = viewModelScope,
-            started = SharingStarted.Eagerly,
+            started = SharingStarted.Lazily,
             initialValue = TranscriptionResult.Idle,
         )
 
@@ -126,7 +130,7 @@ internal class RecorderViewModel @Inject constructor(
         when (val resource = handler.onRecorderAction(action)) {
             is Resource.Error -> viewModelScope.launch {
                 val message = resource.error.message ?: resource.message ?: ""
-                _uiEvents.emit(UIEvents.ShowToast(message))
+                uiEvent.emit(UIEvents.ShowToast(message))
             }
 
             else -> {}
@@ -144,12 +148,17 @@ internal class RecorderViewModel @Inject constructor(
     private fun observeRecordingWarnings() {
         // observe the recording warnings and emit it on a toast
         recorderService.recorderWarnings()
-            .onEach { _uiEvents.emit(UIEvents.ShowToast(it)) }
+            .catch { uiEvent.tryEmit(UIEvents.ShowToast("Cannot read wearings")) }
+            .onEach { uiEvent.emit(UIEvents.ShowToast(it)) }
             .launchIn(viewModelScope)
     }
 
     override fun onCleared() {
         recorderService.unBindService()
         recorderService.cleanUp()
+    }
+
+    companion object {
+        private val TRANSCRIPTION_UI_SAMPLE_PERIOD_MS = 200.milliseconds
     }
 }

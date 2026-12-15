@@ -35,10 +35,10 @@ import com.eva.player_shared.util.drawTrackPointer
 import com.eva.ui.R
 import com.eva.ui.theme.RecorderAppTheme
 import com.eva.utils.RecorderConstants
+import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.datetime.LocalTime
-import kotlin.time.Duration
 
 @Composable
 private fun PlayerAmplitudeGraph(
@@ -58,9 +58,9 @@ private fun PlayerAmplitudeGraph(
 	timelineFontFamily: FontFamily = FontFamily.Monospace,
 	shape: Shape = MaterialTheme.shapes.small,
 	contentPadding: PaddingValues = PaddingValues(
-		horizontal = dimensionResource(id = R.dimen.graph_card_padding),
-		vertical = dimensionResource(id = R.dimen.graph_card_padding_other)
-	),
+        horizontal = dimensionResource(id = R.dimen.graph_card_horizontal),
+        vertical = dimensionResource(id = R.dimen.graph_card_padding_vertical),
+    ),
 ) {
 	val textMeasurer = rememberTextMeasurer()
 	val image = painterResource(R.drawable.ic_bookmark)
@@ -72,64 +72,64 @@ private fun PlayerAmplitudeGraph(
 	) {
 		Spacer(
 			modifier = Modifier
-				.padding(contentPadding)
-				.defaultMinSize(minHeight = dimensionResource(id = R.dimen.line_graph_min_height))
-				.drawWithCache {
+                .padding(contentPadding)
+                .defaultMinSize(minHeight = dimensionResource(id = R.dimen.line_graph_min_height))
+                .drawWithCache {
 
-					val spikesWidth = size.width / RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
-					val spikeSpace = (spikesWidth - 1.5.dp.toPx()).let { amt ->
-						if (amt > 0f) amt else 2.dp.toPx()
-					}
-					val probableSampleSize = totalTrackDuration.inWholeMilliseconds /
-							RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
+                    val spikesWidth = size.width / RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
+                    val spikeSpace = (spikesWidth - 1.5.dp.toPx()).let { amt ->
+                        if (amt > 0f) amt else 2.dp.toPx()
+                    }
+                    val probableSampleSize = totalTrackDuration.inWholeMilliseconds /
+                        RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE
 
-					val samples = graphData()
-					val bookMarksAsMillis = bookMarkTimeStamps.map { it.toMillisecondOfDay() }
+                    val samples = graphData()
+                    val bookMarksAsMillis = bookMarkTimeStamps.map { it.toMillisecondOfDay() }
 
-					val sampleSize = maxOf(samples.size.toLong(), probableSampleSize)
+                    val sampleSize = maxOf(samples.size.toLong(), probableSampleSize)
 
-					val totalSize = sampleSize * spikesWidth
+                    val totalSize = sampleSize * spikesWidth
 
-					onDrawBehind {
+                    onDrawBehind {
 
-						val translate = size.width * .5f - (totalSize * trackPlayRatio())
+                        val translate = size.width * .5f - (totalSize * trackPlayRatio())
 
-						translate(left = translate) {
-							drawTimeLineWithBookMarks(
-								totalDuration = totalTrackDuration,
-								textMeasurer = textMeasurer,
-								bookMarks = bookMarksAsMillis,
-								bookMarkPainter = image,
-								spikesWidth = spikesWidth,
-								outlineColor = timelineColor,
-								outlineVariant = timelineColorVariant,
-								textStyle = timelineTextStyle.copy(fontFamily = timelineFontFamily),
-								textColor = timelineTextColor,
-								bookMarkColor = bookMarkColor
-							)
-						}
+                        translate(left = translate) {
+                            drawTimeLineWithBookMarks(
+                                totalDuration = totalTrackDuration,
+                                textMeasurer = textMeasurer,
+                                bookMarks = bookMarksAsMillis,
+                                bookMarkPainter = image,
+                                spikesWidth = spikesWidth,
+                                outlineColor = timelineColor,
+                                outlineVariant = timelineColorVariant,
+                                textStyle = timelineTextStyle.copy(fontFamily = timelineFontFamily),
+                                textColor = timelineTextColor,
+                                bookMarkColor = bookMarkColor
+                            )
+                        }
 
-						if (samples.isNotEmpty()) {
-							clipRect(right = size.width + 5.dp.toPx()) {
-								translate(left = translate) {
-									drawGraph(
-										waves = samples,
-										spikesGap = spikeSpace,
-										spikesWidth = spikesWidth,
-										color = plotColor
-									)
-								}
-							}
-						}
+                        if (samples.isNotEmpty()) {
+                            clipRect(right = size.width + 5.dp.toPx()) {
+                                translate(left = translate) {
+                                    drawGraph(
+                                        waves = samples,
+                                        spikesGap = spikeSpace,
+                                        spikesWidth = spikesWidth,
+                                        color = plotColor
+                                    )
+                                }
+                            }
+                        }
 
-						drawTrackPointer(
-							xAxis = center.x,
-							color = trackPointerColor,
-							radius = spikesWidth,
-							strokeWidth = spikesWidth
-						)
-					}
-				},
+                        drawTrackPointer(
+                            xAxis = center.x,
+                            color = trackPointerColor,
+                            radius = spikesWidth,
+                            strokeWidth = spikesWidth
+                        )
+                    }
+                },
 		)
 	}
 }
@@ -158,9 +158,9 @@ internal fun PlayerAmplitudeGraph(
 	timelineFontFamily: FontFamily = FontFamily.Monospace,
 	shape: Shape = MaterialTheme.shapes.small,
 	contentPadding: PaddingValues = PaddingValues(
-		horizontal = dimensionResource(id = R.dimen.graph_card_padding),
-		vertical = dimensionResource(id = R.dimen.graph_card_padding_other)
-	),
+        horizontal = dimensionResource(id = R.dimen.graph_card_horizontal),
+        vertical = dimensionResource(id = R.dimen.graph_card_padding_vertical),
+    ),
 ) {
 	val totalDuration by remember { derivedStateOf { trackData().total } }
 

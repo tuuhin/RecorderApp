@@ -22,7 +22,7 @@ import kotlinx.datetime.format
 internal fun RecorderTimerText(
 	time: () -> LocalTime,
 	modifier: Modifier = Modifier,
-	style: TextStyle = MaterialTheme.typography.displayMedium,
+    style: TextStyle = MaterialTheme.typography.displayMediumEmphasized,
 	color: Color = MaterialTheme.colorScheme.primary,
 	fontFamily: FontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
 ) {

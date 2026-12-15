@@ -1,22 +1,22 @@
 package com.eva.feature_recorder.composable
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.expandVertically
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.SuggestionChipDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -28,9 +28,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.eva.transcribe_core.domain.models.TranscriptionError
 import com.eva.transcribe_core.domain.models.TranscriptionResult
+import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
 import com.eva.ui.R
+import com.eva.ui.theme.DownloadableFonts
+import com.eva.ui.theme.RecorderAppTheme
 
 @Composable
 internal fun RealtimeTranscriptionText(
@@ -54,31 +61,26 @@ internal fun RealtimeTranscriptionText(
     }
 
     Box(
-        modifier = modifier.heightIn(min = 42.dp),
-        contentAlignment = Alignment.TopCenter,
+        modifier = modifier
+            .heightIn(min = 60.dp),
+        contentAlignment = Alignment.BottomCenter,
     ) {
         AnimatedContent(
             targetState = uiState,
             transitionSpec = {
-                if (targetState is UIRealtimeTranscriptionMode.Success) {
-                    val enter = fadeIn() + slideInVertically { height -> height / 2 } + expandVertically()
-                    val exit = fadeOut() + shrinkVertically()
-                    enter togetherWith exit using SizeTransform(clip = false)
-                } else {
-                    fadeIn() togetherWith fadeOut()
-                }
+                fadeIn(animationSpec = tween(durationMillis = 250, easing = FastOutSlowInEasing)) togetherWith fadeOut(
+                    animationSpec = tween(durationMillis = 150, easing = FastOutSlowInEasing),
+                )
             },
-            contentAlignment = Alignment.Center,
+            modifier = Modifier.matchParentSize(),
+            label = "Realtime Transcription Text",
         ) { targetState ->
             when (targetState) {
                 is UIRealtimeTranscriptionMode.Ready -> EngineReadyIndicator()
 
                 is UIRealtimeTranscriptionMode.Success -> {
                     val transcription = state as? TranscriptionResult.Success
-                    TranscriptionSegmentText(
-                        segmentModel = transcription?.segment,
-                        fontFamily = fontFamily,
-                    )
+                    TranscriptionSegmentText(segmentModel = transcription?.segment, fontFamily = fontFamily)
                 }
 
                 is UIRealtimeTranscriptionMode.Error -> {
@@ -103,57 +105,105 @@ private sealed interface UIRealtimeTranscriptionMode {
     data object Error : UIRealtimeTranscriptionMode
 }
 
-
 @Composable
 private fun TranscriptionEngineFailed(
     error: String,
     modifier: Modifier = Modifier,
+    onClick: () -> Unit = {},
 ) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = modifier,
+    Surface(
+        onClick = onClick,
+        modifier = modifier.wrapContentSize(),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.errorContainer,
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_ai_failed),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onErrorContainer,
-            modifier = Modifier.size(20.dp),
-        )
-        Text(
-            text = error,
-            style = MaterialTheme.typography.titleMediumEmphasized,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onErrorContainer,
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_ai_failed),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+            )
+            Text(
+                text = error,
+                style = MaterialTheme.typography.bodyMediumEmphasized,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+            )
+        }
     }
 }
 
 @Composable
 private fun EngineReadyIndicator(modifier: Modifier = Modifier) {
-    SuggestionChip(
-        onClick = {},
-        label = {
-            Text(
-                text = stringResource(R.string.recorder_transcription_listening),
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-        },
-        border = null,
+    Surface(
+        modifier = modifier.wrapContentSize(),
         shape = MaterialTheme.shapes.extraLarge,
-        icon = {
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Icon(
                 painter = painterResource(R.drawable.ic_listener),
                 contentDescription = null,
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(20.dp),
             )
-        },
-        modifier = modifier,
-        colors = SuggestionChipDefaults.suggestionChipColors(
-            iconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = .8f),
-            labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        ),
-    )
+            Text(
+                text = stringResource(R.string.recorder_transcription_listening),
+                style = MaterialTheme.typography.bodyMediumEmphasized,
+                fontWeight = FontWeight.SemiBold,
+            )
+
+        }
+    }
 }
+
+private class TranscriptionResultsPreviewParams : PreviewParameterProvider<TranscriptionResult> {
+    override val values: Sequence<TranscriptionResult>
+        get() = sequenceOf(
+            TranscriptionResult.Listening,
+            TranscriptionResult.Success(
+                segment = TranscriptionSegmentModel(
+                    segmentId = 2L,
+                    text = "This is rather a smaller text",
+                ),
+            ),
+            TranscriptionResult.Success(
+                segment = TranscriptionSegmentModel(
+                    segmentId = 2L,
+                    text = "This is a longer realtime transcription segment that keeps growing as the user speaks so we can check the soft fade on the top edge",
+                ),
+            ),
+            TranscriptionResult.Failed(
+                error = TranscriptionError.TranscriptionFailed,
+                message = "Transcription engine failed to start",
+            ),
+        )
+}
+
+
+@PreviewLightDark
+@Composable
+private fun RealtimeTranscriptionTextLongSuccessPreview(
+    @PreviewParameter(TranscriptionResultsPreviewParams::class)
+    state: TranscriptionResult,
+) = RecorderAppTheme {
+    Surface {
+        RealtimeTranscriptionText(
+            state = state,
+            fontFamily = DownloadableFonts.LILEX_FONT_FAMILY,
+            modifier = Modifier
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .width(360.dp),
+        )
+    }
+}
+
