@@ -98,11 +98,6 @@ internal fun RecordingsScreen(
         onSortTypeChange = { onScreenEvent(RecordingScreenEvent.OnSortOptionChange(it)) },
         onSortOrderChange = { onScreenEvent(RecordingScreenEvent.OnSortOrderChange(it)) },
         onDismiss = { showSheet = false },
-        contentPadding = PaddingValues(
-            start = dimensionResource(R.dimen.sc_padding),
-            end = dimensionResource(R.dimen.sc_padding),
-            bottom = dimensionResource(R.dimen.sc_padding_secondary),
-        ),
         sheetState = sheetState,
     )
 

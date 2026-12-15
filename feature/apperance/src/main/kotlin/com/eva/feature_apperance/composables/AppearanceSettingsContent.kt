@@ -68,18 +68,18 @@ internal fun AppearanceSettingsContent(
 
     var showPaletteSheet by remember { mutableStateOf(false) }
 
-    if (showPaletteSheet) {
-        PaletteStyleSheet(
-            selectedStyle = settings.paletteStyle,
-            seedColor = previewSeedColor,
-            isDark = isDarkMode,
-            onStyleSelected = { style ->
-                showPaletteSheet = false
-                onEvent(AppearanceSettingsEvent.OnPaletteStyleChange(style))
-            },
-            onDismissRequest = { showPaletteSheet = false },
-        )
-    }
+    PaletteStyleSheet(
+        isVisible = showPaletteSheet,
+        selectedStyle = settings.paletteStyle,
+        seedColor = previewSeedColor,
+        isDark = isDarkMode,
+        onStyleSelected = { style ->
+            showPaletteSheet = false
+            onEvent(AppearanceSettingsEvent.OnPaletteStyleChange(style))
+        },
+        onDismissRequest = { showPaletteSheet = false },
+    )
+
 
     LazyColumn(
         modifier = modifier,

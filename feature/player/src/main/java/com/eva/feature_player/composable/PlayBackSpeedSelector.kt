@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eva.player.domain.model.PlayerPlayBackSpeed
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
 import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.DownloadableFonts
 import com.eva.ui.theme.RecorderAppTheme
@@ -68,7 +69,7 @@ internal fun PlayerPlayBackSpeedSelectorSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
-    contentPadding: PaddingValues = PaddingValues.Zero,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
     val scope = rememberCoroutineScope()
 
@@ -77,7 +78,6 @@ internal fun PlayerPlayBackSpeedSelectorSheet(
     ModalBottomSheet(
         sheetState = sheetState,
         onDismissRequest = onDismiss,
-        tonalElevation = 2.dp,
         modifier = modifier,
     ) {
         PlayBackSpeedSelector(
@@ -98,7 +98,11 @@ private fun PlayBackSpeedSelector(
     selectedSpeed: PlayerPlayBackSpeed,
     onSpeedSelected: (PlayerPlayBackSpeed) -> Unit,
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues.Zero,
+    contentPadding: PaddingValues = PaddingValues(
+        start = dimensionResource(R.dimen.sheet_padding_horizontal),
+        end = dimensionResource(R.dimen.sheet_padding_horizontal),
+        bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+    ),
 ) {
     val sliderState = remember {
         SliderState(value = selectedSpeed.speed.coerceIn(.0f..2f), trackRange = .0f..2f)
@@ -111,8 +115,8 @@ private fun PlayBackSpeedSelector(
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         SheetTitleBar(
-            title = "Playback Speed",
-            subtitle = "Set playback speed for the player",
+            title = stringResource(R.string.player_playback_speed_title),
+            subtitle = stringResource(R.string.player_playback_speed_subtitle),
             onDismiss = onDismiss,
         )
         Spacer(modifier = Modifier.height(20.dp))
@@ -310,7 +314,11 @@ private fun PlayBackSpeedSelectorPreview() = RecorderAppTheme {
             onSpeedSelected = {},
             onDismiss = {},
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = 20.dp),
+            contentPadding = PaddingValues(
+                start = dimensionResource(R.dimen.sheet_padding_horizontal),
+                end = dimensionResource(R.dimen.sheet_padding_horizontal),
+                bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+            ),
         )
     }
 }

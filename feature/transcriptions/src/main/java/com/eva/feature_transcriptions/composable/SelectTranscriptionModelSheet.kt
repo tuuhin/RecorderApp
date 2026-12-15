@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_transcriptions.PreviewFakes
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
 import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
@@ -65,7 +66,7 @@ internal fun SelectTranscriptionModelSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
     ),
-    contentPadding: PaddingValues = PaddingValues.Zero,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
 
     val scope = rememberCoroutineScope()
@@ -102,7 +103,7 @@ private fun SelectTranscriptionModelSheetContent(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     onDismiss: () -> Unit = {},
-    contentPadding: PaddingValues = PaddingValues.Zero,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
     Column(
         modifier = modifier
@@ -254,7 +255,7 @@ private fun SelectTranscriptionModelSheetPreview(
             onSelectModel = {},
             onConfirm = {},
             onOpenSettings = {},
-            contentPadding = PaddingValues(20.dp),
+            contentPadding = PaddingValues(12.dp),
         )
     }
 }

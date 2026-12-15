@@ -2,7 +2,6 @@ package com.eva.feature_recordings.search
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
@@ -78,11 +77,6 @@ internal fun SearchRecordingsScreen(
         selectedCategory = state.selectedCategory,
         onCategorySelect = { onEvent(SearchRecordingScreenEvent.OnCategorySelected(it)) },
         onSelectTimeFilter = { onEvent(SearchRecordingScreenEvent.OnSelectTimeFilter(it)) },
-        contentPadding = PaddingValues(
-            start = dimensionResource(R.dimen.sc_padding),
-            end = dimensionResource(R.dimen.sc_padding),
-            bottom = dimensionResource(R.dimen.sc_padding_secondary),
-        ),
     )
 
     Scaffold(

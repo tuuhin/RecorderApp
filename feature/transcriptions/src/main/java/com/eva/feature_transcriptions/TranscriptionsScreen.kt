@@ -4,7 +4,6 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -115,11 +114,6 @@ internal fun TranscriptionsScreen(
             isModelSheetVisible = false
             onOpenSettings()
         },
-        contentPadding = PaddingValues(
-            start = dimensionResource(R.dimen.sc_padding),
-            end = dimensionResource(R.dimen.sc_padding),
-            bottom = dimensionResource(R.dimen.sc_padding_secondary),
-        ),
     )
 
     ExportTranscriptionSheet(
@@ -129,11 +123,6 @@ internal fun TranscriptionsScreen(
         exportFileName = exportFileName,
         onConfirm = { format, fileName -> onEvent(TranscriptionsEvents.OnExportConfirmed(format, fileName)) },
         onDismiss = { isExportSheetVisible = false },
-        contentPadding = PaddingValues(
-            start = dimensionResource(R.dimen.sc_padding),
-            end = dimensionResource(R.dimen.sc_padding),
-            bottom = dimensionResource(R.dimen.sc_padding_secondary),
-        ),
     )
 
 

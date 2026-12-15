@@ -7,20 +7,14 @@ import androidx.compose.foundation.layout.FlexBox
 import androidx.compose.foundation.layout.FlexDirection
 import androidx.compose.foundation.layout.FlexWrap
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +26,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.contentColorFor
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -51,6 +44,8 @@ import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_recordings.search.state.SearchFilterTimeOption
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
+import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -71,7 +66,7 @@ internal fun SearchFilterTimeOptionsSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
-    contentPadding: PaddingValues = PaddingValues.Zero,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
     val scope = rememberCoroutineScope()
 
@@ -108,47 +103,18 @@ private fun SearchFilterOptions(
     timeFilterOption: SearchFilterTimeOption? = null,
     selectedCategory: RecordingCategoryModel? = null,
     onDismissSheet: () -> Unit,
-    contentPadding: PaddingValues = PaddingValues(20.dp),
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
     Column(
         modifier = modifier.padding(contentPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(
-                    text = "Search Filters",
-                    style = MaterialTheme.typography.headlineSmallEmphasized,
-                )
-                Text(
-                    text = "Apply search filters",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            IconButton(
-                onClick = onDismissSheet,
-                colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-                modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .size(IconButtonDefaults.smallContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
-                shapes = IconButtonDefaults.shapes(
-                    shape = IconButtonDefaults.extraSmallRoundShape,
-                    pressedShape = IconButtonDefaults.extraSmallPressedShape,
-                ),
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Close,
-                    contentDescription = "sheet_close_icon",
-                )
-            }
-        }
+        SheetTitleBar(
+            title = stringResource(R.string.search_filter_sheet_title),
+            subtitle = stringResource(R.string.search_filter_sheet_desc),
+            onDismiss = onDismissSheet,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             SearchByDateFilters(
                 onFilterChange = onSelectTimeFilter,

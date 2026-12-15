@@ -8,7 +8,8 @@
     <dimen name="recordings_action_offset">-30dp</dimen>
     <dimen name="graph_offset">-60dp</dimen>
     <dimen name="player_actions_padding">20dp</dimen>
-    <dimen name="bottom_sheet_padding_lg">20dp</dimen>
+    <dimen name="sheet_padding_horizontal">16dp</dimen>
+    <dimen name="sheet_padding_bottom">8dp</dimen>
     <dimen name="line_graph_min_height">150dp</dimen>
     <dimen name="play_button_min_size">72dp</dimen>
     <dimen name="dialog_min_constraint_width">280dp</dimen>

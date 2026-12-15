@@ -79,23 +79,23 @@ internal fun MoreSettingsTabContent(
     )
     var openLanguageSheet by remember { mutableStateOf(false) }
 
-    if (openLanguageSheet && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        AppLanguageSheet(
-            languages = appLanguages,
-            sheetState = sheetState,
-            selectedLanguageTag = selectedLanguageTag,
-            onLanguageSelected = { tag ->
-                scope.launch { sheetState.hide() }.invokeOnCompletion {
-                    openLanguageSheet = false
-                    onLanguageSelected(tag)
-                }
-            },
-            onDismissRequest = {
-                scope.launch { sheetState.hide() }
-                    .invokeOnCompletion { openLanguageSheet = false }
-            },
-        )
-    }
+    AppLanguageSheet(
+        showSheet = openLanguageSheet && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
+        languages = appLanguages,
+        sheetState = sheetState,
+        selectedLanguageTag = selectedLanguageTag,
+        onLanguageSelected = { tag ->
+            scope.launch { sheetState.hide() }.invokeOnCompletion {
+                openLanguageSheet = false
+                onLanguageSelected(tag)
+            }
+        },
+        onDismissRequest = {
+            scope.launch { sheetState.hide() }
+                .invokeOnCompletion { openLanguageSheet = false }
+        },
+    )
+
 
     LazyColumn(
         modifier = modifier,

@@ -120,7 +120,7 @@ internal fun SeedColorCard(
                     )
                     Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
                     Text(
-                        text = "Pick",
+                        text = stringResource(R.string.appearance_seed_color_pick),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
                     )
                 }
@@ -153,20 +153,10 @@ internal fun SeedColorCard(
 @Composable
 private fun SeedColorCardPreview() = RecorderAppTheme {
     Surface {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(12.dp),
-        ) {
-            SeedColorCard(
-                seedColor = AppSeedColors.teal,
-                onSeedColorChange = {},
-                onImagePickError = {},
-            )
-            SeedColorCard(
-                seedColor = AppSeedColors.lavender,
-                onSeedColorChange = {},
-                onImagePickError = {},
-            )
-        }
+        SeedColorCard(
+            seedColor = AppSeedColors.teal,
+            onSeedColorChange = {},
+            onImagePickError = {},
+        )
     }
 }

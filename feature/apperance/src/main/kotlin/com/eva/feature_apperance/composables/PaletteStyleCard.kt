@@ -28,14 +28,14 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.feature_apperance.models.AppSeedColors
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
+import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
 import com.eva.ui.theme.UIPaletteStyle
 
@@ -74,6 +74,7 @@ internal fun PaletteStyleListItem(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PaletteStyleSheet(
+    isVisible: Boolean,
     selectedStyle: UIPaletteStyle,
     seedColor: Color,
     isDark: Boolean,
@@ -83,50 +84,58 @@ internal fun PaletteStyleSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
+
+    if (!isVisible) return
+
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
     ) {
-        Text(
-            text = stringResource(R.string.appearance_palette_style_picker_title),
-            style = MaterialTheme.typography.titleMediumEmphasized,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
-        )
-        LazyColumn(
-            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.sc_padding)),
-            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-            modifier = Modifier.fillMaxWidth(),
+        Column(
+            modifier = Modifier.padding(contentPadding),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            itemsIndexed(items = UIPaletteStyle.entries) { idx, style ->
-                ListItem(
-                    checked = style == selectedStyle,
-                    onCheckedChange = { onStyleSelected(style) },
-                    leadingContent = {
-                        AnimatedVisibility(
-                            visible = style == selectedStyle,
-                            enter = scaleIn(), exit = scaleOut(),
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_check_plain),
-                                contentDescription = null,
+            SheetTitleBar(
+                title = stringResource(R.string.appearance_palette_style_picker_title),
+                subtitle = "Pick a color of your choice",
+                onDismiss = onDismissRequest,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                itemsIndexed(items = UIPaletteStyle.entries) { idx, style ->
+                    ListItem(
+                        checked = style == selectedStyle,
+                        onCheckedChange = { onStyleSelected(style) },
+                        leadingContent = {
+                            AnimatedVisibility(
+                                visible = style == selectedStyle,
+                                enter = scaleIn(), exit = scaleOut(),
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_check_plain),
+                                    contentDescription = null,
+                                )
+                            }
+                        },
+                        trailingContent = {
+                            PalettePreviewStrip(
+                                style = style,
+                                seedColor = seedColor,
+                                isDark = isDark,
+                                itemWidth = 16.dp,
+                                itemHeight = 24.dp,
                             )
-                        }
-                    },
-                    trailingContent = {
-                        PalettePreviewStrip(
-                            style = style,
-                            seedColor = seedColor,
-                            isDark = isDark,
-                            itemWidth = 16.dp,
-                            itemHeight = 24.dp,
-                        )
-                    },
-                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                    shapes = ListItemDefaults.segmentedShapes(idx, UIPaletteStyle.entries.size),
-                ) {
-                    Text(text = style.labelString)
+                        },
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                        shapes = ListItemDefaults.segmentedShapes(idx, UIPaletteStyle.entries.size),
+                    ) {
+                        Text(text = style.labelString)
+                    }
                 }
             }
         }

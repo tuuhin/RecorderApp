@@ -31,6 +31,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.transcribe_offline.domain.models.TranscriptionExportFormat
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
 import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
 import kotlinx.coroutines.launch
@@ -47,7 +48,7 @@ internal fun ExportTranscriptionSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
     ),
-    contentPadding: PaddingValues = PaddingValues.Zero,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
     exportFileName: String = "",
 ) {
     val scope = rememberCoroutineScope()
@@ -87,6 +88,7 @@ internal fun ExportTranscriptionSheet(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ExportTranscriptionSheetContent(
     onSelectFormat: (TranscriptionExportFormat) -> Unit,
@@ -95,7 +97,7 @@ private fun ExportTranscriptionSheetContent(
     onDismiss: () -> Unit = {},
     selectedFormat: TranscriptionExportFormat = TranscriptionExportFormat.VTT,
     isActionEnabled: Boolean = false,
-    contentPadding: PaddingValues = PaddingValues.Zero,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
     Column(
         modifier = modifier

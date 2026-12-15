@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.dp
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
 import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
@@ -75,7 +76,7 @@ internal fun AudioBookmarkSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
-    contentPadding: PaddingValues = PaddingValues.Zero,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
     val scope = rememberCoroutineScope()
 
@@ -109,7 +110,11 @@ private fun AudioBookmarksListContent(
     modifier: Modifier = Modifier,
     onDismiss: () -> Unit = {},
     onExportBookmarks: () -> Unit = {},
-    contentPadding: PaddingValues = PaddingValues(),
+    contentPadding: PaddingValues = PaddingValues(
+        start = dimensionResource(R.dimen.sheet_padding_horizontal),
+        end = dimensionResource(R.dimen.sheet_padding_horizontal),
+        bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+    ),
 ) {
     val isLocalInspectionMode = LocalInspectionMode.current
 
@@ -133,8 +138,8 @@ private fun AudioBookmarksListContent(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         SheetTitleBar(
-            title = "Bookmarks",
-            subtitle = "List of marked bookmarks",
+            title = stringResource(R.string.bookmarks_list_title),
+            subtitle = stringResource(R.string.bookmarks_list_subtitle),
             onDismiss = onDismiss,
         )
         Box(
@@ -260,7 +265,11 @@ private fun AudioBookMarksListContent(
             bookmarks = bookmarks,
             onDeleteBookMark = {},
             onEditBookMark = {},
-            contentPadding = PaddingValues(12.dp),
+            contentPadding = PaddingValues(
+                start = dimensionResource(R.dimen.sheet_padding_horizontal),
+                end = dimensionResource(R.dimen.sheet_padding_horizontal),
+                bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+            ),
         )
     }
 }

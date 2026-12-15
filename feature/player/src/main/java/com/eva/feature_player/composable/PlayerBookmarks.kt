@@ -1,7 +1,6 @@
 package com.eva.feature_player.composable
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -22,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
@@ -65,11 +63,6 @@ private fun PlayerBookMarks(
         onExportBookmarks = { onBookmarkEvent(BookMarkEvents.OnExportBookMarkPoints) },
         onEditBookMark = { onBookmarkEvent(BookMarkEvents.OpenDialogToEdit(it)) },
         onDeleteBookMark = { onBookmarkEvent(BookMarkEvents.OnDeleteBookmark(it)) },
-        contentPadding = PaddingValues(
-            start = dimensionResource(R.dimen.sc_padding),
-            end = dimensionResource(R.dimen.sc_padding),
-            bottom = dimensionResource(R.dimen.sc_padding_secondary),
-        ),
     )
 
     if (showCreateDialog) {

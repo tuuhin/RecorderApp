@@ -28,8 +28,10 @@ fun SheetTitleBar(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
+    overlineContent: (@Composable () -> Unit)? = null,
+    isActionEnabled: Boolean = true,
     titleStyle: TextStyle = MaterialTheme.typography.headlineSmallEmphasized,
-    subtitleStyle: TextStyle = MaterialTheme.typography.titleSmallEmphasized,
+    subtitleStyle: TextStyle = MaterialTheme.typography.bodyMediumEmphasized,
     titleColor: Color = MaterialTheme.colorScheme.primary,
     subtitleColor: Color = MaterialTheme.colorScheme.onSurface,
     iconContainerColor: Color = MaterialTheme.colorScheme.primary,
@@ -43,6 +45,7 @@ fun SheetTitleBar(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
+            overlineContent?.invoke()
             Text(
                 text = title,
                 style = titleStyle,
@@ -58,6 +61,7 @@ fun SheetTitleBar(
         }
         IconButton(
             onClick = onDismiss,
+            enabled = isActionEnabled,
             colors = IconButtonDefaults.iconButtonColors(
                 containerColor = iconContainerColor,
                 contentColor = contentColorFor(iconContainerColor),

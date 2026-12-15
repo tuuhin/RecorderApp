@@ -4,21 +4,15 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroup
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -30,7 +24,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.contentColorFor
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -50,6 +43,8 @@ import com.eva.feature_recordings.recordings.state.UIRecordingSortInfo
 import com.eva.feature_recordings.recordings.state.UISortIdentifier
 import com.eva.feature_recordings.recordings.state.UISortOrder
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
+import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
 import kotlinx.coroutines.launch
 
@@ -62,7 +57,7 @@ internal fun SortOptionsSheet(
     onSortOrderChange: (UISortOrder) -> Unit,
     modifier: Modifier = Modifier,
     isShown: Boolean = false,
-    contentPadding: PaddingValues = PaddingValues(12.dp),
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
     sheetState: SheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
@@ -98,47 +93,18 @@ private fun SortOptionsSheetContent(
     onSortOrderChange: (UISortOrder) -> Unit,
     modifier: Modifier = Modifier,
     onDismissSheet: () -> Unit = {},
-    contentPadding: PaddingValues = PaddingValues(12.dp),
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
     Column(
         modifier = modifier.padding(contentPadding),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(
-                    text = "Sort Recordings",
-                    style = MaterialTheme.typography.headlineSmallEmphasized,
-                )
-                Text(
-                    text = "Sort your recording via given order",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            IconButton(
-                onClick = onDismissSheet,
-                colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-                modifier = Modifier
-                    .minimumInteractiveComponentSize()
-                    .size(IconButtonDefaults.smallContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
-                shapes = IconButtonDefaults.shapes(
-                    shape = IconButtonDefaults.extraSmallRoundShape,
-                    pressedShape = IconButtonDefaults.extraSmallPressedShape,
-                ),
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Close,
-                    contentDescription = "sheet_close_icon",
-                )
-            }
-        }
+        SheetTitleBar(
+            title = stringResource(R.string.sort_recordings_sheet_title),
+            subtitle = stringResource(R.string.sort_recordings_sheet_desc),
+            onDismiss = onDismissSheet,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Column(verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)) {
             SortIdentifierToggleButtonGroup(
                 identifier = sortInfo.identifier,
@@ -341,7 +307,6 @@ private fun SortOptionsSheetContentPreview() = RecorderAppTheme {
             onSortTypeChange = {},
             onSortOrderChange = {},
             modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.bottom_sheet_padding_lg)),
         )
     }
 }
