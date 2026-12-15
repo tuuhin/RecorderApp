@@ -1,12 +1,15 @@
 package com.eva.feature_app_metadata.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
@@ -27,6 +30,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
 import com.eva.feature_app_metadata.R
 import com.eva.feature_app_metadata.composables.rememberAppVersionName
 import com.eva.feature_app_metadata.models.ChangelogEntry
@@ -58,7 +62,11 @@ internal fun ChangelogScreen(
         },
         modifier = modifier
             .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .sharedBoundsWrapper(key = SharedElementTransitionKeys.SETTINGS_CHANGELOG_SHARED_BOUNDS),
+            .sharedBoundsWrapper(
+                key = SharedElementTransitionKeys.SETTINGS_CHANGELOG_SHARED_BOUNDS,
+                placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+            ),
     ) { scPadding ->
         LazyColumn(
             modifier = Modifier
@@ -76,12 +84,13 @@ internal fun ChangelogScreen(
                 item {
                     Text(
                         text = "Whats New",
-                        style = MaterialTheme.typography.bodyMediumEmphasized,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.titleMediumEmphasized,
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .fillMaxWidth()
                             .animateItem(),
                     )
+                    Spacer(modifier = Modifier.height(8.dp))
                 }
                 itemsIndexed(model.new, key = { _, entry -> entry.id }) { idx, item ->
                     ChangelogEntryCard(
@@ -95,12 +104,13 @@ internal fun ChangelogScreen(
                 item {
                     Text(
                         text = "Whats New",
-                        style = MaterialTheme.typography.bodyMediumEmphasized,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        style = MaterialTheme.typography.titleMediumEmphasized,
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
                             .fillMaxWidth()
                             .animateItem(),
                     )
+                    Spacer(modifier = Modifier.height(8.dp))
                 }
                 itemsIndexed(model.previous, key = { _, entry -> entry.id }) { idx, item ->
                     ChangelogEntryCard(

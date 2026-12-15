@@ -112,7 +112,6 @@ internal fun AppearanceSettingsContent(
 
         stickyHeader { AppearanceSectionHeader(stringResource(R.string.appearance_section_palette)) }
 
-        val sectionItems = if (settings.useDynamicColor) 3 else 2
 
         item {
             PaletteStyleListItem(
@@ -123,7 +122,7 @@ internal fun AppearanceSettingsContent(
                 colors = ListItemDefaults.colors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainer,
                 ),
-                shapes = ListItemDefaults.segmentedShapes(0, sectionItems),
+                shapes = ListItemDefaults.segmentedShapes(0, 2),
             )
         }
 
@@ -136,12 +135,13 @@ internal fun AppearanceSettingsContent(
                 onCheckedChange = {
                     onEvent(AppearanceSettingsEvent.OnAmoledPaletteChange(it))
                 },
-                shapes = ListItemDefaults.segmentedShapes(1, sectionItems),
+                shapes = ListItemDefaults.segmentedShapes(1, 2),
             )
         }
 
         if (!settings.useDynamicColor) {
             item {
+                Spacer(modifier = Modifier.height(4.dp))
                 SeedColorCard(
                     seedColor = settings.seedColor,
                     onSeedColorChange = { onEvent(AppearanceSettingsEvent.OnSeedColorChange(it)) },

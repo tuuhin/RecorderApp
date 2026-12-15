@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
@@ -83,6 +84,7 @@ internal fun AudioSettingsTabContent(
             AudioEncoderSelector(
                 encoder = settings.encoders,
                 onEncoderChange = { onEvent(AudioSettingsEvent.OnEncoderChange(it)) },
+                modifier = Modifier.padding(top = 6.dp),
             )
         }
         item {
@@ -112,10 +114,10 @@ internal fun AudioSettingsTabContent(
             )
         }
         item {
-            Spacer(modifier = Modifier.height(12.dp))
             SettingsItemTitle(
                 title = stringResource(id = R.string.recording_settings_features_title),
                 text = stringResource(id = R.string.recording_settings_features_text),
+                modifier = Modifier.padding(top = 12.dp, bottom = 6.dp),
             )
         }
         item {

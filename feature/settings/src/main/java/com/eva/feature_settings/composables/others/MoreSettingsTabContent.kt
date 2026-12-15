@@ -3,9 +3,9 @@
 package com.eva.feature_settings.composables.others
 
 import android.os.Build
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,20 +23,17 @@ import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -50,7 +47,6 @@ import com.eva.ui.animation.sharedBoundsWrapper
 import com.eva.ui.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,43 +68,32 @@ internal fun MoreSettingsTabContent(
         ?.let { tag -> appLanguages.firstOrNull { it.matches(tag) }?.nativeName }
         ?: stringResource(R.string.app_language_system_default)
 
-    val scope = rememberCoroutineScope()
-    val sheetState = rememberBottomSheetState(
-        initialValue = SheetValue.Hidden,
-        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-    )
     var openLanguageSheet by remember { mutableStateOf(false) }
 
     AppLanguageSheet(
-        showSheet = openLanguageSheet && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU,
+        showSheet = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && openLanguageSheet,
         languages = appLanguages,
-        sheetState = sheetState,
         selectedLanguageTag = selectedLanguageTag,
         onLanguageSelected = { tag ->
-            scope.launch { sheetState.hide() }.invokeOnCompletion {
-                openLanguageSheet = false
-                onLanguageSelected(tag)
-            }
+            openLanguageSheet = false
+            onLanguageSelected(tag)
         },
-        onDismissRequest = {
-            scope.launch { sheetState.hide() }
-                .invokeOnCompletion { openLanguageSheet = false }
-        },
+        onDismissRequest = { openLanguageSheet = false },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     )
-
 
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(12.dp),
+        contentPadding = PaddingValues(
+            horizontal = dimensionResource(R.dimen.sc_padding),
+            vertical = dimensionResource(R.dimen.sc_padding_secondary),
+        ),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         onDeviceAIHeaders(onNavigateToTranscription, onNavigateToSpeechEnhancement, listItemColors = listColors)
         customizationOptions(
             currentLanguageLabel = currentLanguageLabel,
-            onOpenLanguageSheet = {
-                scope.launch { sheetState.show() }
-                    .invokeOnCompletion { openLanguageSheet = true }
-            },
+            onOpenLanguageSheet = { openLanguageSheet = true },
             onNavigateToAppearance = onNavigateToAppearance,
             colors = listColors,
         )
@@ -162,7 +147,11 @@ private fun LazyListScope.onDeviceAIHeaders(
             onClick = onNavigateToTranscription,
             modifier = Modifier
                 .fillMaxWidth()
-                .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_TRANSCRIPTIONS_SHARED_BOUNDS),
+                .sharedBoundsWrapper(
+                    key = SharedElementTransitionKeys.SETTINGS_TRANSCRIPTIONS_SHARED_BOUNDS,
+                    placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                ),
         ) {
             Text(text = stringResource(R.string.app_settings_transcriptions))
         }
@@ -196,7 +185,11 @@ private fun LazyListScope.onDeviceAIHeaders(
             onClick = onNavigateToSpeechEnhancement,
             modifier = Modifier
                 .fillMaxWidth()
-                .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_SPEECH_ENHANCER_SHARED_BOUNDS),
+                .sharedBoundsWrapper(
+                    key = SharedElementTransitionKeys.SETTINGS_SPEECH_ENHANCER_SHARED_BOUNDS,
+                    placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                ),
         ) {
             Text(text = stringResource(R.string.menu_option_speech_enhancement))
         }
@@ -240,20 +233,17 @@ private fun LazyListScope.customizationOptions(
                     }
                 },
                 trailingContent = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = currentLanguageLabel,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.weight(1f, fill = false),
-                        )
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                            contentDescription = null,
-                        )
-                    }
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                    )
+                },
+                supportingContent = {
+                    Text(
+                        text = currentLanguageLabel,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 },
                 colors = colors,
                 shapes = ListItemDefaults.segmentedShapes(0, itemCount),
@@ -291,7 +281,11 @@ private fun LazyListScope.customizationOptions(
             onClick = onNavigateToAppearance,
             modifier = Modifier
                 .fillMaxWidth()
-                .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_APPEARANCE_SHARED_BOUNDS),
+                .sharedBoundsWrapper(
+                    key = SharedElementTransitionKeys.SETTINGS_APPEARANCE_SHARED_BOUNDS,
+                    placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                ),
         ) {
             Text(text = stringResource(R.string.appearance_screen_title))
         }
@@ -342,7 +336,11 @@ private fun LazyListScope.aboutSection(
             onClick = onNavigateToAbout,
             modifier = Modifier
                 .fillMaxWidth()
-                .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_ABOUT_SHARED_BOUNDS),
+                .sharedBoundsWrapper(
+                    key = SharedElementTransitionKeys.SETTINGS_ABOUT_SHARED_BOUNDS,
+                    placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                ),
         ) {
             Text(text = stringResource(R.string.app_settings_extra_option_about))
         }
@@ -374,7 +372,11 @@ private fun LazyListScope.aboutSection(
             onClick = onNavigateToChangelog,
             modifier = Modifier
                 .fillMaxWidth()
-                .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_CHANGELOG_SHARED_BOUNDS),
+                .sharedBoundsWrapper(
+                    key = SharedElementTransitionKeys.SETTINGS_CHANGELOG_SHARED_BOUNDS,
+                    placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                ),
         ) {
             Text(text = stringResource(R.string.app_metadata_changelog))
         }

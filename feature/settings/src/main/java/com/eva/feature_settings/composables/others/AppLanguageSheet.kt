@@ -2,7 +2,9 @@ package com.eva.feature_settings.composables.others
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectableGroup
@@ -25,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eva.inapp_language.AppLanguage
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
 import com.eva.ui.composables.SheetTitleBar
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
@@ -43,6 +46,7 @@ internal fun AppLanguageSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
     val scope = rememberCoroutineScope()
 
@@ -55,11 +59,14 @@ internal fun AppLanguageSheet(
         modifier = modifier,
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(contentPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             SheetTitleBar(
                 title = stringResource(R.string.app_language_sheet_title),
+                subtitle = stringResource(R.string.app_language_sheet_text),
                 onDismiss = {
                     scope.launch { sheetState.hide() }
                         .invokeOnCompletion { onDismissRequest() }
@@ -75,7 +82,10 @@ internal fun AppLanguageSheet(
                     AppLanguageItem(
                         name = stringResource(R.string.app_language_system_default),
                         isSelected = selectedLanguageTag == null,
-                        onClick = { onLanguageSelected(null) },
+                        onClick = {
+                            scope.launch { sheetState.hide() }
+                                .invokeOnCompletion { onLanguageSelected(null) }
+                        },
                         shape = ListItemDefaults.segmentedShapes(0, languages.size + 1),
                     )
                 }
@@ -86,7 +96,10 @@ internal fun AppLanguageSheet(
                     AppLanguageItem(
                         name = language.nativeName,
                         isSelected = language.matches(selectedLanguageTag),
-                        onClick = { onLanguageSelected(language.tag) },
+                        onClick = {
+                            scope.launch { sheetState.hide() }
+                                .invokeOnCompletion { onLanguageSelected(language.tag) }
+                        },
                         shape = ListItemDefaults.segmentedShapes(idx + 1, languages.size + 1),
                     )
                 }

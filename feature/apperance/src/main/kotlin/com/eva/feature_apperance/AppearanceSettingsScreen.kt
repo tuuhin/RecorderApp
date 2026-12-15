@@ -1,5 +1,6 @@
 package com.eva.feature_apperance
 
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -47,7 +48,11 @@ internal fun AppearanceSettingsScreen(
         snackbarHost = { SnackbarHost(hostState = snackBarProvider) },
         modifier = modifier
             .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_APPEARANCE_SHARED_BOUNDS),
+            .sharedBoundsWrapper(
+                SharedElementTransitionKeys.SETTINGS_APPEARANCE_SHARED_BOUNDS,
+                placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+            ),
     ) { scPadding ->
         AppearanceSettingsContent(
             settings = settings,

@@ -45,6 +45,7 @@ fun NavGraphBuilder.appMetadataNavGraph(
                 onNavigateToLicenses = { controller.navigate(AppMetadataSubGraph.LicensesRoute) },
                 onOpenGithub = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_GITHUB_PROFILE)) },
                 onOpenX = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_X_PROFILE)) },
+                onOpenSponsorURL = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_SPONSORS_URL)) },
                 navigation = { controller.BackArrow() },
             )
         }

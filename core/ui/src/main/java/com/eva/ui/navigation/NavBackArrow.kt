@@ -41,6 +41,7 @@ fun NavController.BackArrow(
             Icon(
                 imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
                 contentDescription = stringResource(R.string.back_arrow),
+                modifier = Modifier.size(IconButtonDefaults.smallIconSize),
             )
         }
     }

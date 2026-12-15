@@ -14,6 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.Dp
@@ -81,35 +83,43 @@ internal fun TranscriptionsDialog(
             Column(
                 modifier = Modifier.padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                Icon(
+                    painter = painterResource(R.drawable.ic_stt),
+                    contentDescription = null,
+                    tint = iconContentColor,
+                    modifier = Modifier.size(32.dp),
+                )
+                Text(
+                    text = stringResource(R.string.recorder_transcriptions_about_dialog_title),
+                    style = MaterialTheme.typography.headlineSmallEmphasized,
+                    color = titleContentColor,
+                )
+                CompositionLocalProvider(
+                    LocalContentColor provides textContentColor,
+                    LocalTextStyle provides MaterialTheme.typography.bodyMediumEmphasized,
                 ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_stt),
-                        contentDescription = null,
-                        tint = iconContentColor,
-                        modifier = Modifier.size(32.dp),
-                    )
-                    Text(
-                        text = stringResource(R.string.recorder_transcriptions_about_dialog_title),
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = titleContentColor,
-                    )
-                }
-                CompositionLocalProvider(LocalContentColor provides textContentColor) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         when (modelId) {
-                            null if transcriptionSettings.isEnabled -> Text(text = stringResource(R.string.recorder_transcriptions_about_dialog_text_no_model_selected))
-                            null -> Text(text = stringResource(R.string.recorder_transcriptions_about_dialog_text_not_enabled))
+                            null if transcriptionSettings.isEnabled -> Text(
+                                text = stringResource(R.string.recorder_transcriptions_about_dialog_text_no_model_selected),
+                                textAlign = TextAlign.Center,
+                            )
+
+                            null -> Text(
+                                text = stringResource(R.string.recorder_transcriptions_about_dialog_text_not_enabled),
+                                textAlign = TextAlign.Center,
+                            )
+
                             else -> {
                                 val running = transcriptionSettings.isEnabled && !isLegacyModel
                                 Text(
                                     text = stringResource(
-                                        if (running) R.string.recorder_transcriptions_status_running
+                                        if (running) R.string.recorder_transcriptions_status_enabled
                                         else R.string.recorder_transcriptions_status_off,
                                     ),
+                                    textAlign = TextAlign.Center,
                                 )
                                 AnimatedVisibility(selectedModel != null) {
                                     if (selectedModel == null) return@AnimatedVisibility
@@ -129,12 +139,23 @@ internal fun TranscriptionsDialog(
                 ) {
                     Button(
                         onClick = onOpenSettings,
+                        shapes = ButtonDefaults.shapes(
+                            pressedShape = ButtonDefaults.pressedShape,
+                            shape = ButtonDefaults.shape,
+                        ),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                         ),
+                        contentPadding = ButtonDefaults.contentPaddingFor(
+                            ButtonDefaults.ExtraSmallContainerHeight,
+                            false,
+                        ),
                     ) {
-                        Text(stringResource(R.string.action_open_settings))
+                        Text(
+                            text = stringResource(R.string.action_open_settings),
+                            style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
+                        )
                     }
                 }
             }
