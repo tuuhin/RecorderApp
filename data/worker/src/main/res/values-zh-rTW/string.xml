@@ -20,8 +20,4 @@
     <string name="transcription_worker_completed_text">轉錄產生成功</string>
     <string name="transcription_worker_failed_text">無法產生轉錄</string>
     <string name="transcription_worker_invalid_input_text">缺少錄音 ID 或模型 ID</string>
-    <string name="transcription_worker_file_missing_text">無法找到錄音檔案</string>
-    <string name="transcription_worker_model_missing_text">無法找到轉錄模型</string>
-    <string name="transcription_worker_model_setup_failed_text">無法設定轉錄模型</string>
-    <string name="transcription_worker_save_failed_text">無法儲存產生的轉錄</string>
 </resources>

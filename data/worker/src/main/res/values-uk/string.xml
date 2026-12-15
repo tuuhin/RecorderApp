@@ -20,8 +20,4 @@
     <string name="transcription_worker_completed_text">Транскрипцію успішно створено</string>
     <string name="transcription_worker_failed_text">Не вдалося створити транскрипцію</string>
     <string name="transcription_worker_invalid_input_text">Відсутній ID запису або ID моделі</string>
-    <string name="transcription_worker_file_missing_text">Не вдалося знайти файл запису</string>
-    <string name="transcription_worker_model_missing_text">Не вдалося знайти модель транскрипції</string>
-    <string name="transcription_worker_model_setup_failed_text">Не вдалося налаштувати модель транскрипції</string>
-    <string name="transcription_worker_save_failed_text">Не вдалося зберегти створену транскрипцію</string>
 </resources>

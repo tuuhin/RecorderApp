@@ -20,8 +20,4 @@
     <string name="transcription_worker_completed_text">전사가 생성되었습니다</string>
     <string name="transcription_worker_failed_text">전사를 생성할 수 없습니다</string>
     <string name="transcription_worker_invalid_input_text">녹음 ID 또는 모델 ID가 없습니다</string>
-    <string name="transcription_worker_file_missing_text">녹음 파일을 찾을 수 없습니다</string>
-    <string name="transcription_worker_model_missing_text">전사 모델을 찾을 수 없습니다</string>
-    <string name="transcription_worker_model_setup_failed_text">전사 모델을 설정할 수 없습니다</string>
-    <string name="transcription_worker_save_failed_text">생성된 전사를 저장할 수 없습니다</string>
 </resources>
