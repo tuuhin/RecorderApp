@@ -75,7 +75,7 @@ internal fun SearchBarTextField(
                 ),
                 tooltip = {
                     PlainTooltip {
-                        Text(text = stringResource(R.string.search_via_mic))
+                        Text(text = stringResource(R.string.recordings_search_via_mic))
                     }
                 },
                 state = rememberTooltipState(),

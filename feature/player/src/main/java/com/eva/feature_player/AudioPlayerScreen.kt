@@ -122,7 +122,7 @@ internal fun AudioPlayerScreen(
                 loadState = loadState,
                 navigation = navigation,
                 onEdit = onNavigateToEdit,
-                isFavouritesActionEnabled = isAppActionsEnabled,
+                isActionsEnabled = isAppActionsEnabled,
                 onDetailsOptions = {
                     scope.launch { sheetState.show() }
                         .invokeOnCompletion { showBottomSheet = true }

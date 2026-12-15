@@ -2,7 +2,6 @@ package com.eva.feature_player.composable
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -69,11 +68,6 @@ internal fun AudioPlayerActions(
         onDismiss = { openPlayBackSpeedBottomSheet = false },
         selectedSpeed = playerMetaData.playBackSpeed,
         onSpeedSelected = onSpeedSelected,
-        contentPadding = PaddingValues(
-            start = dimensionResource(R.dimen.sc_padding),
-            end = dimensionResource(R.dimen.sc_padding),
-            bottom = dimensionResource(R.dimen.sc_padding_secondary),
-        ),
     )
 
 

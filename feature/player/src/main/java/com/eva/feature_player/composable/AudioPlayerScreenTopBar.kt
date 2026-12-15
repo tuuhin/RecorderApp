@@ -1,6 +1,7 @@
 package com.eva.feature_player.composable
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.tween
@@ -58,7 +59,7 @@ internal fun AudioPlayerScreenTopBar(
     onSpeechEnhancementOption: () -> Unit = {},
     onToggleFavourite: (AudioFileModel) -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior? = null,
-    isFavouritesActionEnabled: Boolean = true,
+    isActionsEnabled: Boolean = true,
     colors: TopAppBarColors = TopAppBarDefaults
         .topAppBarColors(actionIconContentColor = MaterialTheme.colorScheme.primary),
 ) {
@@ -96,7 +97,7 @@ internal fun AudioPlayerScreenTopBar(
                     ) {
                         IconButton(
                             onClick = { onToggleFavourite(model) },
-                            enabled = isFavouritesActionEnabled,
+                            enabled = isActionsEnabled,
                         ) {
                             AnimatedContent(
                                 targetState = model.isFavourite,
@@ -119,29 +120,31 @@ internal fun AudioPlayerScreenTopBar(
                     }
 
 
-                    TooltipBox(
-                        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                            TooltipAnchorPosition.Below,
-                        ),
-                        tooltip = {
-                            PlainTooltip {
-                                Text(text = stringResource(id = R.string.player_action_edit))
-                            }
-                        },
-                        state = rememberTooltipState(),
-                    ) {
-                        IconButton(
-                            onClick = onEdit,
-                            modifier = Modifier.sharedBoundsWrapper(
-                                key = SharedElementTransitionKeys.RECORDING_EDITOR_SHARED_BOUNDS,
-                                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
-                                clipShape = MaterialTheme.shapes.large,
+                    AnimatedVisibility(isActionsEnabled) {
+                        TooltipBox(
+                            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+                                TooltipAnchorPosition.Below,
                             ),
+                            tooltip = {
+                                PlainTooltip {
+                                    Text(text = stringResource(id = R.string.player_action_edit))
+                                }
+                            },
+                            state = rememberTooltipState(),
                         ) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_edit),
-                                contentDescription = stringResource(id = R.string.player_action_edit),
-                            )
+                            IconButton(
+                                onClick = onEdit,
+                                modifier = Modifier.sharedBoundsWrapper(
+                                    key = SharedElementTransitionKeys.RECORDING_EDITOR_SHARED_BOUNDS,
+                                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                                    clipShape = MaterialTheme.shapes.large,
+                                ),
+                            ) {
+                                Icon(
+                                    painter = painterResource(id = R.drawable.ic_edit),
+                                    contentDescription = stringResource(id = R.string.player_action_edit),
+                                )
+                            }
                         }
                     }
                     TooltipBox(
@@ -166,6 +169,7 @@ internal fun AudioPlayerScreenTopBar(
                                     showDropDown = false
                                     onRenameOption(model)
                                 },
+                                enabled = isActionsEnabled,
                             )
                             DropdownMenuItem(
                                 text = { Text(text = stringResource(id = R.string.menu_option_share)) },
@@ -187,6 +191,7 @@ internal fun AudioPlayerScreenTopBar(
                                     showDropDown = false
                                     onTranscriptionsOption()
                                 },
+                                enabled = isActionsEnabled,
                             )
                             DropdownMenuItem(
                                 text = { Text(text = stringResource(id = R.string.menu_option_speech_enhancement)) },

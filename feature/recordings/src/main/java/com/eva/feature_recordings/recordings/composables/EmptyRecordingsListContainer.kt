@@ -78,7 +78,7 @@ fun EmptyRecordingsListContainer(isCategorySelected: Boolean, modifier: Modifier
         }
         Spacer(modifier = Modifier.height(20.dp))
         Text(
-            text = if (isCategorySelected) "No recordings in this category"
+            text = if (isCategorySelected) stringResource(R.string.no_recordings_in_category)
             else stringResource(id = R.string.no_recordings),
             style = MaterialTheme.typography.titleMediumEmphasized,
             color = MaterialTheme.colorScheme.tertiary,
