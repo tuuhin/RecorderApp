@@ -1,5 +1,8 @@
 package com.eva.feature_transcriptions
 
+import com.eva.recordings.domain.models.AudioFileModel
+import com.eva.transcribe_models.domain.models.STTModel
+import com.eva.transcribe_models.domain.models.STTModelState
 import com.eva.transcribe_offline.domain.models.TranscriptionBlockModel
 import com.eva.transcribe_offline.domain.models.TranscriptionModel
 import kotlin.time.Duration.Companion.milliseconds
@@ -10,6 +13,40 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.Month
 
 internal object PreviewFakes {
+
+    val FAKE_INSTALLED_MODELS: ImmutableList<STTModel> = persistentListOf(
+        STTModel(
+            modelId = "sherpa-onnx-streaming-zipformer-en-2023-06-26",
+            name = "zipformer-en",
+            displayName = "ZipFormer English",
+            locale = "en-US",
+            state = STTModelState.DOWNLOADED,
+        ),
+        STTModel(
+            modelId = "sherpa-onnx-streaming-zipformer-multi-2023-01-12",
+            name = "zipformer-multi",
+            displayName = "ZipFormer Multilingual",
+            locale = "multi",
+            state = STTModelState.UPDATE_AVAILABLE,
+        ),
+    )
+
+    val FAKE_AUDIO_FILE_MODEL = AudioFileModel(
+        id = 1L,
+        displayName = "Team meeting",
+        title = "Team meeting",
+        size = 2_048_000L,
+        duration = 23.seconds,
+        lastModified = LocalDateTime(
+            year = 2026,
+            month = Month.JANUARY,
+            day = 15,
+            hour = 10,
+            minute = 30,
+        ),
+        fileUri = "content://com.eva.recorderapp/recordings/1",
+        mimeType = "audio/mp4",
+    )
 
     val FAKE_TRANSCRIPTION_BLOCK = TranscriptionBlockModel(
         id = 1L,

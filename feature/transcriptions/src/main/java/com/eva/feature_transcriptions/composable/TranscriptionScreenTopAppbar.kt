@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.eva.ui.R
@@ -29,6 +30,7 @@ import com.eva.ui.R
 internal fun TranscriptionScreenTopAppBar(
     onDelete: () -> Unit,
     onRegenerate: () -> Unit,
+    onExport: () -> Unit,
     navigation: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     isActionEnabled: Boolean = false,
@@ -80,6 +82,19 @@ internal fun TranscriptionScreenTopAppBar(
                     onDismissRequest = { showDropDown = false },
                     shape = MaterialTheme.shapes.large,
                 ) {
+                    DropdownMenuItem(
+                        text = { Text(text = stringResource(R.string.transcriptions_export)) },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_export),
+                                contentDescription = null,
+                            )
+                        },
+                        onClick = {
+                            showDropDown = false
+                            onExport()
+                        },
+                    )
                     DropdownMenuItem(
                         text = { Text(text = stringResource(R.string.transcriptions_regenerate)) },
                         leadingIcon = {

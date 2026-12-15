@@ -4,17 +4,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,25 +25,39 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.eva.feature_transcriptions.PreviewFakes
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.ui.R
+import com.eva.ui.composables.SheetTitleBar
+import com.eva.ui.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SelectTranscriptionModelSheet(
+    isVisible: Boolean,
     installedModels: ImmutableList<STTModel>,
     selectedModelId: String?,
-    onSelectModel: (STTModel) -> Unit,
-    onConfirm: () -> Unit,
+    onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
@@ -52,48 +65,67 @@ internal fun SelectTranscriptionModelSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.PartiallyExpanded, SheetValue.Expanded),
     ),
+    contentPadding: PaddingValues = PaddingValues.Zero,
 ) {
+
+    val scope = rememberCoroutineScope()
+    var selectedId by rememberSaveable(selectedModelId) { mutableStateOf(selectedModelId) }
+
+    if (!isVisible) return
+
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         modifier = modifier,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.navigationBars),
-        ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-                modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.sc_padding_secondary)),
-            ) {
-                Text(
-                    text = stringResource(R.string.transcriptions_model_sheet_title),
-                    style = MaterialTheme.typography.titleLargeEmphasized,
-                )
-                Text(
-                    text = stringResource(R.string.transcriptions_model_sheet_desc),
-                    style = MaterialTheme.typography.bodySmallEmphasized,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+        SelectTranscriptionModelSheetContent(
+            installedModels = installedModels,
+            selectedModelId = selectedId,
+            onSelectModel = { model -> selectedId = model.modelId },
+            onConfirm = { selectedId?.let(onConfirm) },
+            onDismiss = {
+                scope.launch { sheetState.hide() }
+                    .invokeOnCompletion { onDismiss() }
+            },
+            onOpenSettings = onOpenSettings,
+            contentPadding = contentPadding,
+        )
+    }
+}
 
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(
-                    horizontal = dimensionResource(R.dimen.sc_padding),
-                    vertical = dimensionResource(R.dimen.sc_padding),
-                ),
-                verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
-            ) {
-                if (installedModels.isEmpty()) emptyModelsList(onOpenSettings = onOpenSettings)
-                else modelsListWithSelector(
-                    installedModels,
-                    selectedModelId,
-                    onSelectModel,
-                    onConfirmSelection = onConfirm,
-                )
-            }
+@Composable
+private fun SelectTranscriptionModelSheetContent(
+    installedModels: ImmutableList<STTModel>,
+    selectedModelId: String?,
+    onSelectModel: (STTModel) -> Unit,
+    onConfirm: () -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+    onDismiss: () -> Unit = {},
+    contentPadding: PaddingValues = PaddingValues.Zero,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(contentPadding),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        SheetTitleBar(
+            title = stringResource(R.string.transcriptions_model_sheet_title),
+            subtitle = stringResource(R.string.transcriptions_model_sheet_desc),
+            onDismiss = onDismiss,
+        )
+        LazyColumn(
+            modifier = Modifier.wrapContentHeight(),
+            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+        ) {
+            if (installedModels.isEmpty()) emptyModelsList(onOpenSettings = onOpenSettings)
+            else modelsListWithSelector(
+                installedModels,
+                selectedModelId,
+                onSelectModel,
+                onConfirmSelection = onConfirm,
+            )
         }
     }
 }
@@ -109,6 +141,7 @@ private fun LazyListScope.emptyModelsList(onOpenSettings: () -> Unit) = item {
             text = stringResource(R.string.transcriptions_no_models_title),
             style = MaterialTheme.typography.titleMediumEmphasized,
             color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.align(Alignment.CenterHorizontally),
         )
         Text(
             text = stringResource(R.string.transcriptions_no_models_desc),
@@ -154,10 +187,10 @@ private fun LazyListScope.modelsListWithSelector(
             checked = isSelected,
             shapes = ListItemDefaults.segmentedShapes(idx, installedModels.size),
             colors = ListItemDefaults.colors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                selectedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             ),
-            trailingContent = { RadioButton(selected = isSelected, onClick = null) },
+            leadingContent = { RadioButton(selected = isSelected, onClick = null) },
             supportingContent = {
                 Text(text = stringResource(R.string.transcriptions_model_locale, model.locale))
             },
@@ -194,5 +227,34 @@ private fun LazyListScope.modelsListWithSelector(
                 style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
             )
         }
+    }
+}
+
+private class SelectTranscriptionModelPreviewParams : CollectionPreviewParameterProvider<ImmutableList<STTModel>>(
+    listOf(
+        persistentListOf(),
+        PreviewFakes.FAKE_INSTALLED_MODELS,
+    ),
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@PreviewLightDark
+@Composable
+private fun SelectTranscriptionModelSheetPreview(
+    @PreviewParameter(SelectTranscriptionModelPreviewParams::class)
+    installedModels: ImmutableList<STTModel>,
+) = RecorderAppTheme {
+    Surface(
+        shape = BottomSheetDefaults.ExpandedShape,
+        color = BottomSheetDefaults.ContainerColor,
+    ) {
+        SelectTranscriptionModelSheetContent(
+            installedModels = installedModels,
+            selectedModelId = installedModels.firstOrNull()?.modelId,
+            onSelectModel = {},
+            onConfirm = {},
+            onOpenSettings = {},
+            contentPadding = PaddingValues(20.dp),
+        )
     }
 }

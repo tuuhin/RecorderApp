@@ -27,7 +27,6 @@ fun NavGraphBuilder.transcriptionsRoute(controller: NavHostController) =
         val generationState by viewModel.generationState.collectAsStateWithLifecycle()
         val installedModels by viewModel.installedModels.collectAsStateWithLifecycle()
         val selectedModelId by viewModel.selectedModel.collectAsStateWithLifecycle()
-        val isModelSheetVisible by viewModel.isModelSheetVisible.collectAsStateWithLifecycle()
 
         UiEventsHandler(eventsFlow = { viewModel.uiEvent })
 
@@ -36,7 +35,6 @@ fun NavGraphBuilder.transcriptionsRoute(controller: NavHostController) =
             generationState = generationState,
             installedModels = installedModels,
             selectedModelId = selectedModelId?.modelId,
-            isModelSheetVisible = isModelSheetVisible,
             onEvent = viewModel::onEvent,
             navigation = { controller.BackArrow() },
             onOpenSettings = dropUnlessResumed {
