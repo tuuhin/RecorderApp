@@ -1,6 +1,11 @@
 package com.eva.feature_recordings.bin
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.TopAppBarDefaults
@@ -18,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -47,6 +54,7 @@ internal fun RecordingsBinScreen(
 ) {
     val snackBarProvider = LocalSnackBarProvider.current
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val motionScheme = MaterialTheme.motionScheme
 
     val isAnySelected by remember(recordings) {
         derivedStateOf { recordings.any(SelectableTrashRecordings::isSelected) }
@@ -75,7 +83,21 @@ internal fun RecordingsBinScreen(
         snackbarHost = { SnackbarHost(hostState = snackBarProvider) },
         modifier = modifier
             .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .sharedBoundsWrapper(key = SharedElementTransitionKeys.RECORDING_BIN_SHARED_BOUNDS),
+            .sharedBoundsWrapper(
+                key = SharedElementTransitionKeys.RECORDING_BIN_SHARED_BOUNDS,
+                enter = fadeIn(animationSpec = motionScheme.defaultEffectsSpec()) + scaleIn(
+                    animationSpec = motionScheme.defaultSpatialSpec(),
+                    initialScale = .9f,
+                ),
+                exit = fadeOut(animationSpec = motionScheme.defaultEffectsSpec()) + scaleOut(
+                    animationSpec = motionScheme.defaultSpatialSpec(),
+                    targetScale = .9f,
+                ),
+                resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(
+                    contentScale = ContentScale.FillWidth,
+                    alignment = Alignment.TopEnd,
+                ),
+            ),
     ) { scPadding ->
         Box(modifier = Modifier.padding(scPadding)) {
             MediaAccessPermissionWrapper(

@@ -5,9 +5,7 @@ import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.FastOutLinearInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -20,6 +18,10 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import kotlin.reflect.KType
+
+private const val NavigationTransitionDurationMillis = 300
+private val EmphasizedDecelerateEasing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+private val EmphasizedAccelerateEasing = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
 
 inline fun <reified T : Any> NavGraphBuilder.animatedComposable(
 	typeMap: Map<KType, @JvmSuppressWildcards NavType<*>> = emptyMap(),
@@ -41,24 +43,58 @@ inline fun <reified T : Any> NavGraphBuilder.animatedComposable(
 
 val AnimatedContentTransitionScope<NavBackStackEntry>.slideInFromRightAndFadeIn: EnterTransition
 	get() = slideIntoContainer(
-		AnimatedContentTransitionScope.SlideDirection.Up,
-		animationSpec = tween(durationMillis = 300, easing = LinearEasing)
-	) + fadeIn(animationSpec = tween(easing = LinearOutSlowInEasing, durationMillis = 300))
+        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+        animationSpec = tween(
+            durationMillis = NavigationTransitionDurationMillis,
+            easing = EmphasizedDecelerateEasing,
+        ),
+    ) + fadeIn(
+        animationSpec = tween(
+            durationMillis = NavigationTransitionDurationMillis,
+            easing = EmphasizedDecelerateEasing,
+        ),
+    )
 
 val AnimatedContentTransitionScope<NavBackStackEntry>.slideOutToLeftAndFadeOut: ExitTransition
 	get() = slideOutOfContainer(
-		AnimatedContentTransitionScope.SlideDirection.Up,
-		animationSpec = tween(durationMillis = 300, easing = LinearEasing)
-	) + fadeOut(animationSpec = tween(easing = FastOutLinearInEasing, durationMillis = 300))
+        towards = AnimatedContentTransitionScope.SlideDirection.Start,
+        animationSpec = tween(
+            durationMillis = NavigationTransitionDurationMillis,
+            easing = EmphasizedAccelerateEasing,
+        ),
+        targetOffset = { it / 4 },
+    ) + fadeOut(
+        animationSpec = tween(
+            durationMillis = NavigationTransitionDurationMillis,
+            easing = EmphasizedAccelerateEasing,
+        ),
+    )
 
 val AnimatedContentTransitionScope<NavBackStackEntry>.slideInFromLeftAndFadeIn: EnterTransition
 	get() = slideIntoContainer(
-		AnimatedContentTransitionScope.SlideDirection.Down,
-		animationSpec = tween(durationMillis = 300, easing = LinearEasing)
-	) + fadeIn(animationSpec = tween(easing = LinearOutSlowInEasing, durationMillis = 300))
+        towards = AnimatedContentTransitionScope.SlideDirection.End,
+        animationSpec = tween(
+            durationMillis = NavigationTransitionDurationMillis,
+            easing = EmphasizedDecelerateEasing,
+        ),
+        initialOffset = { it / 4 },
+    ) + fadeIn(
+        animationSpec = tween(
+            durationMillis = NavigationTransitionDurationMillis,
+            easing = EmphasizedDecelerateEasing,
+        ),
+    )
 
 val AnimatedContentTransitionScope<NavBackStackEntry>.slideOutToRightAndFadeOut: ExitTransition
 	get() = slideOutOfContainer(
-		AnimatedContentTransitionScope.SlideDirection.Down,
-		animationSpec = tween(durationMillis = 300, easing = LinearEasing)
-	) + fadeOut(animationSpec = tween(easing = FastOutLinearInEasing, durationMillis = 300))
+        towards = AnimatedContentTransitionScope.SlideDirection.End,
+        animationSpec = tween(
+            durationMillis = NavigationTransitionDurationMillis,
+            easing = EmphasizedAccelerateEasing,
+        ),
+    ) + fadeOut(
+        animationSpec = tween(
+            durationMillis = NavigationTransitionDurationMillis,
+            easing = EmphasizedAccelerateEasing,
+        ),
+    )

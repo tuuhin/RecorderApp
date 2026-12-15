@@ -2,10 +2,15 @@ package com.eva.feature_recordings.recordings.composables
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandIn
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -48,6 +53,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -77,6 +83,12 @@ internal fun RecordingsScreenTopBar(
 ) {
 
     var showDropDown by remember { mutableStateOf(false) }
+    val motionScheme = MaterialTheme.motionScheme
+
+    val menuBarIconRotate: Float by animateFloatAsState(
+        targetValue = if (showDropDown) 180f else 0f,
+        label = "Trailing Icon Rotation",
+    )
 
     AnimatedContent(
         targetState = isSelectedMode,
@@ -164,6 +176,25 @@ internal fun RecordingsScreenTopBar(
             title = { Text(text = stringResource(id = R.string.recording_top_bar_title)) },
             actions = {
                 SplitButtonLayout(
+                    modifier = Modifier.sharedBoundsWrapper(
+                        key = SharedElementTransitionKeys.RECORDING_BIN_SHARED_BOUNDS,
+                        enter = fadeIn(
+                            animationSpec = motionScheme.defaultEffectsSpec(),
+                        ) + scaleIn(
+                            animationSpec = motionScheme.defaultSpatialSpec(),
+                            initialScale = .9f,
+                        ),
+                        exit = fadeOut(
+                            animationSpec = motionScheme.defaultEffectsSpec(),
+                        ) + scaleOut(
+                            animationSpec = motionScheme.defaultSpatialSpec(),
+                            targetScale = .9f,
+                        ),
+                        resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(
+                            contentScale = ContentScale.FillWidth,
+                            alignment = Alignment.TopEnd,
+                        ),
+                    ),
                     leadingButton = {
                         TooltipBox(
                             positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
@@ -178,17 +209,13 @@ internal fun RecordingsScreenTopBar(
                         ) {
                             SplitButtonDefaults.LeadingButton(
                                 onClick = onNavigateToBin,
-                                modifier = Modifier.sharedBoundsWrapper(key = SharedElementTransitionKeys.RECORDING_BIN_SHARED_BOUNDS),
                             ) {
                                 Text(text = stringResource(R.string.recording_bin_top_bar_title))
                             }
                         }
                     },
                     trailingButton = {
-                        val rotation: Float by animateFloatAsState(
-                            targetValue = if (showDropDown) 180f else 0f,
-                            label = "Trailing Icon Rotation",
-                        )
+
                         Box {
                             TooltipBox(
                                 positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
@@ -210,7 +237,7 @@ internal fun RecordingsScreenTopBar(
                                         modifier =
                                             Modifier
                                                 .size(SplitButtonDefaults.TrailingIconSize)
-                                                .graphicsLayer() { this.rotationZ = rotation },
+                                                .graphicsLayer() { this.rotationZ = menuBarIconRotate },
                                         contentDescription = null,
                                     )
                                 }

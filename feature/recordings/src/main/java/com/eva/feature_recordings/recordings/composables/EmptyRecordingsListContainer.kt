@@ -73,7 +73,7 @@ fun EmptyRecordingsListContainer(isCategorySelected: Boolean, modifier: Modifier
                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier
                     .matchParentSize()
-                    .padding(32.dp),
+                    .padding(36.dp),
             )
         }
         Spacer(modifier = Modifier.height(20.dp))

@@ -1,9 +1,12 @@
 package com.eva.feature_recorder.composable
 
 import androidx.compose.animation.CapturedAnimatedVisibility
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.layout.Box
@@ -33,8 +36,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -101,6 +106,25 @@ fun RecorderTopBarActions(
         modifier = modifier,
     ) {
         SplitButtonLayout(
+            modifier = Modifier.sharedBoundsWrapper(
+                key = SharedElementTransitionKeys.RECORDINGS_LIST_SHARED_BOUNDS,
+                enter = fadeIn(
+                    animationSpec = motionScheme.defaultEffectsSpec(),
+                ) + scaleIn(
+                    animationSpec = motionScheme.defaultSpatialSpec(),
+                    initialScale = .9f,
+                ),
+                exit = fadeOut(
+                    animationSpec = motionScheme.defaultEffectsSpec(),
+                ) + scaleOut(
+                    animationSpec = motionScheme.defaultSpatialSpec(),
+                    targetScale = .9f,
+                ),
+                resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(
+                    contentScale = ContentScale.FillWidth,
+                    alignment = Alignment.TopEnd,
+                ),
+            ),
             leadingButton = {
                 TooltipBox(
                     positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
@@ -115,7 +139,6 @@ fun RecorderTopBarActions(
                 ) {
                     SplitButtonDefaults.LeadingButton(
                         onClick = onNavigateToRecordings,
-                        modifier = Modifier.sharedBoundsWrapper(key = SharedElementTransitionKeys.RECORDINGS_LIST_SHARED_BOUNDS),
                     ) {
                         Text(
                             text = stringResource(id = R.string.show_recordings_list),

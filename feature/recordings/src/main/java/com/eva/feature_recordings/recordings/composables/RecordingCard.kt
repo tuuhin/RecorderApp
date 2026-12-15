@@ -3,8 +3,6 @@ package com.eva.feature_recordings.recordings.composables
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.animation.core.EaseOut
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -14,6 +12,8 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,13 +22,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalRippleThemeConfiguration
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
+import androidx.compose.material3.RippleThemeConfiguration
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
+import androidx.compose.material3.ripple
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -68,6 +71,7 @@ internal fun RecordingCard(
     isSelectable: Boolean = false,
     isSelected: Boolean = false,
     shape: Shape = MaterialTheme.shapes.large,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
 
     val motionScheme = MaterialTheme.motionScheme
@@ -88,18 +92,24 @@ internal fun RecordingCard(
         contentColor = contentColorFor(cardColor),
         shape = shape,
         modifier = modifier
-            .recordingCardCombinedClick(isSelectable, onItemClick, onItemSelect)
+            .recordingCardCombinedClick(
+                isSelectable = isSelectable,
+                onItemClick = onItemClick,
+                onItemSelect = onItemSelect,
+                clipShape = shape,
+                interactionSource = interactionSource,
+            )
             .sharedBoundsWrapper(
                 key = SharedElementTransitionKeys.recordSharedEntryContainer(music.id),
+                placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
                 resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
-                enter = fadeIn(animationSpec = tween(easing = EaseOut, durationMillis = 300)),
-                exit = fadeOut(animationSpec = tween(easing = EaseOut, durationMillis = 300)),
             ),
     ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
+
                 .fillMaxWidth()
                 .padding(all = dimensionResource(id = R.dimen.card_padding)),
         ) {
@@ -197,23 +207,63 @@ private fun Modifier.recordingCardCombinedClick(
     onItemClick: () -> Unit,
     onItemSelect: () -> Unit,
     clipShape: Shape = MaterialTheme.shapes.medium,
+    enabled: Boolean = true,
+    interactionSource: MutableInteractionSource,
 ) = composed {
 
     val onItemClickUpdatedState by rememberUpdatedState(onItemClick)
     val onItemSelectUpdatedState by rememberUpdatedState(onItemSelect)
 
-    val clickModifier = if (isSelectable) clickable(
-        onClick = onItemSelectUpdatedState,
-        onClickLabel = "Item Selected",
-    )
-    else combinedClickable(
-        onClick = onItemClickUpdatedState,
-        onLongClick = onItemSelectUpdatedState,
-        onClickLabel = "Item Clicked",
-        onLongClickLabel = "Item Selected",
-    )
+    val focusConfig = LocalRippleThemeConfiguration.current.focus
+    val useInsetRing = focusConfig is RippleThemeConfiguration.Focus.InsetRing
 
-    clip(clipShape).then(clickModifier)
+    val focusIndicationModifier = if (useInsetRing) {
+        Modifier.indication(
+            interactionSource = interactionSource,
+            indication = ripple(
+                focusRingShape = clipShape,
+                enablePressIndication = false,
+                enableFocusIndication = true,
+                enableDragIndication = false,
+                enableHoverIndication = false,
+            ),
+        )
+    } else {
+        Modifier
+    }
+
+    val clickModifier = if (isSelectable) {
+        Modifier.clickable(
+            enabled = enabled,
+            onClick = onItemSelectUpdatedState,
+            onClickLabel = "Item Selected",
+            interactionSource = interactionSource,
+            indication = ripple(
+                focusRingShape = clipShape,
+                enableFocusIndication = !useInsetRing,
+            ),
+        )
+    } else {
+        Modifier.combinedClickable(
+            enabled = enabled,
+            onClick = onItemClickUpdatedState,
+            onLongClick = onItemSelectUpdatedState,
+            onClickLabel = "Item Clicked",
+            onLongClickLabel = "Item Selected",
+            interactionSource = interactionSource,
+            indication = ripple(
+                focusRingShape = clipShape,
+                enableFocusIndication = !useInsetRing,
+            ),
+        )
+    }
+
+    then(
+        Modifier
+            .clip(clipShape)
+            .then(focusIndicationModifier)
+            .then(clickModifier),
+    )
 }
 
 @PreviewLightDark

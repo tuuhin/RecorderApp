@@ -1,6 +1,7 @@
 package com.eva.feature_player
 
 import android.content.Intent
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -143,6 +144,8 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 navigation = { controller.BackArrow() },
                 modifier = Modifier.sharedBoundsWrapper(
                     key = SharedElementTransitionKeys.recordSharedEntryContainer(route.audioId),
+                    placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                    resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
                 ),
             )
         }
