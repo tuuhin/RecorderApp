@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
@@ -51,7 +52,7 @@ internal fun AudioPlayerActions(
     isPlayerPlaying: Boolean = true,
     onSpeedSelected: (PlayerPlayBackSpeed) -> Unit = {},
     shape: Shape = MaterialTheme.shapes.large,
-    color: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    color: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     contentColor: Color = contentColorFor(backgroundColor = color),
 ) {
     val playBackSpeedBottomSheet = rememberBottomSheetState(
@@ -78,8 +79,7 @@ internal fun AudioPlayerActions(
         contentColor = contentColor,
     ) {
         Column(
-            modifier = Modifier
-                .padding(all = dimensionResource(id = R.dimen.player_actions_padding)),
+            modifier = Modifier.padding(all = dimensionResource(id = R.dimen.player_actions_padding)),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -151,6 +151,7 @@ internal fun AudioPlayerActions(
                     enabled = isControllerReady,
                     onPause = onPause,
                     onPlay = onPlay,
+                    iconSize = IconButtonDefaults.largeIconSize,
                 )
                 IconButtonWithText(
                     icon = {
