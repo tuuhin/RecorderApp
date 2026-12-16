@@ -3,6 +3,38 @@
 All notable changes to RecorderApp will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.0-RC02] - 2026-12-16
+
+Everything merged from `dev` since `1.6.0-rc`.
+
+### New Features
+
+- Appearance customization with theme modes, Material You dynamic color, palette styles and a
+  custom HCT seed color picker, including the option to import a seed color from an image.
+- Offline transcription export to SRT, VTT and LRC formats.
+- Manage recordings from other apps: query, trash, restore and permanently delete external
+  recordings, plus viewing and playing external audio files shared via URI intents.
+- Refreshed top bar with split buttons and a wavy seek slider.
+- Glance widgets with responsive sizing, automated previews and manual refresh actions.
+- Search filters and recording sort sheets, with speech-based search input.
+- New recording settings for file naming strategy and showing other apps' recordings.
+
+### Bugfixes
+
+- Fixed player seek safety and audio visualizer teardown issues.
+- Fixed sharing recordings without read permission for the receiving app.
+- Fixed opening and playing external audio files via URI intents.
+
+### Additional
+
+- Material 3 Expressive restyle across recorder, recordings, bin, search, categories, editor,
+  bookmarks and transcription screens, with standardized bottom sheets and updated navigation
+  animations.
+- Splash screen holds until the persisted theme loads to avoid a flash, and system bars follow
+  the selected theme.
+- Expanded test coverage with widget content and action instrumented tests, appearance settings
+  datastore tests, and transcription formatter and recordings provider unit tests.
+
 ## [1.6.0-rc] - 2026-12-08
 
 Everything merged from `dev` since `1.6.0-beta01`.

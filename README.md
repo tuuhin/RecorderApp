@@ -67,6 +67,9 @@ For more [screenshots](./screenshots).
 - ✳️ **Widgets and Shortcuts**: The app ships with two `widgets` and a few `shortcuts` to speed up
   common actions.
 - 🗣️ **On-device Transcription**: Preview real-time speech-to-text with downloadable ZipFormer models.
+- ✨ **Speech Enhancer**: Remove background noise from recordings with presets, custom tuning and downloadable models.
+- 🎨 **Appearance Customization**: Choose light, dark or system theme, use Material You dynamic colors, pick a palette
+  style, or design your own seed color — even from an image.
 - 🎼 **Lossless Recording**: Capture in `FLAC` and `WAV` when compressed formats are not enough.
 - 📍 **Location Tagging**: Optional geotagging for codecs that support location metadata.
 
