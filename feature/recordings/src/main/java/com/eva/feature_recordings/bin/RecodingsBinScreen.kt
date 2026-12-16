@@ -78,6 +78,7 @@ internal fun RecordingsBinScreen(
                 selectedCount = selectedCount,
                 navigation = navigation,
                 onUnSelectAll = { onScreenEvent(TrashRecordingScreenEvent.OnUnSelectTrashRecording) },
+                scrollBehavior = scrollBehavior,
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackBarProvider) },
@@ -132,8 +133,8 @@ private class SelectableTrashRecordingPreviewParams :
     CollectionPreviewParameterProvider<ImmutableList<SelectableTrashRecordings>>(
         listOf(
             RecordingsPreviewFakes.FAKE_TRASH_RECORDINGS_EMPTY,
-            RecordingsPreviewFakes.FAKE_TRASH_RECORDINGS_MODELS.map { it.copy(isSelected = true) }
-                .toImmutableList(),
+            RecordingsPreviewFakes.FAKE_TRASH_RECORDINGS_MODELS.map { it.copy(isSelected = true) }.toImmutableList(),
+            RecordingsPreviewFakes.FAKE_TRASH_RECORDINGS_MODELS,
         ),
     )
 

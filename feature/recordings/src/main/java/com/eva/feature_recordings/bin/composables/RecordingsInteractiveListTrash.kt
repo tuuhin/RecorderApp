@@ -67,11 +67,11 @@ internal fun TrashRecordingsInteractiveList(
     ListLoadingAnimation(
         isLoaded = isRecordingsLoaded,
         items = recordings,
-        contentPadding = contentPadding,
         modifier = modifier,
         onDataReady = { items ->
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
+                contentPadding = contentPadding,
                 verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
             ) {
                 stickyHeader(key = "trash_recordings_header") {

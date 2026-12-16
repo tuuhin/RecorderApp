@@ -84,6 +84,7 @@ internal fun RecordingBinScreenTopBar(
                     }
                 },
                 colors = colors.copy(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                scrollBehavior = scrollBehavior,
             )
         } else {
             MediumTopAppBar(
