@@ -135,7 +135,6 @@
     <string name="category_icon_picker_title">选择图标</string>
     <string name="category_color_title">选择颜色</string>
     <string name="add_recording_bookmark">书签</string>
-    <string name="bookmark_tooltip_text">每隔一秒为录音添加书签</string>
     <string name="menu_option_no_favourite">没有收藏</string>
     <string name="enter_your_bookmark">输入书签名称</string>
     <string name="delete_bookmark">删除书签</string>
@@ -439,4 +438,5 @@
     <string name="stt_model_size_label">"大小: "</string>
     <string name="action_play">播放</string>
     <string name="app_language_sheet_text">选择应用的默认语言</string>
+    <string name="transform_sheet_subtitle">转换并导出您的更改</string>
 </resources>

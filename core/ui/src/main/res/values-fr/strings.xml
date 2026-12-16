@@ -135,7 +135,6 @@
     <string name="category_icon_picker_title">Sélectionner une icône</string>
     <string name="category_color_title">Choisir une couleur</string>
     <string name="add_recording_bookmark">Signet</string>
-    <string name="bookmark_tooltip_text">Ajouter un signet à votre enregistrement à un intervalle d’une seconde</string>
     <string name="menu_option_no_favourite">Aucun favori</string>
     <string name="enter_your_bookmark">Saisissez votre signet</string>
     <string name="delete_bookmark">Supprimer le signet</string>
@@ -439,4 +438,5 @@
     <string name="stt_model_size_label">"Taille : "</string>
     <string name="action_play">Lire</string>
     <string name="app_language_sheet_text">Sélectionne la langue par défaut de l’application</string>
+    <string name="transform_sheet_subtitle">Transformez et exportez vos modifications</string>
 </resources>

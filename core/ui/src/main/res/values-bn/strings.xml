@@ -136,7 +136,6 @@
     <string name="category_icon_picker_title">বিভাগ প্রকার</string>
     <string name="category_color_title">ক্যাটাগরি কালার</string>
     <string name="add_recording_bookmark">বুকমার্ক</string>
-    <string name="bookmark_tooltip_text">এক সেকেন্ডের ব্যবধানে আপনার রেকর্ডিংয়ে একটি বুকমার্ক যোগ করুন</string>
     <string name="menu_option_no_favourite">কোন ফেভারিট না</string>
     <string name="enter_your_bookmark">আপনার বুকমার্ক লিখুন</string>
     <string name="delete_bookmark">বুকমার্ক মুছুন</string>
@@ -440,4 +439,5 @@
     <string name="stt_model_size_label">"আকার: "</string>
     <string name="action_play">প্লে করুন</string>
     <string name="app_language_sheet_text">অ্যাপের জন্য ডিফল্ট ভাষা নির্বাচন করে</string>
+    <string name="transform_sheet_subtitle">আপনার পরিবর্তনগুলি রূপান্তর ও রপ্তানি করুন</string>
 </resources>

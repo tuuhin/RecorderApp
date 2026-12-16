@@ -137,7 +137,6 @@
     <string name="category_color_title">Pilih Warna</string>
     <string name="category_icon_category">Ikon Kategori untuk %s</string>
     <string name="add_recording_bookmark">Bookmark</string>
-    <string name="bookmark_tooltip_text">Tambahkan bookmark ke rekaman Anda setiap satu detik</string>
     <string name="menu_option_no_favourite">Tanpa Favorit</string>
     <string name="enter_your_bookmark">Masukkan bookmark Anda</string>
     <string name="delete_bookmark">Hapus Bookmark</string>
@@ -440,4 +439,5 @@
     <string name="stt_model_size_label">"Ukuran: "</string>
     <string name="action_play">Putar</string>
     <string name="app_language_sheet_text">Memilih bahasa default untuk aplikasi</string>
+    <string name="transform_sheet_subtitle">Transformasi dan ekspor perubahan Anda</string>
 </resources>

@@ -136,7 +136,6 @@
     <string name="category_color_title">اختر لوناً</string>
     <string name="category_icon_category">أيقونة الفئة لـ %s</string>
     <string name="add_recording_bookmark">إشارة مرجعية</string>
-    <string name="bookmark_tooltip_text">أضف إشارة مرجعية إلى تسجيلك كل ثانية</string>
     <string name="menu_option_no_favourite">لا توجد مفضلة</string>
     <string name="enter_your_bookmark">أدخل الإشارة المرجعية</string>
     <string name="delete_bookmark">حذف الإشارة المرجعية</string>
@@ -439,4 +438,5 @@
     <string name="stt_model_size_label">"الحجم: "</string>
     <string name="action_play">تشغيل</string>
     <string name="app_language_sheet_text">يحدد اللغة الافتراضية للتطبيق</string>
+    <string name="transform_sheet_subtitle">حوّل تغييراتك وصدّرها</string>
 </resources>

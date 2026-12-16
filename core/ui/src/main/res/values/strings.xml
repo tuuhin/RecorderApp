@@ -154,7 +154,6 @@
     <string name="category_color_title">Pick a Color</string>
     <string name="category_icon_category">Category Icon for %s</string>
     <string name="add_recording_bookmark">Bookmark</string>
-    <string name="bookmark_tooltip_text">Add a bookmark to your recording at a interval of a second</string>
     <string name="menu_option_no_favourite">No Favourite</string>
     <string name="enter_your_bookmark">Enter your bookmark</string>
     <string name="delete_bookmark">Delete Bookmark</string>
@@ -456,4 +455,5 @@
     <string name="stt_model_size_label">"Size: "</string>
     <string name="action_play">Play</string>
     <string name="app_language_sheet_text">Selects default language for the app</string>
+    <string name="transform_sheet_subtitle">Transform and export your changes</string>
 </resources>

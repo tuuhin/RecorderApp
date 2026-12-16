@@ -136,7 +136,6 @@
     <string name="category_color_title">Chọn màu</string>
     <string name="category_icon_category">Biểu tượng danh mục cho %s</string>
     <string name="add_recording_bookmark">Đánh dấu</string>
-    <string name="bookmark_tooltip_text">Thêm dấu mốc vào bản ghi cứ mỗi giây</string>
     <string name="menu_option_no_favourite">Không có yêu thích</string>
     <string name="enter_your_bookmark">Nhập dấu mốc của bạn</string>
     <string name="delete_bookmark">Xóa dấu mốc</string>
@@ -439,4 +438,5 @@
     <string name="stt_model_size_label">"Kích thước: "</string>
     <string name="action_play">Phát</string>
     <string name="app_language_sheet_text">Chọn ngôn ngữ mặc định cho ứng dụng</string>
+    <string name="transform_sheet_subtitle">Chuyển đổi và xuất các thay đổi của bạn</string>
 </resources>

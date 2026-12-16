@@ -137,7 +137,6 @@
     <string name="category_color_title">色を選択</string>
     <string name="category_icon_category">%sのカテゴリアイコン</string>
     <string name="add_recording_bookmark">ブックマーク</string>
-    <string name="bookmark_tooltip_text">1秒間隔で録音にブックマークを追加します</string>
     <string name="menu_option_no_favourite">お気に入りなし</string>
     <string name="enter_your_bookmark">ブックマークを入力</string>
     <string name="delete_bookmark">ブックマークを削除</string>
@@ -440,4 +439,5 @@
     <string name="stt_model_size_label">"サイズ: "</string>
     <string name="action_play">再生</string>
     <string name="app_language_sheet_text">アプリのデフォルト言語を選択します</string>
+    <string name="transform_sheet_subtitle">変更内容を変換してエクスポート</string>
 </resources>

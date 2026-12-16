@@ -135,7 +135,6 @@
     <string name="category_icon_picker_title">Вибрати значок</string>
     <string name="category_color_title">Вибрати колір</string>
     <string name="add_recording_bookmark">Закладка</string>
-    <string name="bookmark_tooltip_text">Додати закладку до запису з точністю до секунди</string>
     <string name="menu_option_no_favourite">Не обране</string>
     <string name="enter_your_bookmark">Введіть назву закладки</string>
     <string name="delete_bookmark">Видалити закладку</string>
@@ -439,4 +438,5 @@
     <string name="stt_model_size_label">"Розмір: "</string>
     <string name="action_play">Відтворити</string>
     <string name="app_language_sheet_text">Визначає мову застосунку за замовчуванням</string>
+    <string name="transform_sheet_subtitle">Перетворіть і експортуйте свої зміни</string>
 </resources>

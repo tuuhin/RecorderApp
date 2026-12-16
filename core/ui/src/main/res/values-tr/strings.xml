@@ -133,7 +133,6 @@
     <string name="category_icon_picker_title">Bir simge seçin</string>
     <string name="category_color_title">Bir Renk Seçin</string>
     <string name="add_recording_bookmark">Yer İşareti Ekle</string>
-    <string name="bookmark_tooltip_text">Kaydınıza bir saniye aralığında yer işareti ekleyin</string>
     <string name="menu_option_no_favourite">Favori Değil</string>
     <string name="enter_your_bookmark">Yer işaretinizi girin</string>
     <string name="delete_bookmark">Yer İşaretini Sil</string>
@@ -440,4 +439,5 @@
     <string name="stt_model_size_label">"Boyut: "</string>
     <string name="action_play">Oynat</string>
     <string name="app_language_sheet_text">Uygulama için varsayılan dili seçer</string>
+    <string name="transform_sheet_subtitle">Değişikliklerinizi dönüştürün ve dışa aktarın</string>
 </resources>

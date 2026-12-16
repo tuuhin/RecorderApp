@@ -135,7 +135,6 @@
     <string name="category_icon_picker_title">Selecionar um ícone</string>
     <string name="category_color_title">Escolher uma cor</string>
     <string name="add_recording_bookmark">Favorito</string>
-    <string name="bookmark_tooltip_text">Adicione um favorito à gravação em intervalos de um segundo</string>
     <string name="menu_option_no_favourite">Nenhum favorito</string>
     <string name="enter_your_bookmark">Digite seu favorito</string>
     <string name="delete_bookmark">Excluir favorito</string>
@@ -439,4 +438,5 @@
     <string name="stt_model_size_label">"Tamanho: "</string>
     <string name="action_play">Reproduzir</string>
     <string name="app_language_sheet_text">Seleciona o idioma padrão do aplicativo</string>
+    <string name="transform_sheet_subtitle">Transforme e exporte suas alterações</string>
 </resources>
