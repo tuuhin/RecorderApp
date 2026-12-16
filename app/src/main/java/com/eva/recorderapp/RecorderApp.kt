@@ -15,6 +15,7 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import coil3.request.crossfade
 import coil3.util.DebugLogger
+import com.eva.feature_widget.data.WidgetPreviewManager
 import com.eva.interactions.domain.AppShortcutFacade
 import com.eva.utils.NotificationConstants
 import com.eva.worker.RemoveTrashRecordingWorker
@@ -32,6 +33,9 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
 
     @Inject
     lateinit var shortcutFacade: AppShortcutFacade
+
+    @Inject
+    lateinit var widgetPreviewManager: WidgetPreviewManager
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
@@ -61,6 +65,8 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
         RemoveTrashRecordingWorker.startRepeatWorker(applicationContext)
         // update path worker
         UpdateRecordingPathWorker.startWorker(applicationContext)
+        // publish widget previews for launchers that support generated previews
+        widgetPreviewManager.publish()
     }
 
 

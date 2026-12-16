@@ -42,7 +42,7 @@ internal fun EditorAmplitudeGraph(
 	trackPointerColor: Color = MaterialTheme.colorScheme.primary,
 	timelineColor: Color = MaterialTheme.colorScheme.outline,
 	timelineColorVariant: Color = MaterialTheme.colorScheme.outlineVariant,
-	timelineTextStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    timelineTextStyle: TextStyle = MaterialTheme.typography.labelSmallEmphasized,
 	timelineTextColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 	timelineFontFamily: FontFamily = FontFamily.Monospace,
 ) {
@@ -50,77 +50,77 @@ internal fun EditorAmplitudeGraph(
 
 	Spacer(
 		modifier = modifier
-			.defaultMinSize(minHeight = dimensionResource(id = R.dimen.line_graph_min_height))
-			.drawWithCache {
+            .defaultMinSize(minHeight = dimensionResource(id = R.dimen.line_graph_min_height))
+            .drawWithCache {
 
-				val eachPointSize = size.width / maxGraphPoints
-				val spikeWidth = (eachPointSize - 1.5.dp.toPx()).let { amt ->
-					if (amt > 0f) amt else 2.dp.toPx()
-				}
-				onDrawBehind {
+                val eachPointSize = size.width / maxGraphPoints
+                val spikeWidth = (eachPointSize - 1.5.dp.toPx()).let { amt ->
+                    if (amt > 0f) amt else 2.dp.toPx()
+                }
+                onDrawBehind {
 
-					val samples = graphData().let { graphList ->
-						if (graphList.size >= maxGraphPoints) graphList.take(maxGraphPoints)
-							.toFloatArray()
-						else graphList
-					}
+                    val samples = graphData().let { graphList ->
+                        if (graphList.size >= maxGraphPoints) graphList.take(maxGraphPoints)
+                            .toFloatArray()
+                        else graphList
+                    }
 
-					val isCompressedGraph = samples.size >= maxGraphPoints
+                    val isCompressedGraph = samples.size >= maxGraphPoints
 
-					val translateX = if (isCompressedGraph) size.width
-					else samples.size * eachPointSize
+                    val translateX = if (isCompressedGraph) size.width
+                    else samples.size * eachPointSize
 
-					val translate = translateX * playRatio()
+                    val translate = translateX * playRatio()
 
-					if (isCompressedGraph) {
-						// graph
-						drawGraphCompressed(
-							waves = samples,
-							color = plotColor,
-							spikesWidth = spikeWidth,
-							drawPoints = false
-						)
-						// timeline
-						drawTimeLineCompressed(
-							totalDuration = totalTrackDuration,
-							sampleSize = maxGraphPoints,
-							textMeasurer = textMeasurer,
-							outlineColor = timelineColor,
-							outlineVariant = timelineColorVariant,
-							textStyle = timelineTextStyle,
-							textColor = timelineTextColor,
-						)
-					} else {
-						//graph
-						drawGraph(
-							waves = samples,
-							spikesWidth = eachPointSize,
-							spikesGap = spikeWidth,
-							color = plotColor,
-							drawPoints = false
-						)
-						//timeline
-						drawTimeLine(
-							totalDuration = maxOf(totalTrackDuration, 10.seconds),
-							textMeasurer = textMeasurer,
-							sampleSize = maxGraphPoints,
-							outlineColor = timelineColor,
-							outlineVariant = timelineColorVariant,
-							textStyle = timelineTextStyle.copy(fontFamily = timelineFontFamily),
-							textColor = timelineTextColor,
-							spikesWidth = eachPointSize,
-						)
-					}
+                    if (isCompressedGraph) {
+                        // graph
+                        drawGraphCompressed(
+                            waves = samples,
+                            color = plotColor,
+                            spikesWidth = spikeWidth,
+                            drawPoints = false
+                        )
+                        // timeline
+                        drawTimeLineCompressed(
+                            totalDuration = totalTrackDuration,
+                            sampleSize = maxGraphPoints,
+                            textMeasurer = textMeasurer,
+                            outlineColor = timelineColor,
+                            outlineVariant = timelineColorVariant,
+                            textStyle = timelineTextStyle.copy(fontFamily = timelineFontFamily),
+                            textColor = timelineTextColor,
+                        )
+                    } else {
+                        //graph
+                        drawGraph(
+                            waves = samples,
+                            spikesWidth = eachPointSize,
+                            spikesGap = spikeWidth,
+                            color = plotColor,
+                            drawPoints = false
+                        )
+                        //timeline
+                        drawTimeLine(
+                            totalDuration = maxOf(totalTrackDuration, 10.seconds),
+                            textMeasurer = textMeasurer,
+                            sampleSize = maxGraphPoints,
+                            outlineColor = timelineColor,
+                            outlineVariant = timelineColorVariant,
+                            textStyle = timelineTextStyle.copy(fontFamily = timelineFontFamily),
+                            textColor = timelineTextColor,
+                            spikesWidth = eachPointSize,
+                        )
+                    }
 
-					// draw the pointer
-					drawTrackPointer(
-						xAxis = translate,
-						color = trackPointerColor,
-						radius = spikeWidth,
-						strokeWidth = eachPointSize,
-					)
-				}
-			},
+                    // draw the pointer
+                    drawTrackPointer(
+                        xAxis = translate,
+                        color = trackPointerColor,
+                        radius = spikeWidth,
+                        strokeWidth = eachPointSize,
+                    )
+                }
+            },
 	)
 }
 
@@ -140,8 +140,8 @@ private fun EditorAmplitudeGraphPreview(
 			totalTrackDuration = trackDuration,
 			graphData = { PlayerPreviewFakes.loadAmplitudeGraph(trackDuration) },
 			modifier = Modifier
-				.padding(18.dp)
-				.fillMaxWidth(),
+                .padding(18.dp)
+                .fillMaxWidth(),
 		)
 	}
 }

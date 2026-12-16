@@ -4,8 +4,6 @@
     <string name="app_metadata_tagline">रिकॉर्ड करें, ट्रांसक्राइब करें और निखारें — सब कुछ आपके डिवाइस पर रहता है।</string>
     <string name="app_metadata_version_format">v%1$s</string>
     <string name="app_metadata_share_app">ऐप साझा करें</string>
-    <string name="app_metadata_share_app_via">RecorderApp साझा करें</string>
-    <string name="app_metadata_share_app_text">RecorderApp देखें, एक निजी ऑन-डिवाइस वॉइस रिकॉर्डर: %1$s</string>
     <string name="app_metadata_crafted_by">निर्माण</string>
     <string name="app_metadata_changelog_title">नया क्या है</string>
     <string name="app_metadata_help_feedback">सहायता और सुझाव</string>
@@ -16,7 +14,6 @@
     <string name="help_report_a_problem">समस्या की रिपोर्ट करें</string>
     <string name="help_when_you_ask">जब आप पूछें</string>
     <string name="help_include_device_info">डिवाइस जानकारी शामिल करें</string>
-    <string name="help_email_subject">RecorderApp सुझाव</string>
     <string name="privacy_headline">आपके डिवाइस से कुछ भी बाहर नहीं जाता</string>
     <string name="privacy_subtitle">रिकॉर्डिंग, ट्रांसक्रिप्ट और संपादन आपके फ़ोन पर ही रहते हैं — केवल आपके साझा करने पर ही बाहर जाते हैं।</string>
     <string name="privacy_permissions_title">अनुमतियाँ</string>
@@ -41,4 +38,5 @@
     <string name="licenses_credits_inference">इन्फ़रेंस रनटाइम</string>
     <string name="licenses_credits_inference_desc">डिवाइस पर ट्रांसक्रिप्शन और संवर्धन के लिए sherpa-onnx और ONNX Runtime</string>
     <string name="licenses_open_source_title">ओपन सोर्स लाइब्रेरी</string>
+    <string name="app_metadata_sponsors">प्रोजेक्ट को स्पॉन्सर करें</string>
 </resources>

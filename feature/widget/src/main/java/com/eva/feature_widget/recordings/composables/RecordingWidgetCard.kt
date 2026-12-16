@@ -45,12 +45,9 @@ internal fun RecordingWidgetCard(
 	}
 
 	Row(
-		modifier = modifier
-			.padding(all = 8.dp)
-			.cornerRadius(16.dp)
-			.background(GlanceTheme.colors.primaryContainer),
-		verticalAlignment = Alignment.CenterVertically
-	) {
+        modifier = modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
 		Box(
 			modifier = GlanceModifier
 				.size(28.dp)

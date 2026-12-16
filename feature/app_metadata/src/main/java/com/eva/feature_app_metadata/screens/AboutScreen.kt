@@ -1,5 +1,6 @@
 package com.eva.feature_app_metadata.screens
 
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,6 +63,7 @@ internal fun AboutScreen(
     modifier: Modifier = Modifier,
     onOpenGithub: () -> Unit = {},
     onOpenX: () -> Unit = {},
+    onOpenSponsorURL: () -> Unit = {},
     navigation: @Composable () -> Unit = {},
 ) {
     val layoutDirection = LocalLayoutDirection.current
@@ -78,7 +80,11 @@ internal fun AboutScreen(
         },
         modifier = modifier
             .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .sharedBoundsWrapper(key = SharedElementTransitionKeys.SETTINGS_ABOUT_SHARED_BOUNDS),
+            .sharedBoundsWrapper(
+                key = SharedElementTransitionKeys.SETTINGS_ABOUT_SHARED_BOUNDS,
+                placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+            ),
     ) { scPadding ->
         Box(modifier = Modifier.fillMaxSize()) {
             WaveformBackdrop(
@@ -97,6 +103,7 @@ internal fun AboutScreen(
                 onNavigateToLicenses = onNavigateToLicenses,
                 onOpenGithub = onOpenGithub,
                 onOpenX = onOpenX,
+                onOpenSponsorURL = onOpenSponsorURL,
                 contentPadding = PaddingValues(
                     start = scPadding.calculateStartPadding(layoutDirection) + dimensionResource(UiR.dimen.sc_padding),
                     end = scPadding.calculateEndPadding(layoutDirection) + dimensionResource(UiR.dimen.sc_padding),
@@ -119,6 +126,7 @@ private fun AboutScreenContent(
     onNavigateToLicenses: () -> Unit,
     onOpenGithub: () -> Unit,
     onOpenX: () -> Unit,
+    onOpenSponsorURL: () -> Unit,
     contentPadding: PaddingValues = PaddingValues.Zero,
 ) {
     LazyColumn(
@@ -131,6 +139,7 @@ private fun AboutScreenContent(
             AboutHeader(
                 versionName = versionName,
                 onVersionClick = onNavigateToChangelog,
+                modifier = Modifier.fillMaxSize(.9f),
             )
         }
         item {
@@ -168,10 +177,13 @@ private fun AboutScreenContent(
                             contentDescription = null,
                         )
                     },
-                    shapes = ListItemDefaults.segmentedShapes(0, 3),
+                    shapes = ListItemDefaults.segmentedShapes(0, 4),
                     onClick = onNavigateToHelpAndFeedback,
-                    modifier = Modifier
-                        .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_HELP_SHARED_BOUNDS),
+                    modifier = Modifier.sharedBoundsWrapper(
+                        key = SharedElementTransitionKeys.SETTINGS_HELP_SHARED_BOUNDS,
+                        placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                        resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                    ),
                 )
                 MetadataListItem(
                     title = stringResource(R.string.app_metadata_privacy),
@@ -181,10 +193,24 @@ private fun AboutScreenContent(
                             contentDescription = null,
                         )
                     },
-                    shapes = ListItemDefaults.segmentedShapes(1, 3),
+                    shapes = ListItemDefaults.segmentedShapes(1, 4),
                     onClick = onNavigateToPrivacy,
-                    modifier = Modifier
-                        .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_PRIVACY_SHARED_BOUNDS),
+                    modifier = Modifier.sharedBoundsWrapper(
+                        key = SharedElementTransitionKeys.SETTINGS_PRIVACY_SHARED_BOUNDS,
+                        placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                        resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                    ),
+                )
+                MetadataListItem(
+                    title = stringResource(R.string.app_metadata_sponsors),
+                    leading = {
+                        Icon(
+                            painter = painterResource(com.eva.ui.R.drawable.ic_github_sponsors),
+                            contentDescription = null,
+                        )
+                    },
+                    shapes = ListItemDefaults.segmentedShapes(2, 4),
+                    onClick = onOpenSponsorURL,
                 )
                 MetadataListItem(
                     title = stringResource(R.string.app_metadata_licenses_credits),
@@ -194,10 +220,14 @@ private fun AboutScreenContent(
                             contentDescription = null,
                         )
                     },
-                    shapes = ListItemDefaults.segmentedShapes(2, 3),
+                    shapes = ListItemDefaults.segmentedShapes(3, 4),
                     onClick = onNavigateToLicenses,
                     modifier = Modifier
-                        .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_LICENSES_SHARED_BOUNDS),
+                        .sharedBoundsWrapper(
+                            key = SharedElementTransitionKeys.SETTINGS_LICENSES_SHARED_BOUNDS,
+                            placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                            resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                        ),
                 )
             }
         }
@@ -247,7 +277,7 @@ private fun AboutHeader(
             Text(
                 text = stringResource(R.string.app_metadata_version_format, versionName),
                 style = MaterialTheme.typography.labelLarge,
-                fontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
+                fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
             )
         }

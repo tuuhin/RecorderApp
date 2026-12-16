@@ -2,9 +2,8 @@ package com.eva.player_shared.composables
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.SliderState
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -14,7 +13,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.eva.player.domain.model.PlayerTrackData
+import com.eva.ui.composables.TrackSlider
 import com.eva.ui.theme.RecorderAppTheme
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -29,17 +32,19 @@ fun PlayerTrackSlider2(
     enabled: Boolean = true,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
-    val state = remember {
-        SliderState(value = trackData().playRatio, trackRange = 0f..1f)
-    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    val state = rememberSliderState(value = 0f, trackRange = 0f..1f)
 
     // update the track ratio when changed
-    LaunchedEffect(state) {
-        snapshotFlow { trackData().playRatio }
-            .collectLatest { value -> state.value = value }
+    LaunchedEffect(state, lifecycleOwner) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            snapshotFlow { trackData().playRatio }
+                .collectLatest { value -> state.value = value }
+        }
     }
 
-    Slider(
+    TrackSlider(
         state = state,
         onValueChange = { value ->
             val seekAmount = trackData().calculateSeekAmount(value)

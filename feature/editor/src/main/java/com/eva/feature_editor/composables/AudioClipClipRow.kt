@@ -50,7 +50,7 @@ private fun AudioClipChip(
 	containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
 	contentColor: Color = MaterialTheme.colorScheme.onSurface,
 	cornerShape: CornerBasedShape = MaterialTheme.shapes.small,
-	numberFontFamily: FontFamily? = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
+    numberFontFamily: FontFamily? = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
 ) {
 	Row(
         modifier = modifier.alpha(if (enabled) 1f else 0.38f),

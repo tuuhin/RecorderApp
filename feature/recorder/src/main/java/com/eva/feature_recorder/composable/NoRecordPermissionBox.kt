@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -34,24 +33,23 @@ internal fun NoRecordPermissionBox(
 		verticalArrangement = Arrangement.spacedBy(8.dp)
 	) {
 		Image(
-			painter = painterResource(id = R.drawable.ic_no_mic_allowed),
-			contentDescription = stringResource(id = R.string.recorder_permission_not_found),
-			colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
-			modifier = Modifier.size(120.dp)
-		)
+            painter = painterResource(id = R.drawable.ic_no_mic_allowed),
+            contentDescription = stringResource(id = R.string.recorder_permission_not_found),
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
+            modifier = Modifier.size(180.dp),
+        )
 		Text(
-			text = stringResource(id = R.string.recorder_permission_not_found),
-			style = MaterialTheme.typography.titleMedium
-		)
+            text = stringResource(id = R.string.recorder_permission_not_found),
+            style = MaterialTheme.typography.titleLargeEmphasized,
+        )
 		Text(
-			text = stringResource(id = R.string.recorder_permission_not_found_desc),
-			style = MaterialTheme.typography.bodyMedium,
-			textAlign = TextAlign.Center
-		)
+            text = stringResource(id = R.string.recorder_permission_not_found_desc),
+            style = MaterialTheme.typography.bodyLargeEmphasized,
+            textAlign = TextAlign.Center,
+        )
 		Spacer(modifier = Modifier.height(2.dp))
 		CheckPermissionButton(
 			onPermissionChanged = onPermissionChanged,
-			shape = MaterialTheme.shapes.medium
 		)
 	}
 }
@@ -61,10 +59,10 @@ internal fun NoRecordPermissionBox(
 private fun NoRecorderPermissionBox() = RecorderAppTheme {
 	Surface {
 		NoRecordPermissionBox(
-			onPermissionChanged = {},
-			modifier = Modifier
-				.fillMaxWidth()
-				.padding(12.dp)
-		)
+            onPermissionChanged = {},
+            modifier = Modifier
+                .fillMaxWidth(),
+
+            )
 	}
 }

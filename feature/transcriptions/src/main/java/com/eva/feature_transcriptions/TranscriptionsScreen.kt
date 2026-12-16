@@ -23,15 +23,21 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -44,6 +50,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.eva.feature_transcriptions.composable.ExportTranscriptionSheet
 import com.eva.feature_transcriptions.composable.SelectTranscriptionModelSheet
 import com.eva.feature_transcriptions.composable.TranscriptionGenerationHeader
 import com.eva.feature_transcriptions.composable.TranscriptionListContent
@@ -66,7 +73,6 @@ internal fun TranscriptionsScreen(
     generationState: TranscriptionGenerationState = TranscriptionGenerationState.Idle,
     installedModels: ImmutableList<STTModel> = persistentListOf(),
     selectedModelId: String? = null,
-    isModelSheetVisible: Boolean = false,
     onEvent: (TranscriptionsEvents) -> Unit = {},
     navigation: @Composable () -> Unit = {},
     onOpenSettings: () -> Unit = {},
@@ -75,29 +81,57 @@ internal fun TranscriptionsScreen(
     val snackBarProvider = LocalSnackBarProvider.current
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
+    var isModelSheetVisible by rememberSaveable { mutableStateOf(false) }
+    var isExportSheetVisible by rememberSaveable { mutableStateOf(false) }
+
     val isContent by remember(contentState) {
         derivedStateOf { contentState is TranscriptionContentState.Content }
     }
 
-    if (isModelSheetVisible) {
-        SelectTranscriptionModelSheet(
-            installedModels = installedModels,
-            selectedModelId = selectedModelId,
-            onSelectModel = { onEvent(TranscriptionsEvents.OnModelSelected(it)) },
-            onConfirm = { onEvent(TranscriptionsEvents.OnConfirmGeneration) },
-            onDismiss = { onEvent(TranscriptionsEvents.OnSheetDismissed) },
-            onOpenSettings = {
-                onEvent(TranscriptionsEvents.OnOpenSettings)
-                onOpenSettings()
-            },
-        )
+    val exportFileName by remember(contentState) {
+        computedStateOf { (contentState as? TranscriptionContentState.Content)?.fileModel?.title ?: "" }
     }
+
+    val canExport by remember(contentState) {
+        computedStateOf { contentState is TranscriptionContentState.Content }
+    }
+
+    val exportSheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+
+    SelectTranscriptionModelSheet(
+        isVisible = isModelSheetVisible,
+        installedModels = installedModels,
+        selectedModelId = selectedModelId,
+        onConfirm = { modelId ->
+            isModelSheetVisible = false
+            onEvent(TranscriptionsEvents.OnConfirmGeneration(modelId))
+        },
+        onDismiss = { isModelSheetVisible = false },
+        onOpenSettings = {
+            isModelSheetVisible = false
+            onOpenSettings()
+        },
+    )
+
+    ExportTranscriptionSheet(
+        isVisible = isExportSheetVisible,
+        isExportEnabled = canExport,
+        sheetState = exportSheetState,
+        exportFileName = exportFileName,
+        onConfirm = { format, fileName -> onEvent(TranscriptionsEvents.OnExportConfirmed(format, fileName)) },
+        onDismiss = { isExportSheetVisible = false },
+    )
+
 
     Scaffold(
         topBar = {
             TranscriptionScreenTopAppBar(
                 onDelete = { onEvent(TranscriptionsEvents.OnDeleteClicked) },
-                onRegenerate = { onEvent(TranscriptionsEvents.OnRegenerateClicked) },
+                onRegenerate = { isModelSheetVisible = true },
+                onExport = { isExportSheetVisible = true },
                 navigation = navigation,
                 isActionEnabled = isContent,
                 scrollBehavior = scrollBehavior,
@@ -119,7 +153,10 @@ internal fun TranscriptionsScreen(
             TranscriptionGenerationHeader(
                 state = generationState,
                 onCancelGeneration = { onEvent(TranscriptionsEvents.OnCancelGeneration) },
-                onRetryGeneration = { onEvent(TranscriptionsEvents.OnRetryGeneration) },
+                onRetryGeneration = {
+                    if (selectedModelId == null) isModelSheetVisible = true
+                    else onEvent(TranscriptionsEvents.OnRetryGeneration)
+                },
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
@@ -139,13 +176,13 @@ internal fun TranscriptionsScreen(
                         title = stringResource(R.string.transcriptions_no_transcription_title),
                         description = stringResource(R.string.transcriptions_no_transcription_desc),
                         actionText = stringResource(R.string.transcriptions_generate),
-                        onAction = { onEvent(TranscriptionsEvents.OnGenerateClicked) },
+                        onAction = { isModelSheetVisible = true },
                         modifier = Modifier.fillMaxSize(),
                     )
 
                     is TranscriptionContentState.Content -> TranscriptionListContent(
                         transcription = state.transcription,
-                        onRegenerate = { onEvent(TranscriptionsEvents.OnRegenerateClicked) },
+                        onRegenerate = { isModelSheetVisible = true },
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
@@ -222,8 +259,14 @@ class TranscriptionsContentStatePreviewParams : CollectionPreviewParameterProvid
     listOf(
         TranscriptionContentState.NoTranscription,
         TranscriptionContentState.Loading,
-        TranscriptionContentState.Content(transcription = PreviewFakes.FAKE_TRANSCRIPTION_MODEL),
-        TranscriptionContentState.Content(transcription = PreviewFakes.FAKE_EMPTY_TRANSCRIPTION_MODEL),
+        TranscriptionContentState.Content(
+            transcription = PreviewFakes.FAKE_TRANSCRIPTION_MODEL,
+            fileModel = PreviewFakes.FAKE_AUDIO_FILE_MODEL,
+        ),
+        TranscriptionContentState.Content(
+            transcription = PreviewFakes.FAKE_EMPTY_TRANSCRIPTION_MODEL,
+            fileModel = PreviewFakes.FAKE_AUDIO_FILE_MODEL,
+        ),
     ),
 )
 

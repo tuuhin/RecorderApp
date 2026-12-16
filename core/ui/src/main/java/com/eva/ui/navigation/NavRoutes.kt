@@ -25,6 +25,9 @@ sealed interface NavRoutes {
     @Serializable
     data object SpeechEnhancementSettings : NavRoutes
 
+    @Serializable
+    data object AppearanceSettings : NavRoutes
+
 	@Serializable
 	data class CreateOrUpdateCategory(val categoryId: Long? = null) : NavRoutes
 

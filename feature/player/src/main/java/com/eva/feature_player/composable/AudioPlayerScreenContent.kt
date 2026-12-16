@@ -8,6 +8,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -87,7 +89,12 @@ internal fun AudioPlayerScreenContent(
                     isSwipeToScrollEnabled = true,
                     onSeek = { amount -> onPlayerEvents(PlayerEvents.OnSeekingPlayer(amount)) },
                     onSeekEnd = { onPlayerEvents(PlayerEvents.OnSeekEndPlayer) },
-                    timelineFontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
+                    timelineFontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                    shape = MaterialTheme.shapes.large,
+                    contentPadding = PaddingValues(
+                        horizontal = dimensionResource(R.dimen.graph_card_horizontal),
+                        vertical = dimensionResource(R.dimen.graph_card_padding_vertical),
+                    ),
                     modifier = Modifier.fillMaxWidth(),
                 )
                 SpeechEnhancementActiveMarker(

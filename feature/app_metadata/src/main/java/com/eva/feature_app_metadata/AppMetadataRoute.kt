@@ -6,7 +6,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import androidx.navigation.navigation
 import com.eva.feature_app_metadata.composables.rememberAppVersionName
 import com.eva.feature_app_metadata.composables.rememberDeviceInfo
@@ -20,6 +19,7 @@ import com.eva.feature_app_metadata.utils.AppIntentLauncherContract
 import com.eva.feature_app_metadata.utils.AppIntentRequest
 import com.eva.ui.navigation.AppMetadataSubGraph
 import com.eva.ui.navigation.BackArrow
+import com.eva.ui.navigation.animatedComposable
 import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 
@@ -29,7 +29,7 @@ fun NavGraphBuilder.appMetadataNavGraph(
 ) = navigation<AppMetadataSubGraph.NavGraph>(
     startDestination = AppMetadataSubGraph.AboutRoute::class,
 ) {
-    composable<AppMetadataSubGraph.AboutRoute> {
+    animatedComposable<AppMetadataSubGraph.AboutRoute> {
         val launcher = rememberLauncherForActivityResult(
             AppIntentLauncherContract(),
             onResult = { },
@@ -45,18 +45,19 @@ fun NavGraphBuilder.appMetadataNavGraph(
                 onNavigateToLicenses = { controller.navigate(AppMetadataSubGraph.LicensesRoute) },
                 onOpenGithub = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_GITHUB_PROFILE)) },
                 onOpenX = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_X_PROFILE)) },
+                onOpenSponsorURL = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_SPONSORS_URL)) },
                 navigation = { controller.BackArrow() },
             )
         }
     }
-    composable<AppMetadataSubGraph.ChangelogRoute> {
+    animatedComposable<AppMetadataSubGraph.ChangelogRoute> {
         CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
             ChangelogScreen(
                 navigation = { controller.BackArrow() },
             )
         }
     }
-    composable<AppMetadataSubGraph.HelpAndFeedbackRoute> {
+    animatedComposable<AppMetadataSubGraph.HelpAndFeedbackRoute> {
         val launcher = rememberLauncherForActivityResult(
             AppIntentLauncherContract(),
             onResult = { },
@@ -87,7 +88,7 @@ fun NavGraphBuilder.appMetadataNavGraph(
             )
         }
     }
-    composable<AppMetadataSubGraph.PrivacyRoute> {
+    animatedComposable<AppMetadataSubGraph.PrivacyRoute> {
         val launcher = rememberLauncherForActivityResult(
             AppIntentLauncherContract(),
             onResult = { },
@@ -101,7 +102,7 @@ fun NavGraphBuilder.appMetadataNavGraph(
             )
         }
     }
-    composable<AppMetadataSubGraph.LicensesRoute> {
+    animatedComposable<AppMetadataSubGraph.LicensesRoute> {
         val libraries by produceLibraries(licensesRawRes)
 
         CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {

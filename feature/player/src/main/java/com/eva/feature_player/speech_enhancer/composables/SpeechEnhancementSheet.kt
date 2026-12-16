@@ -6,7 +6,6 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -24,7 +23,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -38,7 +37,10 @@ import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
 import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
+import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,7 +56,9 @@ internal fun SpeechEnhancementSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
+    val scope = rememberCoroutineScope()
     if (!showBottomSheet) return
 
     ModalBottomSheet(
@@ -66,9 +70,10 @@ internal fun SpeechEnhancementSheet(
             state = state,
             onEvent = onEvent,
             onOpenSettings = onOpenSettings,
+            onDismiss = { scope.launch { sheetState.hide() }.invokeOnCompletion { onSheetDismiss() } },
             audioSampleRate = fileModel.metaData?.sampleRate?.takeIf { it > 0 },
             audioChannelCount = fileModel.metaData?.channelCount?.takeIf { it > 0 },
-            contentPadding = PaddingValues(horizontal = dimensionResource(id = R.dimen.bottom_sheet_padding_lg)),
+            contentPadding = contentPadding,
         )
     }
 }
@@ -77,11 +82,16 @@ internal fun SpeechEnhancementSheet(
 internal fun SpeechEnhancementSheetContent(
     state: SpeechEnhancerUIState,
     onEvent: (SpeechEnhancerEvents) -> Unit,
-    onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onOpenSettings: () -> Unit = {},
+    onDismiss: () -> Unit = {},
     audioSampleRate: Int? = null,
     audioChannelCount: Int? = null,
-    contentPadding: PaddingValues = PaddingValues(),
+    contentPadding: PaddingValues = PaddingValues(
+        start = dimensionResource(R.dimen.sheet_padding_horizontal),
+        end = dimensionResource(R.dimen.sheet_padding_horizontal),
+        bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+    ),
 ) {
     Column(
         modifier = modifier
@@ -90,29 +100,13 @@ internal fun SpeechEnhancementSheetContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(
-            modifier = modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-                modifier = Modifier.weight(1f),
-            ) {
-                ExperimentalBadge()
-                Text(
-                    text = stringResource(id = R.string.speech_enhancement_sheet_title),
-                    style = MaterialTheme.typography.titleLarge,
-                )
-            }
-        }
-
-        Text(
-            text = stringResource(id = R.string.speech_enhancement_desc),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        SheetTitleBar(
+            title = stringResource(id = R.string.speech_enhancement_sheet_title),
+            subtitle = stringResource(id = R.string.speech_enhancement_desc),
+            onDismiss = onDismiss,
+            overlineContent = { ExperimentalBadge() },
+            modifier = Modifier.fillMaxWidth(),
         )
-
 
         AnimatedVisibility(
             visible = state.isModelReady,
@@ -209,7 +203,6 @@ private fun SpeechEnhancementSheetContentPreview(
         SpeechEnhancementSheetContent(
             state = state,
             onEvent = {},
-            contentPadding = PaddingValues(horizontal = 20.dp),
         )
     }
 }

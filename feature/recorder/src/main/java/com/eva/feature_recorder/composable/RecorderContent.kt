@@ -3,11 +3,9 @@ package com.eva.feature_recorder.composable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
@@ -54,9 +52,8 @@ internal fun RecorderContent(
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.offset(y = dimensionResource(id = R.dimen.graph_offset)),
+            modifier = Modifier.offset(y = dimensionResource(id = R.dimen.recorder_content_offset)),
         ) {
-            Spacer(modifier = Modifier.height(20.dp))
             RecorderTimerText(
                 time = timer,
                 fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
@@ -72,7 +69,7 @@ internal fun RecorderContent(
             RecorderAmplitudeGraph(
                 recoderPointsCallback = recordingPointsCallback,
                 bookMarksDeferred = bookMarksDeferred,
-                timelineFontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
+                timelineFontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
                 modifier = Modifier.fillMaxWidth(),
             )
             RealtimeTranscriptionText(
@@ -80,7 +77,7 @@ internal fun RecorderContent(
                 fontFamily = DownloadableFonts.LILEX_FONT_FAMILY,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 64.dp),
+                    .height(height = dimensionResource(id = R.dimen.recorder_transcription_height)),
             )
         }
         AnimatedRecorderActionTray(

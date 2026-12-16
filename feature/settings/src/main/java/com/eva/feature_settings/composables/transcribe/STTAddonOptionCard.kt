@@ -97,7 +97,7 @@ internal fun STTAddonOptionCard(
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(
-                        text = "Size: $formattedSize",
+                        text = stringResource(R.string.speech_enhancement_model_size_chip, formattedSize),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.filterNotNull
@@ -31,118 +31,124 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = PlayerViewmodelFactory::class)
 internal class AudioPlayerViewModel @AssistedInject constructor(
-	@Assisted private val audioId: Long,
-	private val fileProvider: PlayerFileProvider,
-	private val player: AudioFilePlayer,
+    @Assisted private val audioId: Long,
+    @Assisted private val mediaURI: String?,
+    private val fileProvider: PlayerFileProvider,
+    private val player: AudioFilePlayer,
 ) : AppViewModel() {
 
-	private val _trackController = PlayerTrackUIState()
+    private val _trackController = PlayerTrackUIState()
 
-	private val _currentFile = MutableStateFlow<AudioFileModel?>(null)
-	private val _currentFileDistinctById = _currentFile
-		.filterNotNull()
-		.distinctUntilChangedBy { it.id }
+    private val _currentFile = MutableStateFlow<AudioFileModel?>(null)
+    private val _currentFileDistinctById = _currentFile
+        .filterNotNull()
+        .distinctUntilChangedBy { it.id }
 
-	val playerMetaData = player.playerMetaDataFlow
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.Lazily,
-			initialValue = PlayerMetaData()
-		)
+    val playerMetaData = player.playerMetaDataFlow
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = PlayerMetaData(),
+        )
 
-	val isPlayerPlaying = player.isPlaying
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.Eagerly,
-			initialValue = false
-		)
+    val isPlayerPlaying = player.isPlaying
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = false,
+        )
 
-	val trackData = _trackController.controllablePlayerTrackData(player.trackInfoAsFlow)
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(5_000),
-			initialValue = PlayerTrackData()
-		)
+    val trackData = _trackController.controllablePlayerTrackData(player.trackInfoAsFlow)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = PlayerTrackData(),
+        )
 
-	val isControllerReady = player.isControllerReady
-		.onStart {
-			setAudioModel()
-			setControllerIfReady()
-		}.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.Eagerly,
-			initialValue = false
-		)
+    val isControllerReady = player.isControllerReady
+        .onStart {
+            setAudioModel()
+            setControllerIfReady()
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = false,
+        )
 
-	private val _uiEvents = MutableSharedFlow<UIEvents>()
-	override val uiEvent: SharedFlow<UIEvents>
-		get() = _uiEvents.asSharedFlow()
+    override val uiEvent: SharedFlow<UIEvents>
+        field = MutableSharedFlow<UIEvents>()
 
-	private var _controllerSetUp: Job? = null
+    private var _controllerSetUp: Job? = null
 
-	fun onControllerEvents(event: ControllerEvents) {
-		when (event) {
-			is ControllerEvents.OnAddController -> {
-				_controllerSetUp = viewModelScope.launch { player.prepareController(event.audioId) }
-			}
+    fun onControllerEvents(event: ControllerEvents) {
+        when (event) {
+            is ControllerEvents.OnAddController -> {
+                _controllerSetUp = viewModelScope.launch { player.prepareController(event.audioId) }
+            }
 
-			ControllerEvents.OnRemoveController -> {
-				_controllerSetUp?.cancel()
-				player.cleanUp()
-			}
-		}
-	}
+            ControllerEvents.OnRemoveController -> {
+                _controllerSetUp?.cancel()
+                player.cleanUp()
+            }
+        }
+    }
 
-	fun onPlayerEvents(event: PlayerEvents) {
-		when (event) {
-			PlayerEvents.OnPausePlayer -> viewModelScope.launch { player.pausePlayer() }
-			PlayerEvents.OnStartPlayer -> viewModelScope.launch { player.startOrResumePlayer() }
-			is PlayerEvents.OnForwardByNDuration ->
-				player.seekPlayerByNDuration(duration = event.duration)
+    fun onPlayerEvents(event: PlayerEvents) {
+        when (event) {
+            PlayerEvents.OnPausePlayer -> viewModelScope.launch { player.pausePlayer() }
+            PlayerEvents.OnStartPlayer -> viewModelScope.launch { player.startOrResumePlayer() }
+            is PlayerEvents.OnForwardByNDuration ->
+                player.seekPlayerByNDuration(duration = event.duration)
 
-			is PlayerEvents.OnRewindByNDuration ->
-				player.seekPlayerByNDuration(duration = event.duration, rewind = true)
+            is PlayerEvents.OnRewindByNDuration ->
+                player.seekPlayerByNDuration(duration = event.duration, rewind = true)
 
-			is PlayerEvents.OnPlayerSpeedChange -> player.setPlayBackSpeed(event.speed)
-			is PlayerEvents.OnRepeatModeChange -> player.setPlayLooping(event.canRepeat)
-			PlayerEvents.OnMutePlayer -> player.onMuteDevice()
+            is PlayerEvents.OnPlayerSpeedChange -> player.setPlayBackSpeed(event.speed)
+            is PlayerEvents.OnRepeatModeChange -> player.setPlayLooping(event.canRepeat)
+            PlayerEvents.OnMutePlayer -> player.onMuteDevice()
 
-			//seeking the player
-			is PlayerEvents.OnSeekingPlayer -> viewModelScope.launch {
-				_trackController.onSliderValueChange(event.amount)
-			}
+            //seeking the player
+            is PlayerEvents.OnSeekingPlayer -> viewModelScope.launch {
+                _trackController.onSliderValueChange(event.amount)
+            }
 
-			PlayerEvents.OnSeekEndPlayer -> viewModelScope.launch {
-				_trackController.onInteractionFinished(
-					onSeekComplete = { player.onSeekDuration(it) },
-				)
-			}
-		}
-	}
+            PlayerEvents.OnSeekEndPlayer -> viewModelScope.launch {
+                _trackController.onInteractionFinished(
+                    onSeekComplete = { player.onSeekDuration(it) },
+                )
+            }
+        }
+    }
 
-	private fun setControllerIfReady() {
-		combine(player.isControllerReady, _currentFileDistinctById) { connected, fileModel ->
-			if (!connected) return@combine
+    private fun setControllerIfReady() {
+        combine(
+            player.isControllerReady,
+            _currentFileDistinctById,
+        ) { connected, fileModel ->
+            if (!connected) return@combine
 
-			val result = player.preparePlayer(fileModel)
-			result.onFailure { error ->
-				val message = error.message ?: ""
-				_uiEvents.emit(UIEvents.ShowSnackBar(message))
-			}
-		}.launchIn(viewModelScope)
-	}
+            val result = player.preparePlayer(fileModel)
+            result.onFailure { error ->
+                val message = error.message ?: ""
+                uiEvent.emit(UIEvents.ShowSnackBar(message))
+            }
+        }.catch { _ -> uiEvent.tryEmit(UIEvents.ShowSnackBar("Failed to setup player")) }
+            .launchIn(viewModelScope)
+    }
 
 
-	private fun setAudioModel() = viewModelScope.launch {
-		val result = fileProvider.getAudioFileFromId(audioId)
-		val file = result.getOrNull() ?: return@launch
-		// error is not captured here
-		_currentFile.update { file }
-	}
+    private fun setAudioModel() = viewModelScope.launch {
+        val result = if (mediaURI != null) fileProvider.getAudioFileFromUri(mediaURI)
+        else fileProvider.getAudioFileFromId(audioId)
 
-	override fun onCleared() {
-		// cleanup for controller
-		_controllerSetUp?.cancel()
-		player.cleanUp()
-	}
+        val file = result.getOrNull() ?: return@launch
+        // error is not captured here
+        _currentFile.update { file }
+    }
+
+    override fun onCleared() {
+        // cleanup for controller
+        _controllerSetUp?.cancel()
+        player.cleanUp()
+    }
 }

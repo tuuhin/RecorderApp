@@ -16,9 +16,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -29,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -68,61 +70,61 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AudioEditorScreen(
-	loadState: ContentLoadState<AudioFileModel>,
-	trackData: () -> PlayerTrackData,
-	graphData: PlayerGraphData,
-	onEvent: (EditorScreenEvent) -> Unit,
-	modifier: Modifier = Modifier,
-	isPlaying: Boolean = false,
-	clipConfig: AudioClipConfig? = null,
-	isMediaEdited: Boolean = false,
-	isVisualsReady: Boolean = false,
-	undoRedoState: UndoRedoState = UndoRedoState(),
-	transformationState: TransformationState = TransformationState(),
-	navigation: @Composable () -> Unit = {},
-	onDismissScreen: () -> Unit = {},
+    loadState: ContentLoadState<AudioFileModel>,
+    trackData: () -> PlayerTrackData,
+    graphData: PlayerGraphData,
+    onEvent: (EditorScreenEvent) -> Unit,
+    modifier: Modifier = Modifier,
+    isPlaying: Boolean = false,
+    clipConfig: AudioClipConfig? = null,
+    isMediaEdited: Boolean = false,
+    isVisualsReady: Boolean = false,
+    undoRedoState: UndoRedoState = UndoRedoState(),
+    transformationState: TransformationState = TransformationState(),
+    navigation: @Composable () -> Unit = {},
+    onDismissScreen: () -> Unit = {},
 ) {
-	val snackBarHostProvider = LocalSnackBarProvider.current
-	val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val snackBarHostProvider = LocalSnackBarProvider.current
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
-	val isBackHandlerEnabled by rememberSaveable(undoRedoState.holdHistory) {
-		mutableStateOf(undoRedoState.holdHistory)
-	}
-	var showDialog by remember { mutableStateOf(false) }
+    val isBackHandlerEnabled by rememberSaveable(undoRedoState.holdHistory) {
+        mutableStateOf(undoRedoState.holdHistory)
+    }
+    var showDialog by remember { mutableStateOf(false) }
 
-	var showSheet by remember { mutableStateOf(false) }
-	val bottomSheetState = rememberModalBottomSheetState()
-	val scope = rememberCoroutineScope()
+    var showSheet by remember { mutableStateOf(false) }
+    val bottomSheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
+    val scope = rememberCoroutineScope()
 
-	val totalTrackDuration by remember { derivedStateOf { trackData().total } }
+    val totalTrackDuration by remember { derivedStateOf { trackData().total } }
 
-	TransformBottomSheet(
-		onDismiss = {
-			scope.launch { bottomSheetState.hide() }
-				.invokeOnCompletion { showSheet = false }
-		},
-		state = transformationState,
-		onEvent = onEvent,
-		bottomSheetState = bottomSheetState,
-		showSheet = showSheet
-	)
+    TransformBottomSheet(
+        onDismiss = {
+            scope.launch { bottomSheetState.hide() }
+                .invokeOnCompletion { showSheet = false }
+        },
+        state = transformationState,
+        onEvent = onEvent,
+        sheetState = bottomSheetState,
+        showSheet = showSheet,
+    )
 
-	BackHandler(enabled = isBackHandlerEnabled, onBack = { showDialog = true })
+    BackHandler(enabled = isBackHandlerEnabled, onBack = { showDialog = true })
 
-	EditorBackHandlerDialog(
-		showDialog = showDialog,
-		onConfirm = onDismissScreen,
-		onDismiss = { showDialog = false },
-		properties = DialogProperties(dismissOnClickOutside = false)
-	)
+    EditorBackHandlerDialog(
+        showDialog = showDialog,
+        onConfirm = onDismissScreen,
+        onDismiss = { showDialog = false },
+        properties = DialogProperties(dismissOnClickOutside = false),
+    )
 
-	Scaffold(
-		topBar = {
-			EditorTopBar(
-                onExport = {
-                    scope.launch { bottomSheetState.show() }
-                        .invokeOnCompletion { showSheet = true }
-                },
+    Scaffold(
+        topBar = {
+            EditorTopBar(
+                onExport = { showSheet = true },
                 scrollBehavior = scrollBehavior,
                 isActionsEnabled = isMediaEdited && isVisualsReady,
                 isEditingEnabled = isVisualsReady,
@@ -132,15 +134,18 @@ internal fun AudioEditorScreen(
                 navigation = navigation,
                 modifier = Modifier.sharedTransitionSkipChildSize(),
             )
-		},
-		snackbarHost = { SnackbarHost(snackBarHostProvider) },
-		modifier = modifier.sharedBoundsWrapper(
-			key = SharedElementTransitionKeys.RECORDING_EDITOR_SHARED_BOUNDS,
-			resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
-			clipShape = MaterialTheme.shapes.large
-		),
-	) { scPadding ->
-		ContentStateAnimatedContainer(
+        },
+        snackbarHost = { SnackbarHost(snackBarHostProvider) },
+        modifier = modifier.sharedBoundsWrapper(
+            key = SharedElementTransitionKeys.RECORDING_EDITOR_SHARED_BOUNDS,
+            resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(
+                contentScale = ContentScale.FillWidth,
+                Alignment.TopStart,
+            ),
+            clipShape = MaterialTheme.shapes.large,
+        ),
+    ) { scPadding ->
+        ContentStateAnimatedContainer(
             loadState = loadState,
             onSuccess = { model ->
                 PlayerDurationText(
@@ -150,7 +155,7 @@ internal fun AudioEditorScreen(
                         else PlayerTrackData(Duration.ZERO, model.duration)
                     },
                     fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
-                    modifier = Modifier.align(Alignment.TopCenter)
+                    modifier = Modifier.align(Alignment.TopCenter),
                 )
                 Column(
                     modifier = Modifier
@@ -171,10 +176,11 @@ internal fun AudioEditorScreen(
                         clipConfig = clipConfig,
                         onClipConfigChange = { onEvent(EditorScreenEvent.OnClipConfigChange(it)) },
                         modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
                         contentPadding = PaddingValues(
-                            horizontal = dimensionResource(R.dimen.graph_card_padding),
-                            vertical = dimensionResource(R.dimen.graph_card_padding_other)
-                        )
+                            horizontal = dimensionResource(R.dimen.graph_card_horizontal),
+                            vertical = dimensionResource(R.dimen.graph_card_padding_vertical),
+                        ),
                     )
                     AudioClipChipRow(
                         clipConfig = clipConfig,
@@ -189,7 +195,7 @@ internal fun AudioEditorScreen(
                         .fillMaxWidth()
                         .align(Alignment.BottomCenter)
                         .offset(y = (-20).dp),
-                    contentAlignment = Alignment.Center
+                    contentAlignment = Alignment.Center,
                 ) {
                     EditorActionsAndControls(
                         trackData = trackData,
@@ -203,7 +209,7 @@ internal fun AudioEditorScreen(
             onFailed = {
                 AudioFileNotFoundBox(
                     onNavigateToList = {},
-                    modifier = Modifier.align(Alignment.Center)
+                    modifier = Modifier.align(Alignment.Center),
                 )
             },
             modifier = Modifier
@@ -212,26 +218,26 @@ internal fun AudioEditorScreen(
                 .sharedTransitionSkipChildSize()
                 .sharedTransitionSkipChildPosition(),
         )
-	}
+    }
 }
 
 @PreviewLightDark
 @Composable
 private fun AudioEditorScreenPreview(
-	@PreviewParameter(ContentLoadStatePreviewParams::class)
-	loadState: ContentLoadState<AudioFileModel>,
+    @PreviewParameter(ContentLoadStatePreviewParams::class)
+    loadState: ContentLoadState<AudioFileModel>,
 ) = RecorderAppTheme {
-	AudioEditorScreen(
-		loadState = loadState,
-		trackData = { PlayerTrackData(total = 10.seconds) },
-		graphData = { PlayerPreviewFakes.loadAmplitudeGraph(10.seconds) },
-		clipConfig = AudioClipConfig(end = 10.seconds),
-		onEvent = {},
-		navigation = {
-			Icon(
-				imageVector = Icons.AutoMirrored.Default.ArrowBack,
-				contentDescription = ""
-			)
-		},
-	)
+    AudioEditorScreen(
+        loadState = loadState,
+        trackData = { PlayerTrackData(total = 10.seconds) },
+        graphData = { PlayerPreviewFakes.loadAmplitudeGraph(10.seconds) },
+        clipConfig = AudioClipConfig(end = 10.seconds),
+        onEvent = {},
+        navigation = {
+            Icon(
+                imageVector = Icons.AutoMirrored.Default.ArrowBack,
+                contentDescription = "",
+            )
+        },
+    )
 }

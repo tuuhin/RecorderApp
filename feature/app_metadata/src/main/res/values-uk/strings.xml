@@ -4,8 +4,6 @@
     <string name="app_metadata_tagline">Записуйте, розшифровуйте й покращуйте — усе залишається на вашому пристрої.</string>
     <string name="app_metadata_version_format">версія %1$s</string>
     <string name="app_metadata_share_app">Поділитися застосунком</string>
-    <string name="app_metadata_share_app_via">Поділитися RecorderApp</string>
-    <string name="app_metadata_share_app_text">Сподобайтеся RecorderApp — приватний диктофон, що працює на пристрої: %1$s</string>
     <string name="app_metadata_crafted_by">Розроблено</string>
     <string name="app_metadata_changelog_title">Що нового</string>
     <string name="app_metadata_help_feedback">Допомога та відгуки</string>
@@ -16,7 +14,6 @@
     <string name="help_report_a_problem">Повідомити про проблему</string>
     <string name="help_when_you_ask">Коли ви пишете</string>
     <string name="help_include_device_info">Додавати відомості про пристрій</string>
-    <string name="help_email_subject">Відгук про RecorderApp</string>
     <string name="privacy_headline">Ніщо не залишає ваш пристрій</string>
     <string name="privacy_subtitle">Записи, розшифровки та редагування зберігаються на вашому телефоні — вони залишають його лише тоді, коли ви ними ділітеся.</string>
     <string name="privacy_permissions_title">Дозволи</string>
@@ -41,5 +38,6 @@
     <string name="licenses_credits_inference">Середовище виконання</string>
     <string name="licenses_credits_inference_desc">sherpa-onnx та ONNX Runtime для транскрипції й покращення на пристрої</string>
     <string name="licenses_open_source_title">Бібліотеки з відкритим кодом</string>
+    <string name="app_metadata_sponsors">Підтримати проєкт</string>
 
 </resources>

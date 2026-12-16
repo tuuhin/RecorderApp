@@ -20,8 +20,4 @@
     <string name="transcription_worker_completed_text">ট্রান্সক্রিপশন সফলভাবে তৈরি হয়েছে</string>
     <string name="transcription_worker_failed_text">ট্রান্সক্রিপশন তৈরি করা যায়নি</string>
     <string name="transcription_worker_invalid_input_text">রেকর্ডিং আইডি বা মডেল আইডি অনুপস্থিত</string>
-    <string name="transcription_worker_file_missing_text">রেকর্ডিং ফাইলটি খুঁজে পাওয়া যায়নি</string>
-    <string name="transcription_worker_model_missing_text">ট্রান্সক্রিপশন মডেলটি খুঁজে পাওয়া যায়নি</string>
-    <string name="transcription_worker_model_setup_failed_text">ট্রান্সক্রিপশন মডেল সেটআপ করা যায়নি</string>
-    <string name="transcription_worker_save_failed_text">তৈরি করা ট্রান্সক্রিপশন সংরক্ষণ করা যায়নি</string>
 </resources>

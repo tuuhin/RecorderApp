@@ -1,5 +1,6 @@
 package com.eva.feature_settings.screen
 
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -62,7 +63,11 @@ internal fun TranscriptionSettingsScreen(
         snackbarHost = { SnackbarHost(hostState = snackBarProvider) },
         modifier = modifier
             .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .sharedBoundsWrapper(SharedElementTransitionKeys.SETTINGS_TRANSCRIPTIONS_SHARED_BOUNDS),
+            .sharedBoundsWrapper(
+                key = SharedElementTransitionKeys.SETTINGS_TRANSCRIPTIONS_SHARED_BOUNDS,
+                placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+            ),
     ) { scPadding ->
         TranscriptionSettingsContent(
             sttModels = sttModels,

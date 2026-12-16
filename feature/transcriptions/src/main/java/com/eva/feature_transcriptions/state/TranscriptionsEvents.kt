@@ -1,16 +1,14 @@
 package com.eva.feature_transcriptions.state
 
-import com.eva.transcribe_models.domain.models.STTModel
+import com.eva.transcribe_offline.domain.models.TranscriptionExportFormat
 
 sealed interface TranscriptionsEvents {
 
-    data object OnGenerateClicked : TranscriptionsEvents
-    data object OnRegenerateClicked : TranscriptionsEvents
     data object OnDeleteClicked : TranscriptionsEvents
-    data class OnModelSelected(val model: STTModel) : TranscriptionsEvents
-    data object OnSheetDismissed : TranscriptionsEvents
-    data object OnConfirmGeneration : TranscriptionsEvents
+    data class OnConfirmGeneration(val modelId: String) : TranscriptionsEvents
     data object OnCancelGeneration : TranscriptionsEvents
     data object OnRetryGeneration : TranscriptionsEvents
-    data object OnOpenSettings : TranscriptionsEvents
+
+    // export transcriptions
+    data class OnExportConfirmed(val format: TranscriptionExportFormat, val fileName: String) : TranscriptionsEvents
 }

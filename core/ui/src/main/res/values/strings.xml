@@ -30,12 +30,15 @@
     <string name="sort_order_asc">Ascending</string>
     <string name="sort_order_desc">Descending</string>
     <string name="action_cancel">Cancel</string>
+    <string name="action_allow">Allow</string>
     <string name="recording_permanent_delete_dialog_title">Permanent Delete</string>
     <string name="recording_permanent_delete_dialog_text">Recordings will be permanently removed are you sure you want to remove them, these cannot be restored later</string>
     <string name="recording_trash_dialog_title">Trash Items</string>
     <string name="recording_trash_dialog_text">These recordings will be trashed you can find then in recycle bin</string>
     <string name="sort_options_title">Sort By</string>
     <string name="sort_order_title">Order By</string>
+    <string name="sort_recordings_sheet_title">Sort Recordings</string>
+    <string name="sort_recordings_sheet_desc">Sort your recording via given order</string>
     <string name="action_share">Share</string>
     <string name="rename_recording_dialog_title">Rename Recording</string>
     <string name="rename_recording_dialog_text">Rename selected recording, no need to add extension.</string>
@@ -50,6 +53,7 @@
     <string name="player_action_edit">Edit</string>
     <string name="music_file_not_found_title">Audio File not found</string>
     <string name="music_file_not_found_desc">Make sure this file exists in your storage</string>
+    <string name="unable_to_open_audio_file">Could not open the selected audio file</string>
     <string name="audio_content_preparing">Preparing audio</string>
     <string name="recorder_state_preparing">Initializing</string>
     <string name="menu_option_details">Details</string>
@@ -107,7 +111,7 @@
     <string name="app_settings_common">Settings</string>
     <string name="recording_item_prefix_label">Recording prefix</string>
     <string name="recording_settings_file_format_title">File Naming</string>
-    <string name="recording_settings_file_format_text">Pick a naming strategy file names, for now it can be either the current time or a count</string>
+    <string name="recording_settings_file_format_text">Pick a naming strategy file names,(based on current time or recordings count)</string>
     <string name="recording_settings_name_format_date_time" translatable="false">%s_2022–12–31–00:00:00</string>
     <string name="recording_settings_name_format_count" translatable="false">%s_001</string>
     <string name="recording_settings_pause_recorder_on_calls">Pause Recorder</string>
@@ -150,7 +154,6 @@
     <string name="category_color_title">Pick a Color</string>
     <string name="category_icon_category">Category Icon for %s</string>
     <string name="add_recording_bookmark">Bookmark</string>
-    <string name="bookmark_tooltip_text">Add a bookmark to your recording at a interval of a second</string>
     <string name="menu_option_no_favourite">No Favourite</string>
     <string name="enter_your_bookmark">Enter your bookmark</string>
     <string name="delete_bookmark">Delete Bookmark</string>
@@ -169,7 +172,7 @@
     <string name="recording_settings_pause_recorder_on_call_text_explained">Incoming calls can distort the content of the recording. Allow permission to pause the recording on incomming call</string>
     <string name="audio_metadata_file_location">Recorded at</string>
     <string name="recording_settings_file_allow_external_read">Show other app recordings</string>
-    <string name="recording_settings_file_allow_external_read_text">Allow to show other app recordings</string>
+    <string name="recording_settings_file_allow_external_read_text">Allow to show other app voice recordings</string>
     <string name="write_request_accepted">Write request accepted</string>
     <string name="write_request_rejected">Rejected</string>
     <string name="other_app_subtitle">Other App</string>
@@ -192,6 +195,8 @@
     <string name="search_filter_categories_title">Categories</string>
     <string name="search_filter_date_created_title">Date Created</string>
     <string name="search_filter_title">Filters</string>
+    <string name="search_filter_sheet_title">Search Filters</string>
+    <string name="search_filter_sheet_desc">Apply search filters</string>
     <string name="menu_option_search">Search</string>
     <string name="no_search_results">No search results</string>
     <string name="voice_recognizer">Mic Input</string>
@@ -264,7 +269,7 @@
     <string name="recorder_transcriptions_about_dialog_title">Live Transcriptions</string>
     <string name="recorder_transcriptions_about_dialog_text_not_enabled">Live Transcriptions are not enabled, Turn on from settings to receive live transcription while recording</string>
     <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Live Transcriptions are enabled, but no model is selected. Pick a model in settings to start transcribing</string>
-    <string name="recorder_transcriptions_status_running">Live Transcriptions are running.</string>
+    <string name="recorder_transcriptions_status_enabled">Live transcription is on and will start automatically when recording begins</string>
     <string name="recorder_transcriptions_status_off">Live Transcriptions are turned off.</string>
     <string name="recorder_transcriptions_legacy_model_unsupported">This model is no longer supported and won\'t transcribe. Please pick a different model in settings.</string>
     <string name="stt_models_list_title">Transcription Models</string>
@@ -280,7 +285,7 @@
     <string name="menu_option_speech_enhancement">Speech Enhancer</string>
     <string name="speech_enhancement_sheet_title">Speech Enhancer</string>
     <string name="speech_enhancement_experimental_label">Experimental</string>
-    <string name="speech_enhancement_desc">Removes background noise from this recording while it plays. The original file is never modified.</string>
+    <string name="speech_enhancement_desc">Removes white noise from this recording in realtime.</string>
     <string name="speech_enhancement_resampler_hint">Resampling audio from %1$.1f kHz to 48 kHz for enhancement.</string>
     <string name="speech_enhancement_stereo_unsupported">Stereo recordings are not supported yet — enhancement is skipped for this file.</string>
     <string name="speech_enhancement_model_fallback_name">DeepFilterNet 3</string>
@@ -325,6 +330,45 @@
     <string name="app_metadata_changelog">Changelog</string>
     <string name="app_settings_customization">Customization</string>
     <string name="app_settings_language">Language</string>
+    <string name="appearance_screen_title">Appearance</string>
+    <string name="appearance_section_theme">Theme</string>
+    <string name="appearance_theme_mode_title">App theme</string>
+    <string name="appearance_theme_mode_system">System</string>
+    <string name="appearance_theme_mode_light">Light</string>
+    <string name="appearance_theme_mode_dark">Dark</string>
+    <string name="appearance_dynamic_color_title">Material theme</string>
+    <string name="appearance_dynamic_color_desc">Theme based on your wallpaper</string>
+    <string name="appearance_section_palette">Palette</string>
+    <string name="appearance_seed_color_title">Seed color</string>
+    <string name="appearance_seed_color_desc">Color the palette is generated from</string>
+    <string name="appearance_seed_color_from_image">Image</string>
+    <string name="appearance_picker_title">Seed color</string>
+    <string name="appearance_picker_hue">Hue</string>
+    <string name="appearance_picker_chroma">Chroma</string>
+    <string name="appearance_picker_tone">Tone</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">Tones</string>
+    <string name="appearance_picker_tone_stop">Tone %1$d</string>
+    <string name="appearance_picker_tones_chroma">At chroma %1$d</string>
+    <string name="appearance_picker_tone_top">Tone %1$d</string>
+    <string name="appearance_picker_chroma_span">Chroma to %1$d</string>
+    <string name="appearance_picker_cancel">Cancel</string>
+    <string name="appearance_picker_done">Done</string>
+    <string name="appearance_palette_style_title">Palette style</string>
+    <string name="appearance_palette_style_picker_title">Palette style</string>
+    <string name="appearance_palette_style_tonal_spot">Tonal spot</string>
+    <string name="appearance_palette_style_vibrant">Vibrant</string>
+    <string name="appearance_palette_style_expressive">Expressive</string>
+    <string name="appearance_palette_style_fidelity">Fidelity</string>
+    <string name="appearance_palette_style_content">Content</string>
+    <string name="appearance_palette_style_rainbow">Rainbow</string>
+    <string name="appearance_palette_style_fruit_salad">Fruit salad</string>
+    <string name="appearance_palette_style_monochrome">Monochrome</string>
+    <string name="appearance_amoled_title">AMOLED palette</string>
+    <string name="appearance_amoled_desc">Pure black background in dark mode</string>
+    <string name="appearance_seed_color_pick">Pick</string>
     <string name="app_language_sheet_title">App language</string>
     <string name="app_language_system_default">System default</string>
     <string name="speech_enhancement_open_settings">Open settings</string>
@@ -334,22 +378,17 @@
     <string name="speech_enhancement_model_size_chip">Size: %1$s</string>
     <string name="menu_option_transcriptions">Transcriptions</string>
     <string name="transcriptions_screen_title">Transcriptions</string>
-    <string name="transcriptions_back">Back</string>
     <string name="transcriptions_more_options">More options</string>
     <string name="transcriptions_generate">Generate transcription</string>
     <string name="transcriptions_generate_action">Generate</string>
     <string name="transcriptions_regenerate">Regenerate</string>
     <string name="transcriptions_no_transcription_title">No transcription yet</string>
     <string name="transcriptions_no_transcription_desc">Generate an on-device transcription to read this recording as text.</string>
-    <string name="transcriptions_no_speech_title">No speech detected</string>
-    <string name="transcriptions_no_speech_desc">The model could not find any speech in this recording.</string>
     <string name="transcriptions_delete">Delete</string>
     <string name="transcriptions_delete_dialog_title">Delete transcription?</string>
     <string name="transcriptions_delete_dialog_text">This removes the transcription for this recording. You can generate it again later.</string>
     <string name="transcriptions_delete_confirm">Delete</string>
     <string name="transcriptions_cancel">Cancel</string>
-    <string name="transcriptions_delete_success">Transcription deleted</string>
-    <string name="transcriptions_delete_failed">Unable to delete the transcription</string>
     <string name="transcriptions_generation_running">Transcribing…</string>
     <string name="transcriptions_generation_enqueued">Waiting to start…</string>
     <string name="transcriptions_generation_blocked">Waiting for another task to finish…</string>
@@ -363,6 +402,18 @@
     <string name="transcriptions_no_models_desc">Download a model from the transcription settings to get started.</string>
     <string name="transcriptions_open_settings">Open transcription settings</string>
     <string name="transcriptions_model_locale">Locale: %1$s</string>
+    <string name="transcriptions_export">Export</string>
+    <string name="transcriptions_export_sheet_title">Export transcriptions</string>
+    <string name="transcriptions_export_sheet_desc">Choose a file format to export this transcription.</string>
+    <string name="transcriptions_export_action">Export</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">Subtitles for video players</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">Subtitles for browsers</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">Synced lyrics for audio players</string>
+    <string name="transcriptions_export_name_dialog_title">Name your file</string>
+    <string name="transcriptions_export_name_label">File name</string>
     <string name="recorder_action_stop">Stop</string>
     <string name="recorder_action_cancel">Cancel</string>
     <string name="recording_trash_request_success">Recordings Trashed</string>
@@ -370,6 +421,8 @@
     <string name="recording_delete_request_success">Recordings Deleted Successfully</string>
     <string name="recording_delete_request_failed">Delete request failed</string>
     <string name="recording_restore_request_failed">Restore failed</string>
+    <string name="recording_trash_other_app_permission">Allow permission to trash this recordings</string>
+    <string name="recording_delete_other_app_permission">Allow permission to delete recordings permanently</string>
     <string name="share_intent_choose_title">Select an application to share files</string>
     <string name="player_channel_resource_id" translatable="false">player_channel</string>
     <string name="app_shortcuts_open_last_played">Last Played Item</string>
@@ -388,4 +441,19 @@
     <string name="sharing_bookmarks">Sharing bookmarks</string>
     <string name="widget_recordings_preview_name" translatable="false">Recording_001</string>
     <string name="widget_recordings_preview_duration" translatable="false">00:00</string>
+    <string name="recordings_search_via_mic">Search with mic</string>
+    <string name="player_playback_speed_title">Playback Speed</string>
+    <string name="player_playback_speed_subtitle">Set playback speed for the player</string>
+    <string name="bookmarks_list_subtitle">List of marked bookmarks</string>
+    <string name="no_recordings_in_category">No recordings in this category</string>
+    <string name="option_none">None</string>
+    <string name="stt_model_state_downloadable">Downloadable</string>
+    <string name="stt_model_state_downloading">Downloading</string>
+    <string name="stt_model_state_ready">Ready</string>
+    <string name="stt_model_state_update_available">Update Available</string>
+    <string name="stt_model_locale_label">"Locale: "</string>
+    <string name="stt_model_size_label">"Size: "</string>
+    <string name="action_play">Play</string>
+    <string name="app_language_sheet_text">Selects default language for the app</string>
+    <string name="transform_sheet_subtitle">Transform and export your changes</string>
 </resources>

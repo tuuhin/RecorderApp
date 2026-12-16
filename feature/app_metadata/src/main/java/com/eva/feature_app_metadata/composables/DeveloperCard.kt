@@ -63,7 +63,7 @@ internal fun DeveloperCard(
         modifier = modifier.fillMaxWidth(),
     ) {
         Row(
-            modifier = Modifier.padding(all = dimensionResource(UiR.dimen.graph_card_padding)),
+            modifier = Modifier.padding(all = dimensionResource(UiR.dimen.graph_card_horizontal)),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

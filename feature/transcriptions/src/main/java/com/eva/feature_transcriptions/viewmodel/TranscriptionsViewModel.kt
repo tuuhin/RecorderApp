@@ -5,9 +5,14 @@ import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
 import com.eva.feature_transcriptions.state.TranscriptionContentState
 import com.eva.feature_transcriptions.state.TranscriptionGenerationState
 import com.eva.feature_transcriptions.state.TranscriptionsEvents
+import com.eva.interactions.domain.ShareRecordingsUtil
+import com.eva.recordings.domain.models.AudioFileModel
+import com.eva.recordings.domain.provider.PlayerFileProvider
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.models.STTModelState
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
+import com.eva.transcribe_offline.domain.exports.TranscriptionExportRepository
+import com.eva.transcribe_offline.domain.models.TranscriptionExportFormat
 import com.eva.transcribe_offline.domain.provider.RecordingsTranscriptionProvider
 import com.eva.ui.viewmodel.AppViewModel
 import com.eva.ui.viewmodel.UIEvents
@@ -24,7 +29,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -40,13 +48,13 @@ internal class TranscriptionsViewModel @AssistedInject constructor(
     private val transcriptionsProvider: RecordingsTranscriptionProvider,
     private val transcriptionSettingsRepo: TranscriptionSettingsRepo,
     private val generationController: TranscriptionGenerationController,
+    private val transcriptionExportRepository: TranscriptionExportRepository,
+    private val shareRecordingsUtil: ShareRecordingsUtil,
+    private val playerFileProvider: PlayerFileProvider,
 ) : AppViewModel() {
 
     override val uiEvent: SharedFlow<UIEvents>
         field = MutableSharedFlow<UIEvents>()
-
-    val isModelSheetVisible: StateFlow<Boolean>
-        field = MutableStateFlow(false)
 
     private val _selectedModelId = MutableStateFlow<String?>(null)
 
@@ -98,77 +106,96 @@ internal class TranscriptionsViewModel @AssistedInject constructor(
 
     fun onEvent(event: TranscriptionsEvents) {
         when (event) {
-            TranscriptionsEvents.OnGenerateClicked, TranscriptionsEvents.OnRegenerateClicked -> showModelSheet()
             TranscriptionsEvents.OnDeleteClicked -> deleteTranscription()
-
-            is TranscriptionsEvents.OnModelSelected -> _selectedModelId.value = event.model.modelId
-            TranscriptionsEvents.OnSheetDismissed -> isModelSheetVisible.value = false
-            TranscriptionsEvents.OnConfirmGeneration -> startGeneration(_selectedModelId.value)
+            is TranscriptionsEvents.OnConfirmGeneration -> startGeneration(event.modelId)
             TranscriptionsEvents.OnCancelGeneration -> generationController.cancelWork(audioId)
-            TranscriptionsEvents.OnRetryGeneration -> {
-                val modelId = _selectedModelId.value
-                startGeneration(modelId)
-            }
+            TranscriptionsEvents.OnRetryGeneration -> startGeneration(_selectedModelId.value)
+            is TranscriptionsEvents.OnExportConfirmed -> exportTranscription(event.format, event.fileName)
+        }
+    }
 
-            TranscriptionsEvents.OnOpenSettings -> isModelSheetVisible.value = false
+    private fun exportTranscription(format: TranscriptionExportFormat, fileName: String) = viewModelScope.launch {
+        val contentState = _contentState.value as? TranscriptionContentState.Content
+
+        val transcription = contentState
+            ?.transcription
+            ?.takeIf { model -> model.blocks.any { it.text.isNotBlank() } }
+            ?: return@launch
+
+        val fileName = fileName.trim().ifBlank { contentState.fileModel.title }
+        if (fileName.isBlank()) return@launch
+
+        val uri = transcriptionExportRepository.invoke(transcription, format, fileName)
+        if (uri == null) {
+            uiEvent.emit(UIEvents.ShowSnackBar("Unable to export transcription"))
+            return@launch
+        }
+        val result = shareRecordingsUtil.shareFile(uri, format.mimeType)
+        result.onFailure { err ->
+            val message = err.message ?: "Unable to share transcription"
+            uiEvent.emit(UIEvents.ShowSnackBar(message))
         }
     }
 
     private fun onLoadTranscriptions() = viewModelScope.launch {
-        transcriptionsProvider.transcriptionForRecording(audioId)
-            .onEach { res ->
-                val state = when (res) {
-                    is Resource.Success -> TranscriptionContentState.Content(res.data)
-                    is Resource.Error -> TranscriptionContentState.NoTranscription
-                    Resource.Loading -> TranscriptionContentState.Loading
-                }
-                _contentState.update { state }
-            }
-            .launchIn(this)
 
+        val fileModelFlow = playerFileProvider.getAudioFileFromIdFlow(audioId)
+            .filterIsInstance<Resource.Success<AudioFileModel, Exception>>()
+            .map { it.data }
+            .distinctUntilChangedBy { it.id }
+
+        val transcriptionsFlow = transcriptionsProvider.transcriptionForRecording(audioId)
+
+        combine(transcriptionsFlow, fileModelFlow) { transcriptions, file ->
+            val state = when (transcriptions) {
+                is Resource.Success -> TranscriptionContentState.Content(transcriptions.data, file)
+                is Resource.Error -> TranscriptionContentState.NoTranscription
+                Resource.Loading -> TranscriptionContentState.Loading
+            }
+            _contentState.update { state }
+        }
+            .catch { uiEvent.tryEmit(UIEvents.ShowToast("Cannot read any results")) }
+            .launchIn(this)
     }
 
     private fun onLoadSttModels() = viewModelScope.launch {
-        sttModelsRepository.readAllSSTModels().onEach { resource ->
-            when (resource) {
-                is Resource.Success -> {
-                    val models = resource.data.filter { model ->
-                        !model.isLegacyModel && model.state in setOf(
-                            STTModelState.DOWNLOADED,
-                            STTModelState.UPDATE_AVAILABLE,
-                        )
+        sttModelsRepository.readAllSSTModels()
+            .catch { uiEvent.tryEmit(UIEvents.ShowToast("Cannot fetch models list")) }
+            .onEach { resource ->
+                when (resource) {
+                    is Resource.Success -> {
+                        val models = resource.data.filter { model ->
+                            !model.isLegacyModel && model.state in setOf(
+                                STTModelState.DOWNLOADED,
+                                STTModelState.UPDATE_AVAILABLE,
+                            )
+                        }
+                        _installedModels.update { models }
                     }
-                    _installedModels.update { models }
-                }
 
-                is Resource.Error -> {
-                    val message = resource.message ?: resource.error.message
-                    ?: "Unable to load transcription models"
-                    uiEvent.emit(UIEvents.ShowSnackBar(message))
-                }
+                    is Resource.Error -> {
+                        val message = resource.message ?: resource.error.message
+                        ?: "Unable to load transcription models"
+                        uiEvent.emit(UIEvents.ShowSnackBar(message))
+                    }
 
-                Resource.Loading -> {}
-            }
-        }.launchIn(this)
+                    Resource.Loading -> {}
+                }
+            }.launchIn(this)
     }
 
     private fun onSetSelectedModelId() = viewModelScope.launch {
-        transcriptionSettingsRepo.settingsFlow.onEach { settings ->
-            _selectedModelId.value = settings.modelId
-        }.launchIn(this)
-    }
-
-    private fun showModelSheet() {
-        isModelSheetVisible.value = true
+        transcriptionSettingsRepo.settingsFlow
+            .catch { uiEvent.tryEmit(UIEvents.ShowToast("Failed to read model")) }
+            .onEach { settings ->
+                _selectedModelId.value = settings.modelId
+            }.launchIn(this)
     }
 
     private fun startGeneration(modelId: String?) {
-        if (modelId == null) {
-            showModelSheet()
-            return
-        }
+        if (modelId == null) return
+        _selectedModelId.value = modelId
         generationController.startWorker(audioId, modelId)
-        isModelSheetVisible.value = false
     }
 
     private fun deleteTranscription() = viewModelScope.launch {
@@ -179,7 +206,6 @@ internal class TranscriptionsViewModel @AssistedInject constructor(
             },
         )
     }
-
 }
 
 private fun WorkResource?.toGenerationState(): TranscriptionGenerationState = when (this) {

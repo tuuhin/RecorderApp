@@ -24,61 +24,61 @@ import com.eva.utils.RecorderConstants
 
 @Composable
 internal fun PlayerTrimSelector(
-	graphData: PlayerGraphData,
-	trackData: () -> PlayerTrackData,
-	onClipConfigChange: (AudioClipConfig) -> Unit,
-	modifier: Modifier = Modifier,
-	clipConfig: AudioClipConfig? = null,
-	enabled: Boolean = true,
-	maxGraphPoints: Int = RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE,
-	shape: Shape = MaterialTheme.shapes.large,
-	overlayColor: Color = MaterialTheme.colorScheme.tertiary,
-	containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
-	contentPadding: PaddingValues = PaddingValues(28.dp),
+    graphData: PlayerGraphData,
+    trackData: () -> PlayerTrackData,
+    onClipConfigChange: (AudioClipConfig) -> Unit,
+    modifier: Modifier = Modifier,
+    clipConfig: AudioClipConfig? = null,
+    enabled: Boolean = true,
+    maxGraphPoints: Int = RecorderConstants.RECORDER_AMPLITUDES_BUFFER_SIZE,
+    shape: Shape = MaterialTheme.shapes.large,
+    overlayColor: Color = MaterialTheme.colorScheme.tertiary,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    contentPadding: PaddingValues = PaddingValues(28.dp),
 ) {
-	val totalTrackDuration by remember { derivedStateOf { trackData().total } }
+    val totalTrackDuration by remember { derivedStateOf { trackData().total } }
 
-	Surface(
-		color = containerColor,
-		shape = shape,
-		modifier = modifier.aspectRatio(1.7f),
-	) {
-		EditorAmplitudeGraph(
-			playRatio = { trackData().playRatio },
-			totalTrackDuration = totalTrackDuration,
-			maxGraphPoints = maxGraphPoints,
-			graphData = graphData,
-			timelineFontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
-			modifier = Modifier
-				.padding(contentPadding)
-				.trimOverlay(
-					graph = graphData,
-					enabled = enabled,
-					trackDuration = totalTrackDuration,
-					clipConfig = clipConfig,
-					maxGraphPoints = maxGraphPoints,
-					overlayColor = overlayColor,
-					shape = shape,
-				)
-				.detectClipConfig(
-					graph = graphData,
-					enabled = enabled,
-					onClipChange = onClipConfigChange,
-					totalLength = totalTrackDuration,
-					clipConfig = clipConfig,
-					maxGraphPoints = maxGraphPoints
-				)
-		)
-	}
+    Surface(
+        color = containerColor,
+        shape = shape,
+        modifier = modifier.aspectRatio(1.7f),
+    ) {
+        EditorAmplitudeGraph(
+            playRatio = { trackData().playRatio },
+            totalTrackDuration = totalTrackDuration,
+            maxGraphPoints = maxGraphPoints,
+            graphData = graphData,
+            timelineFontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+            modifier = Modifier
+                .padding(contentPadding)
+                .trimOverlay(
+                    graph = graphData,
+                    enabled = enabled,
+                    trackDuration = totalTrackDuration,
+                    clipConfig = clipConfig,
+                    maxGraphPoints = maxGraphPoints,
+                    overlayColor = overlayColor,
+                    shape = shape,
+                )
+                .detectClipConfig(
+                    graph = graphData,
+                    enabled = enabled,
+                    onClipChange = onClipConfigChange,
+                    totalLength = totalTrackDuration,
+                    clipConfig = clipConfig,
+                    maxGraphPoints = maxGraphPoints,
+                ),
+        )
+    }
 }
 
 
 @Preview
 @Composable
 private fun PlayerTrimSelectorPreview() = RecorderAppTheme {
-	PlayerTrimSelector(
-		graphData = { PlayerPreviewFakes.PREVIEW_RECORDER_AMPLITUDES },
-		trackData = { PlayerPreviewFakes.FAKE_TRACK_DATA },
-		onClipConfigChange = {}
-	)
+    PlayerTrimSelector(
+        graphData = { PlayerPreviewFakes.PREVIEW_RECORDER_AMPLITUDES },
+        trackData = { PlayerPreviewFakes.FAKE_TRACK_DATA },
+        onClipConfigChange = {},
+    )
 }

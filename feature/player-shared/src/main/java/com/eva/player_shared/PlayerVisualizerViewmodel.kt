@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -40,6 +41,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel(assistedFactory = PlayerVisualizerViewmodelFactory::class)
 class PlayerVisualizerViewmodel @AssistedInject constructor(
     @Assisted private val audioId: Long,
+    @Assisted private val mediaUri: String?,
     private val visualizer: AudioVisualizer,
     private val playerFileProvider: PlayerFileProvider,
 ) : AppViewModel() {
@@ -60,7 +62,7 @@ class PlayerVisualizerViewmodel @AssistedInject constructor(
             .onStart { observeVisualizerState() }
             .stateIn(
                 scope = viewModelScope,
-                started = SharingStarted.Eagerly,
+                started = SharingStarted.WhileSubscribed(10_000L),
                 initialValue = VisualizationData(),
             )
     }
@@ -70,7 +72,7 @@ class PlayerVisualizerViewmodel @AssistedInject constructor(
         .onStart { prepareVisuals() }
         .stateIn(
             scope = viewModelScope,
-            started = SharingStarted.Eagerly,
+            started = SharingStarted.WhileSubscribed(10_000L),
             initialValue = floatArrayOf(),
         )
 
@@ -78,7 +80,7 @@ class PlayerVisualizerViewmodel @AssistedInject constructor(
         .flowOn(Dispatchers.Default)
         .stateIn(
             scope = viewModelScope,
-            started = SharingStarted.Eagerly,
+            started = SharingStarted.WhileSubscribed(8_000L),
             initialValue = floatArrayOf(),
         )
 
@@ -86,7 +88,7 @@ class PlayerVisualizerViewmodel @AssistedInject constructor(
         .map { data -> data.state == VisualizerState.FINISHED && data.values.isNotEmpty() }
         .stateIn(
             scope = viewModelScope,
-            started = SharingStarted.Eagerly,
+            started = SharingStarted.Lazily,
             initialValue = false,
         )
 
@@ -111,8 +113,11 @@ class PlayerVisualizerViewmodel @AssistedInject constructor(
             // is failure reset
             _isFailureReported = false
 
-            // load in the file uri and visuals
-            playerFileProvider.providesAudioFileUri(audioId).fold(
+            // load in the file uri from audio id or directly from the conetnt id
+            val fileUriResult = mediaUri?.let { uri -> Result.success(uri) }
+                ?: playerFileProvider.providesAudioFileUri(audioId)
+
+            fileUriResult.fold(
                 onSuccess = { fileURI ->
                     visualizer.prepareVisualization(
                         lifecycleOwner = _lifecycleOwner,
@@ -144,7 +149,9 @@ class PlayerVisualizerViewmodel @AssistedInject constructor(
 
     private fun observeVisualizerState() {
         // if we get any error state report it to show a snackbar
-        visualizer.observeVisuals(_visualizerToken).map { it.state }
+        visualizer.observeVisuals(_visualizerToken)
+            .catch { _ -> uiEvent.emit(UIEvents.ShowToast("Failed to visualize")) }
+            .map { it.state }
             .distinctUntilChanged()
             .filter { state -> state == VisualizerState.FAILED }
             .onEach { reportPreparationFailure() }

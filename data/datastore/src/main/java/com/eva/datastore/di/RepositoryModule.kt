@@ -1,5 +1,6 @@
 package com.eva.datastore.di
 
+import com.eva.datastore.data.repository.AppearanceSettingsRepoImpl
 import com.eva.datastore.data.repository.PreferencesSettingsRepoImpl
 import com.eva.datastore.data.repository.RecorderAudioSettingsRepoImpl
 import com.eva.datastore.data.repository.RecorderFileSettingsRepoImpl
@@ -7,6 +8,7 @@ import com.eva.datastore.data.repository.RecordingsListPreferencesRepoImpl
 import com.eva.datastore.data.repository.SpeechEnhancementSettingsRepoImpl
 import com.eva.datastore.data.repository.TranscriptionSettingsRepoImpl
 import com.eva.datastore.domain.DataStoreProvider
+import com.eva.datastore.domain.repository.AppearanceSettingsRepository
 import com.eva.datastore.domain.repository.PreferencesSettingsRepo
 import com.eva.datastore.domain.repository.RecorderAudioSettingsRepo
 import com.eva.datastore.domain.repository.RecorderFileSettingsRepo
@@ -52,4 +54,9 @@ object RepositoryModule {
     @Singleton
     fun providesSpeechEnhancementSettings(provider: DataStoreProvider): SpeechEnhancementSettingsRepo =
         SpeechEnhancementSettingsRepoImpl(provider.speechEnhancementSettingsDataStore)
+
+    @Provides
+    @Singleton
+    fun providesAppearanceSettings(provider: DataStoreProvider): AppearanceSettingsRepository =
+        AppearanceSettingsRepoImpl(provider.appearanceSettingsDataStore)
 }

@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option java_package = "com.eva.datastore.proto";
+option java_multiple_files = true;
+option java_generate_equals_and_hash = true;
+
+message AppearanceSettingsProto {
+    ThemeModeProto theme_mode = 1;
+    optional bool use_dynamic_color = 2;
+    bool use_amoled_palette = 3;
+    optional uint32 seed_color = 4;
+    PaletteStyleProto palette_style = 5;
+}
+
+enum ThemeModeProto {
+    THEME_MODE_SYSTEM = 0;
+    THEME_MODE_LIGHT = 1;
+    THEME_MODE_DARK = 2;
+}
+
+enum PaletteStyleProto {
+    PALETTE_STYLE_EXPRESSIVE = 0;
+    PALETTE_STYLE_TONAL_SPOT = 1;
+    PALETTE_STYLE_VIBRANT = 2;
+    PALETTE_STYLE_FIDELITY = 3;
+    PALETTE_STYLE_CONTENT = 4;
+    PALETTE_STYLE_RAINBOW = 5;
+    PALETTE_STYLE_FRUIT_SALAD = 6;
+    PALETTE_STYLE_MONOCHROME = 7;
+}

@@ -17,6 +17,8 @@ import com.eva.player.domain.model.PlayerPlayBackSpeed
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.utils.tryWithLock
+import kotlin.concurrent.atomics.AtomicBoolean
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Duration
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -33,7 +35,7 @@ import kotlinx.coroutines.withContext
 
 private const val TAG = "PLAYED_MEDIA_CONTROLLER"
 
-@OptIn(ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalCoroutinesApi::class, ExperimentalAtomicApi::class)
 @androidx.annotation.OptIn(UnstableApi::class)
 internal class MediaControllerProvider(
     private val context: Context,
@@ -42,7 +44,9 @@ internal class MediaControllerProvider(
 
     @Volatile
     private var _controller: MediaController? = null
-    private var _lock = Mutex()
+
+    private val isCleanedUp = AtomicBoolean(false)
+    private val _lock = Mutex()
 
     private val _playerState: MutableStateFlow<MediaControllerState> =
         MutableStateFlow(MediaControllerState.Disconnected)
@@ -84,9 +88,21 @@ internal class MediaControllerProvider(
             Log.i(TAG, "MEDIA CONTROLLER DISCONNECTED")
             // clear the player if its connected state
             val oldInstance = _playerState.value
-            if (oldInstance is MediaControllerState.Connected)
+            if (oldInstance is MediaControllerState.Connected) {
+                Log.d(TAG, "OLD INSTANCE PRESENT REQUIRES CLEANUP")
                 oldInstance.player.cleanUp()
-            // then disconnect the controller
+            }
+            // a controller that disconnected on its own must be released
+            if (_controller === controller) {
+                Log.d(TAG, "CONTROLLER NEEDS TO BE CLEANED")
+                _controller = null
+                try {
+                    controller.release()
+                    Log.d(TAG, "CONTROLLER RELEASED")
+                } catch (e: Exception) {
+                    Log.w(TAG, "FAILED TO RELEASE THE CONTROLLER", e)
+                }
+            }
             _playerState.value = MediaControllerState.Disconnected
         }
 
@@ -97,7 +113,7 @@ internal class MediaControllerProvider(
     }
 
     override suspend fun prepareController(audioId: Long) {
-        if (_controller != null) {
+        if (_controller != null && _playerState.value is MediaControllerState.Connected) {
             Log.d(TAG, "CONTROLLER IS ALREADY SET ")
             return
         }
@@ -105,32 +121,57 @@ internal class MediaControllerProvider(
             putLong(MediaPlayerConstants.PLAYER_AUDIO_FILE_ID_KEY, audioId)
         }
 
-        val sessionToken = SessionToken(
-            context,
-            ComponentName(context, MediaPlayerService::class.java),
-        )
+        val sessionToken = SessionToken(context, ComponentName(context, MediaPlayerService::class.java))
+
         _lock.tryWithLock(this) {
+            var controller: MediaController? = null
             try {
+                isCleanedUp.store(false)
+                if (_controller != null && _playerState.value is MediaControllerState.Connected) {
+                    Log.d(TAG, "CONTROLLER IS ALREADY SET ")
+                    return@tryWithLock
+                }
                 _playerState.value = MediaControllerState.Connecting
                 Log.d(TAG, "PREPARING THE CONTROLLER")
-                // prepare the controller future
                 withContext(mainImmediateDispatcher) {
-                    MediaController.Builder(context, sessionToken)
+                    controller = MediaController.Builder(context, sessionToken)
                         .setConnectionHints(sessionExtras)
                         .setListener(_controllerListener)
                         .buildAsync()
                         .await()
-                        .also { instance -> _controller = instance }
                 }
                 Log.i(TAG, "CONTROLLER CREATED")
-                // set the player instance
-                val player = AudioFilePlayerImpl(_controller!!)
-                _playerState.value = MediaControllerState.Connected(player)
-            } catch (e: CancellationException) {
-                throw e
+                val instance = controller
+                when {
+                    instance == null -> Log.e(TAG, "CONTROLLER FUTURE RESOLVED WITHOUT AN INSTANCE")
+                    isCleanedUp.load() -> {
+                        Log.w(TAG, "CONTROLLER RESOLVED AFTER CLEANUP, RELEASING IT")
+                        _controller = null
+                        runCatching { instance.release() }
+                        _playerState.value = MediaControllerState.Disconnected
+                    }
+
+                    else -> {
+                        val staleInstance = _controller
+                        Log.d(TAG, "SETTING UP THE PLAYER CONTROLLER")
+                        _controller = instance
+                        _playerState.value = MediaControllerState.Connected(AudioFilePlayerImpl(instance))
+                        if (staleInstance != null && staleInstance !== instance) {
+                            Log.w(TAG, "RELEASING THE STALE INSTANCE")
+                            runCatching { staleInstance.release() }
+                        }
+                    }
+                }
             } catch (e: Exception) {
+                controller?.takeIf { _controller !== it }?.release()
+                _playerState.value = MediaControllerState.Disconnected
+
+                // in case cancellation throw it
+                if (e is CancellationException) throw e
                 Log.e(TAG, "FAILED TO RESOLVE FUTURE", e)
             }
+        }.onFailure { err ->
+            if (err is CancellationException) throw err
         }
     }
 
@@ -139,13 +180,20 @@ internal class MediaControllerProvider(
             Log.d(TAG, "CONTROLLER IS NOT SET")
             return Result.failure(Exception("Controller is not set"))
         }
+        val currentPlayer = player
+        if (currentPlayer == null) {
+            Log.d(TAG, "CONTROLLER IS NOT CONNECTED YET")
+            return Result.failure(Exception("Controller is not connected"))
+        }
         Log.d(TAG, "PREPARING PLAYER")
-        return player?.preparePlayer(audio) ?: Result.failure(Exception("Player is not set"))
+        return currentPlayer.preparePlayer(audio)
     }
 
     override fun cleanUp() {
+        isCleanedUp.store(true)
         try {
-            if (_controller == null) {
+            val controller = _controller
+            if (controller == null) {
                 Log.d(TAG, "CONTROLLER ALREADY RELEASED")
                 return
             }
@@ -153,9 +201,8 @@ internal class MediaControllerProvider(
             val oldInstance = _playerState.value
             if (oldInstance is MediaControllerState.Connected)
                 oldInstance.player.cleanUp()
-            // release the controller if not released
-            _controller?.release()
-
+            controller.release()
+            Log.d(TAG, "CONTROLLER IS NOW RELEASED")
         } finally {
             Log.d(TAG, "CONTROLLER CLEANED")
             _controller = null

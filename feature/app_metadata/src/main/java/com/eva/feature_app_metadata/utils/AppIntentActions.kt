@@ -16,7 +16,8 @@ internal enum class AppIntentActions {
     OPEN_PRIVACY_POLICY,
     OPEN_X_PROFILE,
     OPEN_GITHUB_PROFILE,
-    OPEN_URL;
+    OPEN_URL,
+    OPEN_SPONSORS_URL;
 
     fun createIntent(
         context: Context,
@@ -27,6 +28,7 @@ internal enum class AppIntentActions {
             val text = context.getString(R.string.app_metadata_share_app_text, ApplicationInfo.SHARE_LINK)
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
+                putExtra(Intent.EXTRA_TITLE, "RecorderApp")
                 putExtra(Intent.EXTRA_TEXT, text)
             }
             Intent.createChooser(shareIntent, context.getString(R.string.app_metadata_share_app_via))
@@ -78,6 +80,7 @@ internal enum class AppIntentActions {
             Uri.fromParts("package", context.packageName, null),
         )
 
+        OPEN_SPONSORS_URL -> viewIntent(ApplicationInfo.GITHUB_SPONSORS_LINK)
         OPEN_PRIVACY_POLICY -> viewIntent(ApplicationInfo.PRIVACY_POLICY_LINK)
         OPEN_X_PROFILE -> viewIntent(ApplicationInfo.PROJECT_AUTHOR_X_LINK)
         OPEN_GITHUB_PROFILE -> viewIntent(ApplicationInfo.PROJECT_AUTHOR_LINK)

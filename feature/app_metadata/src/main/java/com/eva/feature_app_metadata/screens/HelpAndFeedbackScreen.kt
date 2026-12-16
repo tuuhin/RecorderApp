@@ -1,5 +1,6 @@
 package com.eva.feature_app_metadata.screens
 
+import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -68,7 +69,11 @@ internal fun HelpAndFeedbackScreen(
         },
         modifier = modifier
             .nestedScroll(scrollBehavior.nestedScrollConnection)
-            .sharedBoundsWrapper(key = SharedElementTransitionKeys.SETTINGS_HELP_SHARED_BOUNDS),
+            .sharedBoundsWrapper(
+                key = SharedElementTransitionKeys.SETTINGS_HELP_SHARED_BOUNDS,
+                placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+            ),
     ) { scPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

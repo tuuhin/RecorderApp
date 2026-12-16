@@ -20,12 +20,14 @@ interface TrashRecordingsProvider {
 	val trashedRecordingsFlow: Flow<ResourcedTrashRecordingModels>
 
 	/**
-	 * Retrieves the current trashed recordings for this app.
+     * Retrieves the current trashed recordings.
 	 *
+     * @param queryOthers When enabled (Android 12+) trashed recordings of other apps are
+     * included as well.
 	 * @return A [ResourcedTrashRecordingModels] containing either a [Resource.Success] with the
 	 *         [TrashVoiceRecordings] or a [Resource.Error] with an [Exception].
 	 */
-	suspend fun getTrashedVoiceRecordings(): ResourcedTrashRecordingModels
+    suspend fun getTrashedVoiceRecordings(queryOthers: Boolean = false): ResourcedTrashRecordingModels
 
 	/**
 	 * Restores recordings from the trash. This attempts to restore the original

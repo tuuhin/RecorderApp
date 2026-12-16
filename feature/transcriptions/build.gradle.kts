@@ -27,4 +27,5 @@ dependencies {
     implementation(project(":data:transcribe-model-manager"))
     implementation(project(":data:datastore"))
     implementation(project(":data:recordings"))
+    implementation(project(":data:interactions"))
 }

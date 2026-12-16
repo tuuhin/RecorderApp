@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.filterNotNull
@@ -31,6 +32,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel(assistedFactory = PlayerMetadataViewmodelFactory::class)
 class PlayerMetadataViewmodel @AssistedInject constructor(
     @Assisted private val audioId: Long,
+    @Assisted private val mediaURI: String?,
     private val fileProviderUseCase: PlayerFileProviderFromIdUseCase,
     private val metadataProvider: RecordingsSecondaryDataProvider,
     private val shareRecording: ShareRecordingsUtil,
@@ -66,14 +68,19 @@ class PlayerMetadataViewmodel @AssistedInject constructor(
     }
 
     private fun setShortCut() {
+        // medi-store files cannot have an audio id in negative
+        if (audioId < 0) return
         // set shortcut only when resource is loaded distinct by id ensures not to call it again
         // for simple metadata change
-        _currentAudio.filterNotNull().distinctUntilChangedBy { it.id }
+        _currentAudio.filterNotNull()
+            .catch { uiEvent.tryEmit(UIEvents.ShowToast("Failed to set shortcut")) }
+            .distinctUntilChangedBy { it.id }
             .onEach { model -> shortcutFacade.addLastPlayedShortcut(model.id) }
             .launchIn(viewModelScope)
     }
 
-    private fun loadAudioFile() = fileProviderUseCase.invoke(audioId)
+    private fun loadAudioFile() = fileProviderUseCase.invoke(audioId, mediaURI)
+        .catch { uiEvent.tryEmit(UIEvents.ShowToast("Failed to load file")) }
         .onEach { res ->
             when (res) {
                 Resource.Loading -> _isAudioLoaded.update { false }

@@ -1,6 +1,7 @@
 package com.eva.feature_settings.composables.files
 
 import android.os.Build
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +38,7 @@ internal fun FileSettingsTabContent(
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
+        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         // storage statistics
         item {
@@ -64,7 +66,7 @@ internal fun FileSettingsTabContent(
         }
         item {
             Text(
-                text = "Others",
+                text = stringResource(R.string.app_settings_others),
                 style = MaterialTheme.typography.bodyMediumEmphasized,
                 color = MaterialTheme.colorScheme.secondary,
                 fontWeight = FontWeight.Medium,
@@ -86,7 +88,7 @@ internal fun FileSettingsTabContent(
         }
         item {
             ArtistNameSelector(
-                artistName = settings.artistName ?: "None",
+                artistName = settings.artistName ?: stringResource(R.string.option_none),
                 onNameChanged = { onEvent(FileSettingsChangeEvent.OnSetArtistName(it)) },
                 shapes = ListItemDefaults.segmentedShapes(1, totalNumber),
                 modifier = Modifier

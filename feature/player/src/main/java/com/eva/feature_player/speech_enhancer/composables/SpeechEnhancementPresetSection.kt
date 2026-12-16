@@ -103,7 +103,7 @@ private fun CustomPresetControls(
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.graph_card_padding)),
+                .padding(dimensionResource(R.dimen.graph_card_horizontal)),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(

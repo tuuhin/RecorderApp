@@ -2,6 +2,7 @@ package com.eva.datastore.domain
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import com.eva.datastore.proto.AppearanceSettingsProto
 import com.eva.datastore.proto.FileSettingsProto
 import com.eva.datastore.proto.RecorderSettingsProto
 import com.eva.datastore.proto.RecordingListSettingsProto
@@ -22,6 +23,8 @@ interface DataStoreProvider {
     val recordingsListSettingsDataStore: DataStore<RecordingListSettingsProto>
 
     val speechEnhancementSettingsDataStore: DataStore<SpeechEnhancementSettingsProto>
+
+    val appearanceSettingsDataStore: DataStore<AppearanceSettingsProto>
 
     /**
      * Cleans up the generated file in testing phase no need to consider this function for

@@ -48,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -177,10 +178,10 @@ internal fun STTModelOptionCard(
                         tooltip = {
                             PlainTooltip {
                                 val modelText = when (sttModel.model.state) {
-                                    STTModelState.UN_AVAILABLE -> "Downloadable"
-                                    STTModelState.DOWNLOADING -> "Downloading"
-                                    STTModelState.DOWNLOADED -> "Ready"
-                                    STTModelState.UPDATE_AVAILABLE -> "Update Available"
+                                    STTModelState.UN_AVAILABLE -> stringResource(R.string.stt_model_state_downloadable)
+                                    STTModelState.DOWNLOADING -> stringResource(R.string.stt_model_state_downloading)
+                                    STTModelState.DOWNLOADED -> stringResource(R.string.stt_model_state_ready)
+                                    STTModelState.UPDATE_AVAILABLE -> stringResource(R.string.stt_model_state_update_available)
                                 }
                                 Text(text = modelText)
                             }
@@ -226,7 +227,7 @@ internal fun STTModelOptionCard(
                             modifier = Modifier.weight(1f),
                         )
                         Text(
-                            text = "${(sttModel.progress() * 100).roundToInt()} %",
+                            text = "${(sttModel.progress() * 100).roundToInt()}",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.tertiary,
                         )
@@ -244,13 +245,16 @@ fun STTModelCardDescription(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    val localeLabel = stringResource(R.string.stt_model_locale_label)
+    val sizeLabel = stringResource(R.string.stt_model_size_label)
+
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Text(
             text = buildAnnotatedString {
-                append("Locale: ")
+                append(localeLabel)
                 withStyle(
                     style = SpanStyle(
                         color = MaterialTheme.colorScheme.primary,
@@ -269,7 +273,7 @@ fun STTModelCardDescription(
         )
         Text(
             text = buildAnnotatedString {
-                append("Size: ")
+                append(sizeLabel)
                 withStyle(
                     style = SpanStyle(
                         color = MaterialTheme.colorScheme.tertiary,

@@ -8,15 +8,11 @@ typealias ResourcedDetailedRecordingModel = Resource<AudioFileModel, Exception>
 
 interface PlayerFileProvider {
 
-	suspend fun providesAudioFileUri(audioId: Long): Result<String>
+    suspend fun providesAudioFileUri(audioId: Long): Result<String>
 
-	fun getAudioFileFromIdFlow(
-		id: Long,
-		readMetaData: Boolean = true
-	): Flow<ResourcedDetailedRecordingModel>
+    fun getAudioFileFromIdFlow(id: Long, readMetaData: Boolean = true): Flow<ResourcedDetailedRecordingModel>
 
-	suspend fun getAudioFileFromId(
-		id: Long,
-		readMetaData: Boolean = false
-	): Result<AudioFileModel>
+    suspend fun getAudioFileFromId(id: Long, readMetaData: Boolean = false): Result<AudioFileModel>
+
+    suspend fun getAudioFileFromUri(uri: String, readMetaData: Boolean = false): Result<AudioFileModel>
 }

@@ -1,5 +1,7 @@
 package com.eva.feature_player
 
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -8,17 +10,15 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -48,7 +48,6 @@ import com.eva.ui.R
 import com.eva.ui.theme.RecorderAppTheme
 import com.eva.ui.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,38 +75,25 @@ internal fun AudioPlayerScreen(
     onNavigateToRecordings: () -> Unit = {},
 ) {
 
+    val layoutDirection = LocalLayoutDirection.current
     val snackBarProvider = LocalSnackBarProvider.current
-    val scope = rememberCoroutineScope()
 
-    val sheetState = rememberBottomSheetState(
-        initialValue = SheetValue.Hidden,
-        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-    )
     var showBottomSheet by remember { mutableStateOf(false) }
-
-    val speechSheetState = rememberBottomSheetState(
-        initialValue = SheetValue.Hidden,
-        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-    )
     var showSpeechSheet by remember { mutableStateOf(false) }
 
     FileMetadataDetailsSheet(
         contentLoadState = loadState,
-        sheetState = sheetState,
         showBottomSheet = showBottomSheet,
         onSheetDismiss = { showBottomSheet = false },
     )
 
+    // a flag to ensure its being shown only when content state is available
     if (loadState is ContentLoadState.Content) {
         SpeechEnhancementSheet(
             fileModel = loadState.data,
             state = speechEnhancerState,
             showBottomSheet = showSpeechSheet,
-            sheetState = speechSheetState,
-            onSheetDismiss = {
-                scope.launch { speechSheetState.hide() }
-                    .invokeOnCompletion { showSpeechSheet = false }
-            },
+            onSheetDismiss = { showSpeechSheet = false },
             onEvent = onSpeechEnhancementEvent,
             onOpenSettings = onOpenSpeechEnhancerSettings,
         )
@@ -119,21 +105,13 @@ internal fun AudioPlayerScreen(
                 loadState = loadState,
                 navigation = navigation,
                 onEdit = onNavigateToEdit,
-                isFavouritesActionEnabled = isAppActionsEnabled,
-                onDetailsOptions = {
-                    scope.launch { sheetState.show() }
-                        .invokeOnCompletion { showBottomSheet = true }
-                },
-                onSpeechEnhancementOption = {
-                    scope.launch { speechSheetState.show() }
-                        .invokeOnCompletion { showSpeechSheet = true }
-                },
+                isActionsEnabled = isAppActionsEnabled,
+                onDetailsOptions = { showBottomSheet = true },
+                onSpeechEnhancementOption = { showSpeechSheet = true },
                 onShareOption = { onFileEvent(UserAudioAction.ShareCurrentAudioFile) },
                 onRenameOption = { model -> onRenameItem(model.id) },
                 onTranscriptionsOption = onNavigateToTranscriptions,
-                onToggleFavourite = { model ->
-                    onFileEvent(UserAudioAction.ToggleIsFavourite(model))
-                },
+                onToggleFavourite = { model -> onFileEvent(UserAudioAction.ToggleIsFavourite(model)) },
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackBarProvider) },
@@ -142,8 +120,12 @@ internal fun AudioPlayerScreen(
         ContentStateAnimatedContainer(
             loadState = loadState,
             modifier = Modifier
-                .padding(scPadding)
-                .padding(all = dimensionResource(id = R.dimen.sc_padding))
+                .padding(
+                    start = scPadding.calculateStartPadding(layoutDirection) + dimensionResource(R.dimen.sc_padding),
+                    end = scPadding.calculateEndPadding(layoutDirection) + dimensionResource(R.dimen.sc_padding),
+                    top = scPadding.calculateTopPadding() + dimensionResource(R.dimen.sc_padding_secondary),
+                    bottom = scPadding.calculateBottomPadding() + dimensionResource(R.dimen.sc_padding_secondary),
+                )
                 .fillMaxSize(),
             onSuccess = { _ ->
                 AudioPlayerScreenContent(
@@ -158,10 +140,7 @@ internal fun AudioPlayerScreen(
                     onPlayerEvents = onPlayerEvents,
                     onBookmarkEvent = onBookmarkEvent,
                     isSpeechEnhancementActive = speechEnhancerState.settings.isEnabled,
-                    onSpeechEnhancementClick = {
-                        scope.launch { speechSheetState.show() }
-                            .invokeOnCompletion { showSpeechSheet = true }
-                    },
+                    onSpeechEnhancementClick = { showSpeechSheet = true },
                 )
             },
             onFailed = {

@@ -29,9 +29,11 @@ import kotlin.coroutines.resume
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.measureTime
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
@@ -47,6 +49,9 @@ internal class MediaCodecPCMDataDecoder(
 ) : MediaCodec.Callback() {
 
     private val ioDispatcher = Dispatchers.IO.limitedParallelism(1)
+
+    // dispatches the end-of-stream completion off the codec handler thread
+    private val completionScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     @Volatile
     private var _mediaCodec: MediaCodec? = null
@@ -222,7 +227,7 @@ internal class MediaCodecPCMDataDecoder(
     private fun handleEndOfStream() {
         Log.d(PROCESSING_TAG, "END OF BUFFER REACHED, FLUSHING LEFT OUT POINTS")
         flushBatch()
-        runBlocking { _onDecodeComplete?.invoke() }
+        completionScope.launch { _onDecodeComplete?.invoke() }
     }
 
     fun setOnBufferDecode(listener: (FloatArray) -> Unit) {

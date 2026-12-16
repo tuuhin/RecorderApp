@@ -56,7 +56,7 @@ internal fun VoskLegacyModelsSection(
             ListItem(
                 supportingContent = {
                     Text(
-                        text = "Size: $formattedSize",
+                        text = stringResource(R.string.speech_enhancement_model_size_chip, formattedSize),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

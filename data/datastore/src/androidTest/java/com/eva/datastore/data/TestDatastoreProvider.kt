@@ -5,12 +5,14 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import com.eva.datastore.data.serializers.AppearanceSettingsSerializer
 import com.eva.datastore.data.serializers.FileSettingsSerializer
 import com.eva.datastore.data.serializers.RecorderSettingsSerializer
 import com.eva.datastore.data.serializers.RecordingsListOrderSerializer
 import com.eva.datastore.data.serializers.SpeechEnhancementSettingsSerializer
 import com.eva.datastore.data.serializers.TranscriptionSettingsSerializer
 import com.eva.datastore.domain.DataStoreProvider
+import com.eva.datastore.proto.AppearanceSettingsProto
 import com.eva.datastore.proto.FileSettingsProto
 import com.eva.datastore.proto.RecorderSettingsProto
 import com.eva.datastore.proto.RecordingListSettingsProto
@@ -26,6 +28,8 @@ class TestDatastoreProvider(private val context: Context) : DataStoreProvider {
 		File(context.cacheDir, "fake_datastore")
 			.apply(File::mkdirs)
 	}
+
+    private val uniqueId: Long = System.nanoTime()
 
 	override val preferencesDataStore: DataStore<Preferences>
 		get() = PreferenceDataStoreFactory.create { File(_tempDir, "prefs_test.preferences_pb") }
@@ -59,6 +63,14 @@ class TestDatastoreProvider(private val context: Context) : DataStoreProvider {
             serializer = SpeechEnhancementSettingsSerializer,
             produceFile = { File(_tempDir, "file_test_5.pb") },
         )
+
+    override val appearanceSettingsDataStore: DataStore<AppearanceSettingsProto> by lazy {
+        DataStoreFactory.create(
+            serializer = AppearanceSettingsSerializer,
+            // unique per instance, each test gets its own provider and datastores must not collide
+            produceFile = { File(_tempDir, "file_test_6_$uniqueId.pb") },
+        )
+    }
 
 	override suspend fun cleanUp() {
 		withContext(Dispatchers.IO) {

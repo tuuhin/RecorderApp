@@ -19,8 +19,4 @@
     <string name="transcription_worker_completed_text">تم إنشاء النسخ بنجاح</string>
     <string name="transcription_worker_failed_text">تعذّر إنشاء النسخ</string>
     <string name="transcription_worker_invalid_input_text">معرّف التسجيل أو معرّف النموذج مفقود</string>
-    <string name="transcription_worker_file_missing_text">تعذّر العثور على ملف التسجيل</string>
-    <string name="transcription_worker_model_missing_text">تعذّر العثور على نموذج النسخ</string>
-    <string name="transcription_worker_model_setup_failed_text">تعذّر إعداد نموذج النسخ</string>
-    <string name="transcription_worker_save_failed_text">تعذّر حفظ النسخ المُنشأ</string>
 </resources>

@@ -1,0 +1,63 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  current?: 'home' | 'privacy' | 'terms';
+  pageClass?: string;
+}
+
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  current,
+  pageClass,
+} = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const canonical = new URL(pathname, Astro.site);
+const favicon =
+  "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20rx='7'%20fill='%23F1FFE8'/%3E%3Cg%20transform='translate(12%2012)%20scale(0.5)%20translate(-12%20-12)'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M18.24,16A8,8%200,0%201,5.76%2016'%20stroke='%23406836'%20stroke-width='2'/%3E%3Cpath%20d='M12,19L12,21'%20stroke='%23406836'%20stroke-width='2'/%3E%3Cpath%20d='M12,15h0a4,4%200,0%201,-4%20-4V7a4,4%200,0%201,4%20-4h0a4,4%200,0%201,4%204v4A4,4%200,0%201,12%2015Z'%20stroke='%23246A4B'%20stroke-width='2'/%3E%3C/g%3E%3C/svg%3E";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f2ece1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={favicon} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Special+Elite&display=optional"
+    />
+    <title>{title}</title>
+  </head>
+  <body class={pageClass}>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:font-type focus:text-xs focus:uppercase focus:tracking-[0.18em] focus:text-sheet focus:no-underline"
+      >Skip to content</a
+    >
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

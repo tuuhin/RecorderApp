@@ -43,11 +43,6 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 uriPattern = NavDeepLinks.PLAYER_DESTINATION_PATTERN
                 action = Intent.ACTION_VIEW
             },
-            navDeepLink {
-                uriPattern = "content://{authority}/.*/{audioId}"
-                action = Intent.ACTION_VIEW
-                mimeType = "audio/*"
-            },
         ),
     ) { backStackEntry ->
 
@@ -57,12 +52,12 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
         val visualsViewModel =
             backStackEntry.sharedViewmodel<PlayerVisualizerViewmodel, PlayerVisualizerViewmodelFactory>(
                 controller = controller,
-                factory = { factory -> factory.create(route.audioId) },
+                factory = { factory -> factory.create(route.audioId, route.mediaURI) },
             )
 
         val metaDataViewmodel = backStackEntry.sharedViewmodel<PlayerMetadataViewmodel, PlayerMetadataViewmodelFactory>(
             controller = controller,
-            factory = { factory -> factory.create(route.audioId) },
+            factory = { factory -> factory.create(route.audioId, route.mediaURI) },
         )
 
         // route based view models
@@ -70,7 +65,7 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
             creationCallback = { factory -> factory.create(route.audioId) },
         )
         val playerViewModel = hiltViewModel<AudioPlayerViewModel, PlayerViewmodelFactory>(
-            creationCallback = { factory -> factory.create(route.audioId) },
+            creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
         )
 
         val speechEnhancementViewModel = hiltViewModel<SpeechEnhancementViewModel>()
@@ -149,6 +144,7 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 navigation = { controller.BackArrow() },
                 modifier = Modifier.sharedBoundsWrapper(
                     key = SharedElementTransitionKeys.recordSharedEntryContainer(route.audioId),
+                    placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
                     resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
                 ),
             )

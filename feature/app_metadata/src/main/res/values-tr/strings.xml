@@ -4,8 +4,6 @@
     <string name="app_metadata_tagline">Kaydedin, deşifre edin ve iyileştirin — her şey cihazınızda kalır.</string>
     <string name="app_metadata_version_format">v%1$s</string>
     <string name="app_metadata_share_app">Uygulamayı Paylaş</string>
-    <string name="app_metadata_share_app_via">RecorderApp’i şununla paylaş</string>
-    <string name="app_metadata_share_app_text">RecorderApp’e göz atın: cihazda çalışan, gizliliğe önem veren bir ses kaydedici. %1$s</string>
     <string name="app_metadata_crafted_by">Tasarlayan</string>
     <string name="app_metadata_changelog_title">Yenilikler</string>
     <string name="app_metadata_help_feedback">Yardım ve Geri Bildirim</string>
@@ -16,7 +14,6 @@
     <string name="help_report_a_problem">Sorun Bildir</string>
     <string name="help_when_you_ask">Sorduğunuzda</string>
     <string name="help_include_device_info">Cihaz bilgilerini ekle</string>
-    <string name="help_email_subject">RecorderApp geri bildirimi</string>
     <string name="privacy_headline">Hiçbir şey cihazınızdan ayrılmaz</string>
     <string name="privacy_subtitle">Kayıtlar, deşifreler ve düzenlemeler telefonunuzda kalır — yalnızca siz paylaşacağınızda dışarı çıkarlar.</string>
     <string name="privacy_permissions_title">İzinler</string>
@@ -41,5 +38,6 @@
     <string name="licenses_credits_inference">Çıkarım çalışma zamanı</string>
     <string name="licenses_credits_inference_desc">Cihazda deşifre ve iyileştirme için sherpa-onnx ve ONNX Runtime</string>
     <string name="licenses_open_source_title">Açık kaynak kütüphaneler</string>
+    <string name="app_metadata_sponsors">Projeye Sponsor Ol</string>
 
 </resources>

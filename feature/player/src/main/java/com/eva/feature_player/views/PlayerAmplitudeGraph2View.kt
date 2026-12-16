@@ -117,9 +117,9 @@ internal class PlayerAmplitudeGraph2View(
                 }
                 val canvas = active.surface.lockCanvas(null)
                 try {
-                    if (active.running.get()) active.renderer.draw(canvas, frame.second)
+                    if (canvas != null && active.running.get()) active.renderer.draw(canvas, frame.second)
                 } finally {
-                    active.surface.unlockCanvasAndPost(canvas)
+                    if (canvas != null) active.surface.unlockCanvasAndPost(canvas)
                 }
                 renderedRevision = frame.first
             }
@@ -147,14 +147,8 @@ internal class PlayerAmplitudeGraph2View(
                 stateChanged.signalAll()
             }
         } ?: return
-        old.thread.interrupt()
-        if (old.thread !== Thread.currentThread()) {
-            try {
-                old.thread.join(250)
-            } catch (_: InterruptedException) {
-                Thread.currentThread().interrupt()
-            }
-        }
+        if (old.thread !== Thread.currentThread()) old.thread.interrupt()
+        // never join on the ui thread, the loop exits on its own once it observes the stop signal
     }
 
     private class RenderSession(

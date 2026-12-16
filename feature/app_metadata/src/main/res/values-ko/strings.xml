@@ -4,8 +4,6 @@
     <string name="app_metadata_tagline">녹음, 변환, 음성 향상 — 모든 데이터는 기기에만 저장됩니다.</string>
     <string name="app_metadata_version_format">v%1$s</string>
     <string name="app_metadata_share_app">앱 공유</string>
-    <string name="app_metadata_share_app_via">RecorderApp 공유 방식 선택</string>
-    <string name="app_metadata_share_app_text">기기에서만 작동하는 프라이빗 음성 녹음기 RecorderApp을 확인해 보세요: %1$s</string>
     <string name="app_metadata_crafted_by">제작자</string>
     <string name="app_metadata_changelog_title">새 소식</string>
     <string name="app_metadata_help_feedback">도움말 및 피드백</string>
@@ -16,7 +14,6 @@
     <string name="help_report_a_problem">문제 신고</string>
     <string name="help_when_you_ask">문의 시</string>
     <string name="help_include_device_info">기기 정보 포함</string>
-    <string name="help_email_subject">RecorderApp 피드백</string>
     <string name="privacy_headline">기기를 벗어나는 데이터는 없습니다</string>
     <string name="privacy_subtitle">녹음, 전사 내용, 편집 결과는 모두 휴대전화에 저장됩니다 — 직접 공유할 때만 외부로 나갑니다.</string>
     <string name="privacy_permissions_title">권한</string>
@@ -41,5 +38,6 @@
     <string name="licenses_credits_inference">추론 런타임</string>
     <string name="licenses_credits_inference_desc">기기 내 전사와 음성 향상을 위한 sherpa-onnx 및 ONNX Runtime</string>
     <string name="licenses_open_source_title">오픈소스 라이브러리</string>
+    <string name="app_metadata_sponsors">프로젝트 후원하기</string>
 
 </resources>

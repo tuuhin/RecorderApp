@@ -1,0 +1,303 @@
+---
+import LegalPage from '../layouts/LegalPage.astro';
+
+const permissions = [
+  {
+    name: 'Microphone',
+    android: ['RECORD_AUDIO'],
+    why: 'records your audio.',
+    when: 'only while you are actively recording. Live transcription also only listens while you are recording.',
+  },
+  {
+    name: 'Audio settings',
+    android: ['MODIFY_AUDIO_SETTINGS'],
+    why: 'selects the right microphone and input configuration for recording.',
+    when: 'while recording or preparing to record.',
+  },
+  {
+    name: 'Notifications',
+    android: ['POST_NOTIFICATIONS'],
+    why: 'shows recording and playback controls, and keeps a background recording visible.',
+    when: 'while recording or playing in the background; granted when the app first asks.',
+  },
+  {
+    name: 'Approximate location',
+    android: ['ACCESS_COARSE_LOCATION'],
+    why: 'optional — tags a recording with roughly where it was made.',
+    when: 'only if you turn on location tagging in Settings. The location is stored with the recording on your device and never sent anywhere.',
+  },
+  {
+    name: 'Phone state',
+    android: ['READ_PHONE_STATE'],
+    why: 'pauses recording when a call comes in, so phone conversations are not unintentionally captured.',
+    when: 'while recording.',
+  },
+  {
+    name: 'Ignore battery optimizations',
+    android: ['REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'],
+    why: 'offers to exempt the app from battery saving so long background recordings are not cut short.',
+    when: 'only when you choose to keep recording with the screen off.',
+  },
+  {
+    name: 'Audio files (Android 13+)',
+    android: ['READ_MEDIA_AUDIO'],
+    why: 'finds audio files already on your device so you can import, browse, and manage them.',
+    when: 'when you use the recordings list or import files.',
+  },
+  {
+    name: 'Storage (Android 12 and older)',
+    android: ['READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE'],
+    why: 'the same purpose as audio files, on older Android versions.',
+    when: 'on devices running Android 12 or older only.',
+  },
+  {
+    name: 'Internet',
+    android: ['INTERNET'],
+    why: 'downloads speech models and the developer photo shown on the About screen.',
+    when: 'only when you tap "download" for a model, or open the About screen. Audio is never uploaded.',
+  },
+  {
+    name: 'Foreground services',
+    android: [
+      'FOREGROUND_SERVICE',
+      'FOREGROUND_SERVICE_MICROPHONE',
+      'FOREGROUND_SERVICE_MEDIA_PLAYBACK',
+      'FOREGROUND_SERVICE_DATA_SYNC',
+    ],
+    why: 'keeps recording, playback, and maintenance tasks (trash cleanup, file checks) running while the app is in the background — always with a visible notification.',
+    when: 'while a recording or playback session is active, or while a maintenance task runs.',
+  },
+] as const;
+---
+
+<LegalPage
+  current="privacy"
+  heading="Privacy Policy"
+  title="Privacy Policy · RecorderApp"
+  description="Privacy policy for RecorderApp — everything you record, transcribe and edit stays on your device. No accounts, no analytics, no trackers."
+  ogTitle="Privacy Policy · RecorderApp"
+  ogDescription="Everything stays on your device. No accounts, no analytics, no trackers."
+>
+  <div class="relative mt-9 mb-10 max-w-[38rem] rotate-[-0.7deg]">
+    <span class="tape -top-3 left-10 w-16 -rotate-3" aria-hidden="true"></span>
+    <div class="sticky-note" role="note">
+      <p class="font-type text-[0.82rem] leading-[1.9]">
+        <strong>The short version:</strong> RecorderApp has no accounts, no analytics, no crash
+        reporting, no advertising, and no trackers. Your recordings, transcripts, and settings stay on
+        your device. The app never uploads your audio — the only network requests it ever makes are
+        downloads of speech models you explicitly choose to fetch, plus one profile picture on the
+        About screen.
+      </p>
+    </div>
+  </div>
+
+  <h2>What data RecorderApp collects</h2>
+  <p>
+    <strong>None.</strong> RecorderApp does not collect, transmit, or share any personal data. There is
+    no account system, no identifier sent off-device, no analytics SDK, no crash reporter (no
+    Firebase, Crashlytics, Sentry or similar), no advertising SDK, and no fingerprinting of your
+    device.
+  </p>
+  <p>
+    The only things that ever leave your device are the standard requests any browser or download
+    manager makes when fetching a file over HTTPS — described under <a href="#network-activity"
+      >Network activity</a
+    >. No recording, transcript, location, contact, or usage data is ever included in them.
+  </p>
+
+  <h2>What is stored on your device</h2>
+  <ul>
+    <li>
+      <strong>Your recordings</strong>, saved as ordinary audio files (AAC, AMR, Opus, FLAC or WAV) in
+      your device's media storage. They are yours and remain there until you delete or share them.
+    </li>
+    <li>
+      <strong>A private database</strong> (Room, in the app's internal storage) holding the metadata
+      that makes the app work: file names, durations, sizes, timestamps, categories, bookmarks,
+      transcripts, trash entries, and which speech models you have installed.
+    </li>
+    <li>
+      <strong>Your preferences</strong> (DataStore files in internal storage): codec and quality
+      choices, transcription and enhancement settings, and list options.
+    </li>
+    <li>
+      <strong>Speech models you download</strong>, stored in the app's internal storage for offline
+      use.
+    </li>
+  </ul>
+  <p>All of this lives on your phone or tablet. The app itself never syncs or uploads any of it.</p>
+
+  <h3>Android's automatic backup</h3>
+  <p>
+    RecorderApp follows Android's default backup behaviour (<code>allowBackup</code>). If you have
+    Android's cloud backup enabled, the operating system may include the app's settings and database
+    in your device backup, stored under <em>your own Google account</em>. This upload is performed by
+    Android, not by RecorderApp, and is controlled entirely by you — you can turn it off at any time
+    in <em>Settings → Google → Backup</em> (menu names vary by device).
+  </p>
+
+  <h2 id="permissions">Permissions in plain English</h2>
+  <p>
+    Every permission RecorderApp requests exists to make a feature work. None of them send data
+    anywhere.
+  </p>
+
+  <dl class="mt-8 space-y-5">
+    {
+      permissions.map((permission) => (
+        <div class="scrap px-5 py-5">
+          <dt class="font-hand text-[1.45rem] leading-none">{permission.name}</dt>
+          <dd class="mt-3">
+            <dl class="grid gap-x-5 gap-y-3 font-type text-[0.8rem] leading-[1.8] sm:grid-cols-[8.5rem_1fr]">
+              <dt class="pt-1 text-[0.66rem] tracking-[0.04em] text-ink/55">
+                Android name
+              </dt>
+              <dd>
+                {permission.android.map((name, index) => (
+                  <>
+                    {index > 0 && ', '}
+                    <code>{name}</code>
+                  </>
+                ))}
+              </dd>
+              <dt class="pt-1 text-[0.66rem] tracking-[0.04em] text-ink/55">
+                Why the app needs it
+              </dt>
+              <dd>{permission.why}</dd>
+              <dt class="pt-1 text-[0.66rem] tracking-[0.04em] text-ink/55">
+                When it is used
+              </dt>
+              <dd>{permission.when}</dd>
+            </dl>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <p>
+    You can revoke any permission at any time in
+    <em>Android Settings → Apps → RecorderApp → Permissions</em>. The app keeps working; the features
+    that need a revoked permission simply become unavailable.
+  </p>
+
+  <h2 id="network-activity">Network activity</h2>
+  <p>RecorderApp works fully offline. A small number of optional interactions do use the internet:</p>
+  <ul>
+    <li>
+      <strong>Speech-model downloads (opt-in).</strong> When you choose to download a transcription or
+      noise-reduction model, files are fetched over HTTPS from <strong>huggingface.co</strong>
+      (ZipFormer speech models and the DeepFilterNet enhancement model) and
+      <strong>github.com</strong> (punctuation models published with sherpa-onnx). Like any HTTPS
+      download, those hosts see standard request metadata such as your IP address and user agent.
+      RecorderApp attaches no account, cookie, or identifier to these requests, and no audio ever flows
+      in the other direction.
+    </li>
+    <li>
+      <strong>Google Play services.</strong> Used for two optional features: obtaining the on-device
+      location fix when you enable location tagging, and fetching the app's fonts through Android's
+      downloadable-fonts provider. What Google's components do under the hood is governed by <a
+        href="https://policies.google.com/privacy"
+        rel="noopener">Google's Privacy Policy</a
+      >; RecorderApp hands them no data beyond the feature request itself.
+    </li>
+    <li>
+      <strong>One image on the About screen</strong> — the developer's avatar, loaded from
+      <code>avatars.githubusercontent.com</code>.
+    </li>
+    <li>
+      <strong>Links you tap</strong> (GitHub, X, email) open in your browser or mail app, which is
+      outside RecorderApp's control.
+    </li>
+  </ul>
+  <p>
+    Recording, playback, editing, transcription, and noise reduction all run entirely on your device.
+  </p>
+
+  <h2>Third-party software inside the app</h2>
+  <p>
+    RecorderApp is built on open-source libraries. None of them collect, transmit, or share your data
+    within this app:
+  </p>
+  <ul>
+    <li>
+      <strong>Google Play services</strong> — location provider and downloadable fonts.
+    </li>
+    <li><strong>Ktor &amp; OkHttp</strong> — the HTTP engine, used only for model downloads.</li>
+    <li><strong>Coil</strong> — image loading (the About-screen avatar).</li>
+    <li><strong>Media3 / ExoPlayer</strong> — playback and audio transformation.</li>
+    <li>
+      <strong>Room, DataStore, WorkManager, Hilt, Glance, Jetpack Compose</strong> — local storage,
+      background work, widgets, and UI.
+    </li>
+    <li>
+      <strong>sherpa-onnx &amp; ONNX Runtime</strong> — on-device speech transcription and enhancement;
+      <strong>Oboe</strong> — low-latency native audio.
+    </li>
+    <li>
+      <strong>jaudiotagger, AboutLibraries, MaterialKolor</strong> — file metadata, the in-app licences
+      screen, and theming.
+    </li>
+  </ul>
+  <p>
+    There are <strong>no analytics SDKs, no crash-reporting SDKs, no advertising SDKs, and no
+    social-networking SDKs</strong> in RecorderApp.
+  </p>
+
+  <h2>Your rights and how to delete everything</h2>
+  <p>Because everything is local, you hold all the controls:</p>
+  <ul>
+    <li>
+      <strong>Delete a recording:</strong> delete it from the recordings list (it moves to trash), then
+      empty the trash to remove it permanently.
+    </li>
+    <li><strong>Delete transcripts:</strong> deleting the recording removes its transcript with it.</li>
+    <li>
+      <strong>Delete downloaded models:</strong> remove installed speech models from the transcription
+      settings.
+    </li>
+    <li>
+      <strong>Reset all preferences:</strong> <em
+        >Android Settings → Apps → RecorderApp → Storage → Clear data</em
+      >.
+    </li>
+    <li>
+      <strong>Revoke permissions:</strong> <em
+        >Android Settings → Apps → RecorderApp → Permissions</em
+      >.
+    </li>
+    <li>
+      <strong>Remove everything at once:</strong> uninstall the app — this erases the app-private
+      database, settings, and models. Recordings you exported or shared elsewhere are ordinary files;
+      delete them like any other file. Copies inside your Android cloud backup (if enabled) can be
+      managed in your Google account's backup settings.
+    </li>
+  </ul>
+  <p>
+    If anything is unclear or you would like help deleting data, email <a
+      href="mailto:tuhinbhowmick2513@gmail.com">tuhinbhowmick2513@gmail.com</a
+    > and I will assist.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    RecorderApp is a general-purpose tool and is not directed at children. Since the app collects no
+    data from anyone, no data from children is collected either.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If the app ever changes in a way that affects your privacy, this page will be updated and the
+    effective date at the top will change. The in-app Privacy screen always links to this page.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this policy or about your data: <a href="mailto:tuhinbhowmick2513@gmail.com"
+      >tuhinbhowmick2513@gmail.com</a
+    >. Bugs and feedback are welcome on the <a
+      href="https://github.com/tuuhin/RecorderApp/issues"
+      rel="noopener">GitHub issue tracker</a
+    >.
+  </p>
+</LegalPage>
