@@ -5,6 +5,7 @@ on:
         branches: [ main ]
         paths:
             - 'docs/**'
+            - 'CHANGELOG.md'
             - '.github/workflows/deploy-docs.yml'
     workflow_dispatch:
 

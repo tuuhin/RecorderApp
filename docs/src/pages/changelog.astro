@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+import { changelog, renderInline } from '../lib/changelog';
+
+const sourceUrl = 'https://github.com/tuuhin/RecorderApp/blob/main/CHANGELOG.md';
+const releasesUrl = 'https://github.com/tuuhin/RecorderApp/releases';
+const latest = changelog.releases[0];
+const tints = ['bg-sheet', 'bg-sage', 'bg-butter', 'bg-blush'] as const;
+
+function formatDate(value: string | null): string | null {
+  if (!value) return null;
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+
+const latestDate = latest ? formatDate(latest.date) : null;
+---
+
+<BaseLayout
+  current="changelog"
+  title="Changelog · RecorderApp"
+  description="Release history for RecorderApp — every notable feature, bugfix and improvement, generated from the project's CHANGELOG.md."
+  ogTitle="Changelog · RecorderApp"
+  ogDescription="Every release of RecorderApp — features, bugfixes and improvements — straight from CHANGELOG.md."
+>
+  <div class="mx-auto max-w-6xl px-6 pt-14 pb-4 sm:px-8 sm:pt-20">
+    <article class="max-w-4xl">
+      <p class="font-type text-[0.6rem] uppercase tracking-[0.26em] text-ink/55">RecorderApp</p>
+      <h1 class="mt-3 font-hand text-[2.7rem] leading-[0.95] sm:text-[3.3rem]">Changelog</h1>
+      <span class="rule-hand"></span>
+
+      <div class="relative mt-9 mb-12 max-w-[38rem] rotate-[-0.7deg]">
+        <span class="tape -top-3 left-10 w-16 -rotate-3" aria-hidden="true"></span>
+        <div class="sticky-note" role="note">
+          <p class="font-type text-[0.82rem] leading-[1.9]">
+            <strong>The short version:</strong> every notable change to RecorderApp, generated from the
+            project's <a href={sourceUrl} rel="noopener">CHANGELOG.md</a>. {
+              latest && (
+                <>
+                  Latest release: <strong>{latest.version}</strong>
+                  {latestDate && <> — {latestDate}</>}.
+                </>
+              )
+            }
+          </p>
+        </div>
+      </div>
+
+      {
+        changelog.intro.length > 0 && (
+          <div class="prose-paper max-w-[38rem]">
+            {changelog.intro.map((paragraph) => (
+              <p>
+                <Fragment set:html={renderInline(paragraph)} />
+              </p>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        changelog.releases.length > 0 && (
+          <section class="mt-14 space-y-12" aria-label="Releases">
+            {changelog.releases.map((release, index) => (
+              <article
+                class={`relative ${index % 2 === 0 ? 'md:-rotate-[0.35deg]' : 'md:rotate-[0.35deg]'}`}
+              >
+                <span
+                  class={`tape ${
+                    index % 2 === 0
+                      ? '-top-3 left-8 rotate-2'
+                      : '-top-3 right-8 -rotate-2'
+                  }`}
+                  aria-hidden="true"
+                />
+                <div class="drop-shadow-[0_14px_16px_rgba(27,26,23,0.18)]">
+                  <div
+                    class={`scrap-torn tear-all px-6 py-7 sm:px-8 sm:py-8 ${
+                      tints[index % tints.length]
+                    }`}
+                  >
+                    <header class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-ink/15 pb-3">
+                      <h2 class="font-hand text-[2rem] leading-none">{release.version}</h2>
+                      {release.date && (
+                        <p class="font-type text-[0.66rem] uppercase tracking-[0.18em] text-ink/55">
+                          {formatDate(release.date)}
+                        </p>
+                      )}
+                    </header>
+
+                    {release.intro.map((paragraph) => (
+                      <p class="mt-3 font-type text-[0.85rem] leading-[1.85] text-ink/80">
+                        <Fragment set:html={renderInline(paragraph)} />
+                      </p>
+                    ))}
+
+                    {release.sections.map((section) => (
+                      <div class="mt-5">
+                        <h3 class="font-hand text-[1.45rem] leading-none">{section.title}</h3>
+                        <ul class="mt-3 space-y-2 font-type text-[0.82rem] leading-[1.8] text-ink/85">
+                          {section.items.map((item) => (
+                            <li class="relative pl-5">
+                              <span
+                                class="absolute left-0.5 top-[0.62em] size-[0.5rem] border-[1.5px] border-ink/55"
+                                aria-hidden="true"
+                              />
+                              <Fragment set:html={renderInline(item)} />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </section>
+        )
+      }
+
+      <p class="mt-14 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ink/15 pt-6">
+        <a class="link-ink" href={url()}>← Back to the home page</a>
+        <a class="link-ink" href={releasesUrl} rel="noopener">GitHub Releases</a>
+      </p>
+    </article>
+  </div>
+</BaseLayout>

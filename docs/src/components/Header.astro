@@ -2,7 +2,7 @@
 import { url } from '../lib/url';
 
 interface Props {
-  current?: 'home' | 'privacy' | 'terms';
+  current?: 'home' | 'privacy' | 'terms' | 'changelog';
 }
 
 const { current } = Astro.props;
@@ -11,6 +11,7 @@ const links = [
   { key: 'home', label: 'Home', href: url() },
   { key: 'privacy', label: 'Privacy', href: url('privacy.html') },
   { key: 'terms', label: 'Terms', href: url('terms.html') },
+  { key: 'changelog', label: 'Changelog', href: url('changelog.html') },
 ] as const;
 ---
 
