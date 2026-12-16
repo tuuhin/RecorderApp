@@ -24,7 +24,7 @@ internal fun RecorderTimerText(
 	modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.displayMediumEmphasized,
 	color: Color = MaterialTheme.colorScheme.primary,
-	fontFamily: FontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
+    fontFamily: FontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
 ) {
 	val timeText by remember {
 		derivedStateOf {

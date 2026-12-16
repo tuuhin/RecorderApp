@@ -92,9 +92,7 @@ internal fun CreateCategoryScreen(
         modifier = modifier
             .nestedScroll(scrollBehavior.nestedScrollConnection)
             .sharedBoundsWrapper(
-                key = SharedElementTransitionKeys.categoryCardSharedBoundsTransition(
-                    categoryId,
-                ),
+                key = SharedElementTransitionKeys.categoryCardSharedBoundsTransition(categoryId),
             ),
     ) { scPadding ->
         Column(

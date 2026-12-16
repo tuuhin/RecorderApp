@@ -69,7 +69,7 @@ internal fun RecorderContent(
             RecorderAmplitudeGraph(
                 recoderPointsCallback = recordingPointsCallback,
                 bookMarksDeferred = bookMarksDeferred,
-                timelineFontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
+                timelineFontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
                 modifier = Modifier.fillMaxWidth(),
             )
             RealtimeTranscriptionText(

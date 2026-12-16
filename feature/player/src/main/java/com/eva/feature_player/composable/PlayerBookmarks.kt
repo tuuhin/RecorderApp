@@ -4,26 +4,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.window.DialogProperties
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.feature_player.bookmarks.composable.AddBookmarkDialogContent
@@ -34,7 +32,6 @@ import com.eva.player.domain.model.PlayerTrackData
 import com.eva.ui.R
 import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,19 +42,13 @@ private fun PlayerBookMarks(
     modifier: Modifier = Modifier,
     showCreateDialog: Boolean = false,
     isBookmarkActionEnabled: Boolean = true,
-    textFieldState: TextFieldValue = TextFieldValue(),
+    textFieldState: TextFieldState = rememberTextFieldState(),
     isBookmarkUpdate: Boolean = false,
 ) {
-    val scope = rememberCoroutineScope()
-    val bookmarkSheet = rememberBottomSheetState(
-        initialValue = SheetValue.Hidden,
-        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-    )
-
     var isSheetOpen by remember { mutableStateOf(false) }
 
     AudioBookmarkSheet(
-        isShown = bookmarkSheet.isVisible || isSheetOpen,
+        isShown = isSheetOpen,
         onDismiss = { isSheetOpen = false },
         bookmarks = bookmarks,
         onExportBookmarks = { onBookmarkEvent(BookMarkEvents.OnExportBookMarkPoints) },
@@ -72,8 +63,7 @@ private fun PlayerBookMarks(
         ) {
             AddBookmarkDialogContent(
                 isUpdate = isBookmarkUpdate,
-                textFieldValue = textFieldState,
-                onValueChange = { onBookmarkEvent(BookMarkEvents.OnUpdateTextField(it)) },
+                textFieldState = textFieldState,
                 onDismiss = { onBookmarkEvent(BookMarkEvents.OnCloseDialog) },
                 onConfirm = {
                     val currentTime = trackCurrentTime()
@@ -88,10 +78,7 @@ private fun PlayerBookMarks(
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         SuggestionChip(
-            onClick = {
-                scope.launch { bookmarkSheet.show() }
-                    .invokeOnCompletion { isSheetOpen = true }
-            },
+            onClick = { isSheetOpen = true },
             label = {
                 Text(
                     text = stringResource(id = R.string.player_action_show_bookmarks),
@@ -160,7 +147,7 @@ internal fun PlayerBookMarks(
         bookmarks = bookmarks,
         trackCurrentTime = { trackData().current },
         showCreateDialog = bookMarkState.showDialog,
-        textFieldState = bookMarkState.textValue,
+        textFieldState = bookMarkState.textFieldState,
         isBookmarkUpdate = bookMarkState.isUpdate,
         onBookmarkEvent = onBookmarkEvent,
         isBookmarkActionEnabled = isBookmarkActionEnabled,

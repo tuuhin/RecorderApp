@@ -277,7 +277,7 @@ private fun AboutHeader(
             Text(
                 text = stringResource(R.string.app_metadata_version_format, versionName),
                 style = MaterialTheme.typography.labelLarge,
-                fontFamily = DownloadableFonts.PLUS_CODE_LATIN_FONT_FAMILY,
+                fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
             )
         }

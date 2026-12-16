@@ -41,7 +41,7 @@ internal fun RecorderAmplitudeGraph(
 	bookMarkColor: Color = MaterialTheme.colorScheme.tertiary,
 	timelineColor: Color = MaterialTheme.colorScheme.outline,
 	timelineColorVariant: Color = MaterialTheme.colorScheme.outlineVariant,
-	timelineTextStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    timelineTextStyle: TextStyle = MaterialTheme.typography.labelSmallEmphasized,
 	timelineFontFamily: FontFamily = FontFamily.Monospace,
 	timelineTextColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 	containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,

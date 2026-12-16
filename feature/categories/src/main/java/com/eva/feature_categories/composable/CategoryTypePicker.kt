@@ -14,14 +14,11 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.CornerRounding
 import androidx.compose.foundation.shape.MorphPolygonShape
 import androidx.compose.foundation.shape.PolygonShape
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -29,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -40,7 +36,6 @@ import com.eva.feature_categories.mapper.painter
 import com.eva.feature_categories.mapper.toText
 import com.eva.ui.theme.RecorderAppTheme
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun CategoryTypePicker(
     modifier: Modifier = Modifier,
@@ -66,7 +61,6 @@ internal fun CategoryTypePicker(
                 categoryType = type,
                 selected = type == selectedCategory,
                 onSelectionChange = onSelectionChange,
-                shape = MaterialShapes.Cookie12Sided.toShape(),
             )
         }
     }
@@ -78,7 +72,6 @@ private fun CategoryTypeSelector(
     onSelectionChange: (CategoryType) -> Unit,
     selected: Boolean,
     modifier: Modifier = Modifier,
-    shape: Shape = MaterialTheme.shapes.small,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     selectedContainerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
     borderColor: Color = MaterialTheme.colorScheme.primary,
@@ -91,8 +84,8 @@ private fun CategoryTypeSelector(
         MorphPolygonShape(
             start = PolygonShape.star(
                 numPoints = 8,
-                innerRadiusRatio = 0.8f,
-                outerRounding = CornerRounding.fraction(fraction = 0.3f, smoothing = 0.3f),
+                innerRadiusRatio = 0.88f,
+                outerRounding = CornerRounding.dp(8.dp, smoothing = 0.3f),
             ),
             end = PolygonShape.rectangle(rounding = CornerRounding.dp(12.dp, .2f)),
             progress = { progress },
@@ -108,7 +101,7 @@ private fun CategoryTypeSelector(
             .drawWithContent {
                 if (selected) {
                     drawOutline(
-                        shape.createOutline(size, layoutDirection, this),
+                        outline = morphShape.createOutline(size, layoutDirection, this),
                         color = borderColor,
                         style = Stroke(2.dp.toPx()),
                     )

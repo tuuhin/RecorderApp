@@ -117,7 +117,7 @@ internal fun PlayerAmplitudeGraph2(
     bookMarkColor: Color = MaterialTheme.colorScheme.tertiary,
     timelineColor: Color = MaterialTheme.colorScheme.outline,
     timelineColorVariant: Color = MaterialTheme.colorScheme.outlineVariant,
-    timelineTextStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    timelineTextStyle: TextStyle = MaterialTheme.typography.labelSmallEmphasized,
     timelineTextColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     timelineFontFamily: FontFamily = FontFamily.Monospace,

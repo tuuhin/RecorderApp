@@ -8,12 +8,13 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.unit.Dp
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.ui.R
+import com.eva.ui.composables.AppSheetDefaults
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -27,7 +28,10 @@ fun FileMetadataDetailsSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     ),
     tonalElevation: Dp = BottomSheetDefaults.Elevation,
+    contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
+    val scope = rememberCoroutineScope()
+
     if (!showBottomSheet || contentLoadState !is ContentLoadState.Content) return
     val fileModel = contentLoadState.data
 
@@ -39,12 +43,10 @@ fun FileMetadataDetailsSheet(
     ) {
         FileMetaDataSheetContent(
             audio = fileModel,
-            onDismiss = onSheetDismiss,
-            contentPadding = PaddingValues(
-                start = dimensionResource(R.dimen.sheet_padding_horizontal),
-                end = dimensionResource(R.dimen.sheet_padding_horizontal),
-                bottom = dimensionResource(R.dimen.sheet_padding_bottom),
-            ),
+            onDismiss = {
+                scope.launch { sheetState.hide() }.invokeOnCompletion { onSheetDismiss() }
+            },
+            contentPadding = contentPadding,
         )
     }
 }
