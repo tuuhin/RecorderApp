@@ -30,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -123,10 +124,7 @@ internal fun AudioEditorScreen(
     Scaffold(
         topBar = {
             EditorTopBar(
-                onExport = {
-                    scope.launch { bottomSheetState.show() }
-                        .invokeOnCompletion { showSheet = true }
-                },
+                onExport = { showSheet = true },
                 scrollBehavior = scrollBehavior,
                 isActionsEnabled = isMediaEdited && isVisualsReady,
                 isEditingEnabled = isVisualsReady,
@@ -140,7 +138,10 @@ internal fun AudioEditorScreen(
         snackbarHost = { SnackbarHost(snackBarHostProvider) },
         modifier = modifier.sharedBoundsWrapper(
             key = SharedElementTransitionKeys.RECORDING_EDITOR_SHARED_BOUNDS,
-            resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+            resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(
+                contentScale = ContentScale.FillWidth,
+                Alignment.TopStart,
+            ),
             clipShape = MaterialTheme.shapes.large,
         ),
     ) { scPadding ->
@@ -175,6 +176,7 @@ internal fun AudioEditorScreen(
                         clipConfig = clipConfig,
                         onClipConfigChange = { onEvent(EditorScreenEvent.OnClipConfigChange(it)) },
                         modifier = Modifier.fillMaxWidth(),
+                        shape = MaterialTheme.shapes.large,
                         contentPadding = PaddingValues(
                             horizontal = dimensionResource(R.dimen.graph_card_horizontal),
                             vertical = dimensionResource(R.dimen.graph_card_padding_vertical),

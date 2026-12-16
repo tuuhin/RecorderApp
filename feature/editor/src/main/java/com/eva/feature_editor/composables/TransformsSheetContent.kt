@@ -2,13 +2,17 @@ package com.eva.feature_editor.composables
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.EaseIn
-import androidx.compose.animation.core.EaseInOut
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,9 +21,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -28,11 +43,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -71,25 +86,24 @@ internal fun TransformsSheetContent(
         }
     }
 
-
     Column(
         modifier = modifier
             .padding(contentPadding)
             .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Bottom,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         SheetTitleBar(
             title = stringResource(R.string.action_transform),
-            subtitle = "Transform and export your changes",
+            subtitle = stringResource(R.string.transform_sheet_subtitle),
             onDismiss = onDismiss,
             isActionEnabled = !state.isTransforming,
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         Crossfade(
             targetState = transformType,
-            animationSpec = tween(durationMillis = 100, easing = EaseIn),
+            animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
             modifier = Modifier.defaultMinSize(minWidth = 140.dp, minHeight = 140.dp),
         ) { type ->
             when (type) {
@@ -97,47 +111,69 @@ internal fun TransformsSheetContent(
                     painter = painterResource(R.drawable.ic_transformation),
                     contentDescription = stringResource(R.string.editor_transformation_description),
                     colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.secondary),
-                    modifier = Modifier.size(128.dp),
+                    modifier = Modifier.size(120.dp),
                 )
 
                 TransformType.READY_FOR_EXPORT -> Image(
-                    painter = painterResource(R.drawable.ic_success),
+                    painter = painterResource(R.drawable.ic_transformation_success),
                     contentDescription = stringResource(R.string.editor_success_description),
                     colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.secondary),
-                    modifier = Modifier.size(128.dp),
+                    modifier = Modifier.size(120.dp),
                 )
 
                 TransformType.TRANSFORMING -> TransformationProgressIndicator(progress = state.progress)
             }
         }
-        Spacer(modifier = Modifier.height(12.dp))
-        Crossfade(
-            targetState = transformType,
-            animationSpec = tween(durationMillis = 200, easing = EaseInOut),
-        ) { type ->
-            val message = when (type) {
+        Text(
+            text = when (transformType) {
                 TransformType.IDLE -> stringResource(R.string.transform_bottom_sheet_text)
                 TransformType.TRANSFORMING -> stringResource(R.string.transforming_media_bottom_sheet_text)
                 TransformType.READY_FOR_EXPORT -> stringResource(R.string.export_bottom_sheet_text)
-            }
-            Text(
-                text = message,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodySmall,
-                textAlign = TextAlign.Center,
-            )
-        }
+            },
+            color = MaterialTheme.colorScheme.tertiary,
+            style = MaterialTheme.typography.bodyMediumEmphasized,
+            textAlign = TextAlign.Center,
+        )
+
         Spacer(modifier = Modifier.height(12.dp))
+        TransformsSheetContentActions(
+            onExport = onExport,
+            onTransform = onTransform,
+            onCancelTransform = onCancelTransform,
+            transformType = transformType,
+            isTransforming = state.isTransforming,
+            isExportReady = state.isExportFileReady,
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun TransformsSheetContentActions(
+    onExport: () -> Unit,
+    onTransform: () -> Unit,
+    onCancelTransform: () -> Unit,
+    modifier: Modifier = Modifier,
+    transformType: TransformType = TransformType.IDLE,
+    isTransforming: Boolean = false,
+    isExportReady: Boolean = false,
+) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         Button(
-            onClick = if (state.isExportFileReady) onExport else onTransform,
-            shapes = ButtonDefaults.shapes(pressedShape = ButtonDefaults.pressedShape, shape = ButtonDefaults.shape),
+            onClick = if (isExportReady) onExport else onTransform,
+            shapes = ButtonDefaults.shapesFor(ButtonDefaults.MediumContainerHeight),
             contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, false),
             colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
             ),
-            enabled = !state.isTransforming,
-            modifier = Modifier.fillMaxWidth(),
+            enabled = !isTransforming,
+            modifier = Modifier
+                .weight(1f)
+                .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
         ) {
             Text(
                 text = when (transformType) {
@@ -148,22 +184,40 @@ internal fun TransformsSheetContent(
                 style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
             )
         }
-        Spacer(modifier = Modifier.height(4.dp))
-        AnimatedVisibility(state.isTransforming) {
-            Button(
-                onClick = onCancelTransform,
-                shape = MaterialTheme.shapes.extraLarge,
-                contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, false),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                ),
-                modifier = Modifier.fillMaxWidth(),
+        AnimatedVisibility(
+            visible = isTransforming,
+            enter = fadeIn() + slideInHorizontally(animationSpec = MaterialTheme.motionScheme.slowEffectsSpec()) { width -> width / 2 },
+            exit = fadeOut() + slideOutHorizontally(animationSpec = MaterialTheme.motionScheme.slowEffectsSpec()) { width -> width / 2 },
+        ) {
+            TooltipBox(
+                positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+                tooltip = {
+                    PlainTooltip {
+                        Text(
+                            text = stringResource(R.string.action_cancel),
+                        )
+                    }
+                },
+                state = rememberTooltipState(),
             ) {
-                Text(
-                    text = stringResource(R.string.action_cancel),
-                    style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
-                )
+                IconButton(
+                    onClick = onCancelTransform,
+                    enabled = isTransforming,
+                    shapes = IconButtonDefaults.shapes(
+                        pressedShape = IconButtonDefaults.mediumPressedShape,
+                        shape = IconButtonDefaults.standardShape,
+                    ),
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .size(IconButtonDefaults.mediumContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                    ),
+                ) {
+                    Icon(painter = painterResource(R.drawable.ic_close), contentDescription = "cancel")
+
+                }
             }
         }
     }
@@ -174,40 +228,45 @@ private fun TransformationProgressIndicator(
     progress: () -> TransformationProgress,
     modifier: Modifier = Modifier,
     arcColor: Color = MaterialTheme.colorScheme.secondary,
-    textStyle: TextStyle = MaterialTheme.typography.titleMedium,
+    textStyle: TextStyle = MaterialTheme.typography.titleMediumEmphasized,
     textColor: Color = MaterialTheme.colorScheme.onSurface,
 ) {
     val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
 
-    Spacer(
-        modifier = modifier
-            .size(120.dp)
-            .drawBehind {
+    val baseStroke = remember(density) { Stroke(width = with(density) { 10.dp.toPx() }, cap = StrokeCap.Round) }
+    val trackStroke = remember(density) { Stroke(width = with(density) { 6.dp.toPx() }, cap = StrokeCap.Round) }
 
-                val progressAmount = (progress() as? TransformationProgress.Progress)?.amount ?: 0
-                val rotateAmount = (progressAmount * 360f / 100).coerceIn(0f, 360f)
+    Box(
+        modifier = modifier.size(180.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        CircularWavyProgressIndicator(
+            progress = { ((progress() as? TransformationProgress.Progress)?.amount ?: 0) / 100f },
+            stroke = baseStroke,
+            trackStroke = trackStroke,
+            color = arcColor,
+            gapSize = 4.dp,
+            modifier = Modifier.matchParentSize(),
+        )
+        Spacer(
+            modifier = modifier
+                .size(120.dp)
+                .drawBehind {
+                    val progressAmount = (progress() as? TransformationProgress.Progress)?.amount ?: 0
+                    val textResults = textMeasurer.measure("$progressAmount %", style = textStyle)
 
-                drawArc(
-                    color = arcColor,
-                    startAngle = 90f,
-                    size = Size(width = size.width * .9f, height = size.height * .9f),
-                    sweepAngle = rotateAmount,
-                    useCenter = false,
-                    style = Stroke(cap = StrokeCap.Round, width = 10.dp.toPx()),
-                )
+                    val centerPos =
+                        center - with(textResults.size) { Offset(width / 2f, height / 2f) }
 
-                val textResults = textMeasurer.measure("$progressAmount %", style = textStyle)
-
-                val centerPos =
-                    center - with(textResults.size) { Offset(width / 2f, height / 2f) }
-
-                drawText(
-                    textLayoutResult = textResults,
-                    topLeft = centerPos,
-                    color = textColor,
-                )
-            },
-    )
+                    drawText(
+                        textLayoutResult = textResults,
+                        topLeft = centerPos,
+                        color = textColor,
+                    )
+                },
+        )
+    }
 }
 
 

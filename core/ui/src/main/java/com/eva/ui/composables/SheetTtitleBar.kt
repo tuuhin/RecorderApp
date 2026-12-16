@@ -20,7 +20,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eva.ui.theme.RecorderAppTheme
 
 @Composable
 fun SheetTitleBar(
@@ -49,6 +52,7 @@ fun SheetTitleBar(
             Text(
                 text = title,
                 style = titleStyle,
+                fontWeight = FontWeight.Medium,
                 color = titleColor,
             )
             subtitle?.let {
@@ -57,7 +61,7 @@ fun SheetTitleBar(
                     style = subtitleStyle,
                     color = subtitleColor,
                 )
-            } ?: Spacer(modifier = Modifier.height(20.dp))
+            } ?: Spacer(modifier = Modifier.height(2.dp))
         }
         IconButton(
             onClick = onDismiss,
@@ -80,4 +84,11 @@ fun SheetTitleBar(
             )
         }
     }
+}
+
+
+@Preview
+@Composable
+private fun SheetTitleBarPreview() = RecorderAppTheme {
+    SheetTitleBar(title = "Hello Trace", onDismiss = {})
 }

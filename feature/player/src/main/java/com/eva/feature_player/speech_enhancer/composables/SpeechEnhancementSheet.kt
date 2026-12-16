@@ -23,6 +23,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
@@ -39,6 +40,7 @@ import com.eva.ui.R
 import com.eva.ui.composables.AppSheetDefaults
 import com.eva.ui.composables.SheetTitleBar
 import com.eva.ui.theme.RecorderAppTheme
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,6 +58,7 @@ internal fun SpeechEnhancementSheet(
     ),
     contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
+    val scope = rememberCoroutineScope()
     if (!showBottomSheet) return
 
     ModalBottomSheet(
@@ -67,7 +70,7 @@ internal fun SpeechEnhancementSheet(
             state = state,
             onEvent = onEvent,
             onOpenSettings = onOpenSettings,
-            onDismiss = onSheetDismiss,
+            onDismiss = { scope.launch { sheetState.hide() }.invokeOnCompletion { onSheetDismiss() } },
             audioSampleRate = fileModel.metaData?.sampleRate?.takeIf { it > 0 },
             audioChannelCount = fileModel.metaData?.channelCount?.takeIf { it > 0 },
             contentPadding = contentPadding,

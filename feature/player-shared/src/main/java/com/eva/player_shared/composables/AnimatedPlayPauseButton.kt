@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CornerRounding
 import androidx.compose.foundation.shape.MorphPolygonShape
 import androidx.compose.foundation.shape.PolygonShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
@@ -55,6 +56,7 @@ fun AnimatedPlayPauseButton(
     shadowElevation: Dp = 0.dp,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     disabledColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = .1f),
+    iconSize: Dp = IconButtonDefaults.mediumIconSize,
 ) {
 
     val buttonContainerColor = if (enabled) containerColor else disabledColor
@@ -138,14 +140,14 @@ fun AnimatedPlayPauseButton(
                         painter = painterResource(id = R.drawable.ic_pause),
                         contentDescription = stringResource(R.string.recorder_action_pause),
                         modifier = Modifier
-                            .size(32.dp)
+                            .size(iconSize)
                             .graphicsLayer { rotationZ = -rotation.value * progress },
                     )
                 else Icon(
                     painter = painterResource(id = R.drawable.ic_play),
                     contentDescription = stringResource(R.string.recorder_action_resume),
                     modifier = Modifier
-                        .size(32.dp)
+                        .size(iconSize)
                         .graphicsLayer { rotationZ = -rotation.value * progress },
                 )
             }
