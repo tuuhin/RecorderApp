@@ -57,6 +57,7 @@ internal fun SearchResultsContent(
         onDataReady = {
             LazyColumn(
                 contentPadding = contentPadding,
+                modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 itemsIndexed(

@@ -12,14 +12,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -43,7 +40,6 @@ import com.eva.ui.theme.RecorderAppTheme
 import com.eva.ui.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,18 +55,10 @@ internal fun SearchRecordingsScreen(
     val layoutDirection = LocalLayoutDirection.current
     val snackBarProvider = LocalSnackBarProvider.current
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
-
-    val scope = rememberCoroutineScope()
-
     var showSheet by rememberSaveable { mutableStateOf(false) }
-    val sheetState = rememberBottomSheetState(
-        initialValue = SheetValue.Hidden,
-        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-    )
 
     SearchFilterTimeOptionsSheet(
-        isShown = sheetState.isVisible || showSheet,
-        sheetState = sheetState,
+        isShown = showSheet,
         onDismiss = { showSheet = false },
         categories = categories,
         timeFilterOption = state.timeFilter,
@@ -82,10 +70,7 @@ internal fun SearchRecordingsScreen(
     Scaffold(
         topBar = {
             SearchRecordingsTopAppbar(
-                onShowFilterSheet = {
-                    scope.launch { sheetState.show() }
-                        .invokeOnCompletion { showSheet = true }
-                },
+                onShowFilterSheet = { showSheet = true },
                 navigation = navigation,
                 scrollBehavior = scrollBehavior,
             )

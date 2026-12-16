@@ -15,6 +15,29 @@ internal data class ChangelogUIModel(
 
 internal object ChangelogInfo {
 
+    private val v160RC02: ImmutableList<ChangelogEntry> = persistentListOf(
+        ChangelogEntry(
+            id = "1_6_0_rc02_appearance",
+            title = "Make It Yours",
+            text = "Pick a light, dark or system theme, choose a Material You palette, or create your own seed color from scratch or from an image.",
+        ),
+        ChangelogEntry(
+            id = "1_6_0_rc02_export_transcripts",
+            title = "Export Transcripts",
+            text = "Save transcriptions as SRT, VTT or LRC subtitle files.",
+        ),
+        ChangelogEntry(
+            id = "1_6_0_rc02_other_apps",
+            title = "Recordings From Other Apps",
+            text = "View, play, delete and restore voice recordings made by other apps, and open audio files shared from anywhere.",
+        ),
+        ChangelogEntry(
+            id = "1_6_0_rc02_new_look",
+            title = "A Fresh Coat of Paint",
+            text = "Recorder, recordings, trash, categories, editor and transcription screens all get the new Material 3 Expressive look and smoother transitions.",
+        ),
+    )
+
     private val v160RC: ImmutableList<ChangelogEntry> = persistentListOf(
         ChangelogEntry(
             id = "1_6_0_rc_speech_enhancer",
@@ -53,37 +76,8 @@ internal object ChangelogInfo {
         ),
     )
 
-    private val v160Beta: ImmutableList<ChangelogEntry> = persistentListOf(
-        ChangelogEntry(
-            id = "1_6_0_beta_flac_wav_recording",
-            title = "FLAC and WAV Recording",
-            text = "Record in lossless FLAC and uncompressed WAV, alongside the existing compressed formats.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_beta_recorder_reliability",
-            title = "More Reliable Recording",
-            text = "Recording now survives audio device changes, pause and resume, and cancelled sessions are cleaned up properly.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_beta_lossless_quality",
-            title = "Lossless Quality Settings",
-            text = "Quality options are hidden for lossless formats, since FLAC and WAV do not use compression settings.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_beta_waveforms",
-            title = "Waveform Fixes",
-            text = "Waveforms now render correctly for FLAC and MP3 files and no longer reset while a recording is running.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_beta_editor_formats",
-            title = "Bug fix in Editor Format Support",
-            text = "The audio editor now handles all recording formats consistently when trimming and exporting.",
-        ),
-
-        )
-
     val currentData = ChangelogUIModel(
-        new = v160RC,
-        previous = v160Beta,
+        new = v160RC02,
+        previous = v160RC,
     )
 }
