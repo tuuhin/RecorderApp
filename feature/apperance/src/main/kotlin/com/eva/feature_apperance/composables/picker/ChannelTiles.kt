@@ -28,9 +28,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.math.roundToInt
+import com.eva.feature_apperance.R
 
 @Composable
 internal fun ChannelTiles(

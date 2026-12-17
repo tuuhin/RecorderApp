@@ -37,9 +37,9 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.foundation.time.LocalTimeFormats
 import com.eva.recordings.domain.models.TrashRecordingModel
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.datetime.format
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

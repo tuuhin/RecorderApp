@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">Supprimer</string>
+    <string name="manage_categories_top_bar_title">Gérer les catégories</string>
+    <string name="no_categories_found">Aucune catégorie ajoutée</string>
+    <string name="create_category_title">Créer une catégorie</string>
+    <string name="create_new_category_text">Regroupez vos éléments avec des catégories personnalisées.</string>
+    <string name="delete_category_dialog_title">Supprimer la catégorie</string>
+    <string name="delete_category_dialog_text">La suppression d’une catégorie ne supprimera pas un élément audio ; seules ses références seront effacées.</string>
+    <string name="edit_category_title">Modifier la catégorie</string>
+    <string name="set_recording_category_action">Définir la catégorie</string>
+    <string name="create_category_action">Créer</string>
+    <string name="edit_category_action">Modifier</string>
+    <string name="add_new_category">Nouvelle catégorie</string>
+    <string name="category_icon_picker_title">Sélectionner une icône</string>
+    <string name="category_color_title">Choisir une couleur</string>
+    <string name="category_type_label">Étiquette</string>
+    <string name="category_type_important">Important</string>
+    <string name="category_type_work">Travail</string>
+    <string name="category_type_music">Musique</string>
+    <string name="category_type_group">Groupe</string>
+    <string name="category_type_song">Chanson</string>
+    <string name="category_type_study">Étude</string>
+    <string name="category_type_message">Message</string>
+    <string name="category_type_unknown">Inconnu</string>
+    <string name="menu_option_edit">Modifier</string>
+    <string name="select_category_screen">Sélectionner une catégorie</string>
+</resources>

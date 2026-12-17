@@ -10,12 +10,12 @@ import com.eva.feature_settings.screen.AudioSettingsScreen
 import com.eva.feature_settings.screen.AudioSettingsViewModel
 import com.eva.feature_settings.screen.STTModelsManagerViewModel
 import com.eva.feature_settings.viewmodel.AppLanguageViewModel
-import com.eva.ui.navigation.AppMetadataSubGraph
-import com.eva.ui.navigation.BackArrow
-import com.eva.ui.navigation.NavRoutes
-import com.eva.ui.navigation.animatedComposable
-import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
-import com.eva.ui.utils.UiEventsHandler
+import com.eva.navigation.AppMetadataSubGraph
+import com.eva.navigation.BackArrow
+import com.eva.navigation.NavRoutes
+import com.eva.navigation.animatedComposable
+import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.designsystem.utils.UiEventsHandler
 import kotlinx.coroutines.flow.merge
 
 fun NavGraphBuilder.settingsRoute(controller: NavController) = animatedComposable<NavRoutes.AudioSettings> {

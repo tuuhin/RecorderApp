@@ -19,4 +19,6 @@
     <string name="transcription_worker_completed_text">Đã tạo phiên âm thành công</string>
     <string name="transcription_worker_failed_text">Không thể tạo phiên âm</string>
     <string name="transcription_worker_invalid_input_text">Thiếu ID bản ghi hoặc ID mô hình</string>
+    <string name="save_edit_item_work_title">Đang lưu phương tiện</string>
+    <string name="save_edit_item_work_text">Đang lưu phương tiện đã chỉnh sửa vào bộ nhớ</string>
 </resources>

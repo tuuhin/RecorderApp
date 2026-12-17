@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Pause</string>
+    <string name="recorder_permission_not_found">Recorder Permission not found</string>
+    <string name="recorder_permission_not_found_desc">Its a recorder app you need to allow audio recording in order to work</string>
+    <string name="menu_option_settings">Settings</string>
+    <string name="recorder_top_bar_title">Voice Recorder</string>
+    <string name="recorder_action_start">Record</string>
+    <string name="recorder_state_preparing">Initializing</string>
+    <string name="show_recordings_list">List</string>
+    <string name="dialog_action_discard">Discard</string>
+    <string name="cancel_recording_dialog_title">Cancel Recording</string>
+    <string name="cancel_recording_dialog_text">Are you sure you want to cancel this recording.Once\'s cancelled it\'s not recoverable</string>
+    <string name="dialog_action_done">Done</string>
+    <string name="save_recording_dialog_title">Save recording</string>
+    <string name="save_recording_dialog_text">Sure you are done with your recording</string>
+    <string name="add_recording_bookmark">Bookmark</string>
+    <string name="recorder_transcriptions_about_dialog_title">Live Transcriptions</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Live Transcriptions are not enabled, Turn on from settings to receive live transcription while recording</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Live Transcriptions are enabled, but no model is selected. Pick a model in settings to start transcribing</string>
+    <string name="recorder_transcriptions_status_enabled">Live transcription is on and will start automatically when recording begins</string>
+    <string name="recorder_transcriptions_status_off">Live Transcriptions are turned off.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">This model is no longer supported and won\'t transcribe. Please pick a different model in settings.</string>
+    <string name="recorder_transcription_listening">Listening.</string>
+    <string name="recorder_transcription_failed">Transcription failed</string>
+    <string name="action_play">Play</string>
+</resources>

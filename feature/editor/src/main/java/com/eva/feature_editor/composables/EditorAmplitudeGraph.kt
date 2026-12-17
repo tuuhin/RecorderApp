@@ -26,8 +26,8 @@ import com.eva.player_shared.util.drawGraphCompressed
 import com.eva.player_shared.util.drawTimeLine
 import com.eva.player_shared.util.drawTimeLineCompressed
 import com.eva.player_shared.util.drawTrackPointer
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.R
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 

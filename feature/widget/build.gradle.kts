@@ -39,7 +39,7 @@ dependencies {
 
 	//core
     implementation(project(":core:foundation"))
-	implementation(project(":core:ui"))
+	implementation(project(":core:designsystem"))
 	//data
 	implementation(project(":data:recorder"))
 	implementation(project(":data:recordings"))

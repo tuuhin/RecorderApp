@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">Sil</string>
+    <string name="manage_categories_top_bar_title">Kategorileri Yönet</string>
+    <string name="no_categories_found">Hiç kategori eklenmedi</string>
+    <string name="create_category_title">Kategori Oluştur</string>
+    <string name="create_new_category_text">Kayıtlarınızı özel kategorilerle gruplayın.</string>
+    <string name="delete_category_dialog_title">Kategoriyi Kaldır</string>
+    <string name="delete_category_dialog_text">Bir kategoriyi kaldırmak ses dosyasını silmez, yalnızca referansları silinir.</string>
+    <string name="edit_category_title">Kategoriyi Düzenle</string>
+    <string name="set_recording_category_action">Kategori Ata</string>
+    <string name="create_category_action">Oluştur</string>
+    <string name="edit_category_action">Düzenle</string>
+    <string name="add_new_category">Yeni Kategori</string>
+    <string name="category_icon_picker_title">Bir simge seçin</string>
+    <string name="category_color_title">Bir Renk Seçin</string>
+    <string name="category_type_label">Etiket</string>
+    <string name="category_type_important">Önemli</string>
+    <string name="category_type_work">İş</string>
+    <string name="category_type_music">Müzik</string>
+    <string name="category_type_group">Grup</string>
+    <string name="category_type_song">Şarkı</string>
+    <string name="category_type_study">Ders / Çalışma</string>
+    <string name="category_type_message">Mesaj</string>
+    <string name="category_type_unknown">Bilinmeyen</string>
+    <string name="menu_option_edit">Düzenle</string>
+    <string name="select_category_screen">Kategori Seç</string>
+</resources>

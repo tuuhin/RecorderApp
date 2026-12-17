@@ -27,10 +27,11 @@ import androidx.compose.ui.unit.dp
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
 import com.eva.foundation.time.LocalTimeFormats
-import com.eva.ui.R
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.datetime.format
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -87,7 +88,7 @@ internal fun AudioBookMarkCard(
                 modifier = Modifier.size(36.dp),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_bookmark),
+                    painter = painterResource(UiR.drawable.ic_bookmark),
                     contentDescription = "Bookmarks",
                     modifier = Modifier.padding(8.dp),
                 )

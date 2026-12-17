@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Editar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_export">Exportar</string>
+    <string name="tooltip_text_editor_cut">Remover a região selecionada</string>
+    <string name="tooltip_text_editor_crop">Remover a região não selecionada</string>
+    <string name="export_bottom_sheet_text">Transformação concluída; exporte o arquivo para salvá-lo no armazenamento</string>
+    <string name="transform_bottom_sheet_text">Pronto para transformar o conteúdo</string>
+    <string name="transforming_media_bottom_sheet_text">Transformando mídia</string>
+    <string name="action_transform">Transformar</string>
+    <string name="action_transforming">Transformando</string>
+    <string name="action_undo">Desfazer</string>
+    <string name="action_redo">Refazer</string>
+    <string name="action_exit">Sair</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Cancelar edição</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Sair da tela do editor cancelará a edição em andamento</string>
+    <string name="editor_action_cut_description">Ação de corte</string>
+    <string name="editor_action_crop_description">Ação de recorte</string>
+    <string name="editor_subtract_second_description">Subtrair um segundo</string>
+    <string name="editor_add_second_description">Adicionar um segundo</string>
+    <string name="editor_undo_description">Desfazer ação</string>
+    <string name="editor_redo_description">Refazer ação</string>
+    <string name="editor_transformation_description">Transformação</string>
+    <string name="editor_success_description">Sucesso</string>
+    <string name="action_cut">Cortar</string>
+    <string name="action_crop">Recortar</string>
+    <string name="transform_sheet_subtitle">Transforme e exporte suas alterações</string>
+</resources>

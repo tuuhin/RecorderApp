@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.eva.datastore.domain.enums.RecordQuality
 import com.eva.datastore.domain.enums.RecordingEncoders
-import com.eva.ui.R
+import com.eva.feature_settings.R
 
 internal val RecordQuality.strRes: String
     @Composable

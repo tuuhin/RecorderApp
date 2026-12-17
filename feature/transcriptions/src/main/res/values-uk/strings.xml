@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">Транскрипції</string>
+    <string name="transcriptions_more_options">Більше параметрів</string>
+    <string name="transcriptions_generate">Створити транскрипцію</string>
+    <string name="transcriptions_generate_action">Створити</string>
+    <string name="transcriptions_regenerate">Створити заново</string>
+    <string name="transcriptions_no_transcription_title">Транскрипції ще немає</string>
+    <string name="transcriptions_no_transcription_desc">Створіть транскрипцію на пристрої, щоб читати цей запис як текст.</string>
+    <string name="transcriptions_delete">Видалити</string>
+    <string name="transcriptions_delete_dialog_title">Видалити транскрипцію?</string>
+    <string name="transcriptions_delete_dialog_text">Транскрипцію цього запису буде видалено. Ви зможете створити її знову пізніше.</string>
+    <string name="transcriptions_delete_confirm">Видалити</string>
+    <string name="transcriptions_cancel">Скасувати</string>
+    <string name="transcriptions_generation_running">Транскрибування…</string>
+    <string name="transcriptions_generation_enqueued">Очікування запуску…</string>
+    <string name="transcriptions_generation_blocked">Очікування завершення іншого завдання…</string>
+    <string name="transcriptions_generation_failed">Не вдалося створити транскрипцію</string>
+    <string name="transcriptions_generation_canceled">Транскрипцію скасовано</string>
+    <string name="transcriptions_cancel_generation">Скасувати</string>
+    <string name="transcriptions_retry_generation">Повторити</string>
+    <string name="transcriptions_model_sheet_title">Виберіть модель</string>
+    <string name="transcriptions_model_sheet_desc">Виберіть встановлену на пристрої модель для транскрипції цього запису.</string>
+    <string name="transcriptions_no_models_title">Модель транскрипції не встановлена</string>
+    <string name="transcriptions_no_models_desc">Завантажте модель у налаштуваннях транскрипції, щоб почати.</string>
+    <string name="transcriptions_open_settings">Відкрити налаштування транскрипції</string>
+    <string name="transcriptions_model_locale">Мова: %1$s</string>
+    <string name="transcriptions_export">Експортувати</string>
+    <string name="transcriptions_export_sheet_title">Експорт транскрипцій</string>
+    <string name="transcriptions_export_sheet_desc">Виберіть формат файлу для експорту цієї транскрипції.</string>
+    <string name="transcriptions_export_action">Експортувати</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">Субтитри для відеоплеєрів</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">Субтитри для браузерів</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">Синхронізовані тексти для аудіоплеєрів</string>
+    <string name="transcriptions_export_name_dialog_title">Введіть назву файлу</string>
+    <string name="transcriptions_export_name_label">Назва файлу</string>
+</resources>

@@ -14,9 +14,9 @@ import com.eva.feature_recordings.rename.state.RenameRecordingState
 import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.provider.VoiceRecordingsProvider
-import com.eva.ui.navigation.NavDialogs
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.navigation.NavDialogs
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.use_case.usecases.RenameRecordingUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject

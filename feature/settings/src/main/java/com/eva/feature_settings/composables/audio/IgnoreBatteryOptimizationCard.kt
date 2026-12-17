@@ -27,8 +27,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import com.eva.feature_settings.contract.IgnoreBatteryOptimizationContract
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun IgnoreBatteryOptimizationCard(
@@ -59,7 +60,7 @@ internal fun IgnoreBatteryOptimizationCard(
         shape = MaterialTheme.shapes.extraLarge,
     ) {
         Row(
-            modifier = Modifier.padding(all = dimensionResource(id = R.dimen.card_padding)),
+            modifier = Modifier.padding(all = dimensionResource(id = UiR.dimen.card_padding)),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {

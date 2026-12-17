@@ -20,9 +20,10 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_settings.composables.SettingsItemTitle
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.ui.R
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun TranscriptionSettingsContent(
@@ -80,7 +81,7 @@ internal fun TranscriptionSettingsContent(
                 shapes = ListItemDefaults.shapes(MaterialTheme.shapes.extraLarge),
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
             ) {
-                Text(text = stringResource(R.string.option_enable))
+                Text(text = stringResource(UiR.string.option_enable))
             }
         }
         item {

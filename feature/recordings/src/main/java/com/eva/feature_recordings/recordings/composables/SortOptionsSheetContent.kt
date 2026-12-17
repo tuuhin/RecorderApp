@@ -42,11 +42,12 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_recordings.recordings.state.UIRecordingSortInfo
 import com.eva.feature_recordings.recordings.state.UISortIdentifier
 import com.eva.feature_recordings.recordings.state.UISortOrder
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -140,7 +141,7 @@ private fun SortIdentifierToggleButtonGroup(
         contentColor = contentColorFor(containerColor),
     ) {
         Column(
-            modifier = Modifier.padding(dimensionResource(R.dimen.card_padding)),
+            modifier = Modifier.padding(dimensionResource(UiR.dimen.card_padding)),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
@@ -230,7 +231,7 @@ private fun SortOrderToggleButtonGroup(
         contentColor = contentColorFor(containerColor),
     ) {
         Column(
-            modifier = Modifier.padding(dimensionResource(R.dimen.card_padding)),
+            modifier = Modifier.padding(dimensionResource(UiR.dimen.card_padding)),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(

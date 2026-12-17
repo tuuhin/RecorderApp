@@ -18,7 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
 import com.eva.feature_settings.composables.SettingsItemWithSwitch
-import com.eva.ui.R
+import com.eva.feature_settings.R
 
 @Composable
 internal fun PauseRecorderOnCallTile(

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="recorder_button_color">#B40000</color>
+    <color name="recorder_button_rim_color">#DCDCDC</color>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">Izin</string>
+    <string name="onboarding_page_title_permissions_text">Daftar izin yang diperlukan agar aplikasi berjalan lancar. Ada juga izin lain yang tidak wajib</string>
+    <string name="onboarding_page_permission_mic">Rekam Audio</string>
+    <string name="onboarding_page_permission_mic_desc">Izin perekaman audio untuk mengizinkan rekaman</string>
+    <string name="onboarding_page_permission_notification">Kirim notifikasi</string>
+    <string name="onboarding_page_permission_notification_desc">Tampilkan rekaman dan pemutaran yang sedang berlangsung</string>
+    <string name="onboarding_page_permission_media">Baca File Audio</string>
+    <string name="onboarding_page_permission_media_desc">Baca file audio di perangkat</string>
+    <string name="onboarding_page_permission_all_granted">Semua izin yang diperlukan telah diberikan</string>
+    <string name="onboarding_page_feature_title">Rekam, Putar, Edit, dan Atur</string>
+    <string name="onboarding_page_feature_desc">Rekam, sempurnakan, dan simpan setiap catatan.</string>
+    <string name="onboarding_page_welcome_page_text">Rekam, transkripsikan, dan sempurnakan catatan audio Anda — semuanya di perangkat Anda.</string>
+    <string name="onboarding_feature_record">Rekam audio berkualitas tinggi secara instan</string>
+    <string name="onboarding_feature_codecs">Codec FLAC dan WAV lossless</string>
+    <string name="onboarding_feature_play">Putar ulang dengan kontrol lengkap</string>
+    <string name="onboarding_feature_edit">Potong dan pangkas dengan presisi</string>
+    <string name="onboarding_feature_organize">Atur dengan kategori dan penanda</string>
+    <string name="onboarding_page_smart_title">Fitur pintar, di perangkat Anda</string>
+    <string name="onboarding_smart_transcribe">Transkripsi ucapan privat</string>
+    <string name="onboarding_smart_live">Transkripsi langsung</string>
+    <string name="onboarding_smart_enhance">Peningkatan suara</string>
+    <string name="onboarding_page_smart_desc">Transkripsikan, beri teks, dan bersihkan — tidak ada yang meninggalkan ponsel Anda.</string>
+    <string name="onboarding_page_permission_denied_text">Beberapa izin ditolak. Anda dapat mengaktifkannya kapan saja di Pengaturan.</string>
+    <string name="action_get_started">Mulai</string>
+    <string name="action_skip">Lewati</string>
+    <string name="action_previous">Sebelumnya</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="onboarding_page_welcome_message">Selamat datang di %s</string>
+</resources>

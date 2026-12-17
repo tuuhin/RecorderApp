@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">থিম</string>
+    <string name="appearance_theme_mode_title">অ্যাপের থিম</string>
+    <string name="appearance_theme_mode_system">সিস্টেম</string>
+    <string name="appearance_theme_mode_light">হালকা</string>
+    <string name="appearance_theme_mode_dark">গাঢ়</string>
+    <string name="appearance_dynamic_color_title">মেটেরিয়াল থিম</string>
+    <string name="appearance_dynamic_color_desc">আপনার ওয়ালপেপার অনুযায়ী থিম</string>
+    <string name="appearance_section_palette">প্যালেট</string>
+    <string name="appearance_seed_color_title">সিড রঙ</string>
+    <string name="appearance_seed_color_desc">যে রং থেকে প্যালেট তৈরি হয়</string>
+    <string name="appearance_seed_color_from_image">ছবি</string>
+    <string name="appearance_picker_title">সিড রঙ</string>
+    <string name="appearance_picker_hue">হিউ</string>
+    <string name="appearance_picker_chroma">ক্রোমা</string>
+    <string name="appearance_picker_tone">টোন</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">টোনসমূহ</string>
+    <string name="appearance_picker_tone_stop">টোন %1$d</string>
+    <string name="appearance_picker_tones_chroma">ক্রোমা %1$d-এ</string>
+    <string name="appearance_picker_tone_top">টোন %1$d</string>
+    <string name="appearance_picker_chroma_span">ক্রোমা %1$d পর্যন্ত</string>
+    <string name="appearance_picker_cancel">বাতিল করুন</string>
+    <string name="appearance_picker_done">সম্পন্ন</string>
+    <string name="appearance_palette_style_title">প্যালেট স্টাইল</string>
+    <string name="appearance_palette_style_picker_title">প্যালেট স্টাইল</string>
+    <string name="appearance_palette_style_tonal_spot">টোনাল স্পট</string>
+    <string name="appearance_palette_style_vibrant">প্রাণবন্ত</string>
+    <string name="appearance_palette_style_expressive">প্রকাশমুখী</string>
+    <string name="appearance_palette_style_fidelity">ফিডেলিটি</string>
+    <string name="appearance_palette_style_content">কনটেন্ট</string>
+    <string name="appearance_palette_style_rainbow">রামধনু</string>
+    <string name="appearance_palette_style_fruit_salad">ফলের সালাদ</string>
+    <string name="appearance_palette_style_monochrome">মনোক্রোম</string>
+    <string name="appearance_amoled_title">AMOLED প্যালেট</string>
+    <string name="appearance_amoled_desc">ডার্ক মোডে সম্পূর্ণ কালো পটভূমি</string>
+    <string name="appearance_seed_color_pick">বাছুন</string>
+</resources>

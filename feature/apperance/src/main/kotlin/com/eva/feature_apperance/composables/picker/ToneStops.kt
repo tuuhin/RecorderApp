@@ -24,9 +24,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
 import com.materialkolor.hct.Hct
 import kotlin.math.abs
+import com.eva.feature_apperance.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

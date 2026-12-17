@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Chỉnh sửa</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_export">Xuất</string>
+    <string name="action_cut">Cắt</string>
+    <string name="tooltip_text_editor_cut">Xóa vùng đã chọn</string>
+    <string name="action_crop">Cắt tỉa</string>
+    <string name="tooltip_text_editor_crop">Xóa vùng chưa chọn</string>
+    <string name="export_bottom_sheet_text">Chuyển đổi hoàn tất, xuất tệp để lưu vào bộ nhớ</string>
+    <string name="transform_bottom_sheet_text">Sẵn sàng chuyển đổi nội dung</string>
+    <string name="transforming_media_bottom_sheet_text">Đang chuyển đổi phương tiện</string>
+    <string name="action_transform">Chuyển đổi</string>
+    <string name="action_transforming">Đang chuyển đổi</string>
+    <string name="action_undo">Hoàn tác</string>
+    <string name="action_redo">Làm lại</string>
+    <string name="action_exit">Thoát</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Hủy chỉnh sửa</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Thoát màn hình chỉnh sửa sẽ hủy các thao tác đang thực hiện</string>
+    <string name="editor_action_cut_description">Thao tác cắt</string>
+    <string name="editor_action_crop_description">Thao tác cắt tỉa</string>
+    <string name="editor_subtract_second_description">Trừ một giây</string>
+    <string name="editor_add_second_description">Thêm một giây</string>
+    <string name="editor_undo_description">Thao tác hoàn tác</string>
+    <string name="editor_redo_description">Thao tác làm lại</string>
+    <string name="editor_transformation_description">Chuyển đổi</string>
+    <string name="editor_success_description">Thành công</string>
+    <string name="transform_sheet_subtitle">Chuyển đổi và xuất các thay đổi của bạn</string>
+</resources>

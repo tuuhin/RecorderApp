@@ -10,8 +10,8 @@ import com.eva.feature_recordings.search.state.SearchRecordingScreenEvent
 import com.eva.feature_recordings.search.state.SearchRecordingScreenState
 import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.use_case.usecases.RecordingsFromCategoriesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject

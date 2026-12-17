@@ -33,8 +33,8 @@ import com.eva.player_shared.util.PlayerPreviewFakes
 import com.eva.player_shared.util.drawGraph
 import com.eva.player_shared.util.drawTimeLineWithBookMarks
 import com.eva.player_shared.util.drawTrackPointer
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.R
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf

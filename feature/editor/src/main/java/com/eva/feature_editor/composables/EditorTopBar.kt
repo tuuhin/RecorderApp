@@ -34,7 +34,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.eva.feature_editor.undoredo.UndoRedoState
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_editor.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -89,7 +90,7 @@ internal fun EditorTopBar(
                             ),
                             tooltip = {
                                 PlainTooltip {
-                                    Text(text = stringResource(id = R.string.menu_more_option))
+                                    Text(text = stringResource(id = UiR.string.menu_more_option))
                                 }
                             },
                             state = rememberTooltipState(),
@@ -99,7 +100,7 @@ internal fun EditorTopBar(
                                 onCheckedChange = { showDropDown = it },
                             ) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_keyboard_arrow_down),
+                                    painter = painterResource(UiR.drawable.ic_keyboard_arrow_down),
                                     modifier =
                                         Modifier
                                             .size(SplitButtonDefaults.TrailingIconSize)

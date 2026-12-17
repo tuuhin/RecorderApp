@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">Transkription erfolgreich erstellt</string>
     <string name="transcription_worker_failed_text">Transkription konnte nicht erstellt werden</string>
     <string name="transcription_worker_invalid_input_text">Aufnahme-ID oder Modell-ID fehlt</string>
+    <string name="save_edit_item_work_title">Medien werden gespeichert</string>
+    <string name="save_edit_item_work_text">Bearbeitete Medien werden im Speicher gespeichert</string>
 </resources>

@@ -39,9 +39,10 @@ import com.eva.feature_onboarding.composables.OnBoardingBottomBar
 import com.eva.feature_onboarding.composables.OnboardingCollage
 import com.eva.feature_onboarding.composables.SmartFeaturesPage
 import com.eva.feature_onboarding.composables.WelcomePage
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
+import com.eva.feature_onboarding.R
 
 
 @Composable
@@ -69,7 +70,7 @@ internal fun OnboardingScreen(
                     if (isLastPage) onContinueToApp()
                     else scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
                 },
-                contentPadding = PaddingValues(horizontal = dimensionResource(R.dimen.sc_padding)),
+                contentPadding = PaddingValues(horizontal = dimensionResource(UiR.dimen.sc_padding)),
             )
         },
         modifier = modifier,
@@ -87,7 +88,7 @@ internal fun OnboardingScreen(
                     snapAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
                 ),
                 contentPadding = PaddingValues(bottom = scPadding.calculateBottomPadding()),
-                pageSpacing = dimensionResource(id = R.dimen.sc_padding_secondary),
+                pageSpacing = dimensionResource(id = UiR.dimen.sc_padding_secondary),
                 modifier = Modifier.fillMaxSize(),
             ) { idx ->
                 when (idx) {
@@ -102,8 +103,8 @@ internal fun OnboardingScreen(
                     .fillMaxWidth()
                     .statusBarsPadding()
                     .padding(
-                        start = dimensionResource(R.dimen.sc_padding),
-                        end = dimensionResource(R.dimen.sc_padding),
+                        start = dimensionResource(UiR.dimen.sc_padding),
+                        end = dimensionResource(UiR.dimen.sc_padding),
                     )
                     .align(Alignment.TopCenter),
                 horizontalArrangement = Arrangement.SpaceBetween,

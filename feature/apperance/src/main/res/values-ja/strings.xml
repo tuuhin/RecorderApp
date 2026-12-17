@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">テーマ</string>
+    <string name="appearance_theme_mode_title">アプリのテーマ</string>
+    <string name="appearance_theme_mode_system">システム</string>
+    <string name="appearance_theme_mode_light">ライト</string>
+    <string name="appearance_theme_mode_dark">ダーク</string>
+    <string name="appearance_dynamic_color_title">Materialテーマ</string>
+    <string name="appearance_dynamic_color_desc">壁紙に基づくテーマ</string>
+    <string name="appearance_section_palette">パレット</string>
+    <string name="appearance_seed_color_title">シードカラー</string>
+    <string name="appearance_seed_color_desc">パレットの生成元となる色</string>
+    <string name="appearance_seed_color_from_image">画像</string>
+    <string name="appearance_picker_title">シードカラー</string>
+    <string name="appearance_picker_hue">色相</string>
+    <string name="appearance_picker_chroma">彩度</string>
+    <string name="appearance_picker_tone">トーン</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">トーン</string>
+    <string name="appearance_picker_tone_stop">トーン %1$d</string>
+    <string name="appearance_picker_tones_chroma">彩度 %1$d</string>
+    <string name="appearance_picker_tone_top">トーン %1$d</string>
+    <string name="appearance_picker_chroma_span">彩度を%1$dまで</string>
+    <string name="appearance_picker_cancel">キャンセル</string>
+    <string name="appearance_picker_done">完了</string>
+    <string name="appearance_palette_style_title">パレットスタイル</string>
+    <string name="appearance_palette_style_picker_title">パレットスタイル</string>
+    <string name="appearance_palette_style_tonal_spot">トーナルスポット</string>
+    <string name="appearance_palette_style_vibrant">ビビッド</string>
+    <string name="appearance_palette_style_expressive">表現豊か</string>
+    <string name="appearance_palette_style_fidelity">忠実度</string>
+    <string name="appearance_palette_style_content">コンテンツ</string>
+    <string name="appearance_palette_style_rainbow">レインボー</string>
+    <string name="appearance_palette_style_fruit_salad">フルーツサラダ</string>
+    <string name="appearance_palette_style_monochrome">モノクローム</string>
+    <string name="appearance_amoled_title">AMOLEDパレット</string>
+    <string name="appearance_amoled_desc">ダークモードで純黒の背景</string>
+    <string name="appearance_seed_color_pick">選択</string>
+</resources>

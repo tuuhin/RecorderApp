@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">Transcripción generada correctamente</string>
     <string name="transcription_worker_failed_text">No se pudo generar la transcripción</string>
     <string name="transcription_worker_invalid_input_text">Falta el ID de la grabación o el ID del modelo</string>
+    <string name="save_edit_item_work_title">Guardando contenido multimedia</string>
+    <string name="save_edit_item_work_text">Guardando el contenido editado en el almacenamiento</string>
 </resources>

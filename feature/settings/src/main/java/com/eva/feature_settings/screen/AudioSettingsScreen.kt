@@ -29,11 +29,12 @@ import com.eva.feature_settings.utils.FileSettingsChangeEvent
 import com.eva.feature_settings.utils.SettingsTabs
 import com.eva.inapp_language.AppLanguage
 import com.eva.recordings.domain.models.DeviceTotalStorageModel
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun AudioSettingsScreen(
@@ -75,7 +76,7 @@ internal fun AudioSettingsScreen(
                 AudioSettingsTabContent(
                     settings = audioSettings,
                     onEvent = onAudioSettingsChange,
-                    contentPadding = PaddingValues(all = dimensionResource(R.dimen.sc_padding)),
+                    contentPadding = PaddingValues(all = dimensionResource(UiR.dimen.sc_padding)),
                 )
             },
             filesSettings = {
@@ -83,7 +84,7 @@ internal fun AudioSettingsScreen(
                     settings = fileSettings,
                     model = storageModel,
                     onEvent = onFileSettingsChange,
-                    contentPadding = PaddingValues(all = dimensionResource(R.dimen.sc_padding)),
+                    contentPadding = PaddingValues(all = dimensionResource(UiR.dimen.sc_padding)),
                 )
             },
             othersSettings = {
@@ -127,7 +128,7 @@ private fun AudioSettingsScreenPreview(
         navigation = {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.back_arrow),
+                contentDescription = stringResource(UiR.string.back_arrow),
             )
         },
     )

@@ -22,9 +22,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.recordings.domain.models.DeviceTotalStorageModel
-import com.eva.ui.R
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_settings.R
 
 @Composable
 internal fun StorageStatistics(

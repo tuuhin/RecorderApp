@@ -2,7 +2,7 @@ package com.eva.recorderapp.composable
 
 import androidx.compose.runtime.Composable
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 
 @Composable
 internal fun RecorderAppTheme(

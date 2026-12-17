@@ -19,10 +19,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.eva.feature_recordings.recordings.state.RecordingScreenEvent
 import com.eva.feature_recordings.util.DeleteOrTrashRequestEvent
 import com.eva.recordings.data.wrapper.RecordingsMediaRequester
-import com.eva.ui.R
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.filterIsInstance
+import com.eva.feature_recordings.R
 
 @Composable
 internal fun TrashItemRequestHandler(

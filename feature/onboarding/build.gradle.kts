@@ -15,7 +15,7 @@ dependencies {
 	// splash api
 	implementation(libs.androidx.core.splashscreen)
 	//core
-	implementation(project(":core:ui"))
+	implementation(project(":core:designsystem"))
     implementation(project(":core:foundation"))
     implementation(libs.androidx.lifecycle.runtime.compose)
 	// data

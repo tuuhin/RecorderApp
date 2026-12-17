@@ -27,7 +27,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.feature_apperance.models.AppSeedColors
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable

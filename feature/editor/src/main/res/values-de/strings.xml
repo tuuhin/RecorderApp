@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Bearbeiten</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_export">Exportieren</string>
+    <string name="tooltip_text_editor_cut">Ausgewählten Bereich entfernen</string>
+    <string name="tooltip_text_editor_crop">Nicht ausgewählten Bereich entfernen</string>
+    <string name="export_bottom_sheet_text">Transformation abgeschlossen. Exportiere die Datei, um sie im Speicher zu sichern</string>
+    <string name="transform_bottom_sheet_text">Bereit, den Inhalt zu transformieren</string>
+    <string name="transforming_media_bottom_sheet_text">Medien werden transformiert</string>
+    <string name="action_transform">Transformieren</string>
+    <string name="action_transforming">Wird transformiert</string>
+    <string name="action_undo">Rückgängig</string>
+    <string name="action_redo">Wiederholen</string>
+    <string name="action_exit">Beenden</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Bearbeitung abbrechen</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Das Verlassen des Editors bricht die laufende Bearbeitung ab</string>
+    <string name="editor_action_cut_description">Ausschneideaktion</string>
+    <string name="editor_action_crop_description">Zuschneideaktion</string>
+    <string name="editor_subtract_second_description">Eine Sekunde abziehen</string>
+    <string name="editor_add_second_description">Eine Sekunde hinzufügen</string>
+    <string name="editor_undo_description">Aktion rückgängig machen</string>
+    <string name="editor_redo_description">Aktion wiederholen</string>
+    <string name="editor_transformation_description">Umwandlung</string>
+    <string name="editor_success_description">Erfolgreich</string>
+    <string name="action_cut">Ausschneiden</string>
+    <string name="action_crop">Zuschneiden</string>
+    <string name="transform_sheet_subtitle">Transformiere und exportiere deine Änderungen</string>
+</resources>

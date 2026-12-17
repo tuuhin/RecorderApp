@@ -1,9 +1,9 @@
 package com.eva.feature_apperance.state
 
 import androidx.compose.ui.graphics.Color
-import com.eva.ui.theme.AppPalette
-import com.eva.ui.theme.UIPaletteStyle
-import com.eva.ui.theme.UIThemeMode
+import com.eva.designsystem.theme.AppPalette
+import com.eva.designsystem.theme.UIPaletteStyle
+import com.eva.designsystem.theme.UIThemeMode
 
 data class UIAppearanceSettingsModel(
     val seedColor: Color = AppPalette.SeedColor,

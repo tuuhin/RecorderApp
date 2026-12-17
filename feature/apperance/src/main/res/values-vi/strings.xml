@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">Chủ đề</string>
+    <string name="appearance_theme_mode_title">Chủ đề ứng dụng</string>
+    <string name="appearance_theme_mode_system">Hệ thống</string>
+    <string name="appearance_theme_mode_light">Sáng</string>
+    <string name="appearance_theme_mode_dark">Tối</string>
+    <string name="appearance_dynamic_color_title">Chủ đề Material</string>
+    <string name="appearance_dynamic_color_desc">Chủ đề dựa trên hình nền của bạn</string>
+    <string name="appearance_section_palette">Bảng màu</string>
+    <string name="appearance_seed_color_title">Màu gốc</string>
+    <string name="appearance_seed_color_desc">Màu dùng để tạo bảng màu</string>
+    <string name="appearance_seed_color_from_image">Hình ảnh</string>
+    <string name="appearance_picker_title">Màu gốc</string>
+    <string name="appearance_picker_hue">Sắc độ</string>
+    <string name="appearance_picker_chroma">Độ bão hòa</string>
+    <string name="appearance_picker_tone">Tông</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">Các tông</string>
+    <string name="appearance_picker_tone_stop">Tông %1$d</string>
+    <string name="appearance_picker_tones_chroma">Ở độ bão hòa %1$d</string>
+    <string name="appearance_picker_tone_top">Tông %1$d</string>
+    <string name="appearance_picker_chroma_span">Độ bão hòa đến %1$d</string>
+    <string name="appearance_picker_cancel">Hủy</string>
+    <string name="appearance_picker_done">Xong</string>
+    <string name="appearance_palette_style_title">Kiểu bảng màu</string>
+    <string name="appearance_palette_style_picker_title">Kiểu bảng màu</string>
+    <string name="appearance_palette_style_tonal_spot">Điểm tông màu</string>
+    <string name="appearance_palette_style_vibrant">Rực rỡ</string>
+    <string name="appearance_palette_style_expressive">Biểu cảm</string>
+    <string name="appearance_palette_style_fidelity">Chân thực</string>
+    <string name="appearance_palette_style_content">Nội dung</string>
+    <string name="appearance_palette_style_rainbow">Cầu vồng</string>
+    <string name="appearance_palette_style_fruit_salad">Salad trái cây</string>
+    <string name="appearance_palette_style_monochrome">Đơn sắc</string>
+    <string name="appearance_amoled_title">Bảng màu AMOLED</string>
+    <string name="appearance_amoled_desc">Nền đen thuần ở chế độ tối</string>
+    <string name="appearance_seed_color_pick">Chọn</string>
+</resources>

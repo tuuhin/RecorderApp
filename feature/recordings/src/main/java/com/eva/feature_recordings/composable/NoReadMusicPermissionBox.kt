@@ -30,8 +30,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @Composable
 internal fun NoReadMusicPermissionBox(
@@ -64,7 +65,7 @@ internal fun NoReadMusicPermissionBox(
 		verticalArrangement = Arrangement.spacedBy(12.dp)
 	) {
 		Image(
-			painter = painterResource(id = R.drawable.ic_music_lib),
+			painter = painterResource(id = UiR.drawable.ic_music_lib),
 			contentDescription = stringResource(id = R.string.recordings_permissions_not_found),
 			colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
 			modifier = Modifier.size(120.dp)
@@ -89,7 +90,7 @@ internal fun NoReadMusicPermissionBox(
 			},
 			shape = MaterialTheme.shapes.medium,
 		) {
-			Text(text = stringResource(id = R.string.allow_permissions))
+			Text(text = stringResource(id = UiR.string.allow_permissions))
 		}
 	}
 }

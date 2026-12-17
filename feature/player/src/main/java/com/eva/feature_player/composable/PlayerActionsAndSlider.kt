@@ -16,7 +16,7 @@ import com.eva.feature_player.state.PlayerEvents
 import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.composables.PlayerTrackSlider2
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration.Companion.minutes
 
 @Composable

@@ -46,11 +46,11 @@ import com.eva.feature_app_metadata.R
 import com.eva.feature_app_metadata.composables.DeveloperCard
 import com.eva.feature_app_metadata.composables.MetadataListItem
 import com.eva.feature_app_metadata.composables.WaveformBackdrop
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.R as UiR
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun AboutScreen(
@@ -205,7 +205,7 @@ private fun AboutScreenContent(
                     title = stringResource(R.string.app_metadata_sponsors),
                     leading = {
                         Icon(
-                            painter = painterResource(com.eva.ui.R.drawable.ic_github_sponsors),
+                            painter = painterResource(UiR.drawable.ic_github_sponsors),
                             contentDescription = null,
                         )
                     },

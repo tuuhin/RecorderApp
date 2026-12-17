@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">Транскрипцію успішно створено</string>
     <string name="transcription_worker_failed_text">Не вдалося створити транскрипцію</string>
     <string name="transcription_worker_invalid_input_text">Відсутній ID запису або ID моделі</string>
+    <string name="save_edit_item_work_title">Збереження медіафайлу</string>
+    <string name="save_edit_item_work_text">Збереження відредагованого медіафайлу у сховище</string>
 </resources>

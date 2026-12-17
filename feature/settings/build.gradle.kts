@@ -17,7 +17,8 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	implementation(libs.androidx.hilt.navigation.compose)
 
-	implementation(project(":core:ui"))
+	implementation(project(":core:designsystem"))
+	implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
     implementation(project(":data:inapp-language"))
     implementation(project(":data:recordings"))

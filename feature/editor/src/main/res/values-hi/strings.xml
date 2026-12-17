@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">संपादित करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_export">निर्यात करें</string>
+    <string name="tooltip_text_editor_cut">चयनित भाग हटाएँ</string>
+    <string name="tooltip_text_editor_crop">अचयनित भाग हटाएँ</string>
+    <string name="export_bottom_sheet_text">परिवर्तन पूरा हुआ, फ़ाइल को सहेजने के लिए निर्यात करें</string>
+    <string name="transform_bottom_sheet_text">सामग्री बदलने के लिए तैयार</string>
+    <string name="transforming_media_bottom_sheet_text">मीडिया परिवर्तित किया जा रहा है</string>
+    <string name="action_transform">परिवर्तित करें</string>
+    <string name="action_transforming">परिवर्तन हो रहा है</string>
+    <string name="action_undo">पूर्ववत् करें</string>
+    <string name="action_redo">पुनः करें</string>
+    <string name="action_exit">बाहर निकलें</string>
+    <string name="editor_screen_exiting_warning_dialog_title">संपादन रद्द करें</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">संपादक स्क्रीन से बाहर निकलने पर आपका जारी संपादन रद्द हो जाएगा।</string>
+    <string name="editor_action_cut_description">कट करने की क्रिया</string>
+    <string name="editor_action_crop_description">क्रॉप करने की क्रिया</string>
+    <string name="editor_subtract_second_description">एक सेकंड घटाएँ</string>
+    <string name="editor_add_second_description">एक सेकंड जोड़ें</string>
+    <string name="editor_undo_description">पहले जैसा करें</string>
+    <string name="editor_redo_description">फिर से करें</string>
+    <string name="editor_transformation_description">रूपांतरण</string>
+    <string name="editor_success_description">सफल</string>
+    <string name="action_cut">कट करें</string>
+    <string name="action_crop">क्रॉप करें</string>
+    <string name="transform_sheet_subtitle">अपने बदलावों को परिवर्तित और निर्यात करें</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">Permisos</string>
+    <string name="onboarding_page_title_permissions_text">Lista de permisos necesarios para que la aplicación funcione correctamente. Hay otros que no son importantes</string>
+    <string name="onboarding_page_permission_mic">Grabar audio</string>
+    <string name="onboarding_page_permission_mic_desc">Permiso de audio necesario para grabar</string>
+    <string name="onboarding_page_permission_notification">Publicar notificaciones</string>
+    <string name="onboarding_page_permission_notification_desc">Mostrar la grabación y reproducción de audio en curso</string>
+    <string name="onboarding_page_permission_media">Leer archivos de audio</string>
+    <string name="onboarding_page_permission_media_desc">Leer archivos de audio del dispositivo</string>
+    <string name="onboarding_page_permission_all_granted">Todos los permisos necesarios están concedidos</string>
+    <string name="onboarding_page_feature_title">Graba, reproduce, edita y organiza</string>
+    <string name="onboarding_page_feature_desc">Captura, mejora y conserva cada nota en su lugar.</string>
+    <string name="onboarding_page_welcome_page_text">Graba, transcribe y mejora tus notas de audio, todo en tu dispositivo.</string>
+    <string name="onboarding_feature_record">Graba audio de alta calidad al instante</string>
+    <string name="onboarding_feature_codecs">Códecs FLAC y WAV sin pérdida</string>
+    <string name="onboarding_feature_play">Reproduce con controles completos</string>
+    <string name="onboarding_feature_edit">Recorta y corta con precisión</string>
+    <string name="onboarding_feature_organize">Organiza con categorías y marcadores</string>
+    <string name="onboarding_page_smart_title">Funciones inteligentes, en tu dispositivo</string>
+    <string name="onboarding_smart_transcribe">Transcripción de voz privada</string>
+    <string name="onboarding_smart_live">Transcripción en vivo</string>
+    <string name="onboarding_smart_enhance">Mejora de voz</string>
+    <string name="onboarding_page_smart_desc">Transcribe, subtitula y limpia: nada sale de tu teléfono.</string>
+    <string name="onboarding_page_permission_denied_text">Se rechazaron algunos permisos. Puedes activarlos cuando quieras en Ajustes.</string>
+    <string name="action_get_started">Empezar</string>
+    <string name="action_skip">Omitir</string>
+    <string name="action_previous">Anterior</string>
+    <string name="action_continue">Continuar</string>
+    <string name="onboarding_page_welcome_message">Te damos la bienvenida a %s</string>
+</resources>

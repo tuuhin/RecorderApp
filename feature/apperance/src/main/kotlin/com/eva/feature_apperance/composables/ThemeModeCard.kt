@@ -40,9 +40,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEachIndexed
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.theme.UIThemeMode
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.theme.UIThemeMode
+import com.eva.designsystem.R as UiR
+import com.eva.feature_apperance.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -63,7 +64,7 @@ internal fun ThemeModeCard(
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(
-            modifier = Modifier.padding(all = dimensionResource(R.dimen.card_padding)),
+            modifier = Modifier.padding(all = dimensionResource(UiR.dimen.card_padding)),
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,

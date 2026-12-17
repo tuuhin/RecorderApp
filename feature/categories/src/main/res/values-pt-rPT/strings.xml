@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">Eliminar</string>
+    <string name="manage_categories_top_bar_title">Gerir categorias</string>
+    <string name="no_categories_found">Não foram adicionadas categorias</string>
+    <string name="create_category_title">Criar categoria</string>
+    <string name="create_new_category_text">Organize as suas gravações com categorias personalizadas.</string>
+    <string name="delete_category_dialog_title">Remover categoria</string>
+    <string name="delete_category_dialog_text">A remoção de uma categoria não elimina nenhum ficheiro de áudio; apenas as referências são apagadas.</string>
+    <string name="edit_category_title">Editar categoria</string>
+    <string name="set_recording_category_action">Definir categoria</string>
+    <string name="create_category_action">Criar</string>
+    <string name="edit_category_action">Editar</string>
+    <string name="add_new_category">Nova categoria</string>
+    <string name="category_icon_picker_title">Selecionar um ícone</string>
+    <string name="category_color_title">Escolher uma cor</string>
+    <string name="category_type_label">Etiqueta</string>
+    <string name="category_type_important">Importante</string>
+    <string name="category_type_work">Trabalho</string>
+    <string name="category_type_music">Música</string>
+    <string name="category_type_group">Grupo</string>
+    <string name="category_type_song">Canção</string>
+    <string name="category_type_study">Estudo</string>
+    <string name="category_type_message">Mensagem</string>
+    <string name="category_type_unknown">Desconhecido</string>
+    <string name="menu_option_edit">Editar</string>
+    <string name="select_category_screen">Selecionar categoria</string>
+</resources>

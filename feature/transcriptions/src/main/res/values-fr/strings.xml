@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">Transcriptions</string>
+    <string name="transcriptions_more_options">Plus d’options</string>
+    <string name="transcriptions_generate">Générer la transcription</string>
+    <string name="transcriptions_generate_action">Générer</string>
+    <string name="transcriptions_regenerate">Régénérer</string>
+    <string name="transcriptions_no_transcription_title">Pas encore de transcription</string>
+    <string name="transcriptions_no_transcription_desc">Générez une transcription sur l’appareil pour lire cet enregistrement sous forme de texte.</string>
+    <string name="transcriptions_delete">Supprimer</string>
+    <string name="transcriptions_delete_dialog_title">Supprimer la transcription ?</string>
+    <string name="transcriptions_delete_dialog_text">Cela supprime la transcription de cet enregistrement. Vous pourrez la générer à nouveau plus tard.</string>
+    <string name="transcriptions_delete_confirm">Supprimer</string>
+    <string name="transcriptions_cancel">Annuler</string>
+    <string name="transcriptions_generation_running">Transcription en cours…</string>
+    <string name="transcriptions_generation_enqueued">En attente de démarrage…</string>
+    <string name="transcriptions_generation_blocked">En attente de la fin d’une autre tâche…</string>
+    <string name="transcriptions_generation_failed">La transcription a échoué</string>
+    <string name="transcriptions_generation_canceled">Transcription annulée</string>
+    <string name="transcriptions_cancel_generation">Annuler</string>
+    <string name="transcriptions_retry_generation">Réessayer</string>
+    <string name="transcriptions_model_sheet_title">Choisir un modèle</string>
+    <string name="transcriptions_model_sheet_desc">Choisissez un modèle installé sur l’appareil pour transcrire cet enregistrement.</string>
+    <string name="transcriptions_no_models_title">Aucun modèle de transcription installé</string>
+    <string name="transcriptions_no_models_desc">Téléchargez un modèle depuis les paramètres de transcription pour commencer.</string>
+    <string name="transcriptions_open_settings">Ouvrir les paramètres de transcription</string>
+    <string name="transcriptions_model_locale">Langue : %1$s</string>
+    <string name="transcriptions_export">Exporter</string>
+    <string name="transcriptions_export_sheet_title">Exporter les transcriptions</string>
+    <string name="transcriptions_export_sheet_desc">Choisissez un format de fichier pour exporter cette transcription.</string>
+    <string name="transcriptions_export_action">Exporter</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">Sous-titres pour lecteurs vidéo</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">Sous-titres pour navigateurs</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">Paroles synchronisées pour lecteurs audio</string>
+    <string name="transcriptions_export_name_dialog_title">Nommez votre fichier</string>
+    <string name="transcriptions_export_name_label">Nom du fichier</string>
+</resources>

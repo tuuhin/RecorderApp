@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
 import com.eva.feature_recordings.search.contracts.RecognizeWithSpeechContract
-import com.eva.ui.R
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

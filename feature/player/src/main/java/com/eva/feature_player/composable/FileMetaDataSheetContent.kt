@@ -27,11 +27,11 @@ import androidx.compose.ui.unit.dp
 import com.eva.foundation.time.LocalTimeFormats
 import com.eva.player_shared.util.PlayerPreviewFakes
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.datetime.format
+import com.eva.feature_player.R
 
 @Composable
 fun FileMetaDataSheetContent(

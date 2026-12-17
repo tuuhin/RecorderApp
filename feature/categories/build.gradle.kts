@@ -18,7 +18,8 @@ dependencies {
 	implementation(libs.androidx.navigation.compose)
 	implementation(libs.androidx.hilt.navigation.compose)
 	//local
-	implementation(project(":core:ui"))
+	implementation(project(":core:designsystem"))
+	implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
 	implementation(project(":data:categories"))
 	implementation(project(":data:recordings"))

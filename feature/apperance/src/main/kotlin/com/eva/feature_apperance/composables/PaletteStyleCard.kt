@@ -33,11 +33,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.feature_apperance.models.AppSeedColors
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.theme.UIPaletteStyle
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.theme.UIPaletteStyle
+import com.eva.designsystem.R as UiR
+import com.eva.feature_apperance.R
 
 @Composable
 internal fun PaletteStyleListItem(
@@ -117,7 +118,7 @@ internal fun PaletteStyleSheet(
                                 enter = scaleIn(), exit = scaleOut(),
                             ) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_check_plain),
+                                    painter = painterResource(UiR.drawable.ic_check_plain),
                                     contentDescription = null,
                                 )
                             }

@@ -28,7 +28,8 @@ rootProject.name = "RecorderApp"
 // app
 include(":app")
 // core layer
-include(":core:ui")
+include(":core:designsystem")
+include(":core:navigation")
 include(":core:foundation")
 // data layer
 include(":data:location")

@@ -28,8 +28,8 @@ import com.eva.feature_recorder.util.drawRecorderTimeline
 import com.eva.foundation.audio.RecorderConstants
 import com.eva.recorder.utils.DeferredDurationList
 import com.eva.recorder.utils.DeferredRecordedPointList
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.R
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration.Companion.seconds
 
 @Composable

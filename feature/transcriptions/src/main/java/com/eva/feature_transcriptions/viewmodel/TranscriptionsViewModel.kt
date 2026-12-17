@@ -15,8 +15,8 @@ import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import com.eva.transcribe_offline.domain.exports.TranscriptionExportRepository
 import com.eva.transcribe_offline.domain.models.TranscriptionExportFormat
 import com.eva.transcribe_offline.domain.provider.RecordingsTranscriptionProvider
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.worker.controller.TranscriptionGenerationController
 import com.eva.worker.domain.WorkResource
 import dagger.assisted.Assisted

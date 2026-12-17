@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">Hapus</string>
+    <string name="manage_categories_top_bar_title">Kelola Kategori</string>
+    <string name="no_categories_found">Belum ada kategori</string>
+    <string name="create_category_title">Buat Kategori</string>
+    <string name="create_new_category_text">Kelompokkan kategori Anda dengan kategori kustom.</string>
+    <string name="delete_category_dialog_title">Hapus Kategori</string>
+    <string name="delete_category_dialog_text">Menghapus kategori tidak akan menghapus item audio; hanya referensinya yang dihapus.</string>
+    <string name="edit_category_title">Edit Kategori</string>
+    <string name="set_recording_category_action">Tetapkan Kategori</string>
+    <string name="create_category_action">Buat</string>
+    <string name="edit_category_action">Edit</string>
+    <string name="add_new_category">Kategori Baru</string>
+    <string name="category_icon_picker_title">Pilih ikon</string>
+    <string name="category_color_title">Pilih Warna</string>
+    <string name="category_type_label">Label</string>
+    <string name="category_type_important">Penting</string>
+    <string name="category_type_work">Kerja</string>
+    <string name="category_type_music">Musik</string>
+    <string name="category_type_group">Grup</string>
+    <string name="category_type_song">Lagu</string>
+    <string name="category_type_study">Belajar</string>
+    <string name="category_type_message">Pesan</string>
+    <string name="category_type_unknown">Tidak diketahui</string>
+    <string name="menu_option_edit">Edit</string>
+    <string name="select_category_screen">Pilih Kategori</string>
+</resources>

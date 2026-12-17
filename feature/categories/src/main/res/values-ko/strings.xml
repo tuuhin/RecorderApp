@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">삭제</string>
+    <string name="manage_categories_top_bar_title">카테고리 관리</string>
+    <string name="no_categories_found">추가된 카테고리가 없습니다</string>
+    <string name="create_category_title">카테고리 만들기</string>
+    <string name="create_new_category_text">사용자 지정 카테고리로 카테고리를 그룹화하세요.</string>
+    <string name="delete_category_dialog_title">카테고리 제거</string>
+    <string name="delete_category_dialog_text">카테고리를 제거해도 오디오 항목은 삭제되지 않고 참조만 지워집니다.</string>
+    <string name="edit_category_title">카테고리 편집</string>
+    <string name="set_recording_category_action">카테고리 설정</string>
+    <string name="create_category_action">만들기</string>
+    <string name="edit_category_action">편집</string>
+    <string name="add_new_category">새 카테고리</string>
+    <string name="category_icon_picker_title">아이콘 선택</string>
+    <string name="category_color_title">색상 선택</string>
+    <string name="category_type_label">라벨</string>
+    <string name="category_type_important">중요</string>
+    <string name="category_type_work">업무</string>
+    <string name="category_type_music">음악</string>
+    <string name="category_type_group">그룹</string>
+    <string name="category_type_song">노래</string>
+    <string name="category_type_study">공부</string>
+    <string name="category_type_message">메시지</string>
+    <string name="category_type_unknown">알 수 없음</string>
+    <string name="menu_option_edit">편집</string>
+    <string name="select_category_screen">카테고리 선택</string>
+</resources>

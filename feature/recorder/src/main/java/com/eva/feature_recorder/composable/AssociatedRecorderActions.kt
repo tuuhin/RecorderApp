@@ -24,7 +24,8 @@ import androidx.compose.ui.res.stringResource
 import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.recorder.domain.models.RecorderState
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recorder.R
 
 @Composable
 internal fun AssociatedRecorderActions(
@@ -70,12 +71,12 @@ internal fun AssociatedRecorderActions(
             contentPadding = ToggleButtonDefaults.contentPaddingFor(ButtonDefaults.ExtraSmallContainerHeight, true),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_speech_to_text),
+                painter = painterResource(UiR.drawable.ic_speech_to_text),
                 contentDescription = "Transcriptions",
                 modifier = Modifier.size(ToggleButtonDefaults.IconSize),
             )
             Spacer(modifier = Modifier.width(ToggleButtonDefaults.IconSpacing))
-            Text(text = stringResource(R.string.app_settings_transcriptions))
+            Text(text = stringResource(UiR.string.app_settings_transcriptions))
         }
         ToggleButton(
             checked = true,
@@ -93,7 +94,7 @@ internal fun AssociatedRecorderActions(
             contentPadding = ToggleButtonDefaults.contentPaddingFor(ButtonDefaults.ExtraSmallContainerHeight, true),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_boomark_add),
+                painter = painterResource(UiR.drawable.ic_boomark_add),
                 contentDescription = null,
                 modifier = Modifier.size(ToggleButtonDefaults.IconSize),
             )

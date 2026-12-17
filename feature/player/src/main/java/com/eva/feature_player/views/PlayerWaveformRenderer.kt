@@ -14,7 +14,7 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withTranslation
 import com.eva.foundation.audio.RecorderConstants
-import com.eva.ui.R
+import com.eva.designsystem.R
 import kotlin.math.ceil
 import kotlin.math.floor
 

@@ -11,8 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun LocationInfoDialog(
@@ -32,14 +33,14 @@ internal fun LocationInfoDialog(
 		},
 		dismissButton = {
 			TextButton(onClick = onDismiss) {
-				Text(text = stringResource(R.string.action_cancel))
+				Text(text = stringResource(UiR.string.action_cancel))
 			}
 		},
 		text = { Text(text = stringResource(id = R.string.recording_settings_add_location_info_text_explained)) },
 		title = { Text(text = stringResource(id = R.string.recording_settings_add_location_info_title)) },
 		icon = {
 			Icon(
-				painter = painterResource(id = R.drawable.ic_location),
+				painter = painterResource(id = UiR.drawable.ic_location),
 				contentDescription = stringResource(id = R.string.recording_settings_add_location_info_title),
 			)
 		},

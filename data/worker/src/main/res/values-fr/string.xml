@@ -21,4 +21,6 @@
     <string name="transcription_worker_completed_text">Transcription générée avec succès</string>
     <string name="transcription_worker_failed_text">Impossible de générer la transcription</string>
     <string name="transcription_worker_invalid_input_text">L’identifiant de l’enregistrement ou du modèle est manquant</string>
+    <string name="save_edit_item_work_title">Enregistrement du média</string>
+    <string name="save_edit_item_work_text">Enregistrement du média modifié dans le stockage</string>
 </resources>

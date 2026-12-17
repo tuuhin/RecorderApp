@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">已暂停</string>
+    <string name="recorder_permission_not_found">未找到录音权限</string>
+    <string name="recorder_permission_not_found_desc">这是一个录音应用，请允许录音以便应用正常运行</string>
+    <string name="menu_option_settings">设置</string>
+    <string name="recorder_top_bar_title">录音机</string>
+    <string name="recorder_action_start">录音</string>
+    <string name="recorder_state_preparing">正在初始化</string>
+    <string name="show_recordings_list">列表</string>
+    <string name="dialog_action_discard">放弃</string>
+    <string name="cancel_recording_dialog_title">取消录音</string>
+    <string name="cancel_recording_dialog_text">确定要取消此录音吗？取消后将无法恢复</string>
+    <string name="dialog_action_done">完成</string>
+    <string name="save_recording_dialog_title">保存录音</string>
+    <string name="save_recording_dialog_text">确定已完成录音吗？</string>
+    <string name="add_recording_bookmark">书签</string>
+    <string name="recorder_transcriptions_about_dialog_title">实时转录</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">实时转录未启用。请在设置中开启，以便录音时进行实时转录</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">实时转录已启用，但尚未选择模型。请在设置中选择模型以开始转录</string>
+    <string name="recorder_transcriptions_status_enabled">实时转录已开启，将在开始录音时自动启动。</string>
+    <string name="recorder_transcriptions_status_off">实时转录已关闭。</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">此模型已不再受支持，将无法转录。请在设置中选择其他模型。</string>
+    <string name="recorder_transcription_listening">正在聆听。</string>
+    <string name="recorder_transcription_failed">转录失败</string>
+    <string name="action_play">播放</string>
+</resources>

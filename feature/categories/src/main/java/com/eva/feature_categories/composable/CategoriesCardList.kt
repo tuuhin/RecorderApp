@@ -26,10 +26,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_categories.CategoriesPreviewFakes
-import com.eva.ui.R
-import com.eva.ui.composables.ListLoadingAnimation
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.ListLoadingAnimation
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
+import com.eva.feature_categories.R
 
 @Composable
 internal fun CategoriesCardList(

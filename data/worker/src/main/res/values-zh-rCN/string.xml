@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">转录生成成功</string>
     <string name="transcription_worker_failed_text">无法生成转录</string>
     <string name="transcription_worker_invalid_input_text">缺少录音 ID 或模型 ID</string>
+    <string name="save_edit_item_work_title">正在保存媒体</string>
+    <string name="save_edit_item_work_text">正在将编辑后的媒体保存到存储空间</string>
 </resources>

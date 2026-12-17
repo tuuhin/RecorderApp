@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">Аудіофайл не знайдено</string>
+    <string name="music_file_not_found_desc">Переконайтеся, що цей файл існує у сховищі</string>
+    <string name="audio_content_preparing">Підготовка аудіо</string>
+    <string name="move_back_to_list">Повернутися до списку</string>
+</resources>

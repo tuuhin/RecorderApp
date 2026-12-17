@@ -27,8 +27,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @Composable
 internal fun AddBookmarkDialogContent(
@@ -87,7 +88,7 @@ internal fun AddBookmarkDialogContent(
                     contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.ExtraSmallContainerHeight, false),
                 ) {
                     Text(
-                        text = stringResource(id = R.string.action_cancel),
+                        text = stringResource(id = UiR.string.action_cancel),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                     )
                 }
@@ -97,7 +98,7 @@ internal fun AddBookmarkDialogContent(
                     contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.ExtraSmallContainerHeight, false),
                 ) {
                     val buttonText = if (isUpdate) stringResource(R.string.menu_option_update)
-                    else stringResource(id = R.string.menu_option_create)
+                    else stringResource(id = UiR.string.menu_option_create)
                     Text(
                         text = buttonText,
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),

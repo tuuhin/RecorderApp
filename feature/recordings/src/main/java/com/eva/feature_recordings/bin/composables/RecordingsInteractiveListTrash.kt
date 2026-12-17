@@ -36,10 +36,11 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_recordings.bin.state.SelectableTrashRecordings
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.recordings.domain.models.TrashRecordingModel
-import com.eva.ui.R
-import com.eva.ui.composables.ListLoadingAnimation
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.ListLoadingAnimation
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @Composable
 internal fun TrashRecordingsInteractiveList(
@@ -115,7 +116,7 @@ private fun TrashInfoCard(
         modifier = modifier,
     ) {
         Row(
-            modifier = Modifier.padding(dimensionResource(R.dimen.sc_padding)),
+            modifier = Modifier.padding(dimensionResource(UiR.dimen.sc_padding)),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -126,7 +127,7 @@ private fun TrashInfoCard(
                 modifier = Modifier.size(42.dp),
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_info),
+                    painter = painterResource(id = UiR.drawable.ic_info),
                     contentDescription = stringResource(R.string.extras_info),
                     modifier = Modifier.padding(8.dp),
                 )

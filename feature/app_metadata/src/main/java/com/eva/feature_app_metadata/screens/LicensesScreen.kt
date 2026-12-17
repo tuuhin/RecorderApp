@@ -36,15 +36,15 @@ import com.eva.feature_app_metadata.R
 import com.eva.feature_app_metadata.utils.AppIntentActions
 import com.eva.feature_app_metadata.utils.AppIntentLauncherContract
 import com.eva.feature_app_metadata.utils.AppIntentRequest
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
 import com.mikepenz.aboutlibraries.Libs
 import com.mikepenz.aboutlibraries.entity.Library
 import com.mikepenz.aboutlibraries.entity.License
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import com.mikepenz.aboutlibraries.ui.compose.variant.LibraryDetailMode
-import com.eva.ui.R as UiR
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun LicensesScreen(

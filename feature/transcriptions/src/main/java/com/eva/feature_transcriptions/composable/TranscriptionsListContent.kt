@@ -29,11 +29,12 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_transcriptions.PreviewFakes
 import com.eva.transcribe_offline.domain.models.TranscriptionBlockModel
 import com.eva.transcribe_offline.domain.models.TranscriptionModel
-import com.eva.ui.R
-import com.eva.ui.composables.DurationText
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.DurationText
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration
+import com.eva.designsystem.R as UiR
+import com.eva.feature_transcriptions.R
 
 @Composable
 internal fun TranscriptionListContent(
@@ -97,7 +98,7 @@ internal fun TranscriptionBlockItem(
             verticalAlignment = Alignment.Top,
             modifier = Modifier
                 .height(IntrinsicSize.Max)
-                .padding(all = dimensionResource(R.dimen.card_padding)),
+                .padding(all = dimensionResource(UiR.dimen.card_padding)),
         ) {
             Column(
                 verticalArrangement = Arrangement.SpaceBetween,

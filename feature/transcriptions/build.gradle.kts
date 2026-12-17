@@ -18,7 +18,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
 
     //core
-    implementation(project(":core:ui"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
     implementation(project(":data:transcribe-offline"))
 

@@ -33,9 +33,9 @@ import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerPlayBackSpeed
 import com.eva.player.domain.model.PlayerState
 import com.eva.player_shared.composables.AnimatedPlayPauseButton
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.coroutines.launch
+import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

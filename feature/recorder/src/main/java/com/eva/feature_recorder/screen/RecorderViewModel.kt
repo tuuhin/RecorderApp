@@ -11,8 +11,8 @@ import com.eva.recorder.domain.models.RecorderState
 import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds

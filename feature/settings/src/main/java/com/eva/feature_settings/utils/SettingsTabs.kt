@@ -2,7 +2,7 @@ package com.eva.feature_settings.utils
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.eva.ui.R
+import com.eva.feature_settings.R
 
 internal enum class SettingsTabs(
 	val tabIndex: Int,

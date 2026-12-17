@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unable_to_open_audio_file">선택한 오디오 파일을 열 수 없습니다</string>
+</resources>

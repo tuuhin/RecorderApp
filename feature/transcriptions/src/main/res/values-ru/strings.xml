@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">Транскрипции</string>
+    <string name="transcriptions_more_options">Дополнительные параметры</string>
+    <string name="transcriptions_generate">Создать транскрипцию</string>
+    <string name="transcriptions_generate_action">Создать</string>
+    <string name="transcriptions_regenerate">Создать заново</string>
+    <string name="transcriptions_no_transcription_title">Транскрипции пока нет</string>
+    <string name="transcriptions_no_transcription_desc">Создайте транскрипцию на устройстве, чтобы читать эту запись как текст.</string>
+    <string name="transcriptions_delete">Удалить</string>
+    <string name="transcriptions_delete_dialog_title">Удалить транскрипцию?</string>
+    <string name="transcriptions_delete_dialog_text">Транскрипция этой записи будет удалена. Вы сможете создать её заново позже.</string>
+    <string name="transcriptions_delete_confirm">Удалить</string>
+    <string name="transcriptions_cancel">Отмена</string>
+    <string name="transcriptions_generation_running">Транскрибирование…</string>
+    <string name="transcriptions_generation_enqueued">Ожидание запуска…</string>
+    <string name="transcriptions_generation_blocked">Ожидание завершения другой задачи…</string>
+    <string name="transcriptions_generation_failed">Не удалось создать транскрипцию</string>
+    <string name="transcriptions_generation_canceled">Транскрипция отменена</string>
+    <string name="transcriptions_cancel_generation">Отмена</string>
+    <string name="transcriptions_retry_generation">Повторить</string>
+    <string name="transcriptions_model_sheet_title">Выберите модель</string>
+    <string name="transcriptions_model_sheet_desc">Выберите установленную на устройстве модель для транскрипции этой записи.</string>
+    <string name="transcriptions_no_models_title">Модель транскрипции не установлена</string>
+    <string name="transcriptions_no_models_desc">Загрузите модель в настройках транскрипции, чтобы начать.</string>
+    <string name="transcriptions_open_settings">Открыть настройки транскрипции</string>
+    <string name="transcriptions_model_locale">Язык: %1$s</string>
+    <string name="transcriptions_export">Экспорт</string>
+    <string name="transcriptions_export_sheet_title">Экспорт транскрипций</string>
+    <string name="transcriptions_export_sheet_desc">Выберите формат файла для экспорта этой транскрипции.</string>
+    <string name="transcriptions_export_action">Экспорт</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">Субтитры для видеоплееров</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">Субтитры для браузеров</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">Синхронизированные тексты для аудиоплееров</string>
+    <string name="transcriptions_export_name_dialog_title">Введите имя файла</string>
+    <string name="transcriptions_export_name_label">Имя файла</string>
+</resources>

@@ -31,14 +31,14 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.editor.domain.model.AudioClipConfig
 import com.eva.feature_editor.event.EditorScreenEvent
-import com.eva.ui.R
-import com.eva.ui.composables.DurationText
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.DurationText
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
+import com.eva.feature_editor.R
 
 @Composable
 private fun AudioClipChip(

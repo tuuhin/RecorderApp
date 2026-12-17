@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">权限</string>
+    <string name="onboarding_page_title_permissions_text">应用顺利运行所需的权限列表。还有其他不重要的权限</string>
+    <string name="onboarding_page_permission_mic">录制音频</string>
+    <string name="onboarding_page_permission_mic_desc">录音权限用于录制音频</string>
+    <string name="onboarding_page_permission_notification">发送通知</string>
+    <string name="onboarding_page_permission_notification_desc">显示正在进行的录音和音频播放</string>
+    <string name="onboarding_page_permission_media">读取音频文件</string>
+    <string name="onboarding_page_permission_media_desc">读取设备中的音频文件</string>
+    <string name="onboarding_page_permission_all_granted">已授予所有必需的权限</string>
+    <string name="onboarding_page_feature_title">录音、播放、编辑和整理</string>
+    <string name="onboarding_page_feature_desc">录制、润色并集中保存每一条笔记。</string>
+    <string name="onboarding_page_welcome_page_text">录制、转写并润色您的语音笔记——一切都在您的设备上完成。</string>
+    <string name="onboarding_feature_record">即刻录制高品质音频</string>
+    <string name="onboarding_feature_codecs">无损 FLAC 与 WAV 编码</string>
+    <string name="onboarding_feature_play">使用完整控件播放</string>
+    <string name="onboarding_feature_edit">精确地裁剪与剪切</string>
+    <string name="onboarding_feature_organize">用分类和书签进行整理</string>
+    <string name="onboarding_page_smart_title">智能功能，尽在您的设备</string>
+    <string name="onboarding_smart_transcribe">私密的语音转文字</string>
+    <string name="onboarding_smart_live">实时转写</string>
+    <string name="onboarding_smart_enhance">语音增强</string>
+    <string name="onboarding_page_smart_desc">转写、字幕与降噪——一切都不会离开您的手机。</string>
+    <string name="onboarding_page_permission_denied_text">部分权限已被拒绝。您可以随时在设置中启用它们。</string>
+    <string name="action_get_started">开始使用</string>
+    <string name="action_skip">跳过</string>
+    <string name="action_previous">上一步</string>
+    <string name="action_continue">继续</string>
+    <string name="onboarding_page_welcome_message">欢迎使用 %s</string>
+</resources>

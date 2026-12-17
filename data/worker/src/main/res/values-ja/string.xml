@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">文字起こしを生成しました</string>
     <string name="transcription_worker_failed_text">文字起こしを生成できませんでした</string>
     <string name="transcription_worker_invalid_input_text">録音 ID またはモデル ID がありません</string>
+    <string name="save_edit_item_work_title">メディアを保存中</string>
+    <string name="save_edit_item_work_text">編集したメディアをストレージに保存中</string>
 </resources>

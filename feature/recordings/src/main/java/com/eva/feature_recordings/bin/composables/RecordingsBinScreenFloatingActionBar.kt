@@ -35,7 +35,8 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -132,7 +133,7 @@ private fun DeleteTrashFloatingActionBar(
                     ),
                 ) {
                     Text(
-                        text = stringResource(id = R.string.recording_action_delete),
+                        text = stringResource(id = UiR.string.recording_action_delete),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                     )
                 }
@@ -147,7 +148,7 @@ private fun DeleteTrashFloatingActionBar(
                     ),
                 ) {
                     Text(
-                        text = stringResource(id = R.string.action_cancel),
+                        text = stringResource(id = UiR.string.action_cancel),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                     )
                 }
@@ -156,8 +157,8 @@ private fun DeleteTrashFloatingActionBar(
             text = { Text(text = stringResource(id = R.string.recording_permanent_delete_dialog_text)) },
             icon = {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_delete),
-                    contentDescription = stringResource(R.string.recording_action_delete),
+                    painter = painterResource(id = UiR.drawable.ic_delete),
+                    contentDescription = stringResource(UiR.string.recording_action_delete),
                 )
             },
         )
@@ -169,8 +170,8 @@ private fun DeleteTrashFloatingActionBar(
         modifier = modifier,
     ) {
         Icon(
-            painter = painterResource(id = R.drawable.ic_delete),
-            contentDescription = stringResource(id = R.string.recording_action_delete),
+            painter = painterResource(id = UiR.drawable.ic_delete),
+            contentDescription = stringResource(id = UiR.string.recording_action_delete),
             modifier = Modifier.size(28.dp),
         )
     }
@@ -216,7 +217,7 @@ private fun RestoreTrashButton(
                     ),
                 ) {
                     Text(
-                        text = stringResource(id = R.string.action_cancel),
+                        text = stringResource(id = UiR.string.action_cancel),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                     )
                 }

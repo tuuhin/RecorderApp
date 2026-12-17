@@ -43,10 +43,11 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_apperance.models.isDark
 import com.eva.feature_apperance.state.AppearanceSettingsEvent
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.theme.UIPaletteStyle
-import com.eva.ui.theme.UIThemeMode
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.theme.UIPaletteStyle
+import com.eva.designsystem.theme.UIThemeMode
+import com.eva.designsystem.R as UiR
+import com.eva.feature_apperance.R
 
 @Composable
 internal fun AppearanceSettingsContent(
@@ -175,7 +176,7 @@ private fun SwitchListItem(
                 modifier = Modifier.size(40.dp),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_paint),
+                    painter = painterResource(UiR.drawable.ic_paint),
                     contentDescription = null,
                     modifier = Modifier.padding(8.dp),
                 )

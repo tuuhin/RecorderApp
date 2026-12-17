@@ -27,9 +27,9 @@ import com.eva.feature_settings.speechEnhancementSettingsRoute
 import com.eva.feature_settings.transcriptionSettingsRoute
 import com.eva.recorderapp.R
 import com.eva.recorderapp.navigation.navgraph.playerNavGraph
-import com.eva.ui.navigation.NavRoutes
-import com.eva.ui.utils.LocalSharedTransitionScopeProvider
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.navigation.NavRoutes
+import com.eva.designsystem.utils.LocalSharedTransitionScopeProvider
+import com.eva.designsystem.utils.LocalSnackBarProvider
 
 @Composable
 fun AppNavHost(

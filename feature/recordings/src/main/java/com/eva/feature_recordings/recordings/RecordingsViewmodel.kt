@@ -20,8 +20,8 @@ import com.eva.interactions.domain.ShareRecordingsUtil
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
 import com.eva.recordings.domain.provider.TrashRecordingsProvider
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.use_case.usecases.RecordingsFromCategoriesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject

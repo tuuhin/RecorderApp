@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">حذف</string>
+    <string name="manage_categories_top_bar_title">إدارة الفئات</string>
+    <string name="no_categories_found">لا توجد فئات مضافة</string>
+    <string name="create_category_title">إنشاء فئة</string>
+    <string name="create_new_category_text">اجمع فئاتك باستخدام فئات مخصصة.</string>
+    <string name="delete_category_dialog_title">إزالة الفئة</string>
+    <string name="delete_category_dialog_text">إزالة الفئة لن تحذف عنصراً صوتياً، بل تُمسح المراجع فقط.</string>
+    <string name="edit_category_title">تعديل الفئة</string>
+    <string name="set_recording_category_action">تعيين الفئة</string>
+    <string name="create_category_action">إنشاء</string>
+    <string name="edit_category_action">تعديل</string>
+    <string name="add_new_category">فئة جديدة</string>
+    <string name="category_icon_picker_title">اختر أيقونة</string>
+    <string name="category_color_title">اختر لوناً</string>
+    <string name="category_type_label">تسمية</string>
+    <string name="category_type_important">مهم</string>
+    <string name="category_type_work">العمل</string>
+    <string name="category_type_music">الموسيقى</string>
+    <string name="category_type_group">مجموعة</string>
+    <string name="category_type_song">أغنية</string>
+    <string name="category_type_study">الدراسة</string>
+    <string name="category_type_message">رسالة</string>
+    <string name="category_type_unknown">غير معروف</string>
+    <string name="menu_option_edit">تعديل</string>
+    <string name="select_category_screen">اختر فئة</string>
+</resources>

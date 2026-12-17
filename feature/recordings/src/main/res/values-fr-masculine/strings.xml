@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recording_permanent_delete_dialog_text">Les enregistrements seront définitivement supprimés. Êtes-vous sûr de vouloir les supprimer ? Ils ne pourront pas être restaurés ultérieurement</string>
+</resources>

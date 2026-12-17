@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delete_stt_model_dialog_text">¿Seguro que quieres eliminar el archivo de traducción? Al eliminarlo, impedirás las transcripciones en tiempo real</string>
+</resources>

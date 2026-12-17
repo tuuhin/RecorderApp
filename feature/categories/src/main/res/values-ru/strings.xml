@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">Удалить</string>
+    <string name="manage_categories_top_bar_title">Управление категориями</string>
+    <string name="no_categories_found">Категории не добавлены</string>
+    <string name="create_category_title">Создать категорию</string>
+    <string name="create_new_category_text">Группируйте категории с помощью пользовательских категорий.</string>
+    <string name="delete_category_dialog_title">Удалить категорию</string>
+    <string name="delete_category_dialog_text">Удаление категории не удалит аудиозапись, будут удалены только ссылки на неё.</string>
+    <string name="edit_category_title">Изменить категорию</string>
+    <string name="set_recording_category_action">Установить категорию</string>
+    <string name="create_category_action">Создать</string>
+    <string name="edit_category_action">Изменить</string>
+    <string name="add_new_category">Новая категория</string>
+    <string name="category_icon_picker_title">Выбрать значок</string>
+    <string name="category_color_title">Выбрать цвет</string>
+    <string name="category_type_label">Метка</string>
+    <string name="category_type_important">Важное</string>
+    <string name="category_type_work">Работа</string>
+    <string name="category_type_music">Музыка</string>
+    <string name="category_type_group">Группа</string>
+    <string name="category_type_song">Песня</string>
+    <string name="category_type_study">Учёба</string>
+    <string name="category_type_message">Сообщение</string>
+    <string name="category_type_unknown">Неизвестно</string>
+    <string name="menu_option_edit">Изменить</string>
+    <string name="select_category_screen">Выбрать категорию</string>
+</resources>

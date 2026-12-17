@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.result.contract.ActivityResultContract
-import com.eva.ui.R
 import java.util.Locale
+import com.eva.feature_recordings.R
 
 internal class RecognizeWithSpeechContract : ActivityResultContract<Unit, List<String>>() {
 

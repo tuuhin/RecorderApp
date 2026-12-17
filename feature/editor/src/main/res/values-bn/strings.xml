@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">সম্পাদনা</string>
+    <string name="action_save">সংরক্ষণ</string>
+    <string name="action_export">রপ্তানি</string>
+    <string name="tooltip_text_editor_cut">নির্বাচিত অঞ্চল সরান</string>
+    <string name="tooltip_text_editor_crop">অনির্বাচিত অঞ্চলটি সরান</string>
+    <string name="export_bottom_sheet_text">রূপান্তর সম্পন্ন হয়েছে, ফাইলটি স্টোরেজে সংরক্ষণ করতে রপ্তানি করুন।</string>
+    <string name="transform_bottom_sheet_text">বিষয়বস্তু রূপান্তর করতে প্রস্তুত</string>
+    <string name="transforming_media_bottom_sheet_text">মিডিয়া রূপান্তর করা হচ্ছে</string>
+    <string name="action_transform">রূপান্তর</string>
+    <string name="action_transforming">রূপান্তর করা হচ্ছে</string>
+    <string name="action_undo">পূর্বাবস্থা</string>
+    <string name="action_redo">পুনরায় করা</string>
+    <string name="action_exit">বাতিল</string>
+    <string name="editor_screen_exiting_warning_dialog_title">এডিট বাতিল করুন</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">এডিটর স্ক্রিন থেকে বেরিয়ে গেলে আপনার সম্পাদনা বাতিল হয়ে যাবে</string>
+    <string name="editor_action_cut_description">কাটার কাজ</string>
+    <string name="editor_action_crop_description">ক্রপ করার কাজ</string>
+    <string name="editor_subtract_second_description">এক সেকেন্ড কমান</string>
+    <string name="editor_add_second_description">এক সেকেন্ড যোগ করুন</string>
+    <string name="editor_undo_description">পূর্বাবস্থায় ফেরান</string>
+    <string name="editor_redo_description">আবার করুন</string>
+    <string name="editor_transformation_description">রূপান্তর</string>
+    <string name="editor_success_description">সফল</string>
+    <string name="action_cut">কাট</string>
+    <string name="action_crop">ক্রপ</string>
+    <string name="transform_sheet_subtitle">আপনার পরিবর্তনগুলি রূপান্তর ও রপ্তানি করুন</string>
+</resources>

@@ -26,7 +26,8 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_settings.utils.SpeechEnhancerDownloadState
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsUIModel
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun SpeechEnhancerDownloadSection(
@@ -39,7 +40,7 @@ internal fun SpeechEnhancerDownloadSection(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (uiModel.modelStatus == SpeechModelInstalledState.CORRUPTED) {
-            SpeechEnhancerErrorHint(text = stringResource(id = R.string.speech_enhancement_corrupted))
+            SpeechEnhancerErrorHint(text = stringResource(id = UiR.string.speech_enhancement_corrupted))
         }
         if (uiModel.downloadState is SpeechEnhancerDownloadState.FailedOrCancelled) {
             SpeechEnhancerErrorHint(text = stringResource(id = R.string.speech_enhancement_download_failed))
@@ -166,7 +167,7 @@ private fun SpeechEnhancerErrorHint(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_ai_failed),
+                painter = painterResource(UiR.drawable.ic_ai_failed),
                 contentDescription = null,
             )
             Text(

@@ -47,10 +47,11 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recorder.R
 
 @Composable
 internal fun RecorderTopBar(
@@ -155,7 +156,7 @@ fun RecorderTopBarActions(
                         ),
                         tooltip = {
                             PlainTooltip {
-                                Text(text = stringResource(id = R.string.menu_more_option))
+                                Text(text = stringResource(id = UiR.string.menu_more_option))
                             }
                         },
                         state = rememberTooltipState(),
@@ -165,7 +166,7 @@ fun RecorderTopBarActions(
                             onCheckedChange = { showDropDown = it },
                         ) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_keyboard_arrow_down),
+                                painter = painterResource(UiR.drawable.ic_keyboard_arrow_down),
                                 modifier =
                                     Modifier
                                         .size(SplitButtonDefaults.TrailingIconSize)
@@ -180,15 +181,15 @@ fun RecorderTopBarActions(
                         shape = MaterialTheme.shapes.medium,
                     ) {
                         DropdownMenuItem(
-                            text = { Text(text = stringResource(id = R.string.menu_option_recycle_bin)) },
+                            text = { Text(text = stringResource(id = UiR.string.menu_option_recycle_bin)) },
                             onClick = {
                                 onNavigateToBin()
                                 showDropDown = false
                             },
                             leadingIcon = {
                                 Icon(
-                                    painter = painterResource(id = R.drawable.ic_delete),
-                                    contentDescription = stringResource(id = R.string.menu_option_recycle_bin),
+                                    painter = painterResource(id = UiR.drawable.ic_delete),
+                                    contentDescription = stringResource(id = UiR.string.menu_option_recycle_bin),
                                 )
                             },
                         )
@@ -200,7 +201,7 @@ fun RecorderTopBarActions(
                             },
                             leadingIcon = {
                                 Icon(
-                                    painter = painterResource(id = R.drawable.ic_settings),
+                                    painter = painterResource(id = UiR.drawable.ic_settings),
                                     contentDescription = stringResource(id = R.string.menu_option_settings),
                                 )
                             },

@@ -54,12 +54,13 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.foundation.time.LocalTimeFormats
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.datetime.format
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -111,7 +112,7 @@ internal fun RecordingCard(
             modifier = Modifier
 
                 .fillMaxWidth()
-                .padding(all = dimensionResource(id = R.dimen.card_padding)),
+                .padding(all = dimensionResource(id = UiR.dimen.card_padding)),
         ) {
             AnimatedContent(
                 targetState = isSelectable,
@@ -135,7 +136,7 @@ internal fun RecordingCard(
                     modifier = Modifier.size(40.dp),
                 ) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_microphone),
+                        painter = painterResource(id = UiR.drawable.ic_microphone),
                         contentDescription = null,
                         modifier = Modifier.padding(8.dp),
                     )
@@ -185,8 +186,8 @@ internal fun RecordingCard(
                     exit = scaleOut() + fadeOut(),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_star_filled),
-                        contentDescription = stringResource(R.string.menu_option_favourite),
+                        painter = painterResource(UiR.drawable.ic_star_filled),
+                        contentDescription = stringResource(UiR.string.menu_option_favourite),
                         tint = MaterialTheme.colorScheme.secondary,
                         modifier = Modifier.size(20.dp),
                     )

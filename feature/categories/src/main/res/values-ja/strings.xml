@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">削除</string>
+    <string name="manage_categories_top_bar_title">カテゴリを管理</string>
+    <string name="no_categories_found">カテゴリがありません</string>
+    <string name="create_category_title">カテゴリを作成</string>
+    <string name="create_new_category_text">カスタムカテゴリでカテゴリをまとめましょう。</string>
+    <string name="delete_category_dialog_title">カテゴリを削除</string>
+    <string name="delete_category_dialog_text">カテゴリを削除してもオーディオ項目は削除されず、参照だけが消えます。</string>
+    <string name="edit_category_title">カテゴリを編集</string>
+    <string name="set_recording_category_action">カテゴリを設定</string>
+    <string name="create_category_action">作成</string>
+    <string name="edit_category_action">編集</string>
+    <string name="add_new_category">新しいカテゴリ</string>
+    <string name="category_icon_picker_title">アイコンを選択</string>
+    <string name="category_color_title">色を選択</string>
+    <string name="category_type_label">ラベル</string>
+    <string name="category_type_important">重要</string>
+    <string name="category_type_work">仕事</string>
+    <string name="category_type_music">音楽</string>
+    <string name="category_type_group">グループ</string>
+    <string name="category_type_song">曲</string>
+    <string name="category_type_study">勉強</string>
+    <string name="category_type_message">メッセージ</string>
+    <string name="category_type_unknown">不明</string>
+    <string name="menu_option_edit">編集</string>
+    <string name="select_category_screen">カテゴリを選択</string>
+</resources>

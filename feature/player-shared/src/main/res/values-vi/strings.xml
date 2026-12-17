@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">Không tìm thấy tệp âm thanh</string>
+    <string name="music_file_not_found_desc">Đảm bảo tệp này tồn tại trong bộ nhớ của bạn</string>
+    <string name="audio_content_preparing">Đang chuẩn bị âm thanh</string>
+    <string name="move_back_to_list">Trở lại danh sách</string>
+</resources>

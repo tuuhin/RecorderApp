@@ -50,12 +50,13 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eva.player.domain.model.PlayerPlayBackSpeed
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,9 +100,9 @@ private fun PlayBackSpeedSelector(
     onSpeedSelected: (PlayerPlayBackSpeed) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(
-        start = dimensionResource(R.dimen.sheet_padding_horizontal),
-        end = dimensionResource(R.dimen.sheet_padding_horizontal),
-        bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+        start = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+        end = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+        bottom = dimensionResource(UiR.dimen.sheet_padding_bottom),
     ),
 ) {
     val sliderState = remember {
@@ -172,7 +173,7 @@ fun AudioPlaybackSpeedSelectorUnconfined(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.sc_padding)),
+                .padding(dimensionResource(UiR.dimen.sc_padding)),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -265,7 +266,7 @@ private fun AudioPlayBackSpeedSelectorConfined(
         shape = shape,
     ) {
         FlexBox(
-            modifier = Modifier.padding(dimensionResource(R.dimen.card_padding)),
+            modifier = Modifier.padding(dimensionResource(UiR.dimen.card_padding)),
             config = {
                 direction(FlexDirection.Row)
                 wrap(FlexWrap.Wrap)
@@ -315,9 +316,9 @@ private fun PlayBackSpeedSelectorPreview() = RecorderAppTheme {
             onDismiss = {},
             modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(
-                start = dimensionResource(R.dimen.sheet_padding_horizontal),
-                end = dimensionResource(R.dimen.sheet_padding_horizontal),
-                bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+                start = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+                end = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+                bottom = dimensionResource(UiR.dimen.sheet_padding_bottom),
             ),
         )
     }

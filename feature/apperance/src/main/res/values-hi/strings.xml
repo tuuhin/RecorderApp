@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">थीम</string>
+    <string name="appearance_theme_mode_title">ऐप थीम</string>
+    <string name="appearance_theme_mode_system">सिस्टम</string>
+    <string name="appearance_theme_mode_light">हल्का</string>
+    <string name="appearance_theme_mode_dark">गहरा</string>
+    <string name="appearance_dynamic_color_title">Material थीम</string>
+    <string name="appearance_dynamic_color_desc">आपके वॉलपेपर पर आधारित थीम</string>
+    <string name="appearance_section_palette">पैलेट</string>
+    <string name="appearance_seed_color_title">सीड रंग</string>
+    <string name="appearance_seed_color_desc">वह रंग जिससे पैलेट बनाया जाता है</string>
+    <string name="appearance_seed_color_from_image">छवि</string>
+    <string name="appearance_picker_title">सीड रंग</string>
+    <string name="appearance_picker_hue">ह्यू</string>
+    <string name="appearance_picker_chroma">क्रोमा</string>
+    <string name="appearance_picker_tone">टोन</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">टोन</string>
+    <string name="appearance_picker_tone_stop">टोन %1$d</string>
+    <string name="appearance_picker_tones_chroma">क्रोमा %1$d पर</string>
+    <string name="appearance_picker_tone_top">टोन %1$d</string>
+    <string name="appearance_picker_chroma_span">क्रोमा %1$d तक</string>
+    <string name="appearance_picker_cancel">रद्द करें</string>
+    <string name="appearance_picker_done">पूर्ण</string>
+    <string name="appearance_palette_style_title">पैलेट शैली</string>
+    <string name="appearance_palette_style_picker_title">पैलेट शैली</string>
+    <string name="appearance_palette_style_tonal_spot">टोनल स्पॉट</string>
+    <string name="appearance_palette_style_vibrant">जीवंत</string>
+    <string name="appearance_palette_style_expressive">अभिव्यंजक</string>
+    <string name="appearance_palette_style_fidelity">फ़िडेलिटी</string>
+    <string name="appearance_palette_style_content">कंटेंट</string>
+    <string name="appearance_palette_style_rainbow">इंद्रधनुष</string>
+    <string name="appearance_palette_style_fruit_salad">फ्रूट सलाद</string>
+    <string name="appearance_palette_style_monochrome">मोनोक्रोम</string>
+    <string name="appearance_amoled_title">AMOLED पैलेट</string>
+    <string name="appearance_amoled_desc">डार्क मोड में शुद्ध काला बैकग्राउंड</string>
+    <string name="appearance_seed_color_pick">चुनें</string>
+</resources>

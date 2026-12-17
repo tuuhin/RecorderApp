@@ -10,7 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun DeleteSpeechEnhancerModelDialog(
@@ -36,12 +37,12 @@ internal fun DeleteSpeechEnhancerModelDialog(
                 onClick = onDismiss,
                 colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary),
             ) {
-                Text(text = stringResource(R.string.action_cancel))
+                Text(text = stringResource(UiR.string.action_cancel))
             }
         },
         icon = {
             Icon(
-                painter = painterResource(R.drawable.ic_delete),
+                painter = painterResource(UiR.drawable.ic_delete),
                 contentDescription = null,
             )
         },

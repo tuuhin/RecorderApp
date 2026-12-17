@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">Tema</string>
+    <string name="appearance_theme_mode_title">Tema aplikasi</string>
+    <string name="appearance_theme_mode_system">Sistem</string>
+    <string name="appearance_theme_mode_light">Terang</string>
+    <string name="appearance_theme_mode_dark">Gelap</string>
+    <string name="appearance_dynamic_color_title">Tema Material</string>
+    <string name="appearance_dynamic_color_desc">Tema berdasarkan wallpaper Anda</string>
+    <string name="appearance_section_palette">Palet</string>
+    <string name="appearance_seed_color_title">Warna dasar</string>
+    <string name="appearance_seed_color_desc">Warna yang menjadi dasar pembuatan palet</string>
+    <string name="appearance_seed_color_from_image">Gambar</string>
+    <string name="appearance_picker_title">Warna dasar</string>
+    <string name="appearance_picker_hue">Hue</string>
+    <string name="appearance_picker_chroma">Kroma</string>
+    <string name="appearance_picker_tone">Nada</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">Nada</string>
+    <string name="appearance_picker_tone_stop">Nada %1$d</string>
+    <string name="appearance_picker_tones_chroma">Pada kroma %1$d</string>
+    <string name="appearance_picker_tone_top">Nada %1$d</string>
+    <string name="appearance_picker_chroma_span">Kroma hingga %1$d</string>
+    <string name="appearance_picker_cancel">Batal</string>
+    <string name="appearance_picker_done">Selesai</string>
+    <string name="appearance_palette_style_title">Gaya palet</string>
+    <string name="appearance_palette_style_picker_title">Gaya palet</string>
+    <string name="appearance_palette_style_tonal_spot">Titik tonal</string>
+    <string name="appearance_palette_style_vibrant">Cerah</string>
+    <string name="appearance_palette_style_expressive">Ekspresif</string>
+    <string name="appearance_palette_style_fidelity">Fidelitas</string>
+    <string name="appearance_palette_style_content">Konten</string>
+    <string name="appearance_palette_style_rainbow">Pelangi</string>
+    <string name="appearance_palette_style_fruit_salad">Salad buah</string>
+    <string name="appearance_palette_style_monochrome">Monokrom</string>
+    <string name="appearance_amoled_title">Palet AMOLED</string>
+    <string name="appearance_amoled_desc">Latar belakang hitam pekat dalam mode gelap</string>
+    <string name="appearance_seed_color_pick">Pilih</string>
+</resources>

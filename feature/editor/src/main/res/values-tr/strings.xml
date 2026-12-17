@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Düzenle</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_export">Dışa Aktar</string>
+    <string name="tooltip_text_editor_cut">Seçilen bölgeyi kaldır</string>
+    <string name="tooltip_text_editor_crop">Seçili olmayan bölgeyi kaldır</string>
+    <string name="export_bottom_sheet_text">Dönüştürme tamamlandı, dosyayı depolama alanına kaydetmek için dışa aktarın</string>
+    <string name="transform_bottom_sheet_text">İçerik dönüştürülmeye hazır</string>
+    <string name="transforming_media_bottom_sheet_text">Medya dönüştürülüyor</string>
+    <string name="action_transform">Dönüştür</string>
+    <string name="action_transforming">Dönüştürülüyor</string>
+    <string name="action_undo">Geri Al</string>
+    <string name="action_redo">Yinele</string>
+    <string name="action_exit">Çıkış</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Düzenlemeyi İptal Et</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Düzenleyici ekranından çıkmak devam eden düzenlemenizi iptal edecektir</string>
+    <string name="editor_action_cut_description">Kesme işlemi</string>
+    <string name="editor_action_crop_description">Kırpma işlemi</string>
+    <string name="editor_subtract_second_description">Bir saniye azalt</string>
+    <string name="editor_add_second_description">Bir saniye ekle</string>
+    <string name="editor_undo_description">İşlemi geri al</string>
+    <string name="editor_redo_description">İşlemi yinele</string>
+    <string name="editor_transformation_description">Dönüştürme</string>
+    <string name="editor_success_description">Başarılı</string>
+    <string name="action_cut">Kes</string>
+    <string name="action_crop">Kırp</string>
+    <string name="transform_sheet_subtitle">Değişikliklerinizi dönüştürün ve dışa aktarın</string>
+</resources>
