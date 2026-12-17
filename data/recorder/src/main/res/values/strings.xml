@@ -13,4 +13,5 @@
     <string name="toast_incoming_call">Incoming call</string>
     <string name="bookmarks_saved">Bookmarks Added</string>
     <string name="bookmarks_too_fast_warning">Bookmarks need be 1 second apart</string>
+    <string name="recorder_foreground_start_failed">Could not show the recording notification, recording was not started</string>
 </resources>

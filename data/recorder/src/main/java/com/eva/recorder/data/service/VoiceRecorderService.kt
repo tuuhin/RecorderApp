@@ -217,17 +217,22 @@ internal class VoiceRecorderService : LifecycleService() {
 
     private fun onStartRecording() {
         // set the foreground first before starting
-        startVoiceRecorderService(
+        val hasStarted = startVoiceRecorderService(
             NotificationConstants.RECORDER_NOTIFICATION_ID,
             notificationHelper.timerNotification,
         )
+        if (!hasStarted) {
+            onForegroundStartFailed(recorderStarted = false)
+            return
+        }
         //start the recorder
         lifecycleScope.launch { voiceRecorder.startRecording() }.invokeOnCompletion {
             // start foreground service
-            startVoiceRecorderService(
+            val isReady = startVoiceRecorderService(
                 NotificationConstants.RECORDER_NOTIFICATION_ID,
                 notificationHelper.timerNotification,
             )
+            if (!isReady) onForegroundStartFailed(recorderStarted = true)
         }
         // on start recording prepare the transcriptions engine
         _transcriptSetupJob = lifecycleScope.launch { voiceRecorder.initTranscriptions() }
@@ -335,6 +340,13 @@ internal class VoiceRecorderService : LifecycleService() {
             stopSelf()
         }
     }
+
+    private fun onForegroundStartFailed(recorderStarted: Boolean) {
+        Log.e(TAG, "FAILED TO START THE FOREGROUND SERVICE")
+        _warnings.trySend(getString(R.string.recorder_foreground_start_failed))
+        if (recorderStarted) onStopRecording() else stopSelf()
+    }
+
 
     private suspend fun saveCompletedTranscriptions(recordingId: Long) {
         try {
