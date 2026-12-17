@@ -19,7 +19,7 @@ dependencies {
 
     //local
     implementation(project(":data:recorder-native"))
-    implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
     implementation(project(":data:use_case"))
     implementation(project(":data:location"))
     implementation(project(":data:datastore"))

@@ -21,7 +21,7 @@ dependencies {
 	implementation(libs.androidx.lifecycle.service)
 
 	implementation(project(":core:ui"))
-	implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
 	implementation(project(":data:recorder"))
 	implementation(project(":data:datastore"))
     implementation(project(":data:transcribe-core"))

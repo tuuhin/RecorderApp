@@ -1,4 +1,4 @@
-package com.eva.utils
+package com.eva.foundation.audio
 
 import kotlin.time.Duration.Companion.milliseconds
 

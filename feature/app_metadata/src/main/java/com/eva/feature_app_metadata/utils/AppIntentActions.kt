@@ -6,7 +6,7 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.core.net.toUri
 import com.eva.feature_app_metadata.R
-import com.eva.utils.ApplicationInfo
+import com.eva.foundation.appinfo.ApplicationInfo
 
 internal enum class AppIntentActions {
     SHARE_APP,

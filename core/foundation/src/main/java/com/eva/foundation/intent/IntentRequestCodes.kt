@@ -1,4 +1,4 @@
-package com.eva.utils
+package com.eva.foundation.intent
 
 enum class IntentRequestCodes(val code: Int) {
 	// Deep links pending intent

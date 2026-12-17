@@ -4,17 +4,17 @@ import android.os.Build
 import android.util.Log
 import androidx.core.net.toFile
 import androidx.core.net.toUri
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.TrashRecordingModel
 import com.eva.recordings.domain.provider.TrashRecordingsProvider
 import com.eva.recordings.domain.tasks.RemoveTrashRecordingTask
-import com.eva.utils.Resource
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.hours
-import kotlin.time.ExperimentalTime
 
 private const val TAG = "REMOVE_TRASH_RECORDING_TASK"
 

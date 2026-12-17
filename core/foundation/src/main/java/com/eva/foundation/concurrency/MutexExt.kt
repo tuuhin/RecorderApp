@@ -1,5 +1,6 @@
-package com.eva.utils
+package com.eva.foundation.concurrency
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -16,6 +17,7 @@ suspend inline fun <T> Mutex.tryWithLock(
 		try {
 			Result.success(action())
 		} catch (e: Exception) {
+            if (e is CancellationException) throw e
 			Result.failure(e)
 		}
 	}

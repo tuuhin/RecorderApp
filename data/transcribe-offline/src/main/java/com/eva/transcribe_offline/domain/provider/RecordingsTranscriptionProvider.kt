@@ -1,8 +1,8 @@
 package com.eva.transcribe_offline.domain.provider
 
+import com.eva.foundation.result.Resource
 import com.eva.transcribe_offline.domain.models.TranscriptionBlockModel
 import com.eva.transcribe_offline.domain.models.TranscriptionModel
-import com.eva.utils.Resource
 import kotlinx.coroutines.flow.Flow
 
 interface RecordingsTranscriptionProvider {

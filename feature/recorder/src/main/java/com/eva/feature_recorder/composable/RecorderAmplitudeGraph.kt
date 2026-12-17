@@ -25,11 +25,11 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_recorder.util.RecorderPreviewFakes
 import com.eva.feature_recorder.util.drawAmplitudeGraph
 import com.eva.feature_recorder.util.drawRecorderTimeline
+import com.eva.foundation.audio.RecorderConstants
 import com.eva.recorder.utils.DeferredDurationList
 import com.eva.recorder.utils.DeferredRecordedPointList
 import com.eva.ui.R
 import com.eva.ui.theme.RecorderAppTheme
-import com.eva.utils.RecorderConstants
 import kotlin.time.Duration.Companion.seconds
 
 @Composable

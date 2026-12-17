@@ -3,10 +3,10 @@ package com.eva.recorder.data
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.eva.foundation.result.Resource
 import com.eva.recorder.data.service.VoiceRecorderService
 import com.eva.recorder.domain.RecorderActionHandler
 import com.eva.recorder.domain.models.RecorderAction
-import com.eva.utils.Resource
 
 private const val TAG = "RECORDER_ACTION_HANDLER"
 

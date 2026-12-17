@@ -12,6 +12,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.navDeepLink
 import com.eva.feature_recordings.handlers.TrashItemRequestHandler
+import com.eva.foundation.navigation.NavDeepLinks
 import com.eva.ui.navigation.BackArrow
 import com.eva.ui.navigation.NavDialogs
 import com.eva.ui.navigation.NavRoutes
@@ -19,7 +20,6 @@ import com.eva.ui.navigation.PlayerSubGraph
 import com.eva.ui.navigation.animatedComposable
 import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.ui.utils.UiEventsHandler
-import com.eva.utils.NavDeepLinks
 
 fun NavGraphBuilder.recordingsRoute(controller: NavController) =
     animatedComposable<NavRoutes.VoiceRecordings>(

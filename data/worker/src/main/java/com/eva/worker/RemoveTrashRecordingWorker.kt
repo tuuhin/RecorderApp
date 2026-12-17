@@ -15,8 +15,8 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.foundation.notifications.NotificationConstants
 import com.eva.recordings.domain.tasks.RemoveTrashRecordingTask
-import com.eva.utils.NotificationConstants
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.time.Duration

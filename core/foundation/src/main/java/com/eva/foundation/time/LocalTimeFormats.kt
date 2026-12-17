@@ -1,4 +1,4 @@
-package com.eva.utils
+package com.eva.foundation.time
 
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime

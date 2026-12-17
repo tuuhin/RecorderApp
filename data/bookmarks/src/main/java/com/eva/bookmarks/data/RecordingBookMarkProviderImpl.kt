@@ -6,9 +6,9 @@ import com.eva.bookmarks.domain.exceptions.InvalidBookMarkIdException
 import com.eva.bookmarks.domain.provider.RecordingBookmarksProvider
 import com.eva.database.dao.RecordingsBookmarkDao
 import com.eva.database.entity.RecordingBookMarkEntity
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.exceptions.InvalidRecordingIdException
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
-import com.eva.utils.Resource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow

@@ -11,9 +11,9 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.foundation.notifications.NotificationConstants
 import com.eva.transcribe_models.domain.ModelDownloadManager
 import com.eva.transcribe_models.domain.models.ModelDownloadState
-import com.eva.utils.NotificationConstants
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlin.random.Random

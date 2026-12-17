@@ -11,6 +11,6 @@ dependencies {
 	// location
 	implementation(libs.gms.play.services.location)
 	//local
-	implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
 	implementation(project(":data:datastore"))
 }

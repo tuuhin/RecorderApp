@@ -16,8 +16,8 @@ import coil3.SingletonImageLoader
 import coil3.request.crossfade
 import coil3.util.DebugLogger
 import com.eva.feature_widget.data.WidgetPreviewManager
+import com.eva.foundation.notifications.NotificationConstants
 import com.eva.interactions.domain.AppShortcutFacade
-import com.eva.utils.NotificationConstants
 import com.eva.worker.RemoveTrashRecordingWorker
 import com.eva.worker.UpdateRecordingPathWorker
 import dagger.hilt.android.HiltAndroidApp

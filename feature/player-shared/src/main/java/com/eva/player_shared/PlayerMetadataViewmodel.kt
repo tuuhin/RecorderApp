@@ -1,6 +1,7 @@
 package com.eva.player_shared
 
 import androidx.lifecycle.viewModelScope
+import com.eva.foundation.result.Resource
 import com.eva.interactions.domain.AppShortcutFacade
 import com.eva.interactions.domain.ShareRecordingsUtil
 import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
@@ -10,7 +11,6 @@ import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
 import com.eva.ui.viewmodel.AppViewModel
 import com.eva.ui.viewmodel.UIEvents
 import com.eva.use_case.usecases.PlayerFileProviderFromIdUseCase
-import com.eva.utils.Resource
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel

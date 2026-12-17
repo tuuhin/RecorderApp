@@ -22,9 +22,9 @@ import com.eva.feature_widget.recorder.repository.RecorderWidgetRepoImpl.Compani
 import com.eva.feature_widget.recorder.repository.RecorderWidgetRepoImpl.Companion.recorderWidgetData
 import com.eva.feature_widget.utils.BaseGlanceWidget
 import com.eva.feature_widget.utils.RecorderAppWidgetTheme
+import com.eva.foundation.intent.IntentConstants
+import com.eva.foundation.navigation.NavDeepLinks
 import com.eva.recorder.domain.models.RecorderState
-import com.eva.utils.IntentConstants
-import com.eva.utils.NavDeepLinks
 import dagger.hilt.EntryPoints
 import java.io.File
 import kotlinx.datetime.LocalTime

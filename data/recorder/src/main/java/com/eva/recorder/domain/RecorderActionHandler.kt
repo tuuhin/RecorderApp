@@ -1,7 +1,7 @@
 package com.eva.recorder.domain
 
+import com.eva.foundation.result.Resource
 import com.eva.recorder.domain.models.RecorderAction
-import com.eva.utils.Resource
 
 fun interface RecorderActionHandler {
 

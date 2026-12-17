@@ -14,19 +14,19 @@ import com.eva.editor.domain.SimpleAudioPlayer
 import com.eva.editor.domain.exceptions.AudioClipException
 import com.eva.editor.domain.exceptions.InvalidPlayerException
 import com.eva.editor.domain.model.AudioClipConfig
+import com.eva.foundation.concurrency.tryWithLock
 import com.eva.player.data.util.computeIsPlayerPlaying
 import com.eva.player.data.util.computePlayerTrackData
 import com.eva.player.data.util.isMediaItemChange
 import com.eva.player.di.MediaSourceFactory
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.utils.tryWithLock
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 
 private const val TAG = "EDITOR_AUDIO_PLAYER"
 

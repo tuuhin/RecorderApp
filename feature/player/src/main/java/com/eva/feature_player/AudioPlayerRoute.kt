@@ -19,6 +19,7 @@ import com.eva.feature_player.composable.ControllerLifeCycleObserver
 import com.eva.feature_player.speech_enhancer.SpeechEnhancementViewModel
 import com.eva.feature_player.viewmodel.AudioPlayerViewModel
 import com.eva.feature_player.viewmodel.PlayerViewmodelFactory
+import com.eva.foundation.navigation.NavDeepLinks
 import com.eva.player_shared.PlayerMetadataViewmodel
 import com.eva.player_shared.PlayerVisualizerViewmodel
 import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
@@ -33,7 +34,6 @@ import com.eva.ui.navigation.animatedComposable
 import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.ui.utils.UiEventsHandler
 import com.eva.ui.utils.sharedViewmodel
-import com.eva.utils.NavDeepLinks
 import kotlinx.coroutines.flow.merge
 
 fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =

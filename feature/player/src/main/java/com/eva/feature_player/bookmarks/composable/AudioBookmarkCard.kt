@@ -26,10 +26,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
+import com.eva.foundation.time.LocalTimeFormats
 import com.eva.ui.R
 import com.eva.ui.theme.DownloadableFonts
 import com.eva.ui.theme.RecorderAppTheme
-import com.eva.utils.LocalTimeFormats
 import kotlinx.datetime.format
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

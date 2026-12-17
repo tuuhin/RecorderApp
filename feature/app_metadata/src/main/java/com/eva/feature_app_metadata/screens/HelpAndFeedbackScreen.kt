@@ -38,10 +38,10 @@ import com.eva.feature_app_metadata.R
 import com.eva.feature_app_metadata.composables.MetadataIconTile
 import com.eva.feature_app_metadata.composables.MetadataListItem
 import com.eva.feature_app_metadata.utils.DeviceInfo
+import com.eva.foundation.appinfo.ApplicationInfo
 import com.eva.ui.animation.SharedElementTransitionKeys
 import com.eva.ui.animation.sharedBoundsWrapper
 import com.eva.ui.theme.RecorderAppTheme
-import com.eva.utils.ApplicationInfo
 import com.eva.ui.R as UiR
 
 @Composable

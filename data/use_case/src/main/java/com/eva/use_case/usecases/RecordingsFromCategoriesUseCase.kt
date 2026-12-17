@@ -1,10 +1,10 @@
 package com.eva.use_case.usecases
 
 import com.eva.categories.domain.models.RecordingCategoryModel
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
 import com.eva.recordings.domain.provider.ResourcedVoiceRecordingModels
 import com.eva.recordings.domain.provider.VoiceRecordingsProvider
-import com.eva.utils.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 

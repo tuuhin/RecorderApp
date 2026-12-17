@@ -1,4 +1,4 @@
-package com.eva.utils
+package com.eva.foundation.time
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

@@ -1,4 +1,4 @@
-package com.eva.utils
+package com.eva.foundation.navigation
 
 object NavDeepLinks {
     private const val BASE_URI = "app://com.eva.recorderapp"

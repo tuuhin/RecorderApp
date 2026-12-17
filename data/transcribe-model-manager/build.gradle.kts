@@ -13,7 +13,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
     implementation(project(":data:database"))
     implementation(project(":data:archiver"))
     // coroutines

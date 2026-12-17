@@ -52,13 +52,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
+import com.eva.foundation.time.LocalTimeFormats
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.ui.R
 import com.eva.ui.animation.SharedElementTransitionKeys
 import com.eva.ui.animation.sharedBoundsWrapper
 import com.eva.ui.theme.DownloadableFonts
 import com.eva.ui.theme.RecorderAppTheme
-import com.eva.utils.LocalTimeFormats
 import kotlinx.datetime.format
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

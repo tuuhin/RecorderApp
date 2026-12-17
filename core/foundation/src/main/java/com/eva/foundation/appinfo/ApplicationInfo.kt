@@ -1,4 +1,4 @@
-package com.eva.utils
+package com.eva.foundation.appinfo
 
 object ApplicationInfo {
     // github

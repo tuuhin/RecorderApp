@@ -12,6 +12,7 @@ import android.provider.MediaStore
 import android.util.Log
 import androidx.core.net.toUri
 import com.eva.datastore.domain.repository.RecorderFileSettingsRepo
+import com.eva.foundation.result.Resource
 import com.eva.recordings.R
 import com.eva.recordings.data.wrapper.RecordingsConstants
 import com.eva.recordings.data.wrapper.RecordingsContentResolverWrapper
@@ -21,7 +22,6 @@ import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.provider.ResourcedVoiceRecordingModels
 import com.eva.recordings.domain.provider.VoiceRecordingModels
 import com.eva.recordings.domain.provider.VoiceRecordingsProvider
-import com.eva.utils.Resource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers

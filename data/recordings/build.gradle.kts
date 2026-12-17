@@ -18,7 +18,7 @@ dependencies {
 	implementation(libs.kotlinx.io.core)
 	implementation(libs.jaudiotagger.kmp)
 	//local
-	implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
 	implementation(project(":data:database"))
 	implementation(project(":data:datastore"))
 	implementation(project(":data:location"))

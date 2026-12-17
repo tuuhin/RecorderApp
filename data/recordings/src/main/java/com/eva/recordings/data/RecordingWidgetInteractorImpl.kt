@@ -3,8 +3,8 @@ package com.eva.recordings.data
 import android.content.Context
 import android.content.Intent
 import android.util.Log
+import com.eva.foundation.intent.IntentConstants
 import com.eva.recordings.domain.widgets.RecordingWidgetInteractor
-import com.eva.utils.IntentConstants
 
 private const val TAG = "RECORDINGS_WIDGET_INTERACTIONS"
 

@@ -3,6 +3,7 @@ package com.eva.feature_recorder.screen
 import androidx.lifecycle.viewModelScope
 import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
+import com.eva.foundation.result.Resource
 import com.eva.recorder.domain.RecorderActionHandler
 import com.eva.recorder.domain.RecorderServiceBinder
 import com.eva.recorder.domain.models.RecorderAction
@@ -12,7 +13,6 @@ import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import com.eva.ui.viewmodel.AppViewModel
 import com.eva.ui.viewmodel.UIEvents
-import com.eva.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds

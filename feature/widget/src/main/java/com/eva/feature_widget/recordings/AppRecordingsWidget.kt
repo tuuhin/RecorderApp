@@ -20,9 +20,9 @@ import com.eva.feature_widget.recordings.composables.RecordingsWidgetContent
 import com.eva.feature_widget.utils.BaseGlanceWidget
 import com.eva.feature_widget.utils.RecorderAppWidgetTheme
 import com.eva.feature_widget.utils.WidgetPreviewFakes
-import com.eva.utils.IntentConstants
-import com.eva.utils.NavDeepLinks
-import com.eva.utils.Resource
+import com.eva.foundation.intent.IntentConstants
+import com.eva.foundation.navigation.NavDeepLinks
+import com.eva.foundation.result.Resource
 import dagger.hilt.EntryPoints
 
 private val RECORDINGS_WIDGET_SIZES = setOf(

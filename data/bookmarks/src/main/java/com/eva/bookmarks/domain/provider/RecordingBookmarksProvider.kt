@@ -1,7 +1,7 @@
 package com.eva.bookmarks.domain.provider
 
 import com.eva.bookmarks.domain.AudioBookmarkModel
-import com.eva.utils.Resource
+import com.eva.foundation.result.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.LocalTime
 

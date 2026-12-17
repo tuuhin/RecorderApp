@@ -22,5 +22,5 @@ dependencies {
     implementation(libs.aboutlibraries.compose.m3)
     //local
     implementation(project(":core:ui"))
-    implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
 }

@@ -11,13 +11,13 @@ import androidx.navigation.toRoute
 import com.eva.feature_recordings.rename.state.RenamePermissionEvent
 import com.eva.feature_recordings.rename.state.RenameRecordingEvent
 import com.eva.feature_recordings.rename.state.RenameRecordingState
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.provider.VoiceRecordingsProvider
 import com.eva.ui.navigation.NavDialogs
 import com.eva.ui.viewmodel.AppViewModel
 import com.eva.ui.viewmodel.UIEvents
 import com.eva.use_case.usecases.RenameRecordingUseCase
-import com.eva.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow

@@ -1,7 +1,7 @@
 package com.eva.use_case.usecases
 
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.provider.VoiceRecordingsProvider
-import com.eva.utils.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow

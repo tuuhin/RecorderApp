@@ -16,7 +16,7 @@ dependencies {
 	implementation(libs.androidx.core.splashscreen)
 	//core
 	implementation(project(":core:ui"))
-	implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
     implementation(libs.androidx.lifecycle.runtime.compose)
 	// data
 	implementation(project(":data:datastore"))

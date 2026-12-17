@@ -1,4 +1,4 @@
-package com.eva.utils
+package com.eva.foundation.result
 
 sealed class Resource<out S, out E> {
 

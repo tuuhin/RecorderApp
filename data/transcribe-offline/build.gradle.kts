@@ -12,7 +12,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
     implementation(project(":data:database"))
     implementation(project(":data:recordings"))
     implementation(project(":data:transcribe-core"))

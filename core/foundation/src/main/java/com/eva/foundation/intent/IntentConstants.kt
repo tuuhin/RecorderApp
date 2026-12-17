@@ -1,4 +1,4 @@
-package com.eva.utils
+package com.eva.foundation.intent
 
 object IntentConstants {
 	const val APPLICATION_NAME = "com.eva.recorderapp"

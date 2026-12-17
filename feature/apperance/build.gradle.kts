@@ -19,7 +19,7 @@ dependencies {
     implementation(libs.androidx.palette)
 
     implementation(project(":core:ui"))
-    implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
     implementation(project(":data:datastore"))
     implementation(libs.materialKolor.material3)
 }

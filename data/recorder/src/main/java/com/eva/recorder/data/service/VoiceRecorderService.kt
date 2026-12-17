@@ -10,6 +10,10 @@ import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.eva.bookmarks.domain.provider.RecordingBookmarksProvider
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
+import com.eva.foundation.notifications.NotificationConstants
+import com.eva.foundation.result.Resource
+import com.eva.foundation.time.roundToClosestSeconds
+import com.eva.foundation.time.toDuration
 import com.eva.recorder.R
 import com.eva.recorder.data.VoiceRecorderManager
 import com.eva.recorder.domain.RecorderWidgetInteractor
@@ -22,10 +26,6 @@ import com.eva.transcribe_offline.domain.models.TranscriptionBlockModel
 import com.eva.transcribe_offline.domain.provider.RecordingsTranscriptionProvider
 import com.eva.use_case.usecases.BluetoothScoUseCase
 import com.eva.use_case.usecases.PhoneStateObserverUseCase
-import com.eva.utils.NotificationConstants
-import com.eva.utils.Resource
-import com.eva.utils.roundToClosestSeconds
-import com.eva.utils.toDuration
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlin.time.Duration

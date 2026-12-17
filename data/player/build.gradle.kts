@@ -19,7 +19,7 @@ dependencies {
 
 	//local
     implementation(project(":data:speech-enhancements"))
-	implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
 	implementation(project(":data:recordings"))
 	implementation(project(":data:datastore"))
 }

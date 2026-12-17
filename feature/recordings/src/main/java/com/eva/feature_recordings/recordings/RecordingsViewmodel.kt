@@ -15,6 +15,7 @@ import com.eva.feature_recordings.recordings.state.sortedResults
 import com.eva.feature_recordings.recordings.state.toSelectableRecordings
 import com.eva.feature_recordings.recordings.state.toUIOrder
 import com.eva.feature_recordings.util.DeleteOrTrashRequestEvent
+import com.eva.foundation.result.Resource
 import com.eva.interactions.domain.ShareRecordingsUtil
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
@@ -22,7 +23,6 @@ import com.eva.recordings.domain.provider.TrashRecordingsProvider
 import com.eva.ui.viewmodel.AppViewModel
 import com.eva.ui.viewmodel.UIEvents
 import com.eva.use_case.usecases.RecordingsFromCategoriesUseCase
-import com.eva.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf

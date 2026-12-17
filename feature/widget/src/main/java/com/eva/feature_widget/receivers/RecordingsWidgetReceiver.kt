@@ -6,7 +6,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.updateAll
 import com.eva.feature_widget.recordings.AppRecordingsWidget
-import com.eva.utils.IntentConstants
+import com.eva.foundation.intent.IntentConstants
 import kotlinx.coroutines.Dispatchers
 
 class RecordingsWidgetReceiver : GlanceAppWidgetReceiver() {

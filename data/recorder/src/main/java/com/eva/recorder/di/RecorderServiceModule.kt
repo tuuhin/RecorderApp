@@ -3,6 +3,7 @@ package com.eva.recorder.di
 import android.content.Context
 import com.eva.datastore.domain.repository.RecorderAudioSettingsRepo
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
+import com.eva.foundation.audio.RecorderConstants
 import com.eva.location.domain.repository.LocationProvider
 import com.eva.recorder.data.VoiceRecorderManager
 import com.eva.recorder.data.recorder.AndroidGenericMediaRecorder
@@ -20,7 +21,6 @@ import com.eva.recorder.domain.recorder.VoiceRecorder
 import com.eva.recorder.domain.stopwatch.RecorderStopWatch
 import com.eva.recordings.domain.provider.RecorderFileProvider
 import com.eva.transcribe_core.domain.AudioTranscriptor
-import com.eva.utils.RecorderConstants
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

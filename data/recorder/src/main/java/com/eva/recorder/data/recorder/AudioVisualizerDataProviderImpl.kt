@@ -1,11 +1,11 @@
 package com.eva.recorder.data.recorder
 
 import android.util.Log
+import com.eva.foundation.audio.RecorderConstants
 import com.eva.recorder.domain.models.RecordedPoint
 import com.eva.recorder.domain.recorder.AudioByteDataProvider
 import com.eva.recorder.domain.recorder.AudioVisualDataProvider
 import com.eva.recorder.domain.stopwatch.RecorderStopWatch
-import com.eva.utils.RecorderConstants
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi

@@ -1,7 +1,7 @@
 package com.eva.feature_recorder.util
 
+import com.eva.foundation.audio.RecorderConstants
 import com.eva.recorder.domain.models.RecordedPoint
-import com.eva.utils.RecorderConstants
 import kotlin.random.Random
 
 internal object RecorderPreviewFakes {

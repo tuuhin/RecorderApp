@@ -18,7 +18,7 @@ dependencies {
 
     //core
     implementation(project(":core:ui"))
-    implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
 
     //data
     implementation(project(":data:player"))
