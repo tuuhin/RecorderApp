@@ -11,12 +11,19 @@ import androidx.test.espresso.intent.matcher.IntentMatchers.hasType
 import androidx.test.espresso.intent.rule.IntentsRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eva.bookmarks.domain.AudioBookmarkModel
+import com.eva.foundation.result.Resource
 import com.eva.interactions.domain.ShareRecordingsUtil
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.utils.Resource
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import java.io.File
+import java.time.LocalDateTime
+import javax.inject.Inject
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
@@ -26,13 +33,6 @@ import org.hamcrest.CoreMatchers.allOf
 import org.hamcrest.CoreMatchers.`is`
 import org.junit.Rule
 import org.junit.runner.RunWith
-import java.io.File
-import java.time.LocalDateTime
-import javax.inject.Inject
-import kotlin.test.BeforeTest
-import kotlin.test.Test
-import kotlin.test.assertTrue
-import kotlin.time.Duration.Companion.minutes
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)

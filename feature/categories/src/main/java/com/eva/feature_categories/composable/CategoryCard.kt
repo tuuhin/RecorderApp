@@ -36,7 +36,7 @@ import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_categories.CategoriesPreviewFakes
 import com.eva.feature_categories.mapper.colorResource
 import com.eva.feature_categories.mapper.painter
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 
 @Composable
 internal fun CategoryCard(

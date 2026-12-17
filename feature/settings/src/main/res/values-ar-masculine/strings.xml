@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delete_stt_model_dialog_text">هل أنت متأكد من حذف ملف الترجمة؟ سيمنع الحذف النسخ في الوقت الفعلي</string>
+</resources>

@@ -8,13 +8,13 @@ import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.core.content.getSystemService
+import com.eva.foundation.result.Resource
 import com.eva.interactions.domain.BluetoothScoConnect
 import com.eva.interactions.domain.enums.BtSCOChannelState
 import com.eva.interactions.domain.exception.BluetoothSCONotAvailableException
 import com.eva.interactions.domain.exception.BluetoothScoAlreadyConnected
 import com.eva.interactions.domain.exception.BluetoothScoDeviceNotFound
 import com.eva.interactions.domain.models.AudioDevice
-import com.eva.utils.Resource
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow

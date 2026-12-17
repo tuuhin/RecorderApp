@@ -38,8 +38,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun FilePrefixSelector(
@@ -68,7 +69,7 @@ internal fun FilePrefixSelector(
     ListItem(
         leadingContent = {
             Icon(
-                painter = painterResource(R.drawable.ic_rename),
+                painter = painterResource(UiR.drawable.ic_rename),
                 contentDescription = stringResource(id = R.string.recording_settings_change_name_prefix),
             )
         },
@@ -155,7 +156,7 @@ private fun RenamePrefixDialog(
                         ),
                     ) {
                         Text(
-                            text = stringResource(id = R.string.action_cancel),
+                            text = stringResource(id = UiR.string.action_cancel),
                             style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                         )
                     }

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_fast_forward">+1s</string>
+    <string name="player_fast_rewind">-1s</string>
+    <string name="menu_option_details">Details</string>
+    <string name="menu_option_share">Share</string>
+    <string name="menu_more_rename">Rename</string>
+    <string name="meta_data_sheet_heading">Details</string>
+    <string name="player_action_add_bookmark">BookMark</string>
+    <string name="player_action_show_bookmarks">Show List</string>
+    <string name="audio_metadata_bitrate" translatable="false">%.2f kbps</string>
+    <string name="audio_metadata_sample_rate" translatable="false">%.2f khz</string>
+    <string name="audio_metadata_sample_rate_title">Sample Rate</string>
+    <string name="audio_metadata_path_title">Path</string>
+    <string name="audio_metadata_bitrate_title">Bitrate</string>
+    <string name="audio_metadata_channel_title">Channel</string>
+    <string name="audio_metadata_last_edit_title">Last Modified</string>
+    <string name="audio_metadata_mime_type_title">MimeType</string>
+    <string name="audio_metadata_file_artist_name">Artist</string>
+    <string name="audio_metadata_file_author_name">Author</string>
+    <string name="audio_metadata_duration_title">Duration</string>
+    <string name="audio_metadata_file_size_title">Size</string>
+    <string name="audio_metadata_name_title">Name</string>
+    <string name="player_playback_speed" translatable="false">%.2f x</string>
+    <string name="player_action_speed">Speed</string>
+    <string name="player_action_repeat">Repeat</string>
+    <string name="player_action_mute">Mute</string>
+    <string name="audio_metadata_channel_mono">Mono</string>
+    <string name="audio_metadata_channel_stereo">Stereo</string>
+    <string name="menu_option_no_favourite">No Favourite</string>
+    <string name="enter_your_bookmark">Enter your bookmark</string>
+    <string name="delete_bookmark">Delete Bookmark</string>
+    <string name="bookmarks_list_title">Bookmarks</string>
+    <string name="no_bookmarks_found">No Bookmarks</string>
+    <string name="no_bookmarks_found_desc">Add bookmarks to quickly find important parts of your recording</string>
+    <string name="option_text_field">Optional</string>
+    <string name="add_bookmark_dialog_title">Add Bookmark</string>
+    <string name="menu_option_update">Update</string>
+    <string name="update_bookmark_dialog_title">Update BookMark</string>
+    <string name="bookmark_action_export">Export</string>
+    <string name="audio_metadata_file_location">Recorded at</string>
+    <string name="speech_enhancement_sheet_title">Speech Enhancer</string>
+    <string name="speech_enhancement_desc">Removes white noise from this recording in realtime.</string>
+    <string name="speech_enhancement_resampler_hint">Resampling audio from %1$.1f kHz to 48 kHz for enhancement.</string>
+    <string name="speech_enhancement_stereo_unsupported">Stereo recordings are not supported yet — enhancement is skipped for this file.</string>
+    <string name="speech_enhancement_active_desc">Speech Enhancer is on</string>
+    <string name="speech_enhancement_preset_quiet_room">Quiet Room</string>
+    <string name="speech_enhancement_preset_quiet_room_desc">Light touch for quiet rooms and mic hiss</string>
+    <string name="speech_enhancement_preset_open_office">Open Office</string>
+    <string name="speech_enhancement_preset_open_office_desc">Balanced for offices with fans, AC hum and light chatter</string>
+    <string name="speech_enhancement_preset_street">Street</string>
+    <string name="speech_enhancement_preset_street_desc">Aggressive suppression for busy streets, traffic and wind</string>
+    <string name="speech_enhancement_preset_podcast">Podcast</string>
+    <string name="speech_enhancement_preset_podcast_desc">Protects vocal clarity for podcasts and interviews</string>
+    <string name="speech_enhancement_preset_cafe">Cafe</string>
+    <string name="speech_enhancement_preset_cafe_desc">Handles background chatter without harsh silence gating</string>
+    <string name="speech_enhancement_preset_voice_call">Voice Call</string>
+    <string name="speech_enhancement_preset_voice_call_desc">Consistent noise floor for calls</string>
+    <string name="speech_enhancement_preset_custom">Custom</string>
+    <string name="speech_enhancement_preset_custom_desc">Tune the blend yourself</string>
+    <string name="speech_enhancement_custom_strength">Strength</string>
+    <string name="speech_enhancement_custom_adaptive">Adaptive</string>
+    <string name="speech_enhancement_open_settings">Open settings</string>
+    <string name="speech_enhancement_model_required_hint">An on-device model is needed to enhance this recording. Download it from settings.</string>
+    <string name="menu_option_transcriptions">Transcriptions</string>
+    <string name="player_playback_speed_title">Playback Speed</string>
+    <string name="player_playback_speed_subtitle">Set playback speed for the player</string>
+    <string name="bookmarks_list_subtitle">List of marked bookmarks</string>
+</resources>

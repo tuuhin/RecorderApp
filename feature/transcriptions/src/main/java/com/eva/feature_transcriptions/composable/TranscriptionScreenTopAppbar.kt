@@ -24,7 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_transcriptions.R
 
 @Composable
 internal fun TranscriptionScreenTopAppBar(
@@ -86,7 +87,7 @@ internal fun TranscriptionScreenTopAppBar(
                         text = { Text(text = stringResource(R.string.transcriptions_export)) },
                         leadingIcon = {
                             Icon(
-                                painter = painterResource(R.drawable.ic_export),
+                                painter = painterResource(UiR.drawable.ic_export),
                                 contentDescription = null,
                             )
                         },

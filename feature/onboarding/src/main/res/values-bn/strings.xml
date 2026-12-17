@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">অনুমতি</string>
+    <string name="onboarding_page_title_permissions_text">অ্যাপ্লিকেশনটি সুচারুভাবে চালানোর জন্য প্রয়োজনীয় অনুমতির তালিকা। আরও কিছু আছে যা গুরুত্বপূর্ণ নয়।</string>
+    <string name="onboarding_page_permission_mic">অডিও রেকর্ড</string>
+    <string name="onboarding_page_permission_mic_desc">রেকর্ডিং করার অনুমতি দেওয়ার জন্য অডিও রেকর্ড করার অনুমতি</string>
+    <string name="onboarding_page_permission_notification">বিজ্ঞপ্তি</string>
+    <string name="onboarding_page_permission_notification_desc">অডিওর জন্য চলমান রেকর্ডিং এবং প্লে করা দেখান</string>
+    <string name="onboarding_page_permission_media">অডিও ফাইল</string>
+    <string name="onboarding_page_permission_media_desc">ডিভাইসে অডিও ফাইল পড়ুন</string>
+    <string name="onboarding_page_permission_all_granted">সমস্ত প্রয়োজনীয় অনুমতি দেওয়া হয়েছে</string>
+    <string name="onboarding_page_feature_title">রেকর্ড করুন, চালান, সম্পাদনা করুন এবং সংগঠিত করুন</string>
+    <string name="onboarding_page_feature_desc">প্রতিটি নোট ধারণ করুন, পরিমার্জন করুন এবং এক জায়গায় রাখুন।</string>
+    <string name="onboarding_page_welcome_page_text">অডিও নোট রেকর্ড, ট্রান্সক্রাইব ও পরিমার্জন করুন — সব আপনার ডিভাইসেই।</string>
+    <string name="onboarding_feature_record">উচ্চমানের অডিও সাথে সাথে রেকর্ড করুন</string>
+    <string name="onboarding_feature_codecs">লসলেস FLAC এবং WAV কোডেক</string>
+    <string name="onboarding_feature_play">সম্পূর্ণ কন্ট্রোলসহ প্লে করুন</string>
+    <string name="onboarding_feature_edit">নির্ভুলতার সাথে ট্রিম ও কাট করুন</string>
+    <string name="onboarding_feature_organize">ক্যাটাগরি ও বুকমার্ক দিয়ে গোছান</string>
+    <string name="onboarding_page_smart_title">স্মার্ট ফিচার, আপনার ডিভাইসেই</string>
+    <string name="onboarding_smart_transcribe">ব্যক্তিগত স্পিচ-টু-টেক্সট</string>
+    <string name="onboarding_smart_live">লাইভ ট্রান্সক্রিপশন</string>
+    <string name="onboarding_smart_enhance">স্পিচ এনহ্যান্সমেন্ট</string>
+    <string name="onboarding_page_smart_desc">ট্রান্সক্রাইব করুন, ক্যাপশন দিন এবং পরিষ্কার করুন — কিছুই আপনার ফোন ছাড়ে না।</string>
+    <string name="onboarding_page_permission_denied_text">কিছু অনুমতি প্রত্যাখ্যান করা হয়েছে। আপনি যেকোনো সময় সেটিংসে সেগুলো চালু করতে পারেন।</string>
+    <string name="action_get_started">শুরু করুন</string>
+    <string name="action_skip">এড়িয়ে যান</string>
+    <string name="action_previous">আগের</string>
+    <string name="action_continue">শুরু করুন</string>
+    <string name="onboarding_page_welcome_message">%s এ স্বাগত</string>
+</resources>

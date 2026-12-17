@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel_recording_dialog_text">هل أنتِ متأكدة من إلغاء هذا التسجيل؟ بعد الإلغاء لن يمكن استعادته</string>
+</resources>

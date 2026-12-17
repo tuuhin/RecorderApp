@@ -9,8 +9,8 @@ import com.eva.feature_settings.utils.AudioSettingsEvent
 import com.eva.feature_settings.utils.FileSettingsChangeEvent
 import com.eva.recordings.domain.models.DeviceTotalStorageModel
 import com.eva.recordings.domain.provider.StorageInfoProvider
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow

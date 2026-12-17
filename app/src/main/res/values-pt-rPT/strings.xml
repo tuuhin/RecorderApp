@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unable_to_open_audio_file">Não foi possível abrir o ficheiro de áudio selecionado</string>
+</resources>

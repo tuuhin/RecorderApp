@@ -30,8 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsUIModel
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_settings.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

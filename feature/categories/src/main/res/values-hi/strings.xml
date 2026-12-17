@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">हटाएँ</string>
+    <string name="manage_categories_top_bar_title">श्रेणियाँ प्रबंधित करें</string>
+    <string name="no_categories_found">कोई श्रेणी नहीं जोड़ी गई</string>
+    <string name="create_category_title">श्रेणी बनाएँ</string>
+    <string name="create_new_category_text">अपनी श्रेणियों को कस्टम श्रेणियों के साथ समूहित करें।</string>
+    <string name="delete_category_dialog_title">श्रेणी हटाएँ</string>
+    <string name="delete_category_dialog_text">श्रेणी हटाने से ऑडियो आइटम नहीं हटेगा, केवल संदर्भ मिटा दिए जाएंगे।</string>
+    <string name="edit_category_title">श्रेणी संपादित करें</string>
+    <string name="set_recording_category_action">श्रेणी निर्धारित करें</string>
+    <string name="create_category_action">बनाएँ</string>
+    <string name="edit_category_action">संपादित करें</string>
+    <string name="add_new_category">नई श्रेणी</string>
+    <string name="category_icon_picker_title">एक आइकन चुनें</string>
+    <string name="category_color_title">रंग चुनें</string>
+    <string name="category_type_label">लेबल</string>
+    <string name="category_type_important">महत्वपूर्ण</string>
+    <string name="category_type_work">काम</string>
+    <string name="category_type_music">संगीत</string>
+    <string name="category_type_group">समूह</string>
+    <string name="category_type_song">गीत</string>
+    <string name="category_type_study">अध्ययन</string>
+    <string name="category_type_message">संदेश</string>
+    <string name="category_type_unknown">अज्ञात</string>
+    <string name="menu_option_edit">संपादित करें</string>
+    <string name="select_category_screen">श्रेणी चुनें</string>
+</resources>

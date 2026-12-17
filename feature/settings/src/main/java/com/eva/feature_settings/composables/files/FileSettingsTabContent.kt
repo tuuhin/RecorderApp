@@ -24,8 +24,8 @@ import com.eva.feature_settings.composables.SettingsItemTitle
 import com.eva.feature_settings.composables.SettingsItemWithSwitch
 import com.eva.feature_settings.utils.FileSettingsChangeEvent
 import com.eva.recordings.domain.models.DeviceTotalStorageModel
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_settings.R
 
 @Composable
 internal fun FileSettingsTabContent(

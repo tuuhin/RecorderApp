@@ -21,8 +21,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.eva.editor.domain.model.AudioClipConfig
 import com.eva.player_shared.util.PlayerGraphData
-import com.eva.ui.R
 import kotlin.time.Duration
+import com.eva.designsystem.R as UiR
+import com.eva.feature_editor.R
 
 internal fun Modifier.trimOverlay(
 	graph: PlayerGraphData,
@@ -47,7 +48,7 @@ internal fun Modifier.trimOverlay(
 	val cutPainter = painterResource(R.drawable.ic_cut)
 
 	Modifier
-		.defaultMinSize(minHeight = dimensionResource(id = R.dimen.line_graph_min_height))
+		.defaultMinSize(minHeight = dimensionResource(id = UiR.dimen.line_graph_min_height))
 		.drawWithCache {
 			val sampleSize = graph().size
 			val isCompressedGraph = sampleSize >= maxGraphPoints

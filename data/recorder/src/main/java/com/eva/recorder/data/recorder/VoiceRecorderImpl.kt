@@ -3,6 +3,7 @@ package com.eva.recorder.data.recorder
 import android.util.Log
 import com.eva.datastore.domain.enums.RecordingEncoders
 import com.eva.datastore.domain.repository.RecorderAudioSettingsRepo
+import com.eva.foundation.concurrency.tryWithLock
 import com.eva.recorder.data.models.AndroidGenricRecordFormats
 import com.eva.recorder.data.models.CustomRecordingFormats
 import com.eva.recorder.domain.GenericVoiceRecorder
@@ -12,7 +13,6 @@ import com.eva.recorder.domain.recorder.AudioDataReader
 import com.eva.recorder.domain.recorder.VoiceRecorder
 import com.eva.recorder.domain.stopwatch.RecorderStopWatch
 import com.eva.recordings.domain.provider.RecorderFileProvider
-import com.eva.utils.tryWithLock
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope

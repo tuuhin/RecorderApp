@@ -7,9 +7,9 @@ import com.eva.datastore.domain.enums.AppPaletteStyle
 import com.eva.datastore.domain.enums.AppThemeMode
 import com.eva.datastore.domain.models.AppearanceSettings
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
-import com.eva.ui.theme.AppPalette
-import com.eva.ui.theme.UIPaletteStyle
-import com.eva.ui.theme.UIThemeMode
+import com.eva.designsystem.theme.AppPalette
+import com.eva.designsystem.theme.UIPaletteStyle
+import com.eva.designsystem.theme.UIThemeMode
 
 internal fun AppearanceSettings.toUIModel() = UIAppearanceSettingsModel(
     seedColor = seedColor?.let(::Color) ?: AppPalette.SeedColor,

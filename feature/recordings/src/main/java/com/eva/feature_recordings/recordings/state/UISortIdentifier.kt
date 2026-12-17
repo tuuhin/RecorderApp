@@ -3,7 +3,7 @@ package com.eva.feature_recordings.recordings.state
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.eva.datastore.domain.enums.RecordingSortOrder
-import com.eva.ui.R
+import com.eva.feature_recordings.R
 
 internal enum class UISortIdentifier {
 	DATE_CREATED,

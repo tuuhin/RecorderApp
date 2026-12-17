@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">Тема</string>
+    <string name="appearance_theme_mode_title">Тема застосунку</string>
+    <string name="appearance_theme_mode_system">Системна</string>
+    <string name="appearance_theme_mode_light">Світла</string>
+    <string name="appearance_theme_mode_dark">Темна</string>
+    <string name="appearance_dynamic_color_title">Тема Material</string>
+    <string name="appearance_dynamic_color_desc">Тема на основі шпалер</string>
+    <string name="appearance_section_palette">Палітра</string>
+    <string name="appearance_seed_color_title">Базовий колір</string>
+    <string name="appearance_seed_color_desc">Колір, з якого створюється палітра</string>
+    <string name="appearance_seed_color_from_image">Зображення</string>
+    <string name="appearance_picker_title">Базовий колір</string>
+    <string name="appearance_picker_hue">Відтінок</string>
+    <string name="appearance_picker_chroma">Насиченість</string>
+    <string name="appearance_picker_tone">Тон</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">Тони</string>
+    <string name="appearance_picker_tone_stop">Тон %1$d</string>
+    <string name="appearance_picker_tones_chroma">При насиченості %1$d</string>
+    <string name="appearance_picker_tone_top">Тон %1$d</string>
+    <string name="appearance_picker_chroma_span">Насиченість до %1$d</string>
+    <string name="appearance_picker_cancel">Скасувати</string>
+    <string name="appearance_picker_done">Готово</string>
+    <string name="appearance_palette_style_title">Стиль палітри</string>
+    <string name="appearance_palette_style_picker_title">Стиль палітри</string>
+    <string name="appearance_palette_style_tonal_spot">Тональна пляма</string>
+    <string name="appearance_palette_style_vibrant">Яскрава</string>
+    <string name="appearance_palette_style_expressive">Виразна</string>
+    <string name="appearance_palette_style_fidelity">Точна</string>
+    <string name="appearance_palette_style_content">Контентна</string>
+    <string name="appearance_palette_style_rainbow">Веселка</string>
+    <string name="appearance_palette_style_fruit_salad">Фруктовий салат</string>
+    <string name="appearance_palette_style_monochrome">Монохромна</string>
+    <string name="appearance_amoled_title">Палітра AMOLED</string>
+    <string name="appearance_amoled_desc">Чистий чорний фон у темному режимі</string>
+    <string name="appearance_seed_color_pick">Вибрати</string>
+</resources>

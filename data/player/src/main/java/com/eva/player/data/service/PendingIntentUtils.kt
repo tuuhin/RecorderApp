@@ -5,9 +5,9 @@ import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
-import com.eva.utils.IntentConstants
-import com.eva.utils.IntentRequestCodes
-import com.eva.utils.NavDeepLinks
+import com.eva.foundation.intent.IntentConstants
+import com.eva.foundation.intent.IntentRequestCodes
+import com.eva.foundation.navigation.NavDeepLinks
 
 internal fun Context.createBackStackIntent(audioId: Long): PendingIntent {
 	val stackBuilder = TaskStackBuilder.create(applicationContext)

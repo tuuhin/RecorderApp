@@ -44,9 +44,9 @@ import com.eva.player_shared.state.ContentLoadState
 import com.eva.player_shared.util.AudioFileModelLoadState
 import com.eva.player_shared.util.PlayerGraphData
 import com.eva.player_shared.util.PlayerPreviewFakes
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.R
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 
 @OptIn(ExperimentalMaterial3Api::class)

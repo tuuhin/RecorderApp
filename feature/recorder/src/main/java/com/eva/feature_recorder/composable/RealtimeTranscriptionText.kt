@@ -35,9 +35,10 @@ import androidx.compose.ui.unit.dp
 import com.eva.transcribe_core.domain.models.TranscriptionError
 import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
-import com.eva.ui.R
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recorder.R
 
 @Composable
 internal fun RealtimeTranscriptionText(
@@ -124,7 +125,7 @@ private fun TranscriptionEngineFailed(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_ai_failed),
+                painter = painterResource(UiR.drawable.ic_ai_failed),
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
             )

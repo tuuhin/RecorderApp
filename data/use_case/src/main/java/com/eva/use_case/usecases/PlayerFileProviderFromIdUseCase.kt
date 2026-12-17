@@ -1,9 +1,9 @@
 package com.eva.use_case.usecases
 
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.provider.PlayerFileProvider
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
-import com.eva.utils.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine

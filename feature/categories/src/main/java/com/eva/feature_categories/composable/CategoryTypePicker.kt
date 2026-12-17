@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.CategoryType
 import com.eva.feature_categories.mapper.painter
 import com.eva.feature_categories.mapper.toText
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 
 @Composable
 internal fun CategoryTypePicker(

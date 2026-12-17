@@ -16,8 +16,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_editor.R
 
 @Composable
 fun EditorBackHandlerDialog(
@@ -55,7 +56,7 @@ fun EditorBackHandlerDialog(
 				enabled = lifecycleState.isAtLeast(Lifecycle.State.RESUMED),
 				colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary)
 			) {
-				Text(stringResource(R.string.action_cancel))
+				Text(stringResource(UiR.string.action_cancel))
 			}
 		},
 		title = { Text(text = stringResource(R.string.editor_screen_exiting_warning_dialog_title)) },

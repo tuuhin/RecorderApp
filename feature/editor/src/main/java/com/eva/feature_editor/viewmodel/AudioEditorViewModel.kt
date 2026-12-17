@@ -16,8 +16,8 @@ import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.state.PlayerTrackUIState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.provider.PlayerFileProvider
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel

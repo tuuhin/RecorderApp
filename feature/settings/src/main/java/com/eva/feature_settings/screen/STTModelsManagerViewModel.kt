@@ -5,12 +5,12 @@ import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.feature_settings.utils.TranscriptionSettingsEvents
+import com.eva.foundation.result.Resource
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.models.STTModelState
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
-import com.eva.utils.Resource
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.worker.controller.STTModelDeleteController
 import com.eva.worker.controller.STTModelDownloadController
 import com.eva.worker.domain.WorkResource

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_desc">Asegúrate de que este fichero existe en tu almacenamiento</string>
+</resources>

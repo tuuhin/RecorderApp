@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Edit</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_export">Ekspor</string>
+    <string name="action_cut">Potong</string>
+    <string name="tooltip_text_editor_cut">Hapus area yang dipilih</string>
+    <string name="action_crop">Krop</string>
+    <string name="tooltip_text_editor_crop">Hapus area yang tidak dipilih</string>
+    <string name="export_bottom_sheet_text">Transformasi selesai; ekspor file untuk menyimpannya ke penyimpanan</string>
+    <string name="transform_bottom_sheet_text">Siap untuk mentransformasi konten</string>
+    <string name="transforming_media_bottom_sheet_text">Mentransformasi media</string>
+    <string name="action_transform">Transformasi</string>
+    <string name="action_transforming">Mentransformasi</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="action_redo">Ulangi</string>
+    <string name="action_exit">Keluar</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Batalkan Edit</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Keluar dari editor akan membatalkan pengeditan yang sedang berlangsung</string>
+    <string name="editor_action_cut_description">Aksi potong</string>
+    <string name="editor_action_crop_description">Aksi krop</string>
+    <string name="editor_subtract_second_description">Kurangi satu detik</string>
+    <string name="editor_add_second_description">Tambah satu detik</string>
+    <string name="editor_undo_description">Aksi urungkan</string>
+    <string name="editor_redo_description">Aksi ulangi</string>
+    <string name="editor_transformation_description">Transformasi</string>
+    <string name="editor_success_description">Berhasil</string>
+    <string name="transform_sheet_subtitle">Transformasi dan ekspor perubahan Anda</string>
+</resources>

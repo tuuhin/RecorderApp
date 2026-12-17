@@ -3,7 +3,7 @@ package com.eva.categories.domain.provider
 import com.eva.categories.domain.models.CategoryColor
 import com.eva.categories.domain.models.CategoryType
 import com.eva.categories.domain.models.RecordingCategoryModel
-import com.eva.utils.Resource
+import com.eva.foundation.result.Resource
 import kotlinx.coroutines.flow.Flow
 
 typealias RecordingCategoriesModels = List<RecordingCategoryModel>

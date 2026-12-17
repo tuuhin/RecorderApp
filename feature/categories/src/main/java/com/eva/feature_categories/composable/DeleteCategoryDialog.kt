@@ -9,8 +9,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_categories.R
 
 @Composable
 internal fun DeleteCategoryDialog(
@@ -25,20 +26,20 @@ internal fun DeleteCategoryDialog(
 		onDismissRequest = onCancel,
 		confirmButton = {
 			TextButton(onClick = onDeleteAfterWarn) {
-				Text(text = stringResource(id = R.string.recording_action_delete))
+				Text(text = stringResource(id = UiR.string.recording_action_delete))
 			}
 		},
 		dismissButton = {
 			TextButton(onClick = onCancel) {
-				Text(text = stringResource(id = R.string.action_cancel))
+				Text(text = stringResource(id = UiR.string.action_cancel))
 			}
 		},
 		title = { Text(text = stringResource(id = R.string.delete_category_dialog_title)) },
 		text = { Text(text = stringResource(id = R.string.delete_category_dialog_text)) },
 		icon = {
 			Icon(
-				painter = painterResource(id = R.drawable.ic_delete),
-				contentDescription = stringResource(id = R.string.recording_action_trash)
+				painter = painterResource(id = UiR.drawable.ic_delete),
+				contentDescription = stringResource(id = UiR.string.recording_action_trash)
 			)
 		},
 		modifier = modifier,

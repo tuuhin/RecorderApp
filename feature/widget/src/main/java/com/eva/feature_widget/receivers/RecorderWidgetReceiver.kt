@@ -7,11 +7,11 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.updateAll
 import com.eva.feature_widget.recorder.AppRecorderWidget
 import com.eva.feature_widget.recorder.repository.RecorderWidgetRepo
+import com.eva.foundation.intent.IntentConstants
 import com.eva.recorder.domain.models.RecorderState
-import com.eva.utils.IntentConstants
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.datetime.LocalTime
 import javax.inject.Inject
+import kotlinx.datetime.LocalTime
 
 @AndroidEntryPoint
 class RecorderWidgetReceiver : GlanceAppWidgetReceiver() {

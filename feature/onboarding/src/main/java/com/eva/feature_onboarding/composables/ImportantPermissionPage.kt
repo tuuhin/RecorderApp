@@ -62,10 +62,11 @@ import com.eva.feature_onboarding.utils.hasNotificationPermission
 import com.eva.feature_onboarding.utils.hasReadAudioPermission
 import com.eva.feature_onboarding.utils.hasRecordAudioPermission
 import com.eva.feature_onboarding.utils.openAppSettings
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import com.eva.designsystem.R as UiR
+import com.eva.feature_onboarding.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -126,8 +127,8 @@ internal fun ImportantPermissionsPage(
     ) {
         Column(
             modifier = Modifier.padding(
-                start = dimensionResource(R.dimen.sc_padding),
-                end = dimensionResource(R.dimen.sc_padding),
+                start = dimensionResource(UiR.dimen.sc_padding),
+                end = dimensionResource(UiR.dimen.sc_padding),
             ),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -218,7 +219,7 @@ internal fun RequestPermissionsCTA(
                     modifier = Modifier.widthIn(min = 240.dp),
                 ) {
                     Text(
-                        text = stringResource(R.string.action_open_settings),
+                        text = stringResource(UiR.string.action_open_settings),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
                     )
                 }
@@ -238,7 +239,7 @@ internal fun RequestPermissionsCTA(
                 modifier = Modifier.widthIn(min = 240.dp),
             ) {
                 Text(
-                    text = stringResource(R.string.allow_permissions),
+                    text = stringResource(UiR.string.allow_permissions),
                     style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
                 )
             }

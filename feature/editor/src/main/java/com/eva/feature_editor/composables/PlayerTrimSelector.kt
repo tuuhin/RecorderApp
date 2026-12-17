@@ -15,12 +15,12 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.eva.editor.domain.model.AudioClipConfig
+import com.eva.foundation.audio.RecorderConstants
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.util.PlayerGraphData
 import com.eva.player_shared.util.PlayerPreviewFakes
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.utils.RecorderConstants
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
 
 @Composable
 internal fun PlayerTrimSelector(

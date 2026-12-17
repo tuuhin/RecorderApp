@@ -1,7 +1,7 @@
 package com.eva.recordings.domain.provider
 
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.utils.Resource
 import kotlinx.coroutines.flow.Flow
 
 typealias ResourcedDetailedRecordingModel = Resource<AudioFileModel, Exception>

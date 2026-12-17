@@ -9,6 +9,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionError
 import androidx.media3.session.SessionToken
+import com.eva.foundation.concurrency.tryWithLock
 import com.eva.player.data.MediaPlayerConstants
 import com.eva.player.data.service.MediaPlayerService
 import com.eva.player.domain.AudioFilePlayer
@@ -16,7 +17,6 @@ import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerPlayBackSpeed
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.utils.tryWithLock
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Duration

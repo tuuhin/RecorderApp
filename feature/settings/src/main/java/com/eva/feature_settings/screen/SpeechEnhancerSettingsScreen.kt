@@ -25,11 +25,11 @@ import com.eva.feature_settings.composables.speechenhancer.SpeechEnhancerSetting
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsEvents
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsUIModel
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.R
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 
 @Composable
 internal fun SpeechEnhancerSettingsScreen(

@@ -59,11 +59,12 @@ import com.eva.feature_transcriptions.state.TranscriptionContentState
 import com.eva.feature_transcriptions.state.TranscriptionGenerationState
 import com.eva.feature_transcriptions.state.TranscriptionsEvents
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import com.eva.designsystem.R as UiR
+import com.eva.feature_transcriptions.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -144,10 +145,10 @@ internal fun TranscriptionsScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    start = scPadding.calculateStartPadding(layoutDirection) + dimensionResource(R.dimen.sc_padding),
-                    end = scPadding.calculateEndPadding(layoutDirection) + dimensionResource(R.dimen.sc_padding),
-                    top = scPadding.calculateTopPadding() + dimensionResource(R.dimen.sc_padding_secondary),
-                    bottom = scPadding.calculateBottomPadding() + dimensionResource(R.dimen.sc_padding_secondary),
+                    start = scPadding.calculateStartPadding(layoutDirection) + dimensionResource(UiR.dimen.sc_padding),
+                    end = scPadding.calculateEndPadding(layoutDirection) + dimensionResource(UiR.dimen.sc_padding),
+                    top = scPadding.calculateTopPadding() + dimensionResource(UiR.dimen.sc_padding_secondary),
+                    bottom = scPadding.calculateBottomPadding() + dimensionResource(UiR.dimen.sc_padding_secondary),
                 ),
         ) {
             TranscriptionGenerationHeader(
@@ -213,7 +214,7 @@ private fun EmptyTranscriptionListContent(
             modifier = Modifier.size(120.dp),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_list),
+                painter = painterResource(UiR.drawable.ic_list),
                 contentDescription = null,
                 modifier = Modifier.padding(24.dp),
             )
@@ -281,7 +282,7 @@ private fun TranscriptionsScreenPreview(
         navigation = {
             Icon(
                 imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(R.string.back_arrow),
+                contentDescription = stringResource(UiR.string.back_arrow),
             )
         },
     )

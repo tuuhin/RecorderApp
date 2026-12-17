@@ -38,7 +38,8 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,7 +107,7 @@ internal fun RecordingScreenFloatingActionBar(
                     ),
                 ) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_folder),
+                        painter = painterResource(id = UiR.drawable.ic_folder),
                         contentDescription = stringResource(id = R.string.menu_option_categories),
                     )
                 }
@@ -138,7 +139,7 @@ internal fun RecordingScreenFloatingActionBar(
                         ),
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_edit),
+                            painter = painterResource(UiR.drawable.ic_edit),
                             contentDescription = stringResource(id = R.string.rename_recording_action),
                         )
                     }
@@ -166,7 +167,7 @@ internal fun RecordingScreenFloatingActionBar(
                     ),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_share),
+                        painter = painterResource(UiR.drawable.ic_share),
                         contentDescription = stringResource(id = R.string.action_share),
                     )
                 }
@@ -177,7 +178,7 @@ internal fun RecordingScreenFloatingActionBar(
                 ),
                 tooltip = {
                     PlainTooltip {
-                        Text(text = stringResource(id = R.string.menu_option_favourite))
+                        Text(text = stringResource(id = UiR.string.menu_option_favourite))
                     }
                 },
                 state = rememberTooltipState(),
@@ -195,9 +196,9 @@ internal fun RecordingScreenFloatingActionBar(
 
                     Icon(
                         painter = if (isSelectedRecordingsIsFav)
-                            painterResource(R.drawable.ic_star_filled)
-                        else painterResource(R.drawable.ic_star_outlined),
-                        contentDescription = stringResource(id = R.string.menu_option_favourite),
+                            painterResource(UiR.drawable.ic_star_filled)
+                        else painterResource(UiR.drawable.ic_star_outlined),
+                        contentDescription = stringResource(id = UiR.string.menu_option_favourite),
                     )
                 }
             }
@@ -235,7 +236,7 @@ private fun DeleteTrashFloatingActionBar(
                     ),
                 ) {
                     Text(
-                        text = stringResource(id = R.string.recording_action_delete),
+                        text = stringResource(id = UiR.string.recording_action_delete),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                     )
                 }
@@ -251,7 +252,7 @@ private fun DeleteTrashFloatingActionBar(
                     ),
                 ) {
                     Text(
-                        text = stringResource(id = R.string.action_cancel),
+                        text = stringResource(id = UiR.string.action_cancel),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                     )
                 }
@@ -261,7 +262,7 @@ private fun DeleteTrashFloatingActionBar(
             icon = {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_eraser),
-                    contentDescription = stringResource(id = R.string.recording_action_trash),
+                    contentDescription = stringResource(id = UiR.string.recording_action_trash),
                 )
             },
         )
@@ -273,8 +274,8 @@ private fun DeleteTrashFloatingActionBar(
         modifier = modifier,
     ) {
         Icon(
-            painter = painterResource(id = R.drawable.ic_delete),
-            contentDescription = stringResource(id = R.string.recording_action_delete),
+            painter = painterResource(id = UiR.drawable.ic_delete),
+            contentDescription = stringResource(id = UiR.string.recording_action_delete),
             modifier = Modifier.size(28.dp),
         )
     }

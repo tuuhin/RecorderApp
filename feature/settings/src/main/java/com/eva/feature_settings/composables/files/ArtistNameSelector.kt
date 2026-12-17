@@ -41,8 +41,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun ArtistNameSelector(
@@ -162,7 +163,7 @@ private fun ArtistNameSelectorDialog(
                         ),
                     ) {
                         Text(
-                            text = stringResource(id = R.string.action_cancel),
+                            text = stringResource(id = UiR.string.action_cancel),
                             style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                         )
                     }

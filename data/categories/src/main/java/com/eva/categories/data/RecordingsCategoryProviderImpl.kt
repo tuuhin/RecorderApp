@@ -11,8 +11,9 @@ import com.eva.categories.domain.provider.RecordingCategoriesModels
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.database.dao.RecordingCategoryDao
 import com.eva.database.entity.RecordingCategoryEntity
-import com.eva.ui.R
-import com.eva.utils.Resource
+import com.eva.foundation.result.Resource
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -21,8 +22,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
+import com.eva.categories.R
 
 internal class RecordingsCategoryProviderImpl(
 	private val context: Context,

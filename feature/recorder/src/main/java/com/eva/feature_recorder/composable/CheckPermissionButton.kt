@@ -24,7 +24,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recorder.R
 
 @Composable
 internal fun CheckPermissionButton(
@@ -76,7 +77,7 @@ internal fun CheckPermissionButton(
         )
         Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
         Text(
-            text = stringResource(id = R.string.allow_permissions),
+            text = stringResource(id = UiR.string.allow_permissions),
             style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
         )
     }

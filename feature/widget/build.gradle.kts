@@ -38,8 +38,8 @@ dependencies {
 	implementation(libs.androidx.glance.appwidget.preview)
 
 	//core
-	implementation(project(":core:utils"))
-	implementation(project(":core:ui"))
+    implementation(project(":core:foundation"))
+	implementation(project(":core:designsystem"))
 	//data
 	implementation(project(":data:recorder"))
 	implementation(project(":data:recordings"))

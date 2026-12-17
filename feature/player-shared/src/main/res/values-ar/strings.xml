@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">ملف الصوت غير موجود</string>
+    <string name="music_file_not_found_desc">تأكد من وجود هذا الملف في مساحة التخزين</string>
+    <string name="audio_content_preparing">جارٍ تحضير الصوت</string>
+    <string name="move_back_to_list">العودة إلى القائمة</string>
+</resources>

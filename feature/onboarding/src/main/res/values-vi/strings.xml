@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">Quyền</string>
+    <string name="onboarding_page_title_permissions_text">Danh sách quyền cần thiết để ứng dụng chạy mượt. Một số quyền khác không quan trọng</string>
+    <string name="onboarding_page_permission_mic">Ghi âm</string>
+    <string name="onboarding_page_permission_mic_desc">Quyền ghi âm để cho phép ghi âm</string>
+    <string name="onboarding_page_permission_notification">Gửi thông báo</string>
+    <string name="onboarding_page_permission_notification_desc">Hiện quá trình ghi âm và phát đang diễn ra</string>
+    <string name="onboarding_page_permission_media">Đọc tệp âm thanh</string>
+    <string name="onboarding_page_permission_media_desc">Đọc tệp âm thanh trên thiết bị</string>
+    <string name="onboarding_page_permission_all_granted">Đã cấp tất cả quyền cần thiết</string>
+    <string name="onboarding_page_feature_title">Ghi, phát, chỉnh sửa và sắp xếp</string>
+    <string name="onboarding_page_feature_desc">Ghi âm, trau chuốt và lưu mọi ghi chú ở một nơi.</string>
+    <string name="onboarding_page_welcome_page_text">Ghi âm, chuyển văn bản và hoàn thiện ghi chú âm thanh — tất cả trên thiết bị của bạn.</string>
+    <string name="onboarding_feature_record">Ghi âm chất lượng cao ngay lập tức</string>
+    <string name="onboarding_feature_codecs">Codec FLAC và WAV không mất dữ liệu</string>
+    <string name="onboarding_feature_play">Phát lại với đầy đủ điều khiển</string>
+    <string name="onboarding_feature_edit">Cắt và chỉnh sửa chính xác</string>
+    <string name="onboarding_feature_organize">Sắp xếp bằng danh mục và dấu trang</string>
+    <string name="onboarding_page_smart_title">Tính năng thông minh, ngay trên thiết bị của bạn</string>
+    <string name="onboarding_smart_transcribe">Chuyển giọng nói thành văn bản riêng tư</string>
+    <string name="onboarding_smart_live">Chuyển văn bản trực tiếp</string>
+    <string name="onboarding_smart_enhance">Tăng cường giọng nói</string>
+    <string name="onboarding_page_smart_desc">Chuyển văn bản, tạo phụ đề và làm sạch — không có gì rời khỏi điện thoại.</string>
+    <string name="onboarding_page_permission_denied_text">Một số quyền đã bị từ chối. Bạn có thể bật lại bất cứ lúc nào trong Cài đặt.</string>
+    <string name="action_get_started">Bắt đầu</string>
+    <string name="action_skip">Bỏ qua</string>
+    <string name="action_previous">Trước</string>
+    <string name="action_continue">Tiếp tục</string>
+    <string name="onboarding_page_welcome_message">Chào mừng đến với %s</string>
+</resources>

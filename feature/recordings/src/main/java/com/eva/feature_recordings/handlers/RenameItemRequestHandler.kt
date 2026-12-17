@@ -15,8 +15,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.eva.feature_recordings.rename.state.RenamePermissionEvent
 import com.eva.feature_recordings.rename.state.RenameRecordingEvent
 import com.eva.recordings.data.wrapper.RecordingsMediaRequester
-import com.eva.ui.R
 import kotlinx.coroutines.flow.Flow
+import com.eva.feature_recordings.R
 
 @Composable
 internal fun RenameItemRequestHandler(

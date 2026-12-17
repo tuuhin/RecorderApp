@@ -37,10 +37,11 @@ import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.composables.PlayerDurationText
 import com.eva.player_shared.util.PlayerGraphData
-import com.eva.ui.R
-import com.eva.ui.theme.DownloadableFonts
+import com.eva.designsystem.theme.DownloadableFonts
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @Composable
 internal fun AudioPlayerScreenContent(
@@ -92,8 +93,8 @@ internal fun AudioPlayerScreenContent(
                     timelineFontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
                     shape = MaterialTheme.shapes.large,
                     contentPadding = PaddingValues(
-                        horizontal = dimensionResource(R.dimen.graph_card_horizontal),
-                        vertical = dimensionResource(R.dimen.graph_card_padding_vertical),
+                        horizontal = dimensionResource(UiR.dimen.graph_card_horizontal),
+                        vertical = dimensionResource(UiR.dimen.graph_card_padding_vertical),
                     ),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -153,7 +154,7 @@ fun SpeechEnhancementActiveMarker(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_speech_enhancer),
+                    painter = painterResource(UiR.drawable.ic_speech_enhancer),
                     contentDescription = stringResource(id = R.string.speech_enhancement_active_desc),
                     modifier = Modifier.size(AssistChipDefaults.IconSize),
                 )

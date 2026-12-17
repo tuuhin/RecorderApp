@@ -16,7 +16,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun DeleteSTTModelFilesDialog(
@@ -43,7 +44,7 @@ internal fun DeleteSTTModelFilesDialog(
 				onClick = onConfirm,
 				colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
 			) {
-				Text(text = stringResource(R.string.recording_action_delete))
+				Text(text = stringResource(UiR.string.recording_action_delete))
 			}
 		},
 		dismissButton = {
@@ -51,17 +52,17 @@ internal fun DeleteSTTModelFilesDialog(
 				onClick = onDismiss,
 				colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.secondary)
 			) {
-				Text(text = stringResource(R.string.action_cancel))
+				Text(text = stringResource(UiR.string.action_cancel))
 			}
 		},
 		icon = {
 			Icon(
-				painter = painterResource(R.drawable.ic_delete),
+				painter = painterResource(UiR.drawable.ic_delete),
 				contentDescription = null,
 				modifier = Modifier.size(32.dp)
 			)
 		},
-		title = { Text(text = stringResource(R.string.recording_action_delete)) },
+		title = { Text(text = stringResource(UiR.string.recording_action_delete)) },
 		text = {
 			Text(text = stringResource(R.string.delete_stt_model_dialog_text))
 		},

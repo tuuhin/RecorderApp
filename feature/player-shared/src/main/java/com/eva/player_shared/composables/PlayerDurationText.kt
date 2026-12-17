@@ -12,9 +12,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import com.eva.foundation.time.LocalTimeFormats
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.utils.LocalTimeFormats
 import kotlinx.coroutines.FlowPreview
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format

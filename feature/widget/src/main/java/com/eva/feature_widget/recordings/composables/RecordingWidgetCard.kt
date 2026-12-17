@@ -27,8 +27,8 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.eva.feature_widget.R
+import com.eva.foundation.time.LocalTimeFormats
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.utils.LocalTimeFormats
 import kotlinx.datetime.format
 
 @GlanceComposable

@@ -20,8 +20,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @Composable
 internal fun SpeechModelOpenSettingsSection(
@@ -35,7 +36,7 @@ internal fun SpeechModelOpenSettingsSection(
     ) {
         if (isModelCorrupted) {
             Text(
-                text = stringResource(id = R.string.speech_enhancement_corrupted),
+                text = stringResource(id = UiR.string.speech_enhancement_corrupted),
                 style = MaterialTheme.typography.bodySmallEmphasized,
                 color = MaterialTheme.colorScheme.error,
             )
@@ -62,7 +63,7 @@ internal fun SpeechModelOpenSettingsSection(
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_settings),
+                painter = painterResource(UiR.drawable.ic_settings),
                 contentDescription = null,
                 modifier = Modifier.size(ButtonDefaults.MediumIconSize),
             )

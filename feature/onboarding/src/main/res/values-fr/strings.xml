@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">Autorisations</string>
+    <string name="onboarding_page_title_permissions_text">Liste des autorisations nécessaires au bon fonctionnement de l’application. D’autres autorisations ne sont pas importantes</string>
+    <string name="onboarding_page_permission_mic">Enregistrer l’audio</string>
+    <string name="onboarding_page_permission_mic_desc">L’autorisation d’enregistrer l’audio permet de lancer un enregistrement</string>
+    <string name="onboarding_page_permission_notification">Publier des notifications</string>
+    <string name="onboarding_page_permission_notification_desc">Afficher l’enregistrement et la lecture audio en cours</string>
+    <string name="onboarding_page_permission_media">Lire les fichiers audio</string>
+    <string name="onboarding_page_permission_media_desc">Lire les fichiers audio de l’appareil</string>
+    <string name="onboarding_page_permission_all_granted">Toutes les autorisations requises sont accordées</string>
+    <string name="onboarding_page_feature_title">Enregistrer, lire, modifier et organiser</string>
+    <string name="onboarding_page_feature_desc">Capturez, affinez et conservez chaque note.</string>
+    <string name="onboarding_page_welcome_page_text">Enregistrez, transcrivez et affinez vos notes audio — le tout sur votre appareil.</string>
+    <string name="onboarding_feature_record">Enregistrez un audio de haute qualité instantanément</string>
+    <string name="onboarding_feature_codecs">Codecs FLAC et WAV sans perte</string>
+    <string name="onboarding_feature_play">Lisez avec des contrôles complets</string>
+    <string name="onboarding_feature_edit">Découpez et rognez avec précision</string>
+    <string name="onboarding_feature_organize">Organisez avec catégories et signets</string>
+    <string name="onboarding_page_smart_title">Fonctionnalités intelligentes, sur votre appareil</string>
+    <string name="onboarding_smart_transcribe">Transcription vocale privée</string>
+    <string name="onboarding_smart_live">Transcription en direct</string>
+    <string name="onboarding_smart_enhance">Amélioration de la voix</string>
+    <string name="onboarding_page_smart_desc">Transcrivez, sous-titrez et nettoyez — rien ne quitte votre téléphone.</string>
+    <string name="onboarding_page_permission_denied_text">Certaines autorisations ont été refusées. Vous pouvez les activer à tout moment dans les paramètres.</string>
+    <string name="action_get_started">Commencer</string>
+    <string name="action_skip">Ignorer</string>
+    <string name="action_previous">Précédent</string>
+    <string name="action_continue">Continuer</string>
+    <string name="onboarding_page_welcome_message">Bienvenue dans %s</string>
+</resources>

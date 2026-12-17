@@ -12,8 +12,9 @@ dependencies {
 	implementation(libs.work.runtime.ktx)
 	implementation(libs.androidx.hilt.work)
 	//local
-	implementation(project(":core:utils"))
-	implementation(project(":core:ui"))
+    implementation(project(":data:notifications"))
+    implementation(project(":core:foundation"))
+	implementation(project(":core:designsystem"))
 	implementation(project(":data:recordings"))
     implementation(project(":data:transcribe-model-manager"))
     implementation(project(":data:transcribe-offline"))

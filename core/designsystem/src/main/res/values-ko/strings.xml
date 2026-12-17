@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recorder_action_pause">일시정지</string>
+    <string name="recorder_action_resume">다시 시작</string>
+    <string name="allow_permissions">권한 허용</string>
+    <string name="menu_option_recycle_bin">휴지통</string>
+    <string name="menu_more_option">추가 옵션</string>
+    <string name="recording_action_delete">삭제</string>
+    <string name="recording_top_bar_title">녹음</string>
+    <string name="recording_action_trash">제거</string>
+    <string name="no_recordings">표시할 녹음이 없습니다</string>
+    <string name="action_cancel">취소</string>
+    <string name="rename_label_text">카테고리 이름 입력</string>
+    <string name="player_action_edit">편집</string>
+    <string name="menu_option_create">만들기</string>
+    <string name="menu_option_favourite">즐겨찾기</string>
+    <string name="category_icon_category">%s 카테고리 아이콘</string>
+    <string name="option_enable">사용</string>
+    <string name="app_settings_transcriptions">전사</string>
+    <string name="action_open_settings">설정 열기</string>
+    <string name="menu_option_speech_enhancement">음성 향상기</string>
+    <string name="speech_enhancement_experimental_label">실험적</string>
+    <string name="speech_enhancement_corrupted">저장된 모델 파일이 손상되었습니다. 다시 다운로드하세요</string>
+    <string name="recorder_action_stop">중지</string>
+    <string name="recorder_action_cancel">취소</string>
+    <string name="recording_trash_request_success">녹음이 휴지통으로 이동되었습니다</string>
+    <string name="recording_trash_request_failed">녹음을 휴지통으로 이동할 수 없습니다</string>
+    <string name="recording_restore_request_failed">복원 실패</string>
+    <string name="share_intent_choose_title">파일을 공유할 앱을 선택하세요</string>
+    <string name="app_shortcuts_open_last_played">마지막으로 재생한 항목</string>
+    <string name="app_shortcuts_open_last_played_text">마지막으로 재생한 오디오 파일을 엽니다</string>
+    <string name="app_shortcuts_recordings">녹음</string>
+    <string name="app_shortcuts_recordings_text">앱의 모든 녹음을 표시합니다</string>
+    <string name="rename_recording_success">녹음 이름이 변경되었습니다</string>
+    <string name="restore_recordings_success">선택한 녹음이 복원되었습니다</string>
+    <string name="share_audio_extra_subject">녹음한 오디오 파일 공유 중</string>
+    <string name="recordings_add_to_favourite_success">즐겨찾기에 추가됨</string>
+    <string name="recordings_remove_favourite_failed">즐겨찾기에서 제거됨</string>
+    <string name="sharing_bookmarks">북마크 공유 중</string>
+    <string name="appearance_screen_title">모양</string>
+</resources>

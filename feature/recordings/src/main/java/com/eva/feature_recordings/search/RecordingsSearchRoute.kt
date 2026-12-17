@@ -8,12 +8,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import com.eva.ui.navigation.BackArrow
-import com.eva.ui.navigation.NavRoutes
-import com.eva.ui.navigation.PlayerSubGraph
-import com.eva.ui.navigation.animatedComposable
-import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
-import com.eva.ui.utils.UiEventsHandler
+import com.eva.navigation.BackArrow
+import com.eva.navigation.NavRoutes
+import com.eva.navigation.PlayerSubGraph
+import com.eva.navigation.animatedComposable
+import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.designsystem.utils.UiEventsHandler
 
 fun NavGraphBuilder.recordingsSearchRoute(controller: NavController) =
     animatedComposable<NavRoutes.SearchRecordings> {

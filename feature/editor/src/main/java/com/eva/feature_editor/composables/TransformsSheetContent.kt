@@ -60,10 +60,11 @@ import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameter
 import androidx.compose.ui.unit.dp
 import com.eva.editor.domain.TransformationProgress
 import com.eva.feature_editor.event.TransformationState
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_editor.R
 
 @Composable
 internal fun TransformsSheetContent(
@@ -194,7 +195,7 @@ private fun TransformsSheetContentActions(
                 tooltip = {
                     PlainTooltip {
                         Text(
-                            text = stringResource(R.string.action_cancel),
+                            text = stringResource(UiR.string.action_cancel),
                         )
                     }
                 },
@@ -215,7 +216,7 @@ private fun TransformsSheetContentActions(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
                 ) {
-                    Icon(painter = painterResource(R.drawable.ic_close), contentDescription = "cancel")
+                    Icon(painter = painterResource(UiR.drawable.ic_close), contentDescription = "cancel")
 
                 }
             }

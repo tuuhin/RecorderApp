@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Изменить</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_export">Экспорт</string>
+    <string name="tooltip_text_editor_cut">Удалить выбранный фрагмент</string>
+    <string name="tooltip_text_editor_crop">Удалить невыбранный фрагмент</string>
+    <string name="export_bottom_sheet_text">Преобразование завершено. Экспортируйте файл, чтобы сохранить его в хранилище</string>
+    <string name="transform_bottom_sheet_text">Готово к преобразованию содержимого</string>
+    <string name="transforming_media_bottom_sheet_text">Преобразование медиафайла</string>
+    <string name="action_transform">Преобразовать</string>
+    <string name="action_transforming">Преобразование</string>
+    <string name="action_undo">Отменить</string>
+    <string name="action_redo">Повторить</string>
+    <string name="action_exit">Выйти</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Отменить изменения</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Выход из редактора отменит текущие изменения</string>
+    <string name="editor_action_cut_description">Действие «Вырезать»</string>
+    <string name="editor_action_crop_description">Действие «Обрезать»</string>
+    <string name="editor_subtract_second_description">Убрать одну секунду</string>
+    <string name="editor_add_second_description">Добавить одну секунду</string>
+    <string name="editor_undo_description">Отменить действие</string>
+    <string name="editor_redo_description">Повторить действие</string>
+    <string name="editor_transformation_description">Преобразование</string>
+    <string name="editor_success_description">Успешно</string>
+    <string name="action_cut">Вырезать</string>
+    <string name="action_crop">Обрезать</string>
+    <string name="transform_sheet_subtitle">Преобразуйте и экспортируйте свои изменения</string>
+</resources>

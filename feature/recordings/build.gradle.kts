@@ -20,8 +20,9 @@ dependencies {
 	//icons
 	implementation(libs.androidx.icons.extended)
 
-	implementation(project(":core:ui"))
-	implementation(project(":core:utils"))
+	implementation(project(":core:designsystem"))
+	implementation(project(":core:navigation"))
+    implementation(project(":core:foundation"))
 
 	implementation(project(":data:datastore"))
 	implementation(project(":data:categories"))

@@ -26,9 +26,9 @@ import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_recordings.recordings.state.SelectableRecordings
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.ui.R
-import com.eva.ui.composables.ListLoadingAnimation
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.R
+import com.eva.designsystem.composables.ListLoadingAnimation
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable

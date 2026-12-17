@@ -34,8 +34,8 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_apperance.composables.image.rememberSeedColorImagePicker
 import com.eva.feature_apperance.composables.picker.SeedColorPickerSheet
 import com.eva.feature_apperance.models.AppSeedColors
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_apperance.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

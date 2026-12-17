@@ -31,15 +31,16 @@ import com.eva.recorderapp.composable.RecorderAppTheme
 import com.eva.recorderapp.navigation.AppNavHost
 import com.eva.recordings.domain.models.IncomingAudioFile
 import com.eva.recordings.domain.provider.IncomingAudioResolver
-import com.eva.ui.R
-import com.eva.ui.activity.animateOnExit
-import com.eva.ui.navigation.NavRoutes
-import com.eva.ui.navigation.PlayerSubGraph
+import com.eva.designsystem.activity.animateOnExit
+import com.eva.navigation.NavRoutes
+import com.eva.navigation.PlayerSubGraph
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
+import com.eva.recorderapp.R
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -168,13 +169,13 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             overrideActivityTransition(
                 OVERRIDE_TRANSITION_OPEN,
-                R.anim.activity_enter_transition,
-                R.anim.activity_exit_transition,
+                UiR.anim.activity_enter_transition,
+                UiR.anim.activity_exit_transition,
             )
         } else {
             overridePendingTransition(
-                R.anim.activity_enter_transition,
-                R.anim.activity_exit_transition,
+                UiR.anim.activity_enter_transition,
+                UiR.anim.activity_exit_transition,
             )
         }
     }

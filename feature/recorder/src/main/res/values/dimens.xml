@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="recorder_button_size">72dp</dimen>
+    <dimen name="recordings_action_offset">-30dp</dimen>
+    <dimen name="recorder_content_offset">-45dp</dimen>
+    <dimen name="recorder_transcription_height">72dp</dimen>
+</resources>

@@ -5,16 +5,16 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.text.TextPaint
 import android.graphics.Typeface
+import android.text.TextPaint
 import android.util.Log
 import android.util.TypedValue
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withClip
 import androidx.core.graphics.withTranslation
-import com.eva.ui.R
-import com.eva.utils.RecorderConstants
+import com.eva.foundation.audio.RecorderConstants
+import com.eva.designsystem.R
 import kotlin.math.ceil
 import kotlin.math.floor
 

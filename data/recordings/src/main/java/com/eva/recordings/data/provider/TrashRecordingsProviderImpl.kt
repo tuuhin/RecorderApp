@@ -14,6 +14,7 @@ import androidx.core.net.toUri
 import com.eva.database.dao.RecordingsMetadataDao
 import com.eva.database.entity.RecordingsMetaDataEntity
 import com.eva.datastore.domain.repository.RecorderFileSettingsRepo
+import com.eva.foundation.result.Resource
 import com.eva.recordings.R
 import com.eva.recordings.data.wrapper.RecordingsConstants
 import com.eva.recordings.data.wrapper.RecordingsContentResolverWrapper
@@ -22,7 +23,6 @@ import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.models.TrashRecordingModel
 import com.eva.recordings.domain.provider.ResourcedTrashRecordingModels
 import com.eva.recordings.domain.provider.TrashRecordingsProvider
-import com.eva.utils.Resource
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CoroutineDispatcher

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel_recording_dialog_text">Ви впевнений, що хочете скасувати цей запис? Після скасування його неможливо буде відновити.</string>
+</resources>

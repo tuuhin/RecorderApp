@@ -41,13 +41,13 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
 import com.materialkolor.hct.Hct
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.graphics.Canvas as GraphicCanvas
+import com.eva.feature_apperance.R
 
 private const val SAMPLES_ACROSS = 64
 private const val SAMPLES_UP = 44

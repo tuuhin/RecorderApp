@@ -16,11 +16,11 @@ import com.eva.database.entity.RecordingTranscriptionEntity
 import com.eva.database.entity.RecordingsMetaDataEntity
 import com.eva.database.entity.enums.TranscriptionSource
 import com.eva.database.entity.enums.TranscriptionStatus
+import com.eva.foundation.result.Resource
 import com.eva.transcribe_offline.domain.exceptions.TranscriptionNotFoundException
 import com.eva.transcribe_offline.domain.models.TranscriptionBlockModel
 import com.eva.transcribe_offline.domain.models.TranscriptionModel
 import com.eva.transcribe_offline.domain.provider.RecordingsTranscriptionProvider
-import com.eva.utils.Resource
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject

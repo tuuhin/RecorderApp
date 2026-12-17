@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Duraklat</string>
+    <string name="recorder_permission_not_found">Kayıt İzni Bulunamadı</string>
+    <string name="recorder_permission_not_found_desc">Bu bir ses kayıt uygulamasıdır, çalışabilmesi için ses kaydetme izni vermeniz gerekir</string>
+    <string name="menu_option_settings">Ayarlar</string>
+    <string name="recorder_top_bar_title">Ses Kaydedici</string>
+    <string name="recorder_action_start">Kaydet</string>
+    <string name="recorder_state_preparing">Başlatılıyor</string>
+    <string name="show_recordings_list">Liste</string>
+    <string name="dialog_action_discard">Vazgeç</string>
+    <string name="cancel_recording_dialog_title">Kaydı İptal Et</string>
+    <string name="cancel_recording_dialog_text">Bu kaydı iptal etmek istediğinizden emin misiniz? İptal edildikten sonra geri alınamaz</string>
+    <string name="dialog_action_done">Bitti</string>
+    <string name="save_recording_dialog_title">Kaydı Kaydet</string>
+    <string name="save_recording_dialog_text">Kaydınızı tamamladığınızdan emin misiniz?</string>
+    <string name="add_recording_bookmark">Yer İşareti Ekle</string>
+    <string name="recorder_transcriptions_about_dialog_title">Canlı Deşifre</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Canlı Deşifre etkin değil; kayıt sırasında canlı deşifre almak için ayarlardan açın</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Canlı Deşifre etkin, ancak hiçbir model seçili değil. Deşifreye başlamak için ayarlardan bir model seçin</string>
+    <string name="recorder_transcriptions_status_enabled">Canlı deşifre açık ve kayıt başladığında otomatik olarak başlayacak.</string>
+    <string name="recorder_transcriptions_status_off">Canlı Deşifre kapalı.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Bu model artık desteklenmiyor ve deşifre yapmayacak. Lütfen ayarlardan farklı bir model seçin.</string>
+    <string name="recorder_transcription_listening">Dinleniyor.</string>
+    <string name="recorder_transcription_failed">Deşifre başarısız</string>
+    <string name="action_play">Oynat</string>
+</resources>

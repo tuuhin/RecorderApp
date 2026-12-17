@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">編集</string>
+    <string name="action_save">保存</string>
+    <string name="action_export">エクスポート</string>
+    <string name="action_cut">カット</string>
+    <string name="tooltip_text_editor_cut">選択した範囲を削除します</string>
+    <string name="action_crop">トリミング</string>
+    <string name="tooltip_text_editor_crop">選択していない範囲を削除します</string>
+    <string name="export_bottom_sheet_text">変換が完了しました。エクスポートしてストレージに保存してください</string>
+    <string name="transform_bottom_sheet_text">変換する準備ができました</string>
+    <string name="transforming_media_bottom_sheet_text">メディアを変換中</string>
+    <string name="action_transform">変換</string>
+    <string name="action_transforming">変換中</string>
+    <string name="action_undo">元に戻す</string>
+    <string name="action_redo">やり直す</string>
+    <string name="action_exit">終了</string>
+    <string name="editor_screen_exiting_warning_dialog_title">編集をキャンセル</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">編集画面を終了すると、進行中の編集がキャンセルされます</string>
+    <string name="editor_action_cut_description">カット操作</string>
+    <string name="editor_action_crop_description">トリミング操作</string>
+    <string name="editor_subtract_second_description">1秒減らす</string>
+    <string name="editor_add_second_description">1秒増やす</string>
+    <string name="editor_undo_description">元に戻す操作</string>
+    <string name="editor_redo_description">やり直す操作</string>
+    <string name="editor_transformation_description">変換</string>
+    <string name="editor_success_description">成功</string>
+    <string name="transform_sheet_subtitle">変更内容を変換してエクスポート</string>
+</resources>

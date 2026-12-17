@@ -2,10 +2,10 @@ package com.eva.recordings.domain.provider
 
 
 import com.eva.categories.domain.models.RecordingCategoryModel
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.models.ExtraRecordingMetadataModel
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.utils.Resource
 import kotlinx.coroutines.flow.Flow
 
 typealias ExtraRecordingMetaDataList = Collection<ExtraRecordingMetadataModel>

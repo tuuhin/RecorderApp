@@ -3,7 +3,7 @@ package com.eva.feature_settings.composables.files
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.eva.datastore.domain.enums.AudioFileNamingFormat
-import com.eva.ui.R
+import com.eva.feature_settings.R
 
 @Composable
 internal fun AudioFileNamingFormat.stringRes(prefix: String): String = when (this) {

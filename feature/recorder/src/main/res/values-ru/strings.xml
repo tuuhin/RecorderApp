@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Пауза</string>
+    <string name="recorder_permission_not_found">Разрешение на запись не найдено</string>
+    <string name="recorder_permission_not_found_desc">Это приложение для записи. Чтобы оно работало, разрешите запись аудио</string>
+    <string name="menu_option_settings">Настройки</string>
+    <string name="recorder_top_bar_title">Диктофон</string>
+    <string name="recorder_action_start">Запись</string>
+    <string name="recorder_state_preparing">Инициализация</string>
+    <string name="show_recordings_list">Список</string>
+    <string name="dialog_action_discard">Отменить</string>
+    <string name="cancel_recording_dialog_title">Отменить запись</string>
+    <string name="cancel_recording_dialog_text">Вы уверены, что хотите отменить эту запись? После отмены её нельзя будет восстановить</string>
+    <string name="dialog_action_done">Готово</string>
+    <string name="save_recording_dialog_title">Сохранить запись</string>
+    <string name="save_recording_dialog_text">Вы уверены, что закончили запись?</string>
+    <string name="add_recording_bookmark">Закладка</string>
+    <string name="recorder_transcriptions_about_dialog_title">Транскрипция в реальном времени</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Транскрипция в реальном времени отключена. Включите её в настройках, чтобы получать транскрипцию во время записи</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Транскрипция в реальном времени включена, но модель не выбрана. Выберите модель в настройках, чтобы начать транскрипцию</string>
+    <string name="recorder_transcriptions_status_enabled">Транскрипция в реальном времени включена и начнётся автоматически при начале записи.</string>
+    <string name="recorder_transcriptions_status_off">Транскрипция в реальном времени отключена.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Эта модель больше не поддерживается и не будет транскрибировать. Пожалуйста, выберите другую модель в настройках.</string>
+    <string name="recorder_transcription_listening">Слушаю.</string>
+    <string name="recorder_transcription_failed">Транскрипция не удалась</string>
+    <string name="action_play">Воспроизвести</string>
+</resources>

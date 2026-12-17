@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">Phiên âm</string>
+    <string name="transcriptions_more_options">Tùy chọn khác</string>
+    <string name="transcriptions_generate">Tạo phiên âm</string>
+    <string name="transcriptions_generate_action">Tạo</string>
+    <string name="transcriptions_regenerate">Tạo lại</string>
+    <string name="transcriptions_no_transcription_title">Chưa có phiên âm</string>
+    <string name="transcriptions_no_transcription_desc">Tạo phiên âm trên thiết bị để đọc bản ghi âm này dưới dạng văn bản.</string>
+    <string name="transcriptions_delete">Xóa</string>
+    <string name="transcriptions_delete_dialog_title">Xóa phiên âm?</string>
+    <string name="transcriptions_delete_dialog_text">Thao tác này sẽ xóa phiên âm của bản ghi âm này. Bạn có thể tạo lại sau.</string>
+    <string name="transcriptions_delete_confirm">Xóa</string>
+    <string name="transcriptions_cancel">Hủy</string>
+    <string name="transcriptions_generation_running">Đang phiên âm…</string>
+    <string name="transcriptions_generation_enqueued">Đang chờ bắt đầu…</string>
+    <string name="transcriptions_generation_blocked">Đang chờ tác vụ khác hoàn thành…</string>
+    <string name="transcriptions_generation_failed">Phiên âm thất bại</string>
+    <string name="transcriptions_generation_canceled">Đã hủy phiên âm</string>
+    <string name="transcriptions_cancel_generation">Hủy</string>
+    <string name="transcriptions_retry_generation">Thử lại</string>
+    <string name="transcriptions_model_sheet_title">Chọn mô hình</string>
+    <string name="transcriptions_model_sheet_desc">Chọn mô hình đã cài đặt trên thiết bị để phiên âm bản ghi này.</string>
+    <string name="transcriptions_no_models_title">Chưa cài đặt mô hình phiên âm nào</string>
+    <string name="transcriptions_no_models_desc">Tải mô hình từ cài đặt phiên âm để bắt đầu.</string>
+    <string name="transcriptions_open_settings">Mở cài đặt phiên âm</string>
+    <string name="transcriptions_model_locale">Ngôn ngữ: %1$s</string>
+    <string name="transcriptions_export">Xuất</string>
+    <string name="transcriptions_export_sheet_title">Xuất phiên âm</string>
+    <string name="transcriptions_export_sheet_desc">Chọn định dạng tệp để xuất phiên âm này.</string>
+    <string name="transcriptions_export_action">Xuất</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">Phụ đề cho trình phát video</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">Phụ đề cho trình duyệt</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">Lời đồng bộ cho trình phát âm thanh</string>
+    <string name="transcriptions_export_name_dialog_title">Đặt tên tệp</string>
+    <string name="transcriptions_export_name_label">Tên tệp</string>
+</resources>

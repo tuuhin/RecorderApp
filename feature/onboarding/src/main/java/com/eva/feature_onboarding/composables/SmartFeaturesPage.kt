@@ -19,9 +19,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.persistentListOf
+import com.eva.designsystem.R as UiR
+import com.eva.feature_onboarding.R
 
 @Composable
 internal fun SmartFeaturesPage(
@@ -44,8 +45,8 @@ internal fun SmartFeaturesPage(
     ) {
         Column(
             modifier = Modifier.padding(
-                start = dimensionResource(R.dimen.sc_padding),
-                end = dimensionResource(R.dimen.sc_padding),
+                start = dimensionResource(UiR.dimen.sc_padding),
+                end = dimensionResource(UiR.dimen.sc_padding),
                 bottom = 32.dp,
             ),
             horizontalAlignment = Alignment.CenterHorizontally,

@@ -39,8 +39,9 @@ import com.eva.datastore.domain.models.SpeechEnhancementSettings
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerEvents
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @Composable
 internal fun SpeechEnhancementPresetSection(
@@ -103,7 +104,7 @@ private fun CustomPresetControls(
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.graph_card_horizontal)),
+                .padding(dimensionResource(UiR.dimen.graph_card_horizontal)),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Row(

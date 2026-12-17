@@ -38,8 +38,8 @@ import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.eva.feature_app_metadata.R
-import com.eva.utils.ApplicationInfo
-import com.eva.ui.R as UiR
+import com.eva.foundation.appinfo.ApplicationInfo
+import com.eva.designsystem.R as UiR
 
 @OptIn(ExperimentalCoilApi::class)
 @Composable

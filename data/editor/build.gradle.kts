@@ -19,7 +19,7 @@ dependencies {
     implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.media3.effects)
 
-    implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
     implementation(project(":data:player"))
     implementation(project(":data:recorder-native"))
     implementation(project(":data:recordings"))

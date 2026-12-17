@@ -29,7 +29,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

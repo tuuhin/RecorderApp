@@ -36,11 +36,12 @@ import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerEvents
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,9 +89,9 @@ internal fun SpeechEnhancementSheetContent(
     audioSampleRate: Int? = null,
     audioChannelCount: Int? = null,
     contentPadding: PaddingValues = PaddingValues(
-        start = dimensionResource(R.dimen.sheet_padding_horizontal),
-        end = dimensionResource(R.dimen.sheet_padding_horizontal),
-        bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+        start = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+        end = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+        bottom = dimensionResource(UiR.dimen.sheet_padding_bottom),
     ),
 ) {
     Column(
@@ -121,7 +122,7 @@ internal fun SpeechEnhancementSheetContent(
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 shapes = ListItemDefaults.shapes(shape = MaterialTheme.shapes.large),
             ) {
-                Text(text = stringResource(R.string.option_enable))
+                Text(text = stringResource(UiR.string.option_enable))
             }
         }
 
@@ -177,7 +178,7 @@ private fun ExperimentalBadge(modifier: Modifier = Modifier) {
         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
     ) {
         Text(
-            text = stringResource(id = R.string.speech_enhancement_experimental_label),
+            text = stringResource(id = UiR.string.speech_enhancement_experimental_label),
             style = MaterialTheme.typography.labelMediumEmphasized,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

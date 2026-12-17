@@ -8,7 +8,7 @@ android {
 }
 
 dependencies {
-	implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
 	implementation(project(":data:interactions"))
 	implementation(project(":data:recordings"))
 	implementation(project(":data:datastore"))

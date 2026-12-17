@@ -12,7 +12,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import com.eva.feature_editor.event.EditorScreenEvent
 import com.eva.feature_editor.event.TransformationState
-import com.eva.ui.composables.AppSheetDefaults
+import com.eva.designsystem.composables.AppSheetDefaults
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

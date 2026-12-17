@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">전사가 생성되었습니다</string>
     <string name="transcription_worker_failed_text">전사를 생성할 수 없습니다</string>
     <string name="transcription_worker_invalid_input_text">녹음 ID 또는 모델 ID가 없습니다</string>
+    <string name="save_edit_item_work_title">미디어 저장 중</string>
+    <string name="save_edit_item_work_text">편집한 미디어를 저장소에 저장하는 중입니다</string>
 </resources>

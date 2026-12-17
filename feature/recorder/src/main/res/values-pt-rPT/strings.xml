@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Pausado</string>
+    <string name="recorder_permission_not_found">Permissão de gravação não encontrada</string>
+    <string name="recorder_permission_not_found_desc">Esta é uma aplicação de gravação; tem de permitir a gravação de áudio para que funcione</string>
+    <string name="menu_option_settings">Definições</string>
+    <string name="recorder_top_bar_title">Gravador de voz</string>
+    <string name="recorder_action_start">Gravar</string>
+    <string name="recorder_state_preparing">A inicializar</string>
+    <string name="show_recordings_list">Lista</string>
+    <string name="dialog_action_discard">Descartar</string>
+    <string name="cancel_recording_dialog_title">Cancelar gravação</string>
+    <string name="cancel_recording_dialog_text">Tem a certeza de que pretende cancelar esta gravação? Depois de cancelada, não será possível recuperá-la.</string>
+    <string name="dialog_action_done">Concluído</string>
+    <string name="save_recording_dialog_title">Guardar gravação</string>
+    <string name="save_recording_dialog_text">Tem a certeza de que terminou a gravação?</string>
+    <string name="add_recording_bookmark">Marcador</string>
+    <string name="recorder_transcriptions_about_dialog_title">Transcrições em tempo real</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">As transcrições em tempo real não estão ativadas. Ative-as nas definições para obter transcrições durante a gravação.</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">As transcrições em tempo real estão ativadas, mas não há nenhum modelo selecionado. Escolha um modelo nas definições para começar a transcrever</string>
+    <string name="recorder_transcriptions_status_enabled">A transcrição em tempo real está ativada e será iniciada automaticamente quando a gravação começar.</string>
+    <string name="recorder_transcriptions_status_off">As transcrições em tempo real estão desativadas.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Este modelo já não é suportado e não irá transcrever. Escolha outro modelo nas definições.</string>
+    <string name="recorder_transcription_listening">A ouvir.</string>
+    <string name="recorder_transcription_failed">Falha na transcrição</string>
+    <string name="action_play">Reproduzir</string>
+</resources>

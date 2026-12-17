@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">File audio tidak ditemukan</string>
+    <string name="music_file_not_found_desc">Pastikan file ini ada di penyimpanan Anda</string>
+    <string name="audio_content_preparing">Menyiapkan audio</string>
+    <string name="move_back_to_list">Kembali ke Daftar</string>
+</resources>

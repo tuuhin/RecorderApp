@@ -17,8 +17,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.eva.player.domain.model.PlayerTrackData
-import com.eva.ui.composables.TrackSlider
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.TrackSlider
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.collectLatest

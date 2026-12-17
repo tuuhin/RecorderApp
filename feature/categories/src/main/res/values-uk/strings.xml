@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">Видалити</string>
+    <string name="manage_categories_top_bar_title">Керування категоріями</string>
+    <string name="no_categories_found">Категорій ще немає</string>
+    <string name="create_category_title">Створити категорію</string>
+    <string name="create_new_category_text">Групуйте записи за власними категоріями.</string>
+    <string name="delete_category_dialog_title">Видалити категорію</string>
+    <string name="delete_category_dialog_text">Видалення категорії не видалить аудіофайл, а лише прибере посилання на неї.</string>
+    <string name="edit_category_title">Редагувати категорію</string>
+    <string name="set_recording_category_action">Призначити категорію</string>
+    <string name="create_category_action">Створити</string>
+    <string name="edit_category_action">Редагувати</string>
+    <string name="add_new_category">Нова категорія</string>
+    <string name="category_icon_picker_title">Вибрати значок</string>
+    <string name="category_color_title">Вибрати колір</string>
+    <string name="category_type_label">Мітка</string>
+    <string name="category_type_important">Важливе</string>
+    <string name="category_type_work">Робота</string>
+    <string name="category_type_music">Музика</string>
+    <string name="category_type_group">Група</string>
+    <string name="category_type_song">Пісня</string>
+    <string name="category_type_study">Навчання</string>
+    <string name="category_type_message">Повідомлення</string>
+    <string name="category_type_unknown">Невідомо</string>
+    <string name="menu_option_edit">Редагувати</string>
+    <string name="select_category_screen">Вибрати категорію</string>
+</resources>

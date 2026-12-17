@@ -30,8 +30,8 @@ import com.eva.feature_recorder.util.RecorderActionMode
 import com.eva.feature_recorder.util.toAction
 import com.eva.recorder.domain.models.RecorderAction
 import com.eva.recorder.domain.models.RecorderState
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_recorder.R
 
 @Composable
 internal fun AnimatedRecorderActionTray(

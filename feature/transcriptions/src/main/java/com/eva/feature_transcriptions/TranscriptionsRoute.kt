@@ -9,11 +9,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.toRoute
 import com.eva.feature_transcriptions.viewmodel.TranscriptionsViewModel
 import com.eva.feature_transcriptions.viewmodel.TranscriptionsViewmodelFactory
-import com.eva.ui.navigation.BackArrow
-import com.eva.ui.navigation.NavRoutes
-import com.eva.ui.navigation.PlayerSubGraph
-import com.eva.ui.navigation.animatedComposable
-import com.eva.ui.utils.UiEventsHandler
+import com.eva.navigation.BackArrow
+import com.eva.navigation.NavRoutes
+import com.eva.navigation.PlayerSubGraph
+import com.eva.navigation.animatedComposable
+import com.eva.designsystem.utils.UiEventsHandler
 
 fun NavGraphBuilder.transcriptionsRoute(controller: NavHostController) =
     animatedComposable<PlayerSubGraph.TranscriptionsRoute> { backStackEntry ->

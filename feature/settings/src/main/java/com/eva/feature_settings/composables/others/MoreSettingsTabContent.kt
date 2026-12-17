@@ -41,12 +41,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.inapp_language.AppLanguage
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,8 +86,8 @@ internal fun MoreSettingsTabContent(
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(
-            horizontal = dimensionResource(R.dimen.sc_padding),
-            vertical = dimensionResource(R.dimen.sc_padding_secondary),
+            horizontal = dimensionResource(UiR.dimen.sc_padding),
+            vertical = dimensionResource(UiR.dimen.sc_padding_secondary),
         ),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
@@ -129,7 +130,7 @@ private fun LazyListScope.onDeviceAIHeaders(
                     modifier = Modifier.size(40.dp),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_speech_to_text),
+                        painter = painterResource(UiR.drawable.ic_speech_to_text),
                         contentDescription = null,
                         modifier = Modifier.padding(8.dp),
                     )
@@ -153,7 +154,7 @@ private fun LazyListScope.onDeviceAIHeaders(
                     resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
                 ),
         ) {
-            Text(text = stringResource(R.string.app_settings_transcriptions))
+            Text(text = stringResource(UiR.string.app_settings_transcriptions))
         }
     }
 
@@ -167,7 +168,7 @@ private fun LazyListScope.onDeviceAIHeaders(
                     modifier = Modifier.size(40.dp),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_speech_enhancer),
+                        painter = painterResource(UiR.drawable.ic_speech_enhancer),
                         contentDescription = null,
                         modifier = Modifier.padding(8.dp),
                     )
@@ -191,7 +192,7 @@ private fun LazyListScope.onDeviceAIHeaders(
                     resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
                 ),
         ) {
-            Text(text = stringResource(R.string.menu_option_speech_enhancement))
+            Text(text = stringResource(UiR.string.menu_option_speech_enhancement))
         }
     }
 }
@@ -226,7 +227,7 @@ private fun LazyListScope.customizationOptions(
                         modifier = Modifier.size(40.dp),
                     ) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_language),
+                            painter = painterResource(UiR.drawable.ic_language),
                             contentDescription = null,
                             modifier = Modifier.padding(8.dp),
                         )
@@ -264,7 +265,7 @@ private fun LazyListScope.customizationOptions(
                     modifier = Modifier.size(40.dp),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_paint),
+                        painter = painterResource(UiR.drawable.ic_paint),
                         contentDescription = null,
                         modifier = Modifier.padding(8.dp),
                     )
@@ -287,7 +288,7 @@ private fun LazyListScope.customizationOptions(
                     resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
                 ),
         ) {
-            Text(text = stringResource(R.string.appearance_screen_title))
+            Text(text = stringResource(UiR.string.appearance_screen_title))
         }
     }
 }
@@ -319,7 +320,7 @@ private fun LazyListScope.aboutSection(
                     modifier = Modifier.size(40.dp),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_info),
+                        painter = painterResource(UiR.drawable.ic_info),
                         contentDescription = null,
                         modifier = Modifier.padding(8.dp),
                     )
@@ -392,7 +393,7 @@ private fun ExperimentalBanner(modifier: Modifier = Modifier) {
         modifier = modifier,
     ) {
         Text(
-            text = stringResource(R.string.speech_enhancement_experimental_label),
+            text = stringResource(UiR.string.speech_enhancement_experimental_label),
             maxLines = 1,
             style = MaterialTheme.typography.labelSmall,
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),

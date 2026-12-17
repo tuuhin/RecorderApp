@@ -26,11 +26,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eva.inapp_language.AppLanguage
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
+import com.eva.feature_settings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

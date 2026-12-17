@@ -19,7 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
 import com.eva.feature_settings.composables.SettingsItemWithSwitch
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun LocationInfoCollectionCard(
@@ -53,7 +54,7 @@ internal fun LocationInfoCollectionCard(
         text = stringResource(id = R.string.recording_settings_add_location_info_text),
         leading = {
             Icon(
-                painter = painterResource(id = R.drawable.ic_location),
+                painter = painterResource(id = UiR.drawable.ic_location),
                 contentDescription = stringResource(id = R.string.recording_settings_add_location_info_title),
             )
         },

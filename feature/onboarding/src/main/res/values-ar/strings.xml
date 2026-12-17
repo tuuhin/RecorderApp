@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">الأذونات</string>
+    <string name="onboarding_page_title_permissions_text">قائمة بالأذونات المطلوبة ليعمل التطبيق بسلاسة. هناك أذونات أخرى غير مهمة</string>
+    <string name="onboarding_page_permission_mic">تسجيل الصوت</string>
+    <string name="onboarding_page_permission_mic_desc">إذن تسجيل الصوت للسماح بالتسجيل</string>
+    <string name="onboarding_page_permission_notification">إرسال الإشعارات</string>
+    <string name="onboarding_page_permission_notification_desc">إظهار التسجيل والتشغيل الجاريين</string>
+    <string name="onboarding_page_permission_media">قراءة ملفات الصوت</string>
+    <string name="onboarding_page_permission_media_desc">قراءة ملفات الصوت على الجهاز</string>
+    <string name="onboarding_page_permission_all_granted">تم منح جميع الأذونات المطلوبة</string>
+    <string name="onboarding_page_feature_title">سجّل وشغّل وحرّر ونظّم</string>
+    <string name="onboarding_page_feature_desc">سجّل وحسّن واحتفظ بكل ملاحظة في مكانها.</string>
+    <string name="onboarding_page_welcome_page_text">سجّل ملاحظاتك الصوتية وحوّلها إلى نص وحسّنها — كل ذلك على جهازك.</string>
+    <string name="onboarding_feature_record">سجّل صوتًا عالي الجودة على الفور</string>
+    <string name="onboarding_feature_codecs">ترميزات FLAC وWAV بلا فقدان</string>
+    <string name="onboarding_feature_play">شغّل مع عناصر تحكم كاملة</string>
+    <string name="onboarding_feature_edit">اقتطع وقص بدقة</string>
+    <string name="onboarding_feature_organize">نظّم بالفئات والعلامات المرجعية</string>
+    <string name="onboarding_page_smart_title">ميزات ذكية، على جهازك</string>
+    <string name="onboarding_smart_transcribe">تحويل خاص للكلام إلى نص</string>
+    <string name="onboarding_smart_live">تحويل فوري</string>
+    <string name="onboarding_smart_enhance">تحسين الصوت</string>
+    <string name="onboarding_page_smart_desc">حوّل إلى نص، واكتب التسميات التوضيحية، ونظّف الصوت — دون أن يغادر شيء هاتفك.</string>
+    <string name="onboarding_page_permission_denied_text">تم رفض بعض الأذونات. يمكنك تفعيلها في أي وقت من الإعدادات.</string>
+    <string name="action_get_started">لنبدأ</string>
+    <string name="action_skip">تخطي</string>
+    <string name="action_previous">السابق</string>
+    <string name="action_continue">متابعة</string>
+    <string name="onboarding_page_welcome_message">مرحباً بك في %s</string>
+</resources>

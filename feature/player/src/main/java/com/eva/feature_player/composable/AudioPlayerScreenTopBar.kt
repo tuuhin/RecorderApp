@@ -45,11 +45,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.composables.ThreeSplitButtonDefaults
-import com.eva.ui.composables.ThreeSplitButtonLayout
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.composables.ThreeSplitButtonDefaults
+import com.eva.designsystem.composables.ThreeSplitButtonLayout
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -100,7 +101,7 @@ internal fun AudioPlayerScreenTopBar(
                                     PlainTooltip {
                                         Text(
                                             text = if (model.isFavourite)
-                                                stringResource(R.string.menu_option_favourite)
+                                                stringResource(UiR.string.menu_option_favourite)
                                             else stringResource(R.string.menu_option_no_favourite),
                                         )
                                     }
@@ -118,12 +119,12 @@ internal fun AudioPlayerScreenTopBar(
                                     ) { isFavourite ->
                                         if (isFavourite)
                                             Icon(
-                                                painter = painterResource(R.drawable.ic_star_filled),
-                                                contentDescription = stringResource(R.string.menu_option_favourite),
+                                                painter = painterResource(UiR.drawable.ic_star_filled),
+                                                contentDescription = stringResource(UiR.string.menu_option_favourite),
                                                 modifier = Modifier.size(SplitButtonDefaults.LeadingIconSize),
                                             )
                                         else Icon(
-                                            painter = painterResource(R.drawable.ic_star_outlined),
+                                            painter = painterResource(UiR.drawable.ic_star_outlined),
                                             contentDescription = stringResource(R.string.menu_option_no_favourite),
                                             modifier = Modifier.size(SplitButtonDefaults.LeadingIconSize),
                                         )
@@ -138,7 +139,7 @@ internal fun AudioPlayerScreenTopBar(
                                 ),
                                 tooltip = {
                                     PlainTooltip {
-                                        Text(text = stringResource(id = R.string.player_action_edit))
+                                        Text(text = stringResource(id = UiR.string.player_action_edit))
                                     }
                                 },
                                 state = rememberTooltipState(),
@@ -156,8 +157,8 @@ internal fun AudioPlayerScreenTopBar(
                                     ),
                                 ) {
                                     Icon(
-                                        painter = painterResource(id = R.drawable.ic_edit),
-                                        contentDescription = stringResource(id = R.string.player_action_edit),
+                                        painter = painterResource(id = UiR.drawable.ic_edit),
+                                        contentDescription = stringResource(id = UiR.string.player_action_edit),
                                         modifier = Modifier.size(SplitButtonDefaults.LeadingIconSize),
                                     )
                                 }
@@ -171,7 +172,7 @@ internal fun AudioPlayerScreenTopBar(
                                     ),
                                     tooltip = {
                                         PlainTooltip {
-                                            Text(text = stringResource(id = R.string.menu_more_option))
+                                            Text(text = stringResource(id = UiR.string.menu_more_option))
                                         }
                                     },
                                     state = rememberTooltipState(),
@@ -181,7 +182,7 @@ internal fun AudioPlayerScreenTopBar(
                                         onCheckedChange = { showDropDown = it },
                                     ) {
                                         Icon(
-                                            painter = painterResource(R.drawable.ic_keyboard_arrow_down),
+                                            painter = painterResource(UiR.drawable.ic_keyboard_arrow_down),
                                             modifier = Modifier
                                                 .size(SplitButtonDefaults.TrailingIconSize)
                                                 .graphicsLayer { rotationZ = menuBarIconRotate },
@@ -198,7 +199,7 @@ internal fun AudioPlayerScreenTopBar(
                                         text = { Text(text = stringResource(id = R.string.menu_more_rename)) },
                                         leadingIcon = {
                                             Icon(
-                                                painter = painterResource(R.drawable.ic_rename),
+                                                painter = painterResource(UiR.drawable.ic_rename),
                                                 contentDescription = null,
                                             )
                                         },
@@ -212,7 +213,7 @@ internal fun AudioPlayerScreenTopBar(
                                         text = { Text(text = stringResource(id = R.string.menu_option_share)) },
                                         leadingIcon = {
                                             Icon(
-                                                painter = painterResource(R.drawable.ic_share),
+                                                painter = painterResource(UiR.drawable.ic_share),
                                                 contentDescription = null,
                                             )
                                         },
@@ -238,7 +239,7 @@ internal fun AudioPlayerScreenTopBar(
                                         text = { Text(text = stringResource(id = R.string.menu_option_transcriptions)) },
                                         leadingIcon = {
                                             Icon(
-                                                painter = painterResource(R.drawable.ic_speech_to_text),
+                                                painter = painterResource(UiR.drawable.ic_speech_to_text),
                                                 contentDescription = null,
                                             )
                                         },
@@ -249,10 +250,10 @@ internal fun AudioPlayerScreenTopBar(
                                         enabled = isActionsEnabled,
                                     )
                                     DropdownMenuItem(
-                                        text = { Text(text = stringResource(id = R.string.menu_option_speech_enhancement)) },
+                                        text = { Text(text = stringResource(id = UiR.string.menu_option_speech_enhancement)) },
                                         leadingIcon = {
                                             Icon(
-                                                painter = painterResource(R.drawable.ic_speech_enhancer),
+                                                painter = painterResource(UiR.drawable.ic_speech_enhancer),
                                                 contentDescription = null,
                                             )
                                         },

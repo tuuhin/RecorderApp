@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">轉錄</string>
+    <string name="transcriptions_more_options">更多選項</string>
+    <string name="transcriptions_generate">產生轉錄</string>
+    <string name="transcriptions_generate_action">產生</string>
+    <string name="transcriptions_regenerate">重新產生</string>
+    <string name="transcriptions_no_transcription_title">尚無轉錄</string>
+    <string name="transcriptions_no_transcription_desc">在裝置上產生轉錄，以文字形式閱讀此錄音。</string>
+    <string name="transcriptions_delete">刪除</string>
+    <string name="transcriptions_delete_dialog_title">刪除轉錄？</string>
+    <string name="transcriptions_delete_dialog_text">這將刪除此錄音的轉錄。您之後可以重新產生。</string>
+    <string name="transcriptions_delete_confirm">刪除</string>
+    <string name="transcriptions_cancel">取消</string>
+    <string name="transcriptions_generation_running">正在轉錄…</string>
+    <string name="transcriptions_generation_enqueued">等待開始…</string>
+    <string name="transcriptions_generation_blocked">正在等待其他工作完成…</string>
+    <string name="transcriptions_generation_failed">轉錄失敗</string>
+    <string name="transcriptions_generation_canceled">轉錄已取消</string>
+    <string name="transcriptions_cancel_generation">取消</string>
+    <string name="transcriptions_retry_generation">重試</string>
+    <string name="transcriptions_model_sheet_title">選擇模型</string>
+    <string name="transcriptions_model_sheet_desc">選擇已安裝的裝置端模型來轉錄此錄音。</string>
+    <string name="transcriptions_no_models_title">未安裝轉錄模型</string>
+    <string name="transcriptions_no_models_desc">從轉錄設定下載模型以開始。</string>
+    <string name="transcriptions_open_settings">開啟轉錄設定</string>
+    <string name="transcriptions_model_locale">語言區域：%1$s</string>
+    <string name="transcriptions_export">匯出</string>
+    <string name="transcriptions_export_sheet_title">匯出轉錄</string>
+    <string name="transcriptions_export_sheet_desc">選擇要匯出此轉錄的檔案格式。</string>
+    <string name="transcriptions_export_action">匯出</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">適用於影片播放器的字幕</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">適用於瀏覽器的字幕</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">適用於音訊播放器的同步歌詞</string>
+    <string name="transcriptions_export_name_dialog_title">為檔案命名</string>
+    <string name="transcriptions_export_name_label">檔案名稱</string>
+</resources>

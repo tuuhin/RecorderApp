@@ -22,8 +22,8 @@ import com.eva.recorder.utils.DeferredDurationList
 import com.eva.recorder.utils.DeferredRecordedPointList
 import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.ui.R
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.R
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.datetime.LocalTime
 
 @Composable

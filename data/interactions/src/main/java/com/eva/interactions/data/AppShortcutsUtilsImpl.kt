@@ -7,10 +7,10 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
+import com.eva.foundation.intent.IntentConstants
+import com.eva.foundation.navigation.NavDeepLinks
 import com.eva.interactions.R
 import com.eva.interactions.domain.AppShortcutFacade
-import com.eva.utils.IntentConstants
-import com.eva.utils.NavDeepLinks
 
 private const val TAG = "APP_SHORTCUTS"
 

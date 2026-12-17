@@ -1,23 +1,20 @@
 package com.eva.recorderapp
 
 import android.app.Application
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.os.StrictMode
 import androidx.compose.runtime.Composer
 import androidx.compose.runtime.tooling.ComposeStackTraceMode
-import androidx.core.app.NotificationCompat
-import androidx.core.content.getSystemService
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import coil3.request.CachePolicy
 import coil3.request.crossfade
 import coil3.util.DebugLogger
 import com.eva.feature_widget.data.WidgetPreviewManager
 import com.eva.interactions.domain.AppShortcutFacade
-import com.eva.utils.NotificationConstants
+import com.eva.notifications.domain.NotificationChannelFactory
 import com.eva.worker.RemoveTrashRecordingWorker
 import com.eva.worker.UpdateRecordingPathWorker
 import dagger.hilt.android.HiltAndroidApp
@@ -26,10 +23,11 @@ import javax.inject.Inject
 @HiltAndroidApp
 class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.Factory {
 
-    private val notificationManager by lazy { getSystemService<NotificationManager>() }
-
     @Inject
     lateinit var workerFactory: HiltWorkerFactory
+
+    @Inject
+    lateinit var notificationChannelFactory: NotificationChannelFactory
 
     @Inject
     lateinit var shortcutFacade: AppShortcutFacade
@@ -46,7 +44,13 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
         val builder = ImageLoader.Builder(context)
             .crossfade(true)
 
+        // only add the debug logger in debug builds
         if (BuildConfig.DEBUG) builder.logger(DebugLogger())
+
+        // base config
+        builder.diskCachePolicy(CachePolicy.ENABLED)
+        builder.memoryCachePolicy(CachePolicy.DISABLED)
+
         return builder.build()
     }
 
@@ -56,7 +60,8 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
         enableComposeStackTrace()
         enableStrictMode()
 
-        createNotificationChannels()
+        // prepares notification channels
+        notificationChannelFactory.prepareNotificationChannels()
 
         //shortcuts
         shortcutFacade.createRecordingsShortCut()
@@ -68,52 +73,6 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
         // publish widget previews for launchers that support generated previews
         widgetPreviewManager.publish()
     }
-
-
-    private fun createNotificationChannels() {
-        val channel1 = NotificationChannel(
-            NotificationConstants.RECORDER_CHANNEL_ID,
-            NotificationConstants.RECORDER_CHANNEL_NAME,
-            NotificationManager.IMPORTANCE_HIGH,
-        ).apply {
-            description = NotificationConstants.RECORDER_CHANNEL_DESC
-            setShowBadge(false)
-            lockscreenVisibility = NotificationCompat.VISIBILITY_PUBLIC
-        }
-
-        val channel2 = NotificationChannel(
-            NotificationConstants.RECORDING_CHANNEL_ID,
-            NotificationConstants.RECORDING_CHANNEL_NAME,
-            NotificationManager.IMPORTANCE_DEFAULT,
-        ).apply {
-            description = NotificationConstants.RECORDING_CHANNEL_DESC
-            setShowBadge(false)
-            lockscreenVisibility = NotificationCompat.VISIBILITY_PUBLIC
-        }
-
-        val channel3 = NotificationChannel(
-            NotificationConstants.PLAYER_CHANNEL_ID,
-            NotificationConstants.PLAYER_CHANNEL_NAME,
-            NotificationManager.IMPORTANCE_MIN,
-        ).apply {
-            description = NotificationConstants.PLAYER_CHANNEL_DESC
-            lockscreenVisibility = NotificationCompat.VISIBILITY_PUBLIC
-        }
-
-        val channel4 = NotificationChannel(
-            NotificationConstants.WORKER_CHANNEL_ID,
-            NotificationConstants.WORKER_CHANNEL_NAME,
-            NotificationManager.IMPORTANCE_HIGH,
-        ).apply {
-            description = NotificationConstants.WORKER_CHANNEL_DESC
-            lockscreenVisibility = NotificationCompat.VISIBILITY_PUBLIC
-        }
-
-        val channels = listOf(channel1, channel2, channel3, channel4)
-
-        notificationManager?.createNotificationChannels(channels)
-    }
-
 
     private fun enableComposeStackTrace() {
         if (!BuildConfig.DEBUG) return

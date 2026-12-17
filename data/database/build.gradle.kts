@@ -8,6 +8,6 @@ android {
 }
 
 dependencies {
-	implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
 	androidTestImplementation(libs.assertk)
 }

@@ -11,8 +11,8 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.notifications.domain.NotificationConstants
 import com.eva.transcribe_offline.domain.manager.OfflineTranscriptionManager
-import com.eva.utils.NotificationConstants
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import kotlin.random.Random

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">रोका गया</string>
+    <string name="recorder_permission_not_found">रिकॉर्डर की अनुमति नहीं मिली</string>
+    <string name="recorder_permission_not_found_desc">ऐप के काम करने के लिए रिकॉर्डिंग की अनुमति आवश्यक है, यह महत्वपूर्ण और अनिवार्य है।</string>
+    <string name="menu_option_settings">सेटिंग्स</string>
+    <string name="recorder_top_bar_title">वॉइस रिकॉर्डर</string>
+    <string name="recorder_action_start">रिकॉर्ड करें</string>
+    <string name="recorder_state_preparing">प्रारंभ हो रहा है</string>
+    <string name="show_recordings_list">रिकॉर्डिंग्स सूची</string>
+    <string name="dialog_action_discard">त्यागें</string>
+    <string name="cancel_recording_dialog_title">रिकॉर्डिंग रद्द करें</string>
+    <string name="cancel_recording_dialog_text">क्या आप वाकई इस रिकॉर्डिंग को रद्द करना चाहते हैं? एक बार रद्द करने के बाद इसे पुनः प्राप्त नहीं किया जा सकेगा।</string>
+    <string name="dialog_action_done">पूर्ण</string>
+    <string name="save_recording_dialog_title">रिकॉर्डिंग सहेजें</string>
+    <string name="save_recording_dialog_text">क्या आप सुनिश्चित हैं कि आप रिकॉर्डिंग समाप्त कर चुके हैं?</string>
+    <string name="add_recording_bookmark">बुकमार्क</string>
+    <string name="recorder_transcriptions_about_dialog_title">लाइव ट्रांसक्रिप्शन</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">लाइव ट्रांसक्रिप्शन चालू नहीं है, रिकॉर्डिंग के दौरान लाइव ट्रांसक्रिप्शन प्राप्त करने के लिए इसे सेटिंग्स से चालू करें।</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">लाइव ट्रांसक्रिप्शन चालू है, लेकिन कोई मॉडल चयनित नहीं है। ट्रांसक्रिप्शन शुरू करने के लिए सेटिंग्स में एक मॉडल चुनें</string>
+    <string name="recorder_transcriptions_status_enabled">लाइव ट्रांसक्रिप्शन चालू है और रिकॉर्डिंग शुरू होते ही स्वतः शुरू हो जाएगा।</string>
+    <string name="recorder_transcriptions_status_off">लाइव ट्रांसक्रिप्शन बंद है।</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">यह मॉडल अब समर्थित नहीं है और ट्रांसक्रिप्शन नहीं करेगा। कृपया सेटिंग्स में कोई दूसरा मॉडल चुनें।</string>
+    <string name="recorder_transcription_listening">सुन रहा है।</string>
+    <string name="recorder_transcription_failed">प्रतिलेखन विफल</string>
+    <string name="action_play">चलाएँ</string>
+</resources>

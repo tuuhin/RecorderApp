@@ -1,5 +1,6 @@
 #include "window.h"
 
+#include <cmath>
 #include <numbers>
 #include <ranges>
 #include <vector>

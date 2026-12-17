@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">Thème</string>
+    <string name="appearance_theme_mode_title">Thème de l’application</string>
+    <string name="appearance_theme_mode_system">Système</string>
+    <string name="appearance_theme_mode_light">Clair</string>
+    <string name="appearance_theme_mode_dark">Sombre</string>
+    <string name="appearance_dynamic_color_title">Thème Material</string>
+    <string name="appearance_dynamic_color_desc">Thème basé sur votre fond d’écran</string>
+    <string name="appearance_section_palette">Palette</string>
+    <string name="appearance_seed_color_title">Couleur de base</string>
+    <string name="appearance_seed_color_desc">Couleur à partir de laquelle la palette est générée</string>
+    <string name="appearance_seed_color_from_image">Image</string>
+    <string name="appearance_picker_title">Couleur de base</string>
+    <string name="appearance_picker_hue">Teinte</string>
+    <string name="appearance_picker_chroma">Chroma</string>
+    <string name="appearance_picker_tone">Ton</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">Tons</string>
+    <string name="appearance_picker_tone_stop">Ton %1$d</string>
+    <string name="appearance_picker_tones_chroma">À chroma %1$d</string>
+    <string name="appearance_picker_tone_top">Ton %1$d</string>
+    <string name="appearance_picker_chroma_span">Chroma jusqu’à %1$d</string>
+    <string name="appearance_picker_cancel">Annuler</string>
+    <string name="appearance_picker_done">Terminé</string>
+    <string name="appearance_palette_style_title">Style de palette</string>
+    <string name="appearance_palette_style_picker_title">Style de palette</string>
+    <string name="appearance_palette_style_tonal_spot">Point tonal</string>
+    <string name="appearance_palette_style_vibrant">Vibrant</string>
+    <string name="appearance_palette_style_expressive">Expressif</string>
+    <string name="appearance_palette_style_fidelity">Fidélité</string>
+    <string name="appearance_palette_style_content">Contenu</string>
+    <string name="appearance_palette_style_rainbow">Arc-en-ciel</string>
+    <string name="appearance_palette_style_fruit_salad">Salade de fruits</string>
+    <string name="appearance_palette_style_monochrome">Monochrome</string>
+    <string name="appearance_amoled_title">Palette AMOLED</string>
+    <string name="appearance_amoled_desc">Fond noir pur en mode sombre</string>
+    <string name="appearance_seed_color_pick">Choisir</string>
+</resources>

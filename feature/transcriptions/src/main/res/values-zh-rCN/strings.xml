@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">转录</string>
+    <string name="transcriptions_more_options">更多选项</string>
+    <string name="transcriptions_generate">生成转录</string>
+    <string name="transcriptions_generate_action">生成</string>
+    <string name="transcriptions_regenerate">重新生成</string>
+    <string name="transcriptions_no_transcription_title">尚无转录</string>
+    <string name="transcriptions_no_transcription_desc">在设备上生成转录，以文本形式阅读此录音。</string>
+    <string name="transcriptions_delete">删除</string>
+    <string name="transcriptions_delete_dialog_title">删除转录？</string>
+    <string name="transcriptions_delete_dialog_text">这将删除此录音的转录。您可以稍后重新生成。</string>
+    <string name="transcriptions_delete_confirm">删除</string>
+    <string name="transcriptions_cancel">取消</string>
+    <string name="transcriptions_generation_running">正在转录…</string>
+    <string name="transcriptions_generation_enqueued">等待开始…</string>
+    <string name="transcriptions_generation_blocked">正在等待其他任务完成…</string>
+    <string name="transcriptions_generation_failed">转录失败</string>
+    <string name="transcriptions_generation_canceled">转录已取消</string>
+    <string name="transcriptions_cancel_generation">取消</string>
+    <string name="transcriptions_retry_generation">重试</string>
+    <string name="transcriptions_model_sheet_title">选择模型</string>
+    <string name="transcriptions_model_sheet_desc">选择已安装的设备端模型来转录此录音。</string>
+    <string name="transcriptions_no_models_title">未安装转录模型</string>
+    <string name="transcriptions_no_models_desc">从转录设置中下载模型以开始。</string>
+    <string name="transcriptions_open_settings">打开转录设置</string>
+    <string name="transcriptions_model_locale">语言区域：%1$s</string>
+    <string name="transcriptions_export">导出</string>
+    <string name="transcriptions_export_sheet_title">导出转录</string>
+    <string name="transcriptions_export_sheet_desc">选择用于导出此转录的文件格式。</string>
+    <string name="transcriptions_export_action">导出</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">适用于视频播放器的字幕</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">适用于浏览器的字幕</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">适用于音频播放器的同步歌词</string>
+    <string name="transcriptions_export_name_dialog_title">为文件命名</string>
+    <string name="transcriptions_export_name_label">文件名</string>
+</resources>

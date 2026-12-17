@@ -1,12 +1,12 @@
 package com.eva.recorder.di
 
 import android.content.Context
+import com.eva.foundation.audio.RecorderConstants
 import com.eva.recorder.data.RecorderWidgetInteracterImpl
 import com.eva.recorder.data.recorder.AudioRecordAmplitudeReader
 import com.eva.recorder.domain.RecorderWidgetInteractor
 import com.eva.recorder.domain.recorder.AudioDataReader
 import com.eva.recorder.domain.stopwatch.RecorderStopWatch
-import com.eva.utils.RecorderConstants
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

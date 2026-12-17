@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">Transcription generated successfully</string>
     <string name="transcription_worker_failed_text">Could not generate the transcription</string>
     <string name="transcription_worker_invalid_input_text">Recording id or model id is missing</string>
+    <string name="save_edit_item_work_title">Saving Media</string>
+    <string name="save_edit_item_work_text">Saving edited media to storage</string>
 </resources>

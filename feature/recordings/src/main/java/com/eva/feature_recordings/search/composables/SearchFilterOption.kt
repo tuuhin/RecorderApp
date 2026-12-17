@@ -43,13 +43,14 @@ import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_recordings.search.state.SearchFilterTimeOption
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -151,7 +152,7 @@ private fun SearchFilterByCategory(
         contentColor = contentColorFor(containerColor),
     ) {
         Column(
-            modifier = Modifier.padding(dimensionResource(R.dimen.card_padding)),
+            modifier = Modifier.padding(dimensionResource(UiR.dimen.card_padding)),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(
@@ -238,7 +239,7 @@ private fun SearchByDateFilters(
         contentColor = contentColorFor(containerColor),
     ) {
         Column(
-            modifier = Modifier.padding(dimensionResource(R.dimen.card_padding)),
+            modifier = Modifier.padding(dimensionResource(UiR.dimen.card_padding)),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="sc_padding">12dp</dimen>
+    <dimen name="card_padding">12dp</dimen>
+    <dimen name="sc_padding_secondary">6dp</dimen>
+    <dimen name="sheet_padding_horizontal">16dp</dimen>
+    <dimen name="sheet_padding_bottom">8dp</dimen>
+    <dimen name="line_graph_min_height">150dp</dimen>
+    <dimen name="graph_card_horizontal">24dp</dimen>
+    <dimen name="graph_card_padding_vertical">26dp</dimen>
+</resources>

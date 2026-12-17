@@ -21,6 +21,7 @@ dependencies {
     //licenses
     implementation(libs.aboutlibraries.compose.m3)
     //local
-    implementation(project(":core:ui"))
-    implementation(project(":core:utils"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:navigation"))
+    implementation(project(":core:foundation"))
 }

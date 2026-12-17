@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">ट्रांसक्रिप्शन सफलतापूर्वक बनाया गया</string>
     <string name="transcription_worker_failed_text">ट्रांसक्रिप्शन नहीं बनाया जा सका</string>
     <string name="transcription_worker_invalid_input_text">रिकॉर्डिंग आईडी या मॉडल आईडी मौजूद नहीं है</string>
+    <string name="save_edit_item_work_title">मीडिया सहेजा जा रहा है</string>
+    <string name="save_edit_item_work_text">संपादित मीडिया को स्टोरेज में सहेजा जा रहा है</string>
 </resources>

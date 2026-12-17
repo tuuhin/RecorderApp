@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import com.eva.categories.domain.models.CategoryColor
-import com.eva.ui.R
+import com.eva.feature_categories.R
 
 val CategoryColor.colorResource: Color?
 	@Composable

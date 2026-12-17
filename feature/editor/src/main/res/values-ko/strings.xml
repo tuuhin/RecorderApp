@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">편집</string>
+    <string name="action_save">저장</string>
+    <string name="action_export">내보내기</string>
+    <string name="action_cut">자르기</string>
+    <string name="tooltip_text_editor_cut">선택한 영역을 제거합니다</string>
+    <string name="action_crop">크롭</string>
+    <string name="tooltip_text_editor_crop">선택하지 않은 영역을 제거합니다</string>
+    <string name="export_bottom_sheet_text">변환이 완료되었습니다. 파일을 내보내 저장소에 저장하세요</string>
+    <string name="transform_bottom_sheet_text">내용을 변환할 준비가 되었습니다</string>
+    <string name="transforming_media_bottom_sheet_text">미디어 변환 중</string>
+    <string name="action_transform">변환</string>
+    <string name="action_transforming">변환 중</string>
+    <string name="action_undo">실행 취소</string>
+    <string name="action_redo">다시 실행</string>
+    <string name="action_exit">종료</string>
+    <string name="editor_screen_exiting_warning_dialog_title">편집 취소</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">편집 화면을 나가면 진행 중인 편집이 취소됩니다</string>
+    <string name="editor_action_cut_description">자르기 동작</string>
+    <string name="editor_action_crop_description">크롭 동작</string>
+    <string name="editor_subtract_second_description">1초 빼기</string>
+    <string name="editor_add_second_description">1초 더하기</string>
+    <string name="editor_undo_description">실행 취소 동작</string>
+    <string name="editor_redo_description">다시 실행 동작</string>
+    <string name="editor_transformation_description">변환</string>
+    <string name="editor_success_description">성공</string>
+    <string name="transform_sheet_subtitle">변경 사항을 변환하고 내보내기</string>
+</resources>

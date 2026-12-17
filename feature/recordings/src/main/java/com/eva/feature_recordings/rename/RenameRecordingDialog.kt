@@ -9,8 +9,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.dialog
 import com.eva.feature_recordings.handlers.RenameItemRequestHandler
-import com.eva.ui.navigation.NavDialogs
-import com.eva.ui.utils.UiEventsHandler
+import com.eva.navigation.NavDialogs
+import com.eva.designsystem.utils.UiEventsHandler
 
 fun NavGraphBuilder.renameRecordingDialog(controller: NavController) =
 	dialog<NavDialogs.RenameRecordingDialog>(
