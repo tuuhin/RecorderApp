@@ -1,4 +1,4 @@
-package com.eva.foundation.notifications
+package com.eva.notifications.domain
 
 object NotificationConstants {
 

@@ -11,7 +11,7 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.eva.foundation.notifications.NotificationConstants
+import com.eva.notifications.domain.NotificationConstants
 import com.eva.transcribe_offline.domain.manager.OfflineTranscriptionManager
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject

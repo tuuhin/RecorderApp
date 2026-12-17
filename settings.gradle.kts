@@ -54,6 +54,7 @@ include(":data:compression")
 include(":data:archiver")
 include(":data:speech-enhancements")
 include(":data:editor")
+include(":data:notifications")
 // ui features cons
 include(":feature:recorder")
 include(":feature:settings")

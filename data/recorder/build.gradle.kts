@@ -18,6 +18,7 @@ dependencies {
     implementation(libs.androidx.media3.common)
 
     //local
+    implementation(project(":data:notifications"))
     implementation(project(":data:recorder-native"))
     implementation(project(":core:foundation"))
     implementation(project(":data:use_case"))

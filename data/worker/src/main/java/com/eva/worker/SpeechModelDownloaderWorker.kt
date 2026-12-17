@@ -10,7 +10,7 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.eva.foundation.notifications.NotificationConstants
+import com.eva.notifications.domain.NotificationConstants
 import com.eva.speech_enhancements.model_manager.SpeechModelManager
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject

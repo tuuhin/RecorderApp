@@ -18,7 +18,7 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.eva.foundation.notifications.NotificationConstants
+import com.eva.notifications.domain.NotificationConstants
 import com.eva.recordings.domain.tasks.SaveEditMediaItemTask
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -27,7 +27,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.eva.designsystem.R as UiR
-import com.eva.worker.R
 
 
 @HiltWorker

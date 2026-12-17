@@ -13,8 +13,8 @@ import androidx.core.net.toUri
 import com.eva.foundation.intent.IntentConstants
 import com.eva.foundation.intent.IntentRequestCodes
 import com.eva.foundation.navigation.NavDeepLinks
-import com.eva.foundation.notifications.NotificationConstants
 import com.eva.foundation.time.LocalTimeFormats
+import com.eva.notifications.domain.NotificationConstants
 import com.eva.recorder.R
 import com.eva.recorder.domain.models.RecorderAction
 import kotlinx.datetime.LocalTime

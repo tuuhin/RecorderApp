@@ -10,7 +10,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.CommandButton
 import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaSession
-import com.eva.foundation.notifications.NotificationConstants
+import com.eva.notifications.domain.NotificationConstants
 import com.eva.player.R
 import com.google.common.collect.ImmutableList
 

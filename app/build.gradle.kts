@@ -128,6 +128,7 @@ dependencies {
     implementation(project(":core:foundation"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:navigation"))
+    implementation(project(":data:notifications"))
     implementation(project(":data:worker"))
     implementation(project(":data:interactions"))
     implementation(project(":data:datastore"))

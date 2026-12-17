@@ -1,25 +1,26 @@
 plugins {
-	alias(libs.plugins.recorderapp.android.library)
-	alias(libs.plugins.recorderapp.hilt)
+    alias(libs.plugins.recorderapp.android.library)
+    alias(libs.plugins.recorderapp.hilt)
 }
 
 android {
-	namespace = "com.eva.player"
+    namespace = "com.eva.player"
 }
 
 dependencies {
-	// media3
-	implementation(libs.androidx.media3.common)
-	implementation(libs.androidx.media3.exoplayer)
-	implementation(libs.androidx.media3.session)
-	implementation(libs.androidx.media3.inspector)
+    // media3
+    implementation(libs.androidx.media3.common)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.session)
+    implementation(libs.androidx.media3.inspector)
 
-	// futures to coroutine
-	implementation(libs.androidx.concurrent.futures.ktx)
+    // futures to coroutine
+    implementation(libs.androidx.concurrent.futures.ktx)
 
-	//local
+    //local
+    implementation(project(":data:notifications"))
     implementation(project(":data:speech-enhancements"))
     implementation(project(":core:foundation"))
-	implementation(project(":data:recordings"))
-	implementation(project(":data:datastore"))
+    implementation(project(":data:recordings"))
+    implementation(project(":data:datastore"))
 }

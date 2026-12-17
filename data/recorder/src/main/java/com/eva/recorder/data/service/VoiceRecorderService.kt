@@ -10,10 +10,10 @@ import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
 import com.eva.bookmarks.domain.provider.RecordingBookmarksProvider
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
-import com.eva.foundation.notifications.NotificationConstants
 import com.eva.foundation.result.Resource
 import com.eva.foundation.time.roundToClosestSeconds
 import com.eva.foundation.time.toDuration
+import com.eva.notifications.domain.NotificationConstants
 import com.eva.recorder.R
 import com.eva.recorder.data.VoiceRecorderManager
 import com.eva.recorder.domain.RecorderWidgetInteractor
