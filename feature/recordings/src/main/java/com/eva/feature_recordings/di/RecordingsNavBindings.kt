@@ -8,26 +8,26 @@ import com.eva.navigation.NavDestinationBuilder
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
+import dagger.hilt.android.components.ActivityRetainedComponent
 import dagger.multibindings.IntoSet
 
 @Module
-@InstallIn(SingletonComponent::class)
+@InstallIn(ActivityRetainedComponent::class)
 internal abstract class RecordingsNavBindings {
 
-	@Binds
-	@IntoSet
-	abstract fun providesRecordingsNavEntry(impl: RecordingsNavEntry): NavDestinationBuilder
+    @Binds
+    @IntoSet
+    abstract fun providesRecordingsNavEntry(impl: RecordingsNavEntry): NavDestinationBuilder
 
-	@Binds
-	@IntoSet
-	abstract fun providesTrashRecordingsNavEntry(impl: TrashRecordingsNavEntry): NavDestinationBuilder
+    @Binds
+    @IntoSet
+    abstract fun providesTrashRecordingsNavEntry(impl: TrashRecordingsNavEntry): NavDestinationBuilder
 
-	@Binds
-	@IntoSet
-	abstract fun providesRecordingsSearchNavEntry(impl: RecordingsSearchNavEntry): NavDestinationBuilder
+    @Binds
+    @IntoSet
+    abstract fun providesRecordingsSearchNavEntry(impl: RecordingsSearchNavEntry): NavDestinationBuilder
 
-	@Binds
-	@IntoSet
-	abstract fun providesRenameDialogNavEntry(impl: RenameDialogNavEntry): NavDestinationBuilder
+    @Binds
+    @IntoSet
+    abstract fun providesRenameDialogNavEntry(impl: RenameDialogNavEntry): NavDestinationBuilder
 }

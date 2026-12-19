@@ -2,12 +2,13 @@ package com.eva.recorderapp.navigation
 
 import android.content.Intent
 import android.net.Uri
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eva.navigation.NavRoutes
 import com.eva.navigation.PlayerSubGraph
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
-import javax.inject.Inject
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -22,12 +23,19 @@ class AppDeepLinkResolverTest {
 	@get:Rule
 	val hiltRule = HiltAndroidRule(this)
 
-	@Inject
-	lateinit var resolver: AppDeepLinkResolver
+	private lateinit var scenario: ActivityScenario<DeepLinkTestActivity>
+	private lateinit var resolver: AppDeepLinkResolver
 
 	@Before
 	fun setUp() {
 		hiltRule.inject()
+		scenario = ActivityScenario.launch(DeepLinkTestActivity::class.java)
+		scenario.onActivity { resolver = it.resolver }
+	}
+
+	@After
+	fun tearDown() {
+		scenario.close()
 	}
 
 	private fun viewIntent(uri: String) = Intent(Intent.ACTION_VIEW, Uri.parse(uri))

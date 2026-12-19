@@ -18,28 +18,28 @@ import javax.inject.Inject
 
 internal class TrashRecordingsNavEntry @Inject constructor() : NavDestinationBuilder {
 
-	override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
-		entry<NavRoutes.TrashRecordings> {
+    override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
+        entry<NavRoutes.TrashRecordings> {
 
-			val viewModel = hiltViewModel<RecordingsBinViewmodel>()
+            val viewModel = hiltViewModel<RecordingsBinViewmodel>()
 
-			DeleteItemRequestHandler(
-				eventsFlow = viewModel::deleteRequestEvent,
-				onResult = viewModel::onScreenEvent
-			)
+            DeleteItemRequestHandler(
+                eventsFlow = viewModel::deleteRequestEvent,
+                onResult = viewModel::onScreenEvent,
+            )
 
-			UiEventsHandler(eventsFlow = viewModel::uiEvent)
+            UiEventsHandler(eventsFlow = viewModel::uiEvent)
 
-			val recordings by viewModel.trashRecordings.collectAsStateWithLifecycle()
-			val isLoaded by viewModel.isLoaded.collectAsStateWithLifecycle()
+            val recordings by viewModel.trashRecordings.collectAsStateWithLifecycle()
+            val isLoaded by viewModel.isLoaded.collectAsStateWithLifecycle()
 
-			CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
-				RecordingsBinScreen(
-					isRecordingsLoaded = isLoaded,
-					recordings = recordings,
-					onScreenEvent = viewModel::onScreenEvent,
-					navigation = { BackArrow(backStack) },
-				)
-			}
-		}
+            CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
+                RecordingsBinScreen(
+                    isRecordingsLoaded = isLoaded,
+                    recordings = recordings,
+                    onScreenEvent = viewModel::onScreenEvent,
+                    navigation = { BackArrow(backStack) },
+                )
+            }
+        }
 }

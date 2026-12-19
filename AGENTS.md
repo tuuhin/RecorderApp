@@ -23,7 +23,8 @@ RecorderApp (`com.eva.recorderapp`) is an Android audio recorder with:
 - **UI**: Jetpack Compose + Material 3, single-Activity, Navigation 3 (`NavDisplay` + saveable `NavBackStack`).
   No XML layouts/screens. Route keys live centrally in `core/navigation` (a deliberate deviation
   from the guide's per-feature `api`/`impl` split); each feature contributes `NavDestinationBuilder`
-  classes and deep-link matchers to Hilt `@IntoSet` multibindings.
+  classes and deep-link matchers to Hilt `@IntoSet` multibindings installed in
+  `ActivityRetainedComponent`.
 - **DI**: Hilt everywhere (`@HiltAndroidApp` in `app`; every library module owns its Hilt modules in
   a `di/` package).
 - **Playback/editing**: Media3 (ExoPlayer, session, transformer, effects).

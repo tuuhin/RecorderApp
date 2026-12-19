@@ -23,67 +23,67 @@ import javax.inject.Inject
 
 internal class RecordingsNavEntry @Inject constructor() : NavDestinationBuilder {
 
-	override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
-		entry<NavRoutes.VoiceRecordings> {
+    override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
+        entry<NavRoutes.VoiceRecordings> {
 
-			val lifecycleOwner = LocalLifecycleOwner.current
+            val lifecycleOwner = LocalLifecycleOwner.current
 
-			val viewModel = hiltViewModel<RecordingsViewmodel>()
+            val viewModel = hiltViewModel<RecordingsViewmodel>()
 
-			TrashItemRequestHandler(
-				eventsFlow = viewModel::trashRequestEvent,
-				onResult = viewModel::onScreenEvent,
-			)
+            TrashItemRequestHandler(
+                eventsFlow = viewModel::trashRequestEvent,
+                onResult = viewModel::onScreenEvent,
+            )
 
-			UiEventsHandler(eventsFlow = viewModel::uiEvent)
+            UiEventsHandler(eventsFlow = viewModel::uiEvent)
 
-			val recordings by viewModel.recordings.collectAsStateWithLifecycle()
-			val isRecordingsLoaded by viewModel.isLoaded.collectAsStateWithLifecycle()
-			val sortInfo by viewModel.sortInfo.collectAsStateWithLifecycle()
-			val categories by viewModel.categories.collectAsStateWithLifecycle()
-			val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
+            val recordings by viewModel.recordings.collectAsStateWithLifecycle()
+            val isRecordingsLoaded by viewModel.isLoaded.collectAsStateWithLifecycle()
+            val sortInfo by viewModel.sortInfo.collectAsStateWithLifecycle()
+            val categories by viewModel.categories.collectAsStateWithLifecycle()
+            val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
 
-			// lifeCycleState
-			val lifeCycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+            // lifeCycleState
+            val lifeCycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
 
-			CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
-				RecordingsScreen(
-					isRecordingsLoaded = isRecordingsLoaded,
-					recordings = recordings,
-					categories = categories,
-					sortInfo = sortInfo,
-					selectedCategory = selectedCategory,
-					onScreenEvent = viewModel::onScreenEvent,
-					onNavigateToBin = dropUnlessResumed {
-						backStack.add(NavRoutes.TrashRecordings)
-					},
-					onNavigateToSearch = dropUnlessResumed {
-						backStack.add(NavRoutes.SearchRecordings)
-					},
-					onNavigationToCategories = dropUnlessResumed {
-						backStack.add(NavRoutes.ManageCategories)
-					},
-					onRecordingSelect = { record ->
-						if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
-							val audioRoute = PlayerSubGraph.AudioPlayerRoute(record.id, true)
-							backStack.add(audioRoute)
-						}
-					},
-					onShowRenameDialog = { record ->
-						if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED) && record != null) {
-							val dialog = NavDialogs.RenameRecordingDialog(record.id)
-							backStack.add(dialog)
-						}
-					},
-					onMoveToCategory = { collection ->
-						if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED) && collection.isNotEmpty()) {
-							val recordingIds = collection.map { it.id }
-							val route = NavRoutes.SelectRecordingCategoryRoute(recordingIds)
-							backStack.add(route)
-						}
-					},
-					navigation = { BackArrow(backStack) },
-				)
-			}
-		}
+            CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
+                RecordingsScreen(
+                    isRecordingsLoaded = isRecordingsLoaded,
+                    recordings = recordings,
+                    categories = categories,
+                    sortInfo = sortInfo,
+                    selectedCategory = selectedCategory,
+                    onScreenEvent = viewModel::onScreenEvent,
+                    onNavigateToBin = dropUnlessResumed {
+                        backStack.add(NavRoutes.TrashRecordings)
+                    },
+                    onNavigateToSearch = dropUnlessResumed {
+                        backStack.add(NavRoutes.SearchRecordings)
+                    },
+                    onNavigationToCategories = dropUnlessResumed {
+                        backStack.add(NavRoutes.ManageCategories)
+                    },
+                    onRecordingSelect = { record ->
+                        if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
+                            val audioRoute = PlayerSubGraph.AudioPlayerRoute(record.id, true)
+                            backStack.add(audioRoute)
+                        }
+                    },
+                    onShowRenameDialog = { record ->
+                        if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED) && record != null) {
+                            val dialog = NavDialogs.RenameRecordingDialog(record.id)
+                            backStack.add(dialog)
+                        }
+                    },
+                    onMoveToCategory = { collection ->
+                        if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED) && collection.isNotEmpty()) {
+                            val recordingIds = collection.map { it.id }
+                            val route = NavRoutes.SelectRecordingCategoryRoute(recordingIds)
+                            backStack.add(route)
+                        }
+                    },
+                    navigation = { BackArrow(backStack) },
+                )
+            }
+        }
 }

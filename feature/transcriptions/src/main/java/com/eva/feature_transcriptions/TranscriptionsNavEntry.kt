@@ -18,30 +18,30 @@ import javax.inject.Inject
 
 internal class TranscriptionsNavEntry @Inject constructor() : NavDestinationBuilder {
 
-	override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
-		entry<PlayerSubGraph.TranscriptionsRoute> { route ->
+    override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
+        entry<PlayerSubGraph.TranscriptionsRoute> { route ->
 
-			val viewModel = hiltViewModel<TranscriptionsViewModel, TranscriptionsViewmodelFactory>(
-				creationCallback = { factory -> factory.create(route.audioId) },
-			)
+            val viewModel = hiltViewModel<TranscriptionsViewModel, TranscriptionsViewmodelFactory>(
+                creationCallback = { factory -> factory.create(route.audioId) },
+            )
 
-			val contentState by viewModel.contentState.collectAsStateWithLifecycle()
-			val generationState by viewModel.generationState.collectAsStateWithLifecycle()
-			val installedModels by viewModel.installedModels.collectAsStateWithLifecycle()
-			val selectedModelId by viewModel.selectedModel.collectAsStateWithLifecycle()
+            val contentState by viewModel.contentState.collectAsStateWithLifecycle()
+            val generationState by viewModel.generationState.collectAsStateWithLifecycle()
+            val installedModels by viewModel.installedModels.collectAsStateWithLifecycle()
+            val selectedModelId by viewModel.selectedModel.collectAsStateWithLifecycle()
 
-			UiEventsHandler(eventsFlow = { viewModel.uiEvent })
+            UiEventsHandler(eventsFlow = { viewModel.uiEvent })
 
-			TranscriptionsScreen(
-				contentState = contentState,
-				generationState = generationState,
-				installedModels = installedModels,
-				selectedModelId = selectedModelId?.modelId,
-				onEvent = viewModel::onEvent,
-				navigation = { BackArrow(backStack) },
-				onOpenSettings = dropUnlessResumed {
-					backStack.add(NavRoutes.TranscriptionSettings)
-				},
-			)
-		}
+            TranscriptionsScreen(
+                contentState = contentState,
+                generationState = generationState,
+                installedModels = installedModels,
+                selectedModelId = selectedModelId?.modelId,
+                onEvent = viewModel::onEvent,
+                navigation = { BackArrow(backStack) },
+                onOpenSettings = dropUnlessResumed {
+                    backStack.add(NavRoutes.TranscriptionSettings)
+                },
+            )
+        }
 }
