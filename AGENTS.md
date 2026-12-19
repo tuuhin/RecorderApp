@@ -20,8 +20,10 @@ RecorderApp (`com.eva.recorderapp`) is an Android audio recorder with:
 ## Tech stack
 
 - **Language**: Kotlin, JVM target 17.
-- **UI**: Jetpack Compose + Material 3, single-Activity, Navigation 3 (`NavDisplay` + saveable `NavBackStack`,
-  route keys in `core/navigation`). No XML layouts/screens.
+- **UI**: Jetpack Compose + Material 3, single-Activity, Navigation 3 (`NavDisplay` + saveable `NavBackStack`).
+  No XML layouts/screens. Route keys live centrally in `core/navigation` (a deliberate deviation
+  from the guide's per-feature `api`/`impl` split); each feature contributes `NavDestinationBuilder`
+  classes and deep-link matchers to Hilt `@IntoSet` multibindings.
 - **DI**: Hilt everywhere (`@HiltAndroidApp` in `app`; every library module owns its Hilt modules in
   a `di/` package).
 - **Playback/editing**: Media3 (ExoPlayer, session, transformer, effects).
@@ -57,8 +59,13 @@ Rules:
   `*RepositoryImpl`), `di/` (Hilt modules binding impl to interface), plus module-specific folders (`task`, `wrapper`,
   etc.).
 - **`feature:*` module internals**: `screen/` (screen composable + ViewModel), `composable/`
-  (smaller composables), `viewmodel/`, `util/`. ViewModels use Hilt injection and expose state via
-  Compose state/flows.
+  (smaller composables), `viewmodel/`, `util/`, `di/`. ViewModels use Hilt injection and expose state
+  via Compose state/flows.
+- **Navigation destinations**: each destination is an `internal class XxxNavEntry : NavDestinationBuilder`
+  registered by a `di/*NavBindings` module with `@Binds @IntoSet` (use `@Provides @IntoSet` only when
+  construction needs module-specific arguments, e.g. the app metadata licenses resource). Feature
+  deep-link matchers are contributed the same way via `di/*DeepLinkModule`. Adding a screen means
+  adding its entry class and one multibinding line in that feature, never editing `:app`.
 - **`data:use_case`** holds shared use-cases/factories that compose several repositories.
 
 ## Build and test
