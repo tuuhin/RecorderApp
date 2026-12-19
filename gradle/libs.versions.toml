@@ -14,7 +14,7 @@ glance = "1.2.0"
 graphicsShapes = "1.1.0"
 hiltNavigation = "1.4.0"
 kotlin = "2.4.21"
-coreKtx = "1.19.1"
+coreKtx = "1.20.0"
 junit = "4.13.2"
 junitVersion = "1.3.0"
 kotlinxIoCore = "0.9.3"
@@ -25,22 +25,19 @@ kotlinxCollectionsImmutable = "0.5.2"
 kotlinxDatetime = "0.8.0"
 kotlinxSerializationJson = "1.13.0"
 lifecycleRuntimeKtx = "2.11.1"
-activityCompose = "1.13.0"
+activityCompose = "1.13.1"
 composeBom = "2026.12.00"
 ksp = "2.3.15"
 hilt = "2.61"
 media3Common = "1.11.1"
-navigation3 = "1.2.2"
-navigationeventCompose = "1.1.1"
-savedstateCompose = "1.4.0"
 playServicesLocationVersion = "21.4.0"
 room3 = "3.0.3"
 jaudiotagger = "1.0.1"
 uiTextGoogleFonts = "1.13.1"
 workRuntimeKtxVersion = "2.12.0"
 hiltWork = "1.4.0"
-protoc = "4.37.0"
-protobufJavalite = "4.37.0"
+protoc = "4.37.1"
+protobufJavalite = "4.37.1"
 protobuf_version = "0.10.1"
 materialIconExtended = "1.7.8"
 moduleGrapher = "0.16.0"
@@ -56,6 +53,9 @@ leakcanary = "1.1.0"
 materialKolor = "6.1.0"
 aboutLibraries = "15.3.0"
 palette = "1.1.0"
+navigation3 = "1.2.2"
+navigationeventCompose = "1.2.0"
+savedstateCompose = "1.5.0"
 
 [libraries]
 #core
@@ -124,6 +124,7 @@ androidx-ui-text-google-fonts = { module = "androidx.compose.ui:ui-text-google-f
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
 androidx-lifecycle-service = { module = "androidx.lifecycle:lifecycle-service", version.ref = "lifecycleRuntimeKtx" }
+#nav3
 androidx-navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "navigation3" }
 androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", version.ref = "navigation3" }
 androidx-navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "navigationeventCompose" }
