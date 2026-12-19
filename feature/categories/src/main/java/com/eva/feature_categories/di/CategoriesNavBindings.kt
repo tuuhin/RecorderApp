@@ -1,0 +1,28 @@
+package com.eva.feature_categories.di
+
+import com.eva.feature_categories.routes.CategoryPickerNavEntry
+import com.eva.feature_categories.routes.CreateOrEditCategoryNavEntry
+import com.eva.feature_categories.routes.ManageCategoriesNavEntry
+import com.eva.navigation.NavDestinationBuilder
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
+
+@Module
+@InstallIn(SingletonComponent::class)
+internal abstract class CategoriesNavBindings {
+
+	@Binds
+	@IntoSet
+	abstract fun providesManageCategoriesNavEntry(impl: ManageCategoriesNavEntry): NavDestinationBuilder
+
+	@Binds
+	@IntoSet
+	abstract fun providesCreateOrEditCategoryNavEntry(impl: CreateOrEditCategoryNavEntry): NavDestinationBuilder
+
+	@Binds
+	@IntoSet
+	abstract fun providesCategoryPickerNavEntry(impl: CategoryPickerNavEntry): NavDestinationBuilder
+}

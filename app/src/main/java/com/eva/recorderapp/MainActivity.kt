@@ -34,6 +34,7 @@ import com.eva.recorderapp.navigation.AppNavHost
 import com.eva.recordings.domain.models.IncomingAudioFile
 import com.eva.recordings.domain.provider.IncomingAudioResolver
 import com.eva.designsystem.activity.animateOnExit
+import com.eva.navigation.NavDestinationBuilder
 import com.eva.navigation.NavRoutes
 import com.eva.navigation.PlayerSubGraph
 import dagger.hilt.android.AndroidEntryPoint
@@ -49,6 +50,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var incomingAudioResolver: IncomingAudioResolver
+
+    @Inject
+    lateinit var navEntryBuilders: Set<@JvmSuppressWildcards NavDestinationBuilder>
 
     private var backStack: NavBackStack<NavKey>? = null
 
@@ -103,6 +107,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     AppNavHost(
+                        entryBuilders = navEntryBuilders,
                         startStack = startStack,
                         onSetBackStack = { stack ->
                             // set the back stack

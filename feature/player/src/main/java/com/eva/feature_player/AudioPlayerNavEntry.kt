@@ -1,0 +1,145 @@
+package com.eva.feature_player
+
+import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import com.eva.feature_player.bookmarks.BookMarksViewModel
+import com.eva.feature_player.bookmarks.BookmarksViewmodelFactory
+import com.eva.feature_player.composable.ControllerLifeCycleObserver
+import com.eva.feature_player.speech_enhancer.SpeechEnhancementViewModel
+import com.eva.feature_player.viewmodel.AudioPlayerViewModel
+import com.eva.feature_player.viewmodel.PlayerViewmodelFactory
+import com.eva.player_shared.PlayerMetadataViewmodel
+import com.eva.player_shared.PlayerVisualizerViewmodel
+import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
+import com.eva.player_shared.factory.PlayerVisualizerViewmodelFactory
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.navigation.BackArrow
+import com.eva.navigation.NavDestinationBuilder
+import com.eva.navigation.NavDialogs
+import com.eva.navigation.NavRoutes
+import com.eva.navigation.PlayerSubGraph
+import com.eva.navigation.sharedStoreKey
+import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.designsystem.utils.UiEventsHandler
+import javax.inject.Inject
+import kotlinx.coroutines.flow.merge
+
+internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder {
+
+	override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
+		entry<PlayerSubGraph.AudioPlayerRoute>(
+			clazzContentKey = { route -> route.sharedStoreKey() },
+		) { route ->
+
+			// shared view models live in this entry's store and are reused by the editor
+			val visualsViewModel = hiltViewModel<PlayerVisualizerViewmodel, PlayerVisualizerViewmodelFactory>(
+				creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
+			)
+
+			val metaDataViewmodel = hiltViewModel<PlayerMetadataViewmodel, PlayerMetadataViewmodelFactory>(
+				creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
+			)
+
+			// route based view models
+			val bookmarkViewmodel = hiltViewModel<BookMarksViewModel, BookmarksViewmodelFactory>(
+				creationCallback = { factory -> factory.create(route.audioId) },
+			)
+			val playerViewModel = hiltViewModel<AudioPlayerViewModel, PlayerViewmodelFactory>(
+				creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
+			)
+
+			val speechEnhancementViewModel = hiltViewModel<SpeechEnhancementViewModel>()
+			val speechEnhancementState by speechEnhancementViewModel.uiState.collectAsStateWithLifecycle()
+
+			val visuals by visualsViewModel.fullVisualization.collectAsStateWithLifecycle()
+			val contentState by metaDataViewmodel.loadState.collectAsStateWithLifecycle()
+
+			// player states
+			val trackData by playerViewModel.trackData.collectAsStateWithLifecycle()
+			val isPlaying by playerViewModel.isPlayerPlaying.collectAsStateWithLifecycle()
+			val playerMetadata by playerViewModel.playerMetaData.collectAsStateWithLifecycle()
+			val isControllerReady by playerViewModel.isControllerReady.collectAsStateWithLifecycle()
+
+			// bookmarks state
+			val bookMarkState by bookmarkViewmodel.bookmarkState.collectAsStateWithLifecycle()
+			val bookMarks by bookmarkViewmodel.bookMarksFlow.collectAsStateWithLifecycle()
+
+			ControllerLifeCycleObserver(
+				audioId = route.audioId,
+				onEvent = playerViewModel::onControllerEvents,
+			)
+
+			// Handle UI Events
+			UiEventsHandler(
+				eventsFlow = {
+					merge(
+						metaDataViewmodel.uiEvent,
+						visualsViewModel.uiEvent,
+						playerViewModel.uiEvent,
+						bookmarkViewmodel.uiEvent,
+						speechEnhancementViewModel.uiEvent,
+					)
+				},
+				onNavigateBack = { backStack.removeLastOrNull() },
+			)
+
+			val lifeCycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+
+			CompositionLocalProvider(
+				LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
+			) {
+				AudioPlayerScreen(
+					loadState = contentState,
+					bookmarks = bookMarks,
+					waveforms = { visuals },
+					trackData = { trackData },
+					playerMetaData = playerMetadata,
+					isControllerReady = isControllerReady,
+					isPlayerPlaying = isPlaying,
+					bookMarkState = bookMarkState,
+					isAppActionsEnabled = route.appActionsEnabled,
+					onFileEvent = metaDataViewmodel::onFileEvent,
+					onPlayerEvents = playerViewModel::onPlayerEvents,
+					onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,
+					speechEnhancerState = speechEnhancementState,
+					onSpeechEnhancementEvent = speechEnhancementViewModel::onEvent,
+					onOpenSpeechEnhancerSettings = dropUnlessResumed {
+						backStack.add(NavRoutes.SpeechEnhancementSettings)
+					},
+					onNavigateToEdit = dropUnlessResumed {
+						backStack.add(PlayerSubGraph.AudioEditorRoute(route.audioId, route.mediaURI))
+					},
+					onNavigateToTranscriptions = dropUnlessResumed {
+						backStack.add(PlayerSubGraph.TranscriptionsRoute(route.audioId))
+					},
+					onRenameItem = { audioId ->
+						if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
+							val dialog = NavDialogs.RenameRecordingDialog(audioId)
+							backStack.add(dialog)
+						}
+					},
+					onNavigateToRecordings = {
+						backStack.add(NavRoutes.VoiceRecordings)
+					},
+					navigation = { BackArrow(backStack) },
+					modifier = Modifier.sharedBoundsWrapper(
+						key = SharedElementTransitionKeys.recordSharedEntryContainer(route.audioId),
+						placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+						resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+					),
+				)
+			}
+		}
+}
