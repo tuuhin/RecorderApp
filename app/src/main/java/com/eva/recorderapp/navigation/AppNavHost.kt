@@ -18,62 +18,64 @@ import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
 import com.eva.designsystem.utils.LocalSharedTransitionScopeProvider
 import com.eva.designsystem.utils.LocalSnackBarProvider
-import com.eva.navigation.Nav3SizeTransform
-import com.eva.navigation.NavDestinationBuilder
-import com.eva.navigation.NavRoutes
-import com.eva.navigation.nav3SlideInFromLeftAndFadeIn
-import com.eva.navigation.nav3SlideInFromRightAndFadeIn
-import com.eva.navigation.nav3SlideOutToLeftAndFadeOut
-import com.eva.navigation.nav3SlideOutToRightAndFadeOut
-import com.eva.navigation.rememberSharedViewModelStoreNavEntryDecorator
+import com.eva.navigation.NavDestinations
+import com.eva.navigation.animations.Nav3SizeTransform
+import com.eva.navigation.animations.nav3SlideInFromLeftAndFadeIn
+import com.eva.navigation.animations.nav3SlideInFromRightAndFadeIn
+import com.eva.navigation.animations.nav3SlideOutToLeftAndFadeOut
+import com.eva.navigation.animations.nav3SlideOutToRightAndFadeOut
+import com.eva.navigation.builder.NavDestinationBuilder
+import com.eva.navigation.decorators.rememberSharedVMStoreNavEntryDecorator
 
 @Composable
 fun AppNavHost(
-	entryBuilders: Set<NavDestinationBuilder>,
-	modifier: Modifier = Modifier,
-	startStack: List<NavKey> = listOf(NavRoutes.VoiceRecorder),
-	onSetBackStack: (NavBackStack<NavKey>) -> Unit = {},
+    entryBuilders: Set<NavDestinationBuilder>,
+    modifier: Modifier = Modifier,
+    startStack: List<NavKey> = listOf(NavDestinations.VoiceRecorder),
+    onSetBackStack: (NavBackStack<NavKey>) -> Unit = {},
 ) {
-	val backStack = rememberNavBackStack(*startStack.toTypedArray())
+    val backStack = rememberNavBackStack(*startStack.toTypedArray())
 
-	LaunchedEffect(backStack) {
-		onSetBackStack(backStack)
-	}
+    LaunchedEffect(backStack) {
+        onSetBackStack(backStack)
+    }
 
-	val snackBarProvider = remember { SnackbarHostState() }
-	val sharedViewModelStoreDecorator = rememberSharedViewModelStoreNavEntryDecorator()
+    val snackBarProvider = remember { SnackbarHostState() }
 
-	SharedTransitionLayout {
-		CompositionLocalProvider(
-			LocalSnackBarProvider provides snackBarProvider,
-			LocalSharedTransitionScopeProvider provides this,
-		) {
-			NavDisplay(
-				backStack = backStack,
-				onBack = { backStack.removeLastOrNull() },
-				modifier = modifier,
-				entryDecorators = listOf(
-					rememberSaveableStateHolderNavEntryDecorator(),
-					sharedViewModelStoreDecorator,
-				),
-				sceneStrategies = remember {
-					listOf(DialogSceneStrategy<NavKey>(), SinglePaneSceneStrategy<NavKey>())
-				},
-				sharedTransitionScope = this@SharedTransitionLayout,
-				sizeTransform = Nav3SizeTransform,
-				transitionSpec = {
-					nav3SlideInFromRightAndFadeIn togetherWith nav3SlideOutToLeftAndFadeOut
-				},
-				popTransitionSpec = {
-					nav3SlideInFromLeftAndFadeIn togetherWith nav3SlideOutToRightAndFadeOut
-				},
-				predictivePopTransitionSpec = {
-					nav3SlideInFromLeftAndFadeIn togetherWith nav3SlideOutToRightAndFadeOut
-				},
-				entryProvider = entryProvider {
-					entryBuilders.forEach { builder -> builder.apply { navEntry(backStack) } }
-				},
-			)
-		}
-	}
+    SharedTransitionLayout {
+        CompositionLocalProvider(
+            LocalSnackBarProvider provides snackBarProvider,
+            LocalSharedTransitionScopeProvider provides this,
+        ) {
+            NavDisplay(
+                backStack = backStack,
+                onBack = { backStack.removeLastOrNull() },
+                modifier = modifier,
+                entryDecorators =
+                    listOf(
+                        rememberSaveableStateHolderNavEntryDecorator(),
+                        rememberSharedVMStoreNavEntryDecorator(),
+                    ),
+                sceneStrategies =
+                    remember {
+                        listOf(DialogSceneStrategy(), SinglePaneSceneStrategy())
+                    },
+                sharedTransitionScope = this@SharedTransitionLayout,
+                sizeTransform = Nav3SizeTransform,
+                transitionSpec = {
+                    nav3SlideInFromRightAndFadeIn togetherWith nav3SlideOutToLeftAndFadeOut
+                },
+                popTransitionSpec = {
+                    nav3SlideInFromLeftAndFadeIn togetherWith nav3SlideOutToRightAndFadeOut
+                },
+                predictivePopTransitionSpec = {
+                    nav3SlideInFromLeftAndFadeIn togetherWith nav3SlideOutToRightAndFadeOut
+                },
+                entryProvider =
+                    entryProvider {
+                        entryBuilders.forEach { builder -> builder.apply { navEntry(backStack) } }
+                    },
+            )
+        }
+    }
 }

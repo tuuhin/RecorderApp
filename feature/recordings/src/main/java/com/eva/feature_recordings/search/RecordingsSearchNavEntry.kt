@@ -10,46 +10,45 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
-import com.eva.navigation.BackArrow
-import com.eva.navigation.NavDestinationBuilder
-import com.eva.navigation.NavRoutes
-import com.eva.navigation.PlayerSubGraph
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
+import com.eva.navigation.NavDestinations
+import com.eva.navigation.PlayerNavDestinations
+import com.eva.navigation.builder.NavDestinationBuilder
+import com.eva.navigation.composales.BackArrow
 import javax.inject.Inject
 
 internal class RecordingsSearchNavEntry @Inject constructor() : NavDestinationBuilder {
 
-	override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
-		entry<NavRoutes.SearchRecordings> {
+    override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
+        entry<NavDestinations.SearchRecordings> {
+            val lifecycleOwner = LocalLifecycleOwner.current
 
-			val lifecycleOwner = LocalLifecycleOwner.current
+            val viewModel = hiltViewModel<SearchRecordingsViewmodel>()
 
-			val viewModel = hiltViewModel<SearchRecordingsViewmodel>()
+            val categories by viewModel.categories.collectAsStateWithLifecycle()
+            val searchResults by viewModel.recordings.collectAsStateWithLifecycle()
+            val screenState by viewModel.searchState.collectAsStateWithLifecycle()
 
-			val categories by viewModel.categories.collectAsStateWithLifecycle()
-			val searchResults by viewModel.recordings.collectAsStateWithLifecycle()
-			val screenState by viewModel.searchState.collectAsStateWithLifecycle()
+            // lifeCycleState
+            val lifeCycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
 
-			// lifeCycleState
-			val lifeCycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+            UiEventsHandler(eventsFlow = viewModel::uiEvent)
 
-			UiEventsHandler(eventsFlow = viewModel::uiEvent)
-
-			CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
-				SearchRecordingsScreen(
-					state = screenState,
-					categories = categories,
-					searchResults = searchResults,
-					onEvent = viewModel::onEvent,
-					onSelectRecording = { record ->
-						if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
-							val audioRoute = PlayerSubGraph.AudioPlayerRoute(record.id, true)
-							backStack.add(audioRoute)
-						}
-					},
-					navigation = { BackArrow(backStack) },
-				)
-			}
-		}
+            CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
+                SearchRecordingsScreen(
+                    state = screenState,
+                    categories = categories,
+                    searchResults = searchResults,
+                    onEvent = viewModel::onEvent,
+                    onSelectRecording = { record ->
+                        if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
+                            val audioRoute = PlayerNavDestinations.AudioPlayerRoute(record.id, true)
+                            backStack.add(audioRoute)
+                        }
+                    },
+                    navigation = { BackArrow(backStack) },
+                )
+            }
+        }
 }

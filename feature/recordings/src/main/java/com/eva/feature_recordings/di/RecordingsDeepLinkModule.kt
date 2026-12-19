@@ -4,7 +4,7 @@ import androidx.navigation3.runtime.deeplink.DeepLinkMatcher
 import androidx.navigation3.runtime.deeplink.DeepLinkUri
 import androidx.navigation3.runtime.deeplink.UriDeepLinkMatcher
 import com.eva.foundation.navigation.NavDeepLinks
-import com.eva.navigation.NavRoutes
+import com.eva.navigation.NavDestinations
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,11 +16,10 @@ import kotlinx.serialization.serializer
 @InstallIn(ActivityRetainedComponent::class)
 internal object RecordingsDeepLinkModule {
 
-	@Provides
-	@IntoSet
-	fun providesRecordingsDeepLinkMatcher(): DeepLinkMatcher<*, *> =
-		UriDeepLinkMatcher(
-			uriPattern = DeepLinkUri(NavDeepLinks.RECORDING_DESTINATION_PATTERN),
-			serializer = serializer<NavRoutes.VoiceRecordings>(),
-		)
+    @Provides
+    @IntoSet
+    fun providesRecordingsDeepLinkMatcher(): DeepLinkMatcher<*, *> = UriDeepLinkMatcher(
+        uriPattern = DeepLinkUri(NavDeepLinks.RECORDING_DESTINATION_PATTERN),
+        serializer = serializer<NavDestinations.VoiceRecordings>(),
+    )
 }

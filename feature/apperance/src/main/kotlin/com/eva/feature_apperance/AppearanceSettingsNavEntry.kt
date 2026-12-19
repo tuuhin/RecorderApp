@@ -8,26 +8,25 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
-import com.eva.navigation.BackArrow
-import com.eva.navigation.NavDestinationBuilder
-import com.eva.navigation.NavRoutes
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.navigation.NavDestinations
+import com.eva.navigation.builder.NavDestinationBuilder
+import com.eva.navigation.composales.BackArrow
 import javax.inject.Inject
 
 internal class AppearanceSettingsNavEntry @Inject constructor() : NavDestinationBuilder {
 
-	override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
-		entry<NavRoutes.AppearanceSettings> {
+    override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
+        entry<NavDestinations.AppearanceSettings> {
+            val appearanceViewModel = hiltViewModel<AppearanceSettingsViewModel>()
+            val appearanceSettings by appearanceViewModel.settings.collectAsStateWithLifecycle()
 
-			val appearanceViewModel = hiltViewModel<AppearanceSettingsViewModel>()
-			val appearanceSettings by appearanceViewModel.settings.collectAsStateWithLifecycle()
-
-			CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
-				AppearanceSettingsScreen(
-					settings = appearanceSettings,
-					onEvent = appearanceViewModel::onEvent,
-					navigation = { BackArrow(backStack) },
-				)
-			}
-		}
+            CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
+                AppearanceSettingsScreen(
+                    settings = appearanceSettings,
+                    onEvent = appearanceViewModel::onEvent,
+                    navigation = { BackArrow(backStack) },
+                )
+            }
+        }
 }

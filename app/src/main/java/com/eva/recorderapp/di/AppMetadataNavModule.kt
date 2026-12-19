@@ -1,7 +1,7 @@
 package com.eva.recorderapp.di
 
 import com.eva.feature_app_metadata.AppMetadataNavEntry
-import com.eva.navigation.NavDestinationBuilder
+import com.eva.navigation.builder.NavDestinationBuilder
 import com.eva.recorderapp.R
 import dagger.Module
 import dagger.Provides
@@ -13,8 +13,7 @@ import dagger.multibindings.IntoSet
 @InstallIn(ActivityRetainedComponent::class)
 internal object AppMetadataNavModule {
 
-	@Provides
-	@IntoSet
-	fun providesAppMetadataNavEntry(): NavDestinationBuilder =
-		AppMetadataNavEntry(R.raw.aboutlibraries)
+    @Provides
+    @IntoSet
+    fun providesAppMetadataNavEntry(): NavDestinationBuilder = AppMetadataNavEntry(R.raw.aboutlibraries)
 }

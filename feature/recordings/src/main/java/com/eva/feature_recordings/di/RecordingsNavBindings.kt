@@ -4,7 +4,7 @@ import com.eva.feature_recordings.bin.TrashRecordingsNavEntry
 import com.eva.feature_recordings.recordings.RecordingsNavEntry
 import com.eva.feature_recordings.rename.RenameDialogNavEntry
 import com.eva.feature_recordings.search.RecordingsSearchNavEntry
-import com.eva.navigation.NavDestinationBuilder
+import com.eva.navigation.builder.NavDestinationBuilder
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

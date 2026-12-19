@@ -1,7 +1,7 @@
 package com.eva.feature_recorder.di
 
 import com.eva.feature_recorder.RecorderNavEntry
-import com.eva.navigation.NavDestinationBuilder
+import com.eva.navigation.builder.NavDestinationBuilder
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -12,7 +12,7 @@ import dagger.multibindings.IntoSet
 @InstallIn(ActivityRetainedComponent::class)
 internal abstract class RecorderNavBindings {
 
-	@Binds
-	@IntoSet
-	abstract fun providesRecorderNavEntry(impl: RecorderNavEntry): NavDestinationBuilder
+    @Binds
+    @IntoSet
+    abstract fun providesRecorderNavEntry(impl: RecorderNavEntry): NavDestinationBuilder
 }

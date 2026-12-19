@@ -11,21 +11,20 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
-import com.eva.feature_recordings.handlers.TrashItemRequestHandler
-import com.eva.navigation.BackArrow
-import com.eva.navigation.NavDestinationBuilder
-import com.eva.navigation.NavDialogs
-import com.eva.navigation.NavRoutes
-import com.eva.navigation.PlayerSubGraph
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
+import com.eva.feature_recordings.handlers.TrashItemRequestHandler
+import com.eva.navigation.NavDestinations
+import com.eva.navigation.NavDialogs
+import com.eva.navigation.PlayerNavDestinations
+import com.eva.navigation.builder.NavDestinationBuilder
+import com.eva.navigation.composales.BackArrow
 import javax.inject.Inject
 
 internal class RecordingsNavEntry @Inject constructor() : NavDestinationBuilder {
 
     override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
-        entry<NavRoutes.VoiceRecordings> {
-
+        entry<NavDestinations.VoiceRecordings> {
             val lifecycleOwner = LocalLifecycleOwner.current
 
             val viewModel = hiltViewModel<RecordingsViewmodel>()
@@ -54,18 +53,14 @@ internal class RecordingsNavEntry @Inject constructor() : NavDestinationBuilder 
                     sortInfo = sortInfo,
                     selectedCategory = selectedCategory,
                     onScreenEvent = viewModel::onScreenEvent,
-                    onNavigateToBin = dropUnlessResumed {
-                        backStack.add(NavRoutes.TrashRecordings)
-                    },
-                    onNavigateToSearch = dropUnlessResumed {
-                        backStack.add(NavRoutes.SearchRecordings)
-                    },
+                    onNavigateToBin = dropUnlessResumed { backStack.add(NavDestinations.TrashRecordings) },
+                    onNavigateToSearch = dropUnlessResumed { backStack.add(NavDestinations.SearchRecordings) },
                     onNavigationToCategories = dropUnlessResumed {
-                        backStack.add(NavRoutes.ManageCategories)
+                        backStack.add(NavDestinations.ManageCategories)
                     },
                     onRecordingSelect = { record ->
                         if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
-                            val audioRoute = PlayerSubGraph.AudioPlayerRoute(record.id, true)
+                            val audioRoute = PlayerNavDestinations.AudioPlayerRoute(record.id, true)
                             backStack.add(audioRoute)
                         }
                     },
@@ -78,7 +73,7 @@ internal class RecordingsNavEntry @Inject constructor() : NavDestinationBuilder 
                     onMoveToCategory = { collection ->
                         if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED) && collection.isNotEmpty()) {
                             val recordingIds = collection.map { it.id }
-                            val route = NavRoutes.SelectRecordingCategoryRoute(recordingIds)
+                            val route = NavDestinations.SelectRecordingCategoryRoute(recordingIds)
                             backStack.add(route)
                         }
                     },

@@ -25,29 +25,27 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import com.eva.designsystem.activity.animateOnExit
 import com.eva.feature_apperance.AppearanceSettingsViewModel
 import com.eva.feature_apperance.models.isDark
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
+import com.eva.navigation.NavDestinations
+import com.eva.navigation.PlayerNavDestinations
+import com.eva.navigation.builder.NavDestinationBuilder
 import com.eva.recorderapp.composable.RecorderAppTheme
 import com.eva.recorderapp.navigation.AppDeepLinkResolver
 import com.eva.recorderapp.navigation.AppNavHost
 import com.eva.recordings.domain.models.IncomingAudioFile
 import com.eva.recordings.domain.provider.IncomingAudioResolver
-import com.eva.designsystem.activity.animateOnExit
-import com.eva.navigation.NavDestinationBuilder
-import com.eva.navigation.NavRoutes
-import com.eva.navigation.PlayerSubGraph
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
-import com.eva.recorderapp.R
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
-
     @Inject
     lateinit var incomingAudioResolver: IncomingAudioResolver
 
@@ -63,7 +61,6 @@ class MainActivity : ComponentActivity() {
     private val settings = MutableStateFlow(UIAppearanceSettingsModel())
 
     override fun onCreate(savedInstanceState: Bundle?) {
-
         // splash needs to be initiated here
         val splash = installSplashScreen()
         // hold the splash screen until the persisted appearance is read, avoids a theme flash
@@ -167,20 +164,26 @@ class MainActivity : ComponentActivity() {
         val uriString = uri.toString()
 
         val nextRoute = when (val resolution = incomingAudioResolver.resolve(uriString)) {
-            is IncomingAudioFile.MediaStoreFile ->
-                PlayerSubGraph.AudioPlayerRoute(audioId = resolution.audioId, appActionsEnabled = true)
+            is IncomingAudioFile.MediaStoreFile -> PlayerNavDestinations.AudioPlayerRoute(
+                audioId = resolution.audioId,
+                appActionsEnabled = true,
+            )
 
-            is IncomingAudioFile.Unindexed ->
-                PlayerSubGraph.AudioPlayerRoute(audioId = -1, appActionsEnabled = false, mediaURI = resolution.uri)
+            is IncomingAudioFile.Unindexed -> PlayerNavDestinations.AudioPlayerRoute(
+                audioId = -1,
+                appActionsEnabled = false,
+                mediaURI = resolution.uri,
+            )
 
             IncomingAudioFile.Unavailable -> null
         }
 
         val stack = backStack ?: return@launch
-        if (nextRoute != null) stack.add(nextRoute)
-        else {
+        if (nextRoute != null) {
+            stack.add(nextRoute)
+        } else {
             Toast.makeText(this@MainActivity, R.string.unable_to_open_audio_file, Toast.LENGTH_LONG).show()
-            if (stack.lastOrNull() != NavRoutes.VoiceRecordings) stack.add(NavRoutes.VoiceRecordings)
+            if (stack.lastOrNull() != NavDestinations.VoiceRecordings) stack.add(NavDestinations.VoiceRecordings)
         }
     }
 
