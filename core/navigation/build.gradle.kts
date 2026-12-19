@@ -14,7 +14,6 @@ android {
 
 dependencies {
 	// navigation
-	implementation(libs.androidx.navigation.compose)
 	api(libs.bundles.navigation3)
 	implementation(libs.androidx.savedstate.compose)
 	implementation(libs.kotlinx.serialization.json)
