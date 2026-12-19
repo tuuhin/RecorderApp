@@ -3,28 +3,26 @@ package com.eva.feature_categories.create_category
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.viewModelScope
 import com.eva.categories.domain.provider.RecordingCategoryProvider
-import com.eva.foundation.result.Resource
-import com.eva.navigation.NavRoutes
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
+import com.eva.foundation.result.Resource
 import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-@HiltViewModel(assistedFactory = CreateCategoryViewModel.Factory::class)
-internal class CreateCategoryViewModel @AssistedInject constructor(
+@HiltViewModel(assistedFactory = CreateCategoryViewmodelFactory::class)
+internal class CreateCategoryViewModel
+@AssistedInject constructor(
     private val categoryProvider: RecordingCategoryProvider,
-    @Assisted private val route: NavRoutes.CreateOrUpdateCategory,
+    @Assisted private val categoryId: Long?,
 ) : AppViewModel() {
 
     private val _createState = MutableStateFlow(CreateCategoryState())
@@ -36,9 +34,8 @@ internal class CreateCategoryViewModel @AssistedInject constructor(
             initialValue = CreateCategoryState(),
         )
 
-    private val _uiEvents = MutableSharedFlow<UIEvents>()
     override val uiEvent: SharedFlow<UIEvents>
-        get() = _uiEvents.asSharedFlow()
+        field = MutableSharedFlow<UIEvents>()
 
     fun onEvent(event: CreateCategoryEvent) {
         when (event) {
@@ -51,21 +48,21 @@ internal class CreateCategoryViewModel @AssistedInject constructor(
             }
 
             CreateCategoryEvent.OnCreateOrEditCategory -> {
-                if (!_createState.value.isEditMode) onCreateCategory()
-                else onUpdateCategory()
+                if (!_createState.value.isEditMode) {
+                    onCreateCategory()
+                } else {
+                    onUpdateCategory()
+                }
             }
         }
     }
 
     private fun loadCategory() = viewModelScope.launch {
         // no category id provided thus it's a creation
-        val categoryId = route.categoryId ?: return@launch
+        val categoryId = categoryId ?: return@launch
 
         when (val result = categoryProvider.getCategoryFromId(categoryId)) {
-            is Resource.Error -> {
-                _uiEvents.emit(UIEvents.ShowSnackBar("Cannot Find a category Fallback to create"))
-            }
-
+            is Resource.Error -> uiEvent.emit(UIEvents.ShowSnackBar("Cannot Find a category Fallback to create"))
             is Resource.Success -> {
                 val category = result.data
                 // update the fields
@@ -84,7 +81,7 @@ internal class CreateCategoryViewModel @AssistedInject constructor(
     }
 
     private fun onUpdateCategory() = viewModelScope.launch {
-        val categoryId = route.categoryId ?: return@launch
+        val categoryId = categoryId ?: return@launch
 
         val state = _createState.value
         val categoryName = state.textFieldState.text
@@ -99,23 +96,21 @@ internal class CreateCategoryViewModel @AssistedInject constructor(
         // show context message
         when (val result = categoryProvider.updateCategory(model)) {
             is Resource.Error -> {
-
                 val message = result.message ?: "Cannot perform edit"
                 val snackBarMessage = result.error.message ?: "Cannot update category"
 
                 _createState.update { it.copy(error = message) }
-                _uiEvents.emit(UIEvents.ShowSnackBar(snackBarMessage))
+                uiEvent.emit(UIEvents.ShowSnackBar(snackBarMessage))
             }
 
             is Resource.Success -> {
                 val message = result.message ?: "Updated $categoryName"
-                _uiEvents.emit(UIEvents.PopScreen)
-                _uiEvents.emit(UIEvents.ShowToast(message))
+                uiEvent.emit(UIEvents.PopScreen)
+                uiEvent.emit(UIEvents.ShowToast(message))
             }
 
             else -> {}
         }
-
     }
 
     private fun onCreateCategory() = viewModelScope.launch {
@@ -129,19 +124,17 @@ internal class CreateCategoryViewModel @AssistedInject constructor(
 
         // show context message
         when (val result = categoryProvider.createCategory(categoryName, state.color, state.type)) {
-            is Resource.Error -> result.message?.let { message -> _createState.update { it.copy(error = message) } }
+            is Resource.Error ->
+                result.message?.let { message -> _createState.update { it.copy(error = message) } }
+
             is Resource.Success -> {
-                _uiEvents.emit(UIEvents.PopScreen)
-                result.message?.let { _uiEvents.emit(UIEvents.ShowToast(it)) }
+                uiEvent.emit(UIEvents.PopScreen)
+                result.message?.let { uiEvent.emit(UIEvents.ShowToast(it)) }
             }
 
             else -> {}
         }
     }
 
-    @AssistedFactory
-    interface Factory {
 
-        fun create(route: NavRoutes.CreateOrUpdateCategory): CreateCategoryViewModel
-    }
 }

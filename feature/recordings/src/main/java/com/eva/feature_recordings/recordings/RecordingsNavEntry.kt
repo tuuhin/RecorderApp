@@ -55,9 +55,7 @@ internal class RecordingsNavEntry @Inject constructor() : NavDestinationBuilder 
                     onScreenEvent = viewModel::onScreenEvent,
                     onNavigateToBin = dropUnlessResumed { backStack.add(NavDestinations.TrashRecordings) },
                     onNavigateToSearch = dropUnlessResumed { backStack.add(NavDestinations.SearchRecordings) },
-                    onNavigationToCategories = dropUnlessResumed {
-                        backStack.add(NavDestinations.ManageCategories)
-                    },
+                    onNavigationToCategories = dropUnlessResumed { backStack.add(NavDestinations.ManageCategories) },
                     onRecordingSelect = { record ->
                         if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
                             val audioRoute = PlayerNavDestinations.AudioPlayerRoute(record.id, true)
@@ -72,7 +70,7 @@ internal class RecordingsNavEntry @Inject constructor() : NavDestinationBuilder 
                     },
                     onMoveToCategory = { collection ->
                         if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED) && collection.isNotEmpty()) {
-                            val recordingIds = collection.map { it.id }
+                            val recordingIds = collection.map { it.id }.toSet()
                             val route = NavDestinations.SelectRecordingCategoryRoute(recordingIds)
                             backStack.add(route)
                         }

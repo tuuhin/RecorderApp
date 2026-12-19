@@ -33,7 +33,7 @@ sealed interface NavDestinations : NavKey {
     data class CreateOrUpdateCategory(val categoryId: Long? = null) : NavDestinations
 
     @Serializable
-    data class SelectRecordingCategoryRoute(val recordingIds: Collection<Long> = emptyList()) : NavDestinations
+    data class SelectRecordingCategoryRoute(val recordingIds: Set<Long> = emptySet()) : NavDestinations
 
     @Serializable
     data object SearchRecordings : NavDestinations

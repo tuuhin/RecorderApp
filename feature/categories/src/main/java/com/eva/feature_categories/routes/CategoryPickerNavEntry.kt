@@ -9,43 +9,48 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
-import com.eva.feature_categories.category_picker.CategoryPickerScreen
-import com.eva.feature_categories.category_picker.CategoryPickerViewModel
-import com.eva.navigation.BackArrow
-import com.eva.navigation.NavDestinationBuilder
-import com.eva.navigation.NavRoutes
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
+import com.eva.feature_categories.category_picker.CategoryPickerScreen
+import com.eva.feature_categories.category_picker.CategoryPickerViewModel
+import com.eva.feature_categories.category_picker.CategoryPickerViewmodelFactory
+import com.eva.navigation.NavDestinations
+import com.eva.navigation.builder.NavDestinationBuilder
+import com.eva.navigation.composales.BackArrow
 import javax.inject.Inject
 
 internal class CategoryPickerNavEntry @Inject constructor() : NavDestinationBuilder {
 
-	override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
-		entry<NavRoutes.SelectRecordingCategoryRoute> { route ->
-			val viewModel = hiltViewModel<CategoryPickerViewModel, CategoryPickerViewModel.Factory>(
-				creationCallback = { factory -> factory.create(route) },
-			)
+    override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
 
-			UiEventsHandler(
-				eventsFlow = viewModel::uiEvent,
-				onNavigateBack = dropUnlessResumed { backStack.removeLastOrNull() }
-			)
+        entry<NavDestinations.SelectRecordingCategoryRoute> { route ->
+            val viewModel = hiltViewModel<CategoryPickerViewModel, CategoryPickerViewmodelFactory>(
+                creationCallback = { factory -> factory.create(route.recordingIds) },
+            )
 
-			val isLoaded by viewModel.isLoaded.collectAsStateWithLifecycle()
-			val categories by viewModel.categories.collectAsStateWithLifecycle()
-			val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
+            UiEventsHandler(
+                eventsFlow = viewModel::uiEvent,
+                onNavigateBack = dropUnlessResumed { backStack.removeLastOrNull() },
+            )
 
-			CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
-				CategoryPickerScreen(
-					isLoaded = isLoaded,
-					categories = categories,
-					selectedCategory = selectedCategory,
-					onEvent = viewModel::onEvent,
-					onNavigateToCreateNew = dropUnlessResumed {
-						backStack.add(NavRoutes.CreateOrUpdateCategory())
-					},
-					navigation = { BackArrow(backStack) },
-				)
-			}
-		}
+            val isLoaded by viewModel.isLoaded.collectAsStateWithLifecycle()
+            val categories by viewModel.categories.collectAsStateWithLifecycle()
+            val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
+
+            CompositionLocalProvider(
+                LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
+            ) {
+                CategoryPickerScreen(
+                    isLoaded = isLoaded,
+                    categories = categories,
+                    selectedCategory = selectedCategory,
+                    onEvent = viewModel::onEvent,
+                    onNavigateToCreateNew =
+                        dropUnlessResumed {
+                            backStack.add(NavDestinations.CreateOrUpdateCategory())
+                        },
+                    navigation = { BackArrow(backStack) },
+                )
+            }
+        }
 }
