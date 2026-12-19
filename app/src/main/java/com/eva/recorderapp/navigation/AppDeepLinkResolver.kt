@@ -13,6 +13,9 @@ class AppDeepLinkResolver @Inject constructor(
 ) {
 
     fun match(intent: Intent): AppDeepLinkMatch? {
+        // rejects intents that carry no uri or extras at all
+        if (!ensureValidIntent(intent)) return null
+
         val request = DeepLinkRequest(intent = intent)
         val matchResult = matchers.mapNotNull { matcher -> matcher.match(request) }
             .maxOrNull() ?: return null
@@ -27,6 +30,10 @@ class AppDeepLinkResolver @Inject constructor(
             else -> listOf(key)
         }
         return AppDeepLinkMatch(key = key, backStack = backStack)
+    }
+
+    private fun ensureValidIntent(intent: Intent): Boolean {
+        return intent.data != null || intent.action != null || intent.type != null || intent.extras != null
     }
 }
 

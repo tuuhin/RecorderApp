@@ -27,7 +27,7 @@ android {
         versionCode = 19
         versionName = "1.6.0-RC02"
 
-        testInstrumentationRunner = "com.eva.testing.runtime.HiltTestRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -147,7 +147,7 @@ dependencies {
     // android testing
     androidTestImplementation(libs.androidx.runner)
     androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(project(":testing:runtime"))
+    androidTestImplementation(libs.assertk)
     // baseline profile producer module
     baselineProfile(project(":baselineprofile"))
     // leakcanary
