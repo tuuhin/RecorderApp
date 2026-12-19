@@ -19,7 +19,7 @@ class NavigationKeysTest {
 	}
 
 	@Test
-	fun routesSurviveSerializationRoundTrip() {
+	fun `routes survive serialization round trip`() {
 		roundTrip(NavRoutes.VoiceRecorder)
 		roundTrip(NavRoutes.VoiceRecordings)
 		roundTrip(NavRoutes.TrashRecordings)
@@ -41,7 +41,7 @@ class NavigationKeysTest {
 	}
 
 	@Test
-	fun playerAndEditorOfSameFileShareStoreKey() {
+	fun `player and editor of same file share store key`() {
 		val player = PlayerSubGraph.AudioPlayerRoute(audioId = -1, appActionsEnabled = false, mediaURI = "content://a")
 		val editor = PlayerSubGraph.AudioEditorRoute(audioId = -1, mediaURI = "content://a")
 		assertEquals(player.sharedStoreKey(), editor.sharedStoreKey())

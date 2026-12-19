@@ -29,7 +29,7 @@ import com.eva.feature_apperance.AppearanceSettingsViewModel
 import com.eva.feature_apperance.models.isDark
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
 import com.eva.recorderapp.composable.RecorderAppTheme
-import com.eva.recorderapp.navigation.AppDeepLinks
+import com.eva.recorderapp.navigation.AppDeepLinkResolver
 import com.eva.recorderapp.navigation.AppNavHost
 import com.eva.recordings.domain.models.IncomingAudioFile
 import com.eva.recordings.domain.provider.IncomingAudioResolver
@@ -53,6 +53,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var navEntryBuilders: Set<@JvmSuppressWildcards NavDestinationBuilder>
+
+    @Inject
+    lateinit var deepLinkResolver: AppDeepLinkResolver
 
     private var backStack: NavBackStack<NavKey>? = null
 
@@ -80,7 +83,7 @@ class MainActivity : ComponentActivity() {
         setTransitions()
 
         // seed the back stack with the deep link target, if the launch intent is one
-        val startStack = AppDeepLinks.backStackFor(AppDeepLinks.match(intent))
+        val startStack = deepLinkResolver.backStackFor(deepLinkResolver.match(intent))
 
         setContent {
             val appearance by settings.collectAsStateWithLifecycle()
@@ -146,12 +149,12 @@ class MainActivity : ComponentActivity() {
         incomingIntent.putExtra(EXTRA_INCOMING_INTENT_HANDLED, true)
 
         // check if the intent resolves to a deep linked destination
-        val matchedKey = AppDeepLinks.match(incomingIntent)
+        val matchedKey = deepLinkResolver.match(incomingIntent)
         if (matchedKey != null) {
             // a cold start already seeded the stack, so only rebuild when the target changed
             if (stack.lastOrNull() != matchedKey) {
                 stack.clear()
-                stack.addAll(AppDeepLinks.backStackFor(matchedKey))
+                stack.addAll(deepLinkResolver.backStackFor(matchedKey))
             }
             return
         }
