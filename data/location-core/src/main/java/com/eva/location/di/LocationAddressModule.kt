@@ -2,8 +2,6 @@ package com.eva.location.di
 
 import android.content.Context
 import com.eva.location.domain.repository.LocationAddressProvider
-import com.eva.location.domain.repository.LocationProvider
-import com.eva.location.provider.CoarseLocationProviderImpl
 import com.eva.location.provider.LocationAddressProviderImpl
 import dagger.Module
 import dagger.Provides
@@ -14,13 +12,7 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object LocationModule {
-
-	@Provides
-	@Singleton
-	fun providesCoarseLocationProvider(
-		@ApplicationContext context: Context,
-	): LocationProvider = CoarseLocationProviderImpl(context)
+object LocationAddressModule {
 
 	@Provides
 	@Singleton

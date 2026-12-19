@@ -21,6 +21,6 @@ dependencies {
 	implementation(project(":core:utils"))
 	implementation(project(":data:database"))
 	implementation(project(":data:datastore"))
-	implementation(project(":data:location"))
+    implementation(project(":data:location-core"))
 	implementation(project(":data:categories"))
 }

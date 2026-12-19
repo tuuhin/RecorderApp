@@ -1,9 +1,9 @@
-package com.eva.location.domain.utils
+package com.eva.location.play.utils
 
 import com.google.android.gms.tasks.Task
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 internal suspend fun <T> Task<T>.await(): T = suspendCancellableCoroutine { cont ->
 	addOnSuccessListener { result ->
