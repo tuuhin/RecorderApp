@@ -19,7 +19,6 @@ import org.junit.runner.RunWith
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 class AppDeepLinkResolverTest {
-
     @get:Rule
     val hiltRule = HiltAndroidRule(this)
 
@@ -38,25 +37,30 @@ class AppDeepLinkResolverTest {
         scenario.close()
     }
 
-    private fun viewIntent(uri: String) = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
 
     @Test
     fun recorder_home_pattern_resolves_to_recorder_route() {
-        assertEquals(NavDestinations.VoiceRecorder, resolver.match(viewIntent("app://com.eva.recorderapp")))
+        val match = resolver.match(viewIntent("app://com.eva.recorderapp"))
+        assertEquals(NavDestinations.VoiceRecorder, match?.key)
+        assertEquals(listOf(NavDestinations.VoiceRecorder), match?.backStack)
     }
 
     @Test
     fun recordings_pattern_resolves_to_recordings_route() {
+        val match = resolver.match(viewIntent("app://com.eva.recorderapp/recordings"))
+        assertEquals(NavDestinations.VoiceRecordings, match?.key)
         assertEquals(
-            NavDestinations.VoiceRecordings,
-            resolver.match(viewIntent("app://com.eva.recorderapp/recordings")),
+            listOf(NavDestinations.VoiceRecorder, NavDestinations.VoiceRecordings),
+            match?.backStack,
         )
     }
 
     @Test
     fun player_pattern_decodes_arguments() {
-        val key = resolver.match(viewIntent("app://com.eva.recorderapp/player/42?show_actions=true"))
-        assertEquals(PlayerNavDestinations.AudioPlayerRoute(audioId = 42, appActionsEnabled = true), key)
+        val player = PlayerNavDestinations.AudioPlayerRoute(audioId = 42, appActionsEnabled = true)
+        val match = resolver.match(viewIntent("app://com.eva.recorderapp/player/42?show_actions=true"))
+        assertEquals(player, match?.key)
+        assertEquals(listOf(NavDestinations.VoiceRecorder, player), match?.backStack)
     }
 
     @Test
@@ -65,8 +69,10 @@ class AppDeepLinkResolverTest {
     }
 
     @Test
-    fun stack_keeps_recorder_as_root() {
-        val player = PlayerNavDestinations.AudioPlayerRoute(audioId = 3, appActionsEnabled = true)
-        assertEquals(listOf(NavDestinations.VoiceRecorder, player), resolver.backStackFor(player))
+    fun non_view_action_does_not_match() {
+        val intent = Intent(Intent.ACTION_MAIN, Uri.parse("app://com.eva.recorderapp"))
+        assertNull(resolver.match(intent))
     }
+
+    private fun viewIntent(uri: String) = Intent(Intent.ACTION_VIEW, Uri.parse(uri))
 }

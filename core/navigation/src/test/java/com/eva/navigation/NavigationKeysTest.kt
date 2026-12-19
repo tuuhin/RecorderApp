@@ -30,7 +30,7 @@ class NavigationKeysTest {
         roundTrip(NavDestinations.SpeechEnhancementSettings)
         roundTrip(NavDestinations.AppearanceSettings)
         roundTrip(NavDestinations.CreateOrUpdateCategory(categoryId = 9))
-        roundTrip(NavDestinations.SelectRecordingCategoryRoute(recordingIds = listOf(1, 2, 3)))
+        roundTrip(NavDestinations.SelectRecordingCategoryRoute(recordingIds = setOf(1, 2, 3)))
         roundTrip(PlayerNavDestinations.AudioPlayerRoute(audioId = 5, appActionsEnabled = true))
         roundTrip(
             PlayerNavDestinations.AudioPlayerRoute(audioId = -1, appActionsEnabled = false, mediaURI = "content://a"),

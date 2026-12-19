@@ -80,7 +80,8 @@ class MainActivity : ComponentActivity() {
         setTransitions()
 
         // seed the back stack with the deep link target, if the launch intent is one
-        val startStack = deepLinkResolver.backStackFor(deepLinkResolver.match(intent))
+        val startStack = deepLinkResolver.match(intent)?.backStack
+            ?: listOf(NavDestinations.VoiceRecorder)
 
         setContent {
             val appearance by settings.collectAsStateWithLifecycle()
@@ -146,12 +147,12 @@ class MainActivity : ComponentActivity() {
         incomingIntent.putExtra(EXTRA_INCOMING_INTENT_HANDLED, true)
 
         // check if the intent resolves to a deep linked destination
-        val matchedKey = deepLinkResolver.match(incomingIntent)
-        if (matchedKey != null) {
+        val match = deepLinkResolver.match(incomingIntent)
+        if (match != null) {
             // a cold start already seeded the stack, so only rebuild when the target changed
-            if (stack.lastOrNull() != matchedKey) {
+            if (stack.lastOrNull() != match.key) {
                 stack.clear()
-                stack.addAll(deepLinkResolver.backStackFor(matchedKey))
+                stack.addAll(match.backStack)
             }
             return
         }
@@ -163,20 +164,19 @@ class MainActivity : ComponentActivity() {
     private fun openIncomingAudioFile(uri: Uri) = lifecycleScope.launch {
         val uriString = uri.toString()
 
-        val nextRoute = when (val resolution = incomingAudioResolver.resolve(uriString)) {
-            is IncomingAudioFile.MediaStoreFile -> PlayerNavDestinations.AudioPlayerRoute(
-                audioId = resolution.audioId,
-                appActionsEnabled = true,
-            )
+        val nextRoute =
+            when (val resolution = incomingAudioResolver.resolve(uriString)) {
+                is IncomingAudioFile.MediaStoreFile ->
+                    PlayerNavDestinations.AudioPlayerRoute(audioId = resolution.audioId, appActionsEnabled = true)
 
-            is IncomingAudioFile.Unindexed -> PlayerNavDestinations.AudioPlayerRoute(
-                audioId = -1,
-                appActionsEnabled = false,
-                mediaURI = resolution.uri,
-            )
+                is IncomingAudioFile.Unindexed -> PlayerNavDestinations.AudioPlayerRoute(
+                    audioId = -1,
+                    appActionsEnabled = false,
+                    mediaURI = resolution.uri,
+                )
 
-            IncomingAudioFile.Unavailable -> null
-        }
+                IncomingAudioFile.Unavailable -> null
+            }
 
         val stack = backStack ?: return@launch
         if (nextRoute != null) {
