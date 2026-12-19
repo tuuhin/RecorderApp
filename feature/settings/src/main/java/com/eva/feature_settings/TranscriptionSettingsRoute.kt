@@ -4,18 +4,19 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.feature_settings.screen.STTModelsManagerViewModel
 import com.eva.feature_settings.screen.TranscriptionSettingsScreen
 import com.eva.navigation.BackArrow
 import com.eva.navigation.NavRoutes
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 
-fun NavGraphBuilder.transcriptionSettingsRoute(controller: NavController) =
-    animatedComposable<NavRoutes.TranscriptionSettings> {
+fun EntryProviderScope<NavKey>.transcriptionSettingsRoute(backStack: NavBackStack<NavKey>) =
+    entry<NavRoutes.TranscriptionSettings> {
 
         val sttModelsViewmodel = hiltViewModel<STTModelsManagerViewModel>()
 
@@ -26,14 +27,14 @@ fun NavGraphBuilder.transcriptionSettingsRoute(controller: NavController) =
 
         UiEventsHandler(eventsFlow = { sttModelsViewmodel.uiEvent })
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
             TranscriptionSettingsScreen(
                 sttModels = modelsInfo,
                 legacyModels = legacyModelsInfo,
                 addons = addonsInfo,
                 transcriptionSettings = transcriptionSettings,
                 onEvent = sttModelsViewmodel::onEvent,
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }

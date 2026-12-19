@@ -46,7 +46,13 @@ fun rememberSharedViewModelStoreNavEntryDecorator(
 class SharedViewModelStoreNavEntryDecorator(
 	private val viewModelStoreProvider: ViewModelStoreProvider,
 ) : NavEntryDecorator<NavKey>(
-	onPop = { key -> viewModelStoreProvider.clearKey(key.storeKeyForClearing()) },
+	onPop = { key ->
+		// clears both possible content key representations so the store is released on pop
+		// no matter whether the entry keyed its store by the instance or its string form
+		val storeKey: Any = key.sharedPlayerStoreKeyOrNull() ?: key ?: Unit
+		viewModelStoreProvider.clearKey(storeKey)
+		viewModelStoreProvider.clearKey(storeKey.toString())
+	},
 	decorate = { entry ->
 		val localContentKey = entry.contentKey
 		val localOwner = rememberViewModelStoreOwner(
@@ -86,17 +92,20 @@ class SharedViewModelStoreNavEntryDecorator(
 }
 
 /**
- * Canonical content key of a player entry. The editor references the same key so both screens read
- * identical waveform and metadata view models, like they did inside the player navigation graph.
- * The uri is part of the key because unindexed audio files all share the same negative id.
+ * Canonical content key of the player's view model store. The editor references the same key so
+ * both screens read identical waveform and metadata view models, like they did inside the player
+ * navigation graph. The uri is part of the key because unindexed audio files all share the same
+ * negative id.
  */
-fun PlayerSubGraph.AudioPlayerRoute.sharedStoreKey(): String = "player/$audioId/${mediaURI.orEmpty()}"
+fun playerSharedStoreKey(audioId: Long, mediaURI: String?): String =
+	"player/$audioId/${mediaURI.orEmpty()}"
 
-private fun Any?.storeKeyForClearing(): Any = when (this) {
-	is PlayerSubGraph.AudioPlayerRoute -> sharedStoreKey()
-	null -> Unit
-	else -> this
-}
+fun PlayerSubGraph.AudioPlayerRoute.sharedStoreKey(): String = playerSharedStoreKey(audioId, mediaURI)
+
+fun PlayerSubGraph.AudioEditorRoute.sharedStoreKey(): String = playerSharedStoreKey(audioId, mediaURI)
+
+private fun Any?.sharedPlayerStoreKeyOrNull(): Any? =
+	(this as? PlayerSubGraph.AudioPlayerRoute)?.sharedStoreKey()
 
 /**
  * The [ViewModelStoreOwner] of the entry declared as parent in the metadata, or unset when the

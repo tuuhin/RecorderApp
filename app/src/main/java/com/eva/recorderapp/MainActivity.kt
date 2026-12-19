@@ -23,11 +23,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.navigation.NavHostController
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import com.eva.feature_apperance.AppearanceSettingsViewModel
 import com.eva.feature_apperance.models.isDark
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
 import com.eva.recorderapp.composable.RecorderAppTheme
+import com.eva.recorderapp.navigation.AppDeepLinks
 import com.eva.recorderapp.navigation.AppNavHost
 import com.eva.recordings.domain.models.IncomingAudioFile
 import com.eva.recordings.domain.provider.IncomingAudioResolver
@@ -48,7 +50,7 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var incomingAudioResolver: IncomingAudioResolver
 
-    private var navController: NavHostController? = null
+    private var backStack: NavBackStack<NavKey>? = null
 
     private val settingsViewmodel: AppearanceSettingsViewModel by viewModels()
     private val settings = MutableStateFlow(UIAppearanceSettingsModel())
@@ -72,6 +74,9 @@ class MainActivity : ComponentActivity() {
         splash.animateOnExit(onAnimationEnd = { })
         // set activity transitions
         setTransitions()
+
+        // seed the back stack with the deep link target, if the launch intent is one
+        val startStack = AppDeepLinks.backStackFor(AppDeepLinks.match(intent))
 
         setContent {
             val appearance by settings.collectAsStateWithLifecycle()
@@ -98,9 +103,10 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                 ) {
                     AppNavHost(
-                        onSetController = { controller ->
-                            // set nav controller
-                            if (navController == null) navController = controller
+                        startStack = startStack,
+                        onSetBackStack = { stack ->
+                            // set the back stack
+                            if (backStack == null) backStack = stack
                             // handle the incoming intent if available via deep links or for audio files
                             handleIncomingIntent(intent)
                         },
@@ -127,15 +133,23 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIncomingIntent(incomingIntent: Intent?) {
-        val controller = navController ?: return
+        val stack = backStack ?: return
         if (incomingIntent == null || incomingIntent.action != Intent.ACTION_VIEW) return
 
         // the same intent is delivered again when the activity is recreated, failsafe
         if (incomingIntent.getBooleanExtra(EXTRA_INCOMING_INTENT_HANDLED, false)) return
         incomingIntent.putExtra(EXTRA_INCOMING_INTENT_HANDLED, true)
 
-        // check if the nav-controller can handle it directly
-        if (controller.handleDeepLink(incomingIntent)) return
+        // check if the intent resolves to a deep linked destination
+        val matchedKey = AppDeepLinks.match(incomingIntent)
+        if (matchedKey != null) {
+            // a cold start already seeded the stack, so only rebuild when the target changed
+            if (stack.lastOrNull() != matchedKey) {
+                stack.clear()
+                stack.addAll(AppDeepLinks.backStackFor(matchedKey))
+            }
+            return
+        }
 
         val uri = incomingIntent.data ?: return
         openIncomingAudioFile(uri)
@@ -154,10 +168,11 @@ class MainActivity : ComponentActivity() {
             IncomingAudioFile.Unavailable -> null
         }
 
-        if (nextRoute != null) navController?.navigate(nextRoute)
+        val stack = backStack ?: return@launch
+        if (nextRoute != null) stack.add(nextRoute)
         else {
             Toast.makeText(this@MainActivity, R.string.unable_to_open_audio_file, Toast.LENGTH_LONG).show()
-            navController?.navigate(NavRoutes.VoiceRecordings) { launchSingleTop = true }
+            if (stack.lastOrNull() != NavRoutes.VoiceRecordings) stack.add(NavRoutes.VoiceRecordings)
         }
     }
 

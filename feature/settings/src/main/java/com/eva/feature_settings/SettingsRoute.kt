@@ -4,8 +4,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.feature_settings.screen.AudioSettingsScreen
 import com.eva.feature_settings.screen.AudioSettingsViewModel
 import com.eva.feature_settings.screen.STTModelsManagerViewModel
@@ -13,12 +15,11 @@ import com.eva.feature_settings.viewmodel.AppLanguageViewModel
 import com.eva.navigation.AppMetadataSubGraph
 import com.eva.navigation.BackArrow
 import com.eva.navigation.NavRoutes
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 import kotlinx.coroutines.flow.merge
 
-fun NavGraphBuilder.settingsRoute(controller: NavController) = animatedComposable<NavRoutes.AudioSettings> {
+fun EntryProviderScope<NavKey>.settingsRoute(backStack: NavBackStack<NavKey>) = entry<NavRoutes.AudioSettings> {
 
     val settingsViewModel = hiltViewModel<AudioSettingsViewModel>()
     val sttModelsViewmodel = hiltViewModel<STTModelsManagerViewModel>()
@@ -33,22 +34,22 @@ fun NavGraphBuilder.settingsRoute(controller: NavController) = animatedComposabl
         eventsFlow = { merge(settingsViewModel.uiEvent, sttModelsViewmodel.uiEvent) },
     )
 
-    CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+    CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
         AudioSettingsScreen(
             audioSettings = audioSettings,
             fileSettings = fileSettings,
             storageModel = storageData,
             onAudioSettingsChange = settingsViewModel::onAudioEvent,
             onFileSettingsChange = settingsViewModel::onFileEvent,
-            onNavigateToTranscription = { controller.navigate(NavRoutes.TranscriptionSettings) },
-            onNavigateToSpeechEnhancement = { controller.navigate(NavRoutes.SpeechEnhancementSettings) },
-            onNavigateToAbout = { controller.navigate(AppMetadataSubGraph.AboutRoute) },
-            onNavigateToChangelog = { controller.navigate(AppMetadataSubGraph.ChangelogRoute) },
-            onNavigateToAppearance = { controller.navigate(NavRoutes.AppearanceSettings) },
+            onNavigateToTranscription = { backStack.add(NavRoutes.TranscriptionSettings) },
+            onNavigateToSpeechEnhancement = { backStack.add(NavRoutes.SpeechEnhancementSettings) },
+            onNavigateToAbout = { backStack.add(AppMetadataSubGraph.AboutRoute) },
+            onNavigateToChangelog = { backStack.add(AppMetadataSubGraph.ChangelogRoute) },
+            onNavigateToAppearance = { backStack.add(NavRoutes.AppearanceSettings) },
             appLanguages = appLanguageViewModel.languages,
             selectedLanguageTag = selectedLanguageTag,
             onLanguageSelected = appLanguageViewModel::onLanguageSelected,
-            navigation = { controller.BackArrow() },
+            navigation = { BackArrow(backStack) },
         )
     }
 }

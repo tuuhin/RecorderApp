@@ -4,17 +4,18 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.feature_recordings.handlers.DeleteItemRequestHandler
 import com.eva.navigation.BackArrow
 import com.eva.navigation.NavRoutes
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 
-fun NavGraphBuilder.trashRecordingsRoute(controller: NavController) =
-	animatedComposable<NavRoutes.TrashRecordings> {
+fun EntryProviderScope<NavKey>.trashRecordingsRoute(backStack: NavBackStack<NavKey>) =
+	entry<NavRoutes.TrashRecordings> {
 
 		val viewModel = hiltViewModel<RecordingsBinViewmodel>()
 
@@ -28,12 +29,12 @@ fun NavGraphBuilder.trashRecordingsRoute(controller: NavController) =
 		val recordings by viewModel.trashRecordings.collectAsStateWithLifecycle()
 		val isLoaded by viewModel.isLoaded.collectAsStateWithLifecycle()
 
-		CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+		CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
 			RecordingsBinScreen(
 				isRecordingsLoaded = isLoaded,
 				recordings = recordings,
 				onScreenEvent = viewModel::onScreenEvent,
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
 			)
 		}
 	}

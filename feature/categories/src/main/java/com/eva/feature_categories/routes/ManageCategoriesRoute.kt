@@ -5,19 +5,20 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.feature_categories.manage_category.ManageCategoriesScreen
 import com.eva.feature_categories.manage_category.ManageCategoryViewModel
 import com.eva.navigation.BackArrow
 import com.eva.navigation.NavRoutes
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 
 
-fun NavGraphBuilder.manageRecordingCategories(controller: NavController) =
-	animatedComposable<NavRoutes.ManageCategories> {
+fun EntryProviderScope<NavKey>.manageRecordingCategories(backStack: NavBackStack<NavKey>) =
+	entry<NavRoutes.ManageCategories> {
 
 		val viewModel = hiltViewModel<ManageCategoryViewModel>()
 
@@ -26,18 +27,18 @@ fun NavGraphBuilder.manageRecordingCategories(controller: NavController) =
 
 		UiEventsHandler(eventsFlow = viewModel::uiEvent)
 
-		CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+		CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
 			ManageCategoriesScreen(
 				isLoaded = isLoaded,
 				categories = categories,
 				onScreenEvent = viewModel::onScreenEvent,
 				onNavigateToCreateCategory = dropUnlessResumed {
-					controller.navigate(NavRoutes.CreateOrUpdateCategory())
+					backStack.add(NavRoutes.CreateOrUpdateCategory())
 				},
 				onNavigateToEditCategory = { category ->
-					controller.navigate(NavRoutes.CreateOrUpdateCategory(category.id))
+					backStack.add(NavRoutes.CreateOrUpdateCategory(category.id))
 				},
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
 			)
 		}
 	}

@@ -4,24 +4,25 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.navigation.BackArrow
 import com.eva.navigation.NavRoutes
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 
-fun NavGraphBuilder.appearanceSettingsRoute(controller: NavController) =
-    animatedComposable<NavRoutes.AppearanceSettings> {
+fun EntryProviderScope<NavKey>.appearanceSettingsRoute(backStack: NavBackStack<NavKey>) =
+    entry<NavRoutes.AppearanceSettings> {
 
         val appearanceViewModel = hiltViewModel<AppearanceSettingsViewModel>()
         val appearanceSettings by appearanceViewModel.settings.collectAsStateWithLifecycle()
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
             AppearanceSettingsScreen(
                 settings = appearanceSettings,
                 onEvent = appearanceViewModel::onEvent,
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }

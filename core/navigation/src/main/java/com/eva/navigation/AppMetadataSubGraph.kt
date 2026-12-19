@@ -7,9 +7,6 @@ import kotlinx.serialization.Serializable
 sealed interface AppMetadataSubGraph : NavKey {
 
     @Serializable
-    data object NavGraph : AppMetadataSubGraph
-
-    @Serializable
     data object AboutRoute : AppMetadataSubGraph
 
     @Serializable

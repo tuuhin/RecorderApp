@@ -13,7 +13,7 @@ android {
 
 dependencies {
     //navigation
-    implementation(libs.androidx.navigation.compose)
+    implementation(libs.bundles.navigation3)
     implementation(libs.androidx.hilt.navigation.compose)
 
     //core

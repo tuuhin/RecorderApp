@@ -1,6 +1,5 @@
 package com.eva.feature_recordings.recordings
 
-import android.content.Intent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -8,28 +7,20 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.navDeepLink
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.feature_recordings.handlers.TrashItemRequestHandler
-import com.eva.foundation.navigation.NavDeepLinks
 import com.eva.navigation.BackArrow
 import com.eva.navigation.NavDialogs
 import com.eva.navigation.NavRoutes
 import com.eva.navigation.PlayerSubGraph
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 
-fun NavGraphBuilder.recordingsRoute(controller: NavController) =
-    animatedComposable<NavRoutes.VoiceRecordings>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = NavDeepLinks.RECORDING_DESTINATION_PATTERN
-                action = Intent.ACTION_VIEW
-            },
-        ),
-    ) {
+fun EntryProviderScope<NavKey>.recordingsRoute(backStack: NavBackStack<NavKey>) =
+    entry<NavRoutes.VoiceRecordings> {
 
         val lifecycleOwner = LocalLifecycleOwner.current
 
@@ -51,7 +42,7 @@ fun NavGraphBuilder.recordingsRoute(controller: NavController) =
         // lifeCycleState
         val lifeCycleState by lifecycleOwner.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
             RecordingsScreen(
                 isRecordingsLoaded = isRecordingsLoaded,
                 recordings = recordings,
@@ -60,34 +51,34 @@ fun NavGraphBuilder.recordingsRoute(controller: NavController) =
                 selectedCategory = selectedCategory,
                 onScreenEvent = viewModel::onScreenEvent,
                 onNavigateToBin = dropUnlessResumed {
-                    controller.navigate(NavRoutes.TrashRecordings)
+                    backStack.add(NavRoutes.TrashRecordings)
                 },
                 onNavigateToSearch = dropUnlessResumed {
-                    controller.navigate(NavRoutes.SearchRecordings)
+                    backStack.add(NavRoutes.SearchRecordings)
                 },
                 onNavigationToCategories = dropUnlessResumed {
-                    controller.navigate(NavRoutes.ManageCategories)
+                    backStack.add(NavRoutes.ManageCategories)
                 },
                 onRecordingSelect = { record ->
                     if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
                         val audioRoute = PlayerSubGraph.AudioPlayerRoute(record.id, true)
-                        controller.navigate(audioRoute)
+                        backStack.add(audioRoute)
                     }
                 },
                 onShowRenameDialog = { record ->
                     if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED) && record != null) {
                         val dialog = NavDialogs.RenameRecordingDialog(record.id)
-                        controller.navigate(dialog)
+                        backStack.add(dialog)
                     }
                 },
                 onMoveToCategory = { collection ->
                     if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED) && collection.isNotEmpty()) {
                         val recordingIds = collection.map { it.id }
                         val route = NavRoutes.SelectRecordingCategoryRoute(recordingIds)
-                        controller.navigate(route)
+                        backStack.add(route)
                     }
                 },
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }

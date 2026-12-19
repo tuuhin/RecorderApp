@@ -1,31 +1,22 @@
 package com.eva.feature_recorder
 
-import android.content.Intent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavHostController
-import androidx.navigation.navDeepLink
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.feature_recorder.screen.RecorderViewModel
 import com.eva.feature_recorder.screen.VoiceRecorderScreen
-import com.eva.foundation.navigation.NavDeepLinks
 import com.eva.navigation.NavRoutes
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 
-fun NavGraphBuilder.recorderRoute(navController: NavHostController) =
-    animatedComposable<NavRoutes.VoiceRecorder>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = NavDeepLinks.RECORDER_DESTINATION_PATTERN
-                action = Intent.ACTION_VIEW
-            },
-        ),
-    ) {
+fun EntryProviderScope<NavKey>.recorderRoute(backStack: NavBackStack<NavKey>) =
+    entry<NavRoutes.VoiceRecorder> {
 
         val viewModel = hiltViewModel<RecorderViewModel>()
 
@@ -41,7 +32,7 @@ fun NavGraphBuilder.recorderRoute(navController: NavHostController) =
         UiEventsHandler(eventsFlow = viewModel::uiEvent)
 
         CompositionLocalProvider(
-            LocalSharedTransitionVisibilityScopeProvider provides this,
+            LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
 		) {
             VoiceRecorderScreen(
 				isRecorderReady = isRecorderReady,
@@ -54,10 +45,10 @@ fun NavGraphBuilder.recorderRoute(navController: NavHostController) =
 				deferredRecordingPoints = { recordingPoints },
 				onRecorderAction = viewModel::onAction,
 				onScreenEvent = viewModel::onEvent,
-				onShowRecordings = dropUnlessResumed { navController.navigate(NavRoutes.VoiceRecordings) },
-				onNavigateToBin = dropUnlessResumed { navController.navigate(NavRoutes.TrashRecordings) },
-				onNavigateToSettings = dropUnlessResumed { navController.navigate(NavRoutes.AudioSettings) },
-                onNavigateToTranscriptionSettings = dropUnlessResumed { navController.navigate(NavRoutes.TranscriptionSettings) },
+				onShowRecordings = dropUnlessResumed { backStack.add(NavRoutes.VoiceRecordings) },
+				onNavigateToBin = dropUnlessResumed { backStack.add(NavRoutes.TrashRecordings) },
+				onNavigateToSettings = dropUnlessResumed { backStack.add(NavRoutes.AudioSettings) },
+                onNavigateToTranscriptionSettings = dropUnlessResumed { backStack.add(NavRoutes.TranscriptionSettings) },
 			)
         }
     }

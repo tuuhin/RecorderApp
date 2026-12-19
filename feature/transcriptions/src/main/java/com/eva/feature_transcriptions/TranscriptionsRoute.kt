@@ -4,20 +4,18 @@ import androidx.compose.runtime.getValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavHostController
-import androidx.navigation.toRoute
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import com.eva.feature_transcriptions.viewmodel.TranscriptionsViewModel
 import com.eva.feature_transcriptions.viewmodel.TranscriptionsViewmodelFactory
 import com.eva.navigation.BackArrow
 import com.eva.navigation.NavRoutes
 import com.eva.navigation.PlayerSubGraph
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.UiEventsHandler
 
-fun NavGraphBuilder.transcriptionsRoute(controller: NavHostController) =
-    animatedComposable<PlayerSubGraph.TranscriptionsRoute> { backStackEntry ->
-        val route = backStackEntry.toRoute<PlayerSubGraph.TranscriptionsRoute>()
+fun EntryProviderScope<NavKey>.transcriptionsRoute(backStack: NavBackStack<NavKey>) =
+    entry<PlayerSubGraph.TranscriptionsRoute> { route ->
 
         val viewModel = hiltViewModel<TranscriptionsViewModel, TranscriptionsViewmodelFactory>(
             creationCallback = { factory -> factory.create(route.audioId) },
@@ -36,9 +34,9 @@ fun NavGraphBuilder.transcriptionsRoute(controller: NavHostController) =
             installedModels = installedModels,
             selectedModelId = selectedModelId?.modelId,
             onEvent = viewModel::onEvent,
-            navigation = { controller.BackArrow() },
+            navigation = { BackArrow(backStack) },
             onOpenSettings = dropUnlessResumed {
-                controller.navigate(NavRoutes.TranscriptionSettings)
+                backStack.add(NavRoutes.TranscriptionSettings)
             },
         )
     }

@@ -1,25 +1,24 @@
 package com.eva.feature_player
 
-import android.content.Intent
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavHostController
-import androidx.navigation.navDeepLink
-import androidx.navigation.toRoute
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.feature_player.bookmarks.BookMarksViewModel
 import com.eva.feature_player.bookmarks.BookmarksViewmodelFactory
 import com.eva.feature_player.composable.ControllerLifeCycleObserver
 import com.eva.feature_player.speech_enhancer.SpeechEnhancementViewModel
 import com.eva.feature_player.viewmodel.AudioPlayerViewModel
 import com.eva.feature_player.viewmodel.PlayerViewmodelFactory
-import com.eva.foundation.navigation.NavDeepLinks
 import com.eva.player_shared.PlayerMetadataViewmodel
 import com.eva.player_shared.PlayerVisualizerViewmodel
 import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
@@ -30,34 +29,23 @@ import com.eva.navigation.BackArrow
 import com.eva.navigation.NavDialogs
 import com.eva.navigation.NavRoutes
 import com.eva.navigation.PlayerSubGraph
-import com.eva.navigation.animatedComposable
+import com.eva.navigation.sharedStoreKey
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
-import com.eva.navigation.utils.sharedViewmodel
 import kotlinx.coroutines.flow.merge
 
-fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
-    animatedComposable<PlayerSubGraph.AudioPlayerRoute>(
-        deepLinks = listOf(
-            navDeepLink {
-                uriPattern = NavDeepLinks.PLAYER_DESTINATION_PATTERN
-                action = Intent.ACTION_VIEW
-            },
-        ),
-    ) { backStackEntry ->
+fun EntryProviderScope<NavKey>.audioPlayerRoute(backStack: NavBackStack<NavKey>) =
+    entry<PlayerSubGraph.AudioPlayerRoute>(
+        clazzContentKey = { route -> route.sharedStoreKey() },
+    ) { route ->
 
-        val route = backStackEntry.toRoute<PlayerSubGraph.AudioPlayerRoute>()
+        // shared view models live in this entry's store and are reused by the editor
+        val visualsViewModel = hiltViewModel<PlayerVisualizerViewmodel, PlayerVisualizerViewmodelFactory>(
+            creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
+        )
 
-        // shared view models
-        val visualsViewModel =
-            backStackEntry.sharedViewmodel<PlayerVisualizerViewmodel, PlayerVisualizerViewmodelFactory>(
-                controller = controller,
-                factory = { factory -> factory.create(route.audioId, route.mediaURI) },
-            )
-
-        val metaDataViewmodel = backStackEntry.sharedViewmodel<PlayerMetadataViewmodel, PlayerMetadataViewmodelFactory>(
-            controller = controller,
-            factory = { factory -> factory.create(route.audioId, route.mediaURI) },
+        val metaDataViewmodel = hiltViewModel<PlayerMetadataViewmodel, PlayerMetadataViewmodelFactory>(
+            creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
         )
 
         // route based view models
@@ -100,12 +88,14 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                     speechEnhancementViewModel.uiEvent,
                 )
             },
-            onNavigateBack = controller::popBackStack,
+            onNavigateBack = { backStack.removeLastOrNull() },
         )
 
-        val lifeCycleState by backStackEntry.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+        val lifeCycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(
+            LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
+        ) {
             AudioPlayerScreen(
                 loadState = contentState,
                 bookmarks = bookMarks,
@@ -122,26 +112,24 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 speechEnhancerState = speechEnhancementState,
                 onSpeechEnhancementEvent = speechEnhancementViewModel::onEvent,
                 onOpenSpeechEnhancerSettings = dropUnlessResumed {
-                    controller.navigate(NavRoutes.SpeechEnhancementSettings)
+                    backStack.add(NavRoutes.SpeechEnhancementSettings)
                 },
                 onNavigateToEdit = dropUnlessResumed {
-                    controller.navigate(PlayerSubGraph.AudioEditorRoute(route.audioId))
+                    backStack.add(PlayerSubGraph.AudioEditorRoute(route.audioId, route.mediaURI))
                 },
                 onNavigateToTranscriptions = dropUnlessResumed {
-                    controller.navigate(PlayerSubGraph.TranscriptionsRoute(route.audioId))
+                    backStack.add(PlayerSubGraph.TranscriptionsRoute(route.audioId))
                 },
                 onRenameItem = { audioId ->
                     if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
                         val dialog = NavDialogs.RenameRecordingDialog(audioId)
-                        controller.navigate(dialog)
+                        backStack.add(dialog)
                     }
                 },
                 onNavigateToRecordings = {
-                    controller.navigate(NavRoutes.VoiceRecordings) {
-                        popUpTo<PlayerSubGraph.AudioPlayerRoute>()
-                    }
+                    backStack.add(NavRoutes.VoiceRecordings)
                 },
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
                 modifier = Modifier.sharedBoundsWrapper(
                     key = SharedElementTransitionKeys.recordSharedEntryContainer(route.audioId),
                     placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
@@ -150,4 +138,3 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
             )
         }
     }
-

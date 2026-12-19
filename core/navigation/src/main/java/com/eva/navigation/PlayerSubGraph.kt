@@ -7,10 +7,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface PlayerSubGraph : NavKey {
 
-    // nav graph is the point this is a new graph
-    @Serializable
-    data object NavGraph : PlayerSubGraph
-
     // we need the audio id to let deep links work
     @Serializable
     data class AudioPlayerRoute(

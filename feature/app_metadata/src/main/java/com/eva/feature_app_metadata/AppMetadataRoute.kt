@@ -4,9 +4,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.RawRes
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.navigation
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.feature_app_metadata.composables.rememberAppVersionName
 import com.eva.feature_app_metadata.composables.rememberDeviceInfo
 import com.eva.feature_app_metadata.screens.AboutScreen
@@ -19,52 +20,55 @@ import com.eva.feature_app_metadata.utils.AppIntentLauncherContract
 import com.eva.feature_app_metadata.utils.AppIntentRequest
 import com.eva.navigation.AppMetadataSubGraph
 import com.eva.navigation.BackArrow
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 
-fun NavGraphBuilder.appMetadataNavGraph(
-    controller: NavController,
+fun EntryProviderScope<NavKey>.appMetadataEntries(
+    backStack: NavBackStack<NavKey>,
     @RawRes licensesRawRes: Int,
-) = navigation<AppMetadataSubGraph.NavGraph>(
-    startDestination = AppMetadataSubGraph.AboutRoute::class,
 ) {
-    animatedComposable<AppMetadataSubGraph.AboutRoute> {
+    entry<AppMetadataSubGraph.AboutRoute> {
         val launcher = rememberLauncherForActivityResult(
             AppIntentLauncherContract(),
             onResult = { },
         )
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(
+            LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
+        ) {
             AboutScreen(
                 versionName = rememberAppVersionName(),
                 onShareApp = { launcher.launch(AppIntentRequest(AppIntentActions.SHARE_APP)) },
-                onNavigateToChangelog = { controller.navigate(AppMetadataSubGraph.ChangelogRoute) },
-                onNavigateToHelpAndFeedback = { controller.navigate(AppMetadataSubGraph.HelpAndFeedbackRoute) },
-                onNavigateToPrivacy = { controller.navigate(AppMetadataSubGraph.PrivacyRoute) },
-                onNavigateToLicenses = { controller.navigate(AppMetadataSubGraph.LicensesRoute) },
+                onNavigateToChangelog = { backStack.add(AppMetadataSubGraph.ChangelogRoute) },
+                onNavigateToHelpAndFeedback = { backStack.add(AppMetadataSubGraph.HelpAndFeedbackRoute) },
+                onNavigateToPrivacy = { backStack.add(AppMetadataSubGraph.PrivacyRoute) },
+                onNavigateToLicenses = { backStack.add(AppMetadataSubGraph.LicensesRoute) },
                 onOpenGithub = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_GITHUB_PROFILE)) },
                 onOpenX = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_X_PROFILE)) },
                 onOpenSponsorURL = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_SPONSORS_URL)) },
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }
-    animatedComposable<AppMetadataSubGraph.ChangelogRoute> {
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+    entry<AppMetadataSubGraph.ChangelogRoute> {
+        CompositionLocalProvider(
+            LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
+        ) {
             ChangelogScreen(
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }
-    animatedComposable<AppMetadataSubGraph.HelpAndFeedbackRoute> {
+    entry<AppMetadataSubGraph.HelpAndFeedbackRoute> {
         val launcher = rememberLauncherForActivityResult(
             AppIntentLauncherContract(),
             onResult = { },
         )
         val deviceInfo = rememberDeviceInfo()
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(
+            LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
+        ) {
             HelpAndFeedbackScreen(
                 deviceInfo = deviceInfo,
                 onSendEmail = { includeDeviceInfo ->
@@ -84,31 +88,35 @@ fun NavGraphBuilder.appMetadataNavGraph(
                     )
                 },
                 onMessageOnX = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_X_PROFILE)) },
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }
-    animatedComposable<AppMetadataSubGraph.PrivacyRoute> {
+    entry<AppMetadataSubGraph.PrivacyRoute> {
         val launcher = rememberLauncherForActivityResult(
             AppIntentLauncherContract(),
             onResult = { },
         )
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(
+            LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
+        ) {
             PrivacyScreen(
                 onOpenAppSettings = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_APP_SETTINGS)) },
                 onOpenPrivacyPolicy = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_PRIVACY_POLICY)) },
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }
-    animatedComposable<AppMetadataSubGraph.LicensesRoute> {
+    entry<AppMetadataSubGraph.LicensesRoute> {
         val libraries by produceLibraries(licensesRawRes)
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(
+            LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
+        ) {
             LicensesScreen(
                 libraries = libraries,
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }

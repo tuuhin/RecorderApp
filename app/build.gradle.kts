@@ -117,7 +117,7 @@ baselineProfile {
 dependencies {
 
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.navigation.compose)
+    implementation(libs.bundles.navigation3)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)

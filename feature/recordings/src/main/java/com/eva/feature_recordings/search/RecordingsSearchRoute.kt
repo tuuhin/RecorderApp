@@ -6,17 +6,18 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
-import androidx.navigation.NavGraphBuilder
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.eva.navigation.BackArrow
 import com.eva.navigation.NavRoutes
 import com.eva.navigation.PlayerSubGraph
-import com.eva.navigation.animatedComposable
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 
-fun NavGraphBuilder.recordingsSearchRoute(controller: NavController) =
-    animatedComposable<NavRoutes.SearchRecordings> {
+fun EntryProviderScope<NavKey>.recordingsSearchRoute(backStack: NavBackStack<NavKey>) =
+    entry<NavRoutes.SearchRecordings> {
 
         val lifecycleOwner = LocalLifecycleOwner.current
 
@@ -31,7 +32,7 @@ fun NavGraphBuilder.recordingsSearchRoute(controller: NavController) =
 
         UiEventsHandler(eventsFlow = viewModel::uiEvent)
 
-        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
+        CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
             SearchRecordingsScreen(
                 state = screenState,
                 categories = categories,
@@ -40,10 +41,10 @@ fun NavGraphBuilder.recordingsSearchRoute(controller: NavController) =
                 onSelectRecording = { record ->
                     if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
                         val audioRoute = PlayerSubGraph.AudioPlayerRoute(record.id, true)
-                        controller.navigate(audioRoute)
+                        backStack.add(audioRoute)
                     }
                 },
-                navigation = { controller.BackArrow() },
+                navigation = { BackArrow(backStack) },
             )
         }
     }
