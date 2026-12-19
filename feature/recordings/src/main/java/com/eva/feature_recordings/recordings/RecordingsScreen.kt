@@ -1,6 +1,5 @@
 package com.eva.feature_recordings.recordings
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -38,6 +37,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_recordings.composable.MediaAccessPermissionWrapper
 import com.eva.feature_recordings.recordings.composables.RecordingScreenFloatingActionBar
@@ -111,9 +113,11 @@ internal fun RecordingsScreen(
 
     val scope = rememberCoroutineScope()
 
-    BackHandler(
-        enabled = isAnySelected,
-        onBack = { onScreenEvent(RecordingScreenEvent.OnUnSelectAllRecordings) },
+    val unSelectBackState = rememberNavigationEventState(currentInfo = NavigationEventInfo.None)
+    NavigationBackHandler(
+        state = unSelectBackState,
+        isBackEnabled = isAnySelected,
+        onBackCompleted = { onScreenEvent(RecordingScreenEvent.OnUnSelectAllRecordings) },
     )
 
     Scaffold(

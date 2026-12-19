@@ -146,6 +146,7 @@ dependencies {
     implementation(project(":feature:apperance"))
     // android testing
     androidTestImplementation(libs.androidx.runner)
+    androidTestImplementation(libs.androidx.junit)
     // baseline profile producer module
     baselineProfile(project(":baselineprofile"))
     // leakcanary

@@ -1,6 +1,5 @@
 package com.eva.feature_editor
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,6 +35,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.eva.editor.domain.model.AudioClipConfig
 import com.eva.feature_editor.composables.AudioClipChipRow
 import com.eva.feature_editor.composables.EditorActionsAndControls
@@ -112,7 +114,12 @@ internal fun AudioEditorScreen(
         showSheet = showSheet,
     )
 
-    BackHandler(enabled = isBackHandlerEnabled, onBack = { showDialog = true })
+    val editorBackState = rememberNavigationEventState(currentInfo = NavigationEventInfo.None)
+    NavigationBackHandler(
+        state = editorBackState,
+        isBackEnabled = isBackHandlerEnabled,
+        onBackCompleted = { showDialog = true },
+    )
 
     EditorBackHandlerDialog(
         showDialog = showDialog,

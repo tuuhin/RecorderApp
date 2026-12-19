@@ -20,7 +20,8 @@ RecorderApp (`com.eva.recorderapp`) is an Android audio recorder with:
 ## Tech stack
 
 - **Language**: Kotlin, JVM target 17.
-- **UI**: Jetpack Compose + Material 3, single-Activity, Navigation Compose. No XML layouts/screens.
+- **UI**: Jetpack Compose + Material 3, single-Activity, Navigation 3 (`NavDisplay` + saveable `NavBackStack`,
+  route keys in `core/navigation`). No XML layouts/screens.
 - **DI**: Hilt everywhere (`@HiltAndroidApp` in `app`; every library module owns its Hilt modules in
   a `di/` package).
 - **Playback/editing**: Media3 (ExoPlayer, session, transformer, effects).
