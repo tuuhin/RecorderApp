@@ -8,6 +8,7 @@ import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.dialog
+import androidx.navigation.toRoute
 import com.eva.feature_recordings.handlers.RenameItemRequestHandler
 import com.eva.navigation.NavDialogs
 import com.eva.designsystem.utils.UiEventsHandler
@@ -18,9 +19,12 @@ fun NavGraphBuilder.renameRecordingDialog(controller: NavController) =
 			dismissOnClickOutside = false,
 			dismissOnBackPress = false
 		),
-	) {
+	) { entry ->
 
-		val viewModel = hiltViewModel<RenameDialogViewModel>()
+		val route = entry.toRoute<NavDialogs.RenameRecordingDialog>()
+		val viewModel = hiltViewModel<RenameDialogViewModel, RenameDialogViewModel.Factory>(
+			creationCallback = { factory -> factory.create(route) },
+		)
 		val renameState by viewModel.renameState.collectAsStateWithLifecycle()
 
 		RenameItemRequestHandler(

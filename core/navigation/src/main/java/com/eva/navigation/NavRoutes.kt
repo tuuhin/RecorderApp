@@ -1,8 +1,9 @@
 package com.eva.navigation
 
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
-sealed interface NavRoutes {
+sealed interface NavRoutes : NavKey {
 
 	@Serializable
 	data object VoiceRecorder : NavRoutes

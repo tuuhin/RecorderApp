@@ -1,8 +1,6 @@
 package com.eva.feature_categories.category_picker
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.foundation.result.Resource
@@ -10,8 +8,10 @@ import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
 import com.eva.navigation.NavRoutes
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -28,15 +28,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-@HiltViewModel
-internal class CategoryPickerViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = CategoryPickerViewModel.Factory::class)
+internal class CategoryPickerViewModel @AssistedInject constructor(
 	private val categoryProvider: RecordingCategoryProvider,
 	private val dataProvider: RecordingsSecondaryDataProvider,
-	private val savedStateHandle: SavedStateHandle,
+	@Assisted private val route: NavRoutes.SelectRecordingCategoryRoute,
 ) : AppViewModel() {
-
-	private val route: NavRoutes.SelectRecordingCategoryRoute
-		get() = savedStateHandle.toRoute()
 
 	private val recordingIds: Collection<Long>
 		get() = route.recordingIds
@@ -118,4 +115,9 @@ internal class CategoryPickerViewModel @Inject constructor(
 			_isLoaded.update { true }
 		}.launchIn(viewModelScope)
 
+	@AssistedFactory
+	interface Factory {
+
+		fun create(route: NavRoutes.SelectRecordingCategoryRoute): CategoryPickerViewModel
+	}
 }

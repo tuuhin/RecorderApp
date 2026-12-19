@@ -1,16 +1,16 @@
 package com.eva.feature_categories.create_category
 
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.foundation.result.Resource
 import com.eva.navigation.NavRoutes
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -21,14 +21,11 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-@HiltViewModel
-internal class CreateCategoryViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = CreateCategoryViewModel.Factory::class)
+internal class CreateCategoryViewModel @AssistedInject constructor(
     private val categoryProvider: RecordingCategoryProvider,
-    private val savedStateHandle: SavedStateHandle,
+    @Assisted private val route: NavRoutes.CreateOrUpdateCategory,
 ) : AppViewModel() {
-
-    private val route: NavRoutes.CreateOrUpdateCategory
-        get() = savedStateHandle.toRoute()
 
     private val _createState = MutableStateFlow(CreateCategoryState())
     val createState = _createState
@@ -140,5 +137,11 @@ internal class CreateCategoryViewModel @Inject constructor(
 
             else -> {}
         }
+    }
+
+    @AssistedFactory
+    interface Factory {
+
+        fun create(route: NavRoutes.CreateOrUpdateCategory): CreateCategoryViewModel
     }
 }

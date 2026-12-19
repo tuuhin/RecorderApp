@@ -1,10 +1,11 @@
 package com.eva.navigation
 
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-sealed interface PlayerSubGraph {
+sealed interface PlayerSubGraph : NavKey {
 
     // nav graph is the point this is a new graph
     @Serializable
@@ -20,8 +21,12 @@ sealed interface PlayerSubGraph {
         PlayerSubGraph
 
     // we are using the audio id to set up the player again so audio id
+    // media uri is needed so the editor shares the same view model store as the player which launched it
     @Serializable
-    data class AudioEditorRoute(@SerialName("audioId") val audioId: Long) : PlayerSubGraph
+    data class AudioEditorRoute(
+        @SerialName("audioId") val audioId: Long,
+        @SerialName("uri") val mediaURI: String? = null,
+    ) : PlayerSubGraph
 
     // transcriptions are stored per recording so the audio id is enough
     @Serializable

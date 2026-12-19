@@ -7,6 +7,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
+import androidx.navigation.toRoute
 import com.eva.feature_categories.category_picker.CategoryPickerScreen
 import com.eva.feature_categories.category_picker.CategoryPickerViewModel
 import com.eva.navigation.BackArrow
@@ -16,9 +17,12 @@ import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 
 fun NavGraphBuilder.categoryPickerRoute(controller: NavController) =
-	animatedComposable<NavRoutes.SelectRecordingCategoryRoute> {
+	animatedComposable<NavRoutes.SelectRecordingCategoryRoute> { entry ->
 
-		val viewModel = hiltViewModel<CategoryPickerViewModel>()
+		val route = entry.toRoute<NavRoutes.SelectRecordingCategoryRoute>()
+		val viewModel = hiltViewModel<CategoryPickerViewModel, CategoryPickerViewModel.Factory>(
+			creationCallback = { factory -> factory.create(route) },
+		)
 
 		UiEventsHandler(
 			eventsFlow = viewModel::uiEvent,

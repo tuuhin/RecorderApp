@@ -17,10 +17,12 @@ import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 
 fun NavGraphBuilder.createOrEditCategoryRoute(controller: NavController) =
-	animatedComposable<NavRoutes.CreateOrUpdateCategory> {
+	animatedComposable<NavRoutes.CreateOrUpdateCategory> { entry ->
 
-		val viewModel = hiltViewModel<CreateCategoryViewModel>()
-		val route = it.toRoute<NavRoutes.CreateOrUpdateCategory>()
+		val route = entry.toRoute<NavRoutes.CreateOrUpdateCategory>()
+		val viewModel = hiltViewModel<CreateCategoryViewModel, CreateCategoryViewModel.Factory>(
+			creationCallback = { factory -> factory.create(route) },
+		)
 
 		UiEventsHandler(
 			eventsFlow = viewModel::uiEvent,

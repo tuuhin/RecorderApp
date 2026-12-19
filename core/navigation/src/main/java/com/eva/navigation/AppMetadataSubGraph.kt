@@ -1,9 +1,10 @@
 package com.eva.navigation
 
+import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
 
 @Serializable
-sealed interface AppMetadataSubGraph {
+sealed interface AppMetadataSubGraph : NavKey {
 
     @Serializable
     data object NavGraph : AppMetadataSubGraph
