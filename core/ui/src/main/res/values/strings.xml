@@ -76,6 +76,20 @@
     <string name="audio_metadata_duration_title">Duration</string>
     <string name="audio_metadata_file_size_title">Size</string>
     <string name="audio_metadata_name_title">Name</string>
+    <string name="audio_metadata_section_file">File</string>
+    <string name="audio_metadata_section_audio">Audio</string>
+    <string name="audio_metadata_section_tags">Tags</string>
+    <string name="audio_metadata_section_location">Location</string>
+    <string name="audio_artwork_title">Artwork</string>
+    <string name="audio_artwork_not_set">No artwork</string>
+    <string name="audio_artwork_set">Custom artwork</string>
+    <string name="audio_artwork_add">Add</string>
+    <string name="audio_artwork_change">Change</string>
+    <string name="audio_artwork_remove">Remove artwork</string>
+    <string name="audio_artwork_loading">Loading artwork</string>
+    <string name="audio_artwork_crop_title">Crop artwork</string>
+    <string name="audio_artwork_crop_hint">Drag and pinch to choose the square area</string>
+    <string name="audio_artwork_crop_apply">Use</string>
     <string name="show_recordings_list">List</string>
     <string name="player_playback_speed" translatable="false">%.2f x</string>
     <string name="player_action_speed">Speed</string>
