@@ -1,9 +1,9 @@
-package com.eva.player_shared.state
+package com.eva.feature_player.artwork.state
 
 import androidx.compose.runtime.Stable
 
 @Stable
-data class ArtworkUIState(
+internal data class ArtworkUIState(
     val thumbnail: ArtworkThumbnail? = null,
     val isLoading: Boolean = false,
     val isUpdating: Boolean = false,

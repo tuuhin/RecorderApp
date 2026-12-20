@@ -14,7 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.eva.player_shared.state.ArtworkPermissionEvent
+import com.eva.feature_player.artwork.events.ArtworkPermissionEvent
 import com.eva.recordings.data.wrapper.RecordingsMediaRequester
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest

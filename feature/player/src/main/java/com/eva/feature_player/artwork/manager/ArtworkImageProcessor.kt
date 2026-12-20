@@ -1,4 +1,4 @@
-package com.eva.player_shared.artwork
+package com.eva.feature_player.artwork.manager
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -13,10 +13,11 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import com.eva.audio_tagger.domain.models.AudioArtworkData
-import com.eva.player_shared.state.ArtworkThumbnail
-import dagger.hilt.android.qualifiers.ApplicationContext
+import com.eva.feature_player.artwork.ArtworkCropRect
+import com.eva.feature_player.artwork.state.ArtworkThumbnail
+import com.eva.feature_player.artwork.state.ProcessedArtwork
+import com.eva.feature_player.artwork.toSourceBounds
 import java.io.ByteArrayOutputStream
-import javax.inject.Inject
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CancellationException
@@ -24,16 +25,10 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-class ProcessedArtwork(
-    val artwork: AudioArtworkData,
-    val thumbnail: ArtworkThumbnail,
-)
-
-class ArtworkImageProcessor @Inject constructor(
-    @ApplicationContext private val context: Context,
+internal class ArtworkImageProcessor(
+    private val context: Context,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
-
-    private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 
     suspend fun process(uri: Uri, cropRect: ArtworkCropRect): Result<ProcessedArtwork> = withContext(dispatcher) {
         try {
@@ -85,7 +80,8 @@ class ArtworkImageProcessor @Inject constructor(
         artworkSize: Int = ARTWORK_SIZE,
         thumbnailSize: Int = THUMBNAIL_SIZE,
     ): ProcessedArtwork {
-        val sourceRect = cropRect.toSourceRect(source.width, source.height)
+        val bounds = cropRect.toSourceBounds(source.width, source.height)
+        val sourceRect = Rect(bounds.left, bounds.top, bounds.right, bounds.bottom)
         val artworkBitmap = createBitmap(artworkSize, artworkSize)
         var thumbnailBitmap: Bitmap? = null
         try {
@@ -123,18 +119,6 @@ class ArtworkImageProcessor @Inject constructor(
         }
     }
 
-    private fun ArtworkCropRect.toSourceRect(width: Int, height: Int): Rect {
-        val safeLeft = left.coerceIn(0f, 1f)
-        val safeTop = top.coerceIn(0f, 1f)
-        val safeRight = right.coerceIn(0f, 1f)
-        val safeBottom = bottom.coerceIn(0f, 1f)
-
-        val leftPx = (safeLeft * width).roundToInt().coerceIn(0, width - 1)
-        val topPx = (safeTop * height).roundToInt().coerceIn(0, height - 1)
-        val rightPx = (safeRight * width).roundToInt().coerceIn(leftPx + 1, width)
-        val bottomPx = (safeBottom * height).roundToInt().coerceIn(topPx + 1, height)
-        return Rect(leftPx, topPx, rightPx, bottomPx)
-    }
 
     private fun Bitmap.compressToJpeg(quality: Int): ByteArray {
         val output = ByteArrayOutputStream()

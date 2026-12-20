@@ -1,4 +1,4 @@
-package com.eva.feature_player.artwork
+package com.eva.feature_player.artwork.composables
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.rememberTransformableState
@@ -53,7 +53,7 @@ import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
-import com.eva.player_shared.artwork.ArtworkCropRect
+import com.eva.feature_player.artwork.ArtworkCropRect
 import com.eva.ui.R
 import com.eva.ui.theme.RecorderAppTheme
 import kotlin.math.max

@@ -1,9 +1,9 @@
-package com.eva.player_shared.state
+package com.eva.feature_player.artwork.state
 
 import androidx.compose.runtime.Stable
 
 @Stable
-sealed interface ArtworkCropState {
+internal sealed interface ArtworkCropState {
     val isBusy: Boolean
 
     data object Idle : ArtworkCropState {

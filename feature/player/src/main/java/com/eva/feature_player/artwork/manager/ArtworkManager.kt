@@ -1,13 +1,13 @@
-package com.eva.player_shared.artwork
+package com.eva.feature_player.artwork.manager
 
 import androidx.core.net.toUri
 import com.eva.audio_tagger.domain.models.AudioFileTarget
 import com.eva.audio_tagger.domain.provider.AudioArtworkProvider
-import com.eva.player_shared.state.ArtworkThumbnail
+import com.eva.feature_player.artwork.ArtworkCropRect
+import com.eva.feature_player.artwork.state.ArtworkThumbnail
 import com.eva.recordings.domain.models.AudioFileModel
-import javax.inject.Inject
 
-class ArtworkManager @Inject constructor(
+internal class ArtworkManager(
     private val artworkProvider: AudioArtworkProvider,
     private val artworkImageProcessor: ArtworkImageProcessor,
 ) {

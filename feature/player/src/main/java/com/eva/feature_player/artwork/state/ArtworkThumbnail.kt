@@ -1,10 +1,10 @@
-package com.eva.player_shared.state
+package com.eva.feature_player.artwork.state
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.ImageBitmap
 
 @Stable
-data class ArtworkThumbnail(
+internal data class ArtworkThumbnail(
     val bitmap: ImageBitmap,
     val bytes: ByteArray,
 ) {

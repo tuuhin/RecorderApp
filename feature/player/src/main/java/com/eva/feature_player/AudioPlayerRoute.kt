@@ -15,6 +15,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
 import com.eva.feature_player.artwork.ArtworkWritePermissionHandler
+import com.eva.feature_player.artwork.PlayerArtworkViewModel
+import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.bookmarks.BookMarksViewModel
 import com.eva.feature_player.bookmarks.BookmarksViewmodelFactory
 import com.eva.feature_player.composable.ControllerLifeCycleObserver
@@ -73,9 +75,11 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
         val speechEnhancementViewModel = hiltViewModel<SpeechEnhancementViewModel>()
         val speechEnhancementState by speechEnhancementViewModel.uiState.collectAsStateWithLifecycle()
 
+        val artworkViewModel = hiltViewModel<PlayerArtworkViewModel>()
+
         val visuals by visualsViewModel.fullVisualization.collectAsStateWithLifecycle()
         val contentState by metaDataViewmodel.loadState.collectAsStateWithLifecycle()
-        val artworkState by metaDataViewmodel.artworkState.collectAsStateWithLifecycle()
+        val artworkState by artworkViewModel.artworkState.collectAsStateWithLifecycle()
 
         // player states
         val trackData by playerViewModel.trackData.collectAsStateWithLifecycle()
@@ -97,6 +101,7 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
             eventsFlow = {
                 merge(
                     metaDataViewmodel.uiEvent,
+                    artworkViewModel.uiEvent,
                     visualsViewModel.uiEvent,
                     playerViewModel.uiEvent,
                     bookmarkViewmodel.uiEvent,
@@ -107,8 +112,10 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
         )
 
         ArtworkWritePermissionHandler(
-            permissionEvents = metaDataViewmodel::permissionEvents,
-            onPermissionResult = metaDataViewmodel::onArtworkWritePermissionResult,
+            permissionEvents = artworkViewModel::permissionEvents,
+            onPermissionResult = { isGranted ->
+                artworkViewModel.onEvent(ArtworkEvents.OnWritePermissionResult(isGranted))
+            },
         )
 
         LaunchedEffect(artworkState.thumbnail?.bytes) {
@@ -129,6 +136,7 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 bookMarkState = bookMarkState,
                 isAppActionsEnabled = route.appActionsEnabled,
                 artworkState = artworkState,
+                onArtworkEvent = artworkViewModel::onEvent,
                 onFileEvent = metaDataViewmodel::onFileEvent,
                 onPlayerEvents = playerViewModel::onPlayerEvents,
                 onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,

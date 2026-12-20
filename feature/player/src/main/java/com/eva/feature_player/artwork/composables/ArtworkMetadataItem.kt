@@ -1,6 +1,7 @@
-package com.eva.feature_player.artwork
+package com.eva.feature_player.artwork.composables
 
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -182,9 +183,9 @@ private class BitmapPreviewParams : PreviewParameterProvider<ImageBitmap?> {
     private fun previewArtworkBitmap(): ImageBitmap {
         val bitmap = createBitmap(128, 128)
         val canvas = Canvas(bitmap)
-        val paint = Paint().apply { color = android.graphics.Color.rgb(79, 124, 172) }
+        val paint = Paint().apply { color = Color.rgb(79, 124, 172) }
         canvas.drawRect(0f, 0f, 128f, 128f, paint)
-        paint.color = android.graphics.Color.rgb(242, 193, 78)
+        paint.color = Color.rgb(242, 193, 78)
         canvas.drawCircle(64f, 64f, 36f, paint)
         return bitmap.asImageBitmap()
     }

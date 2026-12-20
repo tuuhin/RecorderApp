@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.eva.bookmarks.domain.AudioBookmarkModel
+import com.eva.feature_player.artwork.events.ArtworkEvents
+import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.feature_player.bookmarks.state.BookMarkEvents
 import com.eva.feature_player.bookmarks.state.CreateBookmarkState
 import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
@@ -40,7 +42,6 @@ import com.eva.player_shared.UserAudioAction
 import com.eva.player_shared.composables.AudioFileNotFoundBox
 import com.eva.player_shared.composables.ContentLoadStatePreviewParams
 import com.eva.player_shared.composables.ContentStateAnimatedContainer
-import com.eva.player_shared.state.ArtworkUIState
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.player_shared.util.AudioFileModelLoadState
 import com.eva.player_shared.util.PlayerGraphData
@@ -65,6 +66,7 @@ internal fun AudioPlayerScreen(
     isPlayerPlaying: Boolean = true,
     isAppActionsEnabled: Boolean = true,
     artworkState: ArtworkUIState = ArtworkUIState(),
+    onArtworkEvent: (ArtworkEvents) -> Unit = {},
     onBookmarkEvent: (BookMarkEvents) -> Unit = {},
     onFileEvent: (UserAudioAction) -> Unit = {},
     speechEnhancerState: SpeechEnhancerUIState = SpeechEnhancerUIState(),
@@ -83,16 +85,18 @@ internal fun AudioPlayerScreen(
     var showBottomSheet by remember { mutableStateOf(false) }
     var showSpeechSheet by remember { mutableStateOf(false) }
 
-    FileMetadataDetailsSheet(
-        contentLoadState = loadState,
-        showBottomSheet = showBottomSheet,
-        onSheetDismiss = { showBottomSheet = false },
-        artworkState = artworkState,
-        onFileEvent = onFileEvent,
-    )
-
     // a flag to ensure its being shown only when content state is available
     if (loadState is ContentLoadState.Content) {
+
+        FileMetadataDetailsSheet(
+            contentLoadState = loadState,
+            showBottomSheet = showBottomSheet,
+            onSheetDismiss = { showBottomSheet = false },
+            artworkState = artworkState,
+            onLoadArtwork = { onArtworkEvent(ArtworkEvents.OnLoadArtwork(loadState.data)) },
+            onArtworkEvent = onArtworkEvent,
+        )
+
         SpeechEnhancementSheet(
             fileModel = loadState.data,
             state = speechEnhancerState,
@@ -160,8 +164,7 @@ internal fun AudioPlayerScreen(
 @PreviewLightDark
 @Composable
 private fun AudioPlayerScreenPreview(
-    @PreviewParameter(ContentLoadStatePreviewParams::class)
-    loadState: AudioFileModelLoadState,
+    @PreviewParameter(ContentLoadStatePreviewParams::class) loadState: AudioFileModelLoadState,
 ) = RecorderAppTheme {
     AudioPlayerScreen(
         loadState = loadState,

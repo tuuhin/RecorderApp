@@ -25,11 +25,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.feature_player.artwork.ArtworkCropDialog
-import com.eva.feature_player.artwork.ArtworkMetadataItem
-import com.eva.player_shared.UserAudioAction
-import com.eva.player_shared.state.ArtworkCropState
-import com.eva.player_shared.state.ArtworkUIState
+import com.eva.feature_player.artwork.composables.ArtworkCropDialog
+import com.eva.feature_player.artwork.composables.ArtworkMetadataItem
+import com.eva.feature_player.artwork.events.ArtworkEvents
+import com.eva.feature_player.artwork.state.ArtworkCropState
+import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.player_shared.util.PlayerPreviewFakes
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.ui.R
@@ -40,13 +40,13 @@ import com.eva.utils.LocalTimeFormats
 import kotlinx.datetime.format
 
 @Composable
-fun FileMetaDataSheetContent(
+internal fun FileMetaDataSheetContent(
     audio: AudioFileModel,
     modifier: Modifier = Modifier,
     onDismiss: () -> Unit = {},
     contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
     artworkState: ArtworkUIState = ArtworkUIState(),
-    onFileEvent: (UserAudioAction) -> Unit = {},
+    onArtworkEvent: (ArtworkEvents) -> Unit = {},
 ) {
     val context = LocalContext.current
 
@@ -155,8 +155,10 @@ fun FileMetaDataSheetContent(
         ArtworkCropDialog(
             sourceUri = cropState.sourceUri,
             isProcessing = cropState.isProcessing,
-            onDismiss = { onFileEvent(UserAudioAction.OnCancelArtworkUpdate) },
-            onConfirm = { rect -> onFileEvent(UserAudioAction.OnConfirmArtwork(rect)) },
+            onDismiss = { onArtworkEvent(ArtworkEvents.OnCancelArtworkUpdate) },
+            onConfirm = { rect ->
+                onArtworkEvent(ArtworkEvents.OnConfirmArtwork(audio = audio, cropRect = rect))
+            },
         )
     }
 
@@ -208,9 +210,11 @@ fun FileMetaDataSheetContent(
                     errorMessage = artworkState.errorMessage,
                     shapes = ListItemDefaults.segmentedShapes(0, 1),
                     onArtworkPicked = { uri ->
-                        onFileEvent(UserAudioAction.SelectArtWorkURI(uri))
+                        onArtworkEvent(ArtworkEvents.OnArtworkPicked(uri.toString()))
                     },
-                    onRemoveArtwork = { onFileEvent(UserAudioAction.OnRemoveArtwork) },
+                    onRemoveArtwork = {
+                        onArtworkEvent(ArtworkEvents.OnRemoveArtwork(audio))
+                    },
                     modifier = Modifier.animateItem(),
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
                 )
