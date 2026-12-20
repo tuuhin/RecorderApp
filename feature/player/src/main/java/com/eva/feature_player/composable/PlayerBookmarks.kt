@@ -1,18 +1,14 @@
 package com.eva.feature_player.composable
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.SuggestionChipDefaults
+import androidx.compose.material3.SplitButtonDefaults
+import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.window.DialogProperties
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.feature_player.bookmarks.composable.AddBookmarkDialogContent
@@ -73,65 +70,38 @@ private fun PlayerBookMarks(
         }
     }
 
-    Row(
+    SplitButtonLayout(
         modifier = modifier,
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        SuggestionChip(
-            onClick = { isSheetOpen = true },
-            label = {
+        leadingButton = {
+            SplitButtonDefaults.LeadingButton(
+                onClick = { isSheetOpen = true },
+                enabled = isBookmarkActionEnabled,
+                colors = ButtonDefaults.filledTonalButtonColors(),
+                elevation = ButtonDefaults.filledTonalButtonElevation(),
+            ) {
                 Text(
                     text = stringResource(id = R.string.player_action_show_bookmarks),
-                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
                 )
-            },
-            icon = {
-                Icon(
-                    painter = painterResource(R.drawable.ic_list),
-                    contentDescription = stringResource(id = R.string.player_action_show_bookmarks),
-                    modifier = Modifier.size(AssistChipDefaults.IconSize),
-                )
-            },
-            border = SuggestionChipDefaults.suggestionChipBorder(
+            }
+        },
+        trailingButton = {
+            SplitButtonDefaults.TrailingButton(
+                onClick = {
+                    onBookmarkEvent(BookMarkEvents.OpenDialogToCreate)
+                },
                 enabled = isBookmarkActionEnabled,
-                borderColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            ),
-            enabled = isBookmarkActionEnabled,
-            shape = MaterialTheme.shapes.medium,
-            colors = SuggestionChipDefaults.suggestionChipColors(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                iconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            ),
-        )
-        SuggestionChip(
-            onClick = { onBookmarkEvent(BookMarkEvents.OpenDialogToCreate) },
-            label = {
-                Text(
-                    text = stringResource(R.string.player_action_add_bookmark),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-            },
-            icon = {
+                colors = ButtonDefaults.filledTonalButtonColors(),
+                elevation = ButtonDefaults.filledTonalButtonElevation(),
+            ) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_boomark_add),
-                    contentDescription = stringResource(id = R.string.player_action_add_bookmark),
-                    modifier = Modifier.size(SuggestionChipDefaults.IconSize),
+                    contentDescription = stringResource(id = R.string.player_action_show_bookmarks),
+                    modifier = Modifier.size(SplitButtonDefaults.TrailingIconSize),
                 )
-            },
-            shape = MaterialTheme.shapes.medium,
-            border = SuggestionChipDefaults.suggestionChipBorder(
-                enabled = isBookmarkActionEnabled,
-                borderColor = MaterialTheme.colorScheme.onTertiaryContainer,
-            ),
-            enabled = isBookmarkActionEnabled,
-            colors = SuggestionChipDefaults.suggestionChipColors(
-                containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                labelColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                iconContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-            ),
-        )
-    }
+            }
+        },
+    )
 }
 
 @Composable
@@ -151,6 +121,6 @@ internal fun PlayerBookMarks(
         isBookmarkUpdate = bookMarkState.isUpdate,
         onBookmarkEvent = onBookmarkEvent,
         isBookmarkActionEnabled = isBookmarkActionEnabled,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier,
     )
 }
