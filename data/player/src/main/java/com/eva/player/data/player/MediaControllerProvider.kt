@@ -189,6 +189,10 @@ internal class MediaControllerProvider(
         return currentPlayer.preparePlayer(audio)
     }
 
+    override fun setMediaItemArtwork(artworkData: ByteArray?) {
+        player?.setMediaItemArtwork(artworkData)
+    }
+
     override fun cleanUp() {
         isCleanedUp.store(true)
         try {
