@@ -40,6 +40,7 @@ import com.eva.player_shared.UserAudioAction
 import com.eva.player_shared.composables.AudioFileNotFoundBox
 import com.eva.player_shared.composables.ContentLoadStatePreviewParams
 import com.eva.player_shared.composables.ContentStateAnimatedContainer
+import com.eva.player_shared.state.ArtworkUIState
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.player_shared.util.AudioFileModelLoadState
 import com.eva.player_shared.util.PlayerGraphData
@@ -63,6 +64,7 @@ internal fun AudioPlayerScreen(
     isControllerReady: Boolean = false,
     isPlayerPlaying: Boolean = true,
     isAppActionsEnabled: Boolean = true,
+    artworkState: ArtworkUIState = ArtworkUIState(),
     onBookmarkEvent: (BookMarkEvents) -> Unit = {},
     onFileEvent: (UserAudioAction) -> Unit = {},
     speechEnhancerState: SpeechEnhancerUIState = SpeechEnhancerUIState(),
@@ -85,6 +87,8 @@ internal fun AudioPlayerScreen(
         contentLoadState = loadState,
         showBottomSheet = showBottomSheet,
         onSheetDismiss = { showBottomSheet = false },
+        artworkState = artworkState,
+        onFileEvent = onFileEvent,
     )
 
     // a flag to ensure its being shown only when content state is available

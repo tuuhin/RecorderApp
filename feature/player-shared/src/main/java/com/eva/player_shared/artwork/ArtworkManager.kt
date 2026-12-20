@@ -1,6 +1,6 @@
 package com.eva.player_shared.artwork
 
-import android.net.Uri
+import androidx.core.net.toUri
 import com.eva.audio_tagger.domain.models.AudioFileTarget
 import com.eva.audio_tagger.domain.provider.AudioArtworkProvider
 import com.eva.player_shared.state.ArtworkThumbnail
@@ -23,18 +23,19 @@ class ArtworkManager @Inject constructor(
 
     suspend fun applyArtwork(
         audio: AudioFileModel,
-        sourceUri: Uri,
+        sourceUri: String,
         cropRect: ArtworkCropRect,
-    ): Result<ArtworkThumbnail> = artworkImageProcessor.process(sourceUri, cropRect).fold(
-        onSuccess = { processed ->
-            artworkProvider.writeArtwork(audio.toTagTarget(), processed.artwork)
-                .fold(
-                    onSuccess = { Result.success(processed.thumbnail) },
-                    onFailure = { error -> Result.failure(error) },
-                )
-        },
-        onFailure = { error -> Result.failure(error) },
-    )
+    ): Result<ArtworkThumbnail> = artworkImageProcessor.process(sourceUri.toUri(), cropRect)
+        .fold(
+            onSuccess = { processed ->
+                artworkProvider.writeArtwork(audio.toTagTarget(), processed.artwork)
+                    .fold(
+                        onSuccess = { Result.success(processed.thumbnail) },
+                        onFailure = { error -> Result.failure(error) },
+                    )
+            },
+            onFailure = { error -> Result.failure(error) },
+        )
 
     suspend fun removeArtwork(audio: AudioFileModel): Result<Unit> =
         artworkProvider.removeArtwork(audio.toTagTarget())

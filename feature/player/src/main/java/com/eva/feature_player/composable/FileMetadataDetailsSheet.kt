@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import com.eva.player_shared.UserAudioAction
+import com.eva.player_shared.state.ArtworkUIState
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.ui.composables.AppSheetDefaults
@@ -29,6 +31,8 @@ fun FileMetadataDetailsSheet(
     ),
     tonalElevation: Dp = BottomSheetDefaults.Elevation,
     contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
+    artworkState: ArtworkUIState = ArtworkUIState(),
+    onFileEvent: (UserAudioAction) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
 
@@ -47,6 +51,8 @@ fun FileMetadataDetailsSheet(
                 scope.launch { sheetState.hide() }.invokeOnCompletion { onSheetDismiss() }
             },
             contentPadding = contentPadding,
+            artworkState = artworkState,
+            onFileEvent = onFileEvent,
         )
     }
 }

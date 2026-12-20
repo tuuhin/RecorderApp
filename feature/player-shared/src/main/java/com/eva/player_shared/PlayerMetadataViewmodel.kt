@@ -154,7 +154,7 @@ class PlayerMetadataViewmodel @AssistedInject constructor(
 
         _artworkState.update { state ->
             state.copy(
-                cropState = ArtworkCropState.Cropping(sourceUri = uri),
+                cropState = ArtworkCropState.Cropping(sourceUri = uri.toString()),
                 errorMessage = null,
             )
         }

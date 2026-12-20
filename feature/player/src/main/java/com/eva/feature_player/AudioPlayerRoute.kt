@@ -3,6 +3,7 @@ package com.eva.feature_player
 import android.content.Intent
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -13,6 +14,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
+import com.eva.feature_player.artwork.ArtworkWritePermissionHandler
 import com.eva.feature_player.bookmarks.BookMarksViewModel
 import com.eva.feature_player.bookmarks.BookmarksViewmodelFactory
 import com.eva.feature_player.composable.ControllerLifeCycleObserver
@@ -73,6 +75,7 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
 
         val visuals by visualsViewModel.fullVisualization.collectAsStateWithLifecycle()
         val contentState by metaDataViewmodel.loadState.collectAsStateWithLifecycle()
+        val artworkState by metaDataViewmodel.artworkState.collectAsStateWithLifecycle()
 
         // player states
         val trackData by playerViewModel.trackData.collectAsStateWithLifecycle()
@@ -103,6 +106,15 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
             onNavigateBack = controller::popBackStack,
         )
 
+        ArtworkWritePermissionHandler(
+            permissionEvents = metaDataViewmodel::permissionEvents,
+            onPermissionResult = metaDataViewmodel::onArtworkWritePermissionResult,
+        )
+
+        LaunchedEffect(artworkState.thumbnail?.bytes) {
+            playerViewModel.onUpdateArtwork(artworkState.thumbnail?.bytes)
+        }
+
         val lifeCycleState by backStackEntry.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
 
         CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides this) {
@@ -116,6 +128,7 @@ fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =
                 isPlayerPlaying = isPlaying,
                 bookMarkState = bookMarkState,
                 isAppActionsEnabled = route.appActionsEnabled,
+                artworkState = artworkState,
                 onFileEvent = metaDataViewmodel::onFileEvent,
                 onPlayerEvents = playerViewModel::onPlayerEvents,
                 onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,
