@@ -69,7 +69,7 @@ internal class AudioArtworkProviderImpl(
         } catch (e: CancellationException) {
             throw e
         } catch (e: SecurityException) {
-            Result.failure(AudioArtworkException.PermissionDenied(e))
+            Result.failure(e)
         } catch (e: Exception) {
             Log.w(TAG, "Failed to read artwork thumbnail", e)
             Result.failure(AudioArtworkException.UpdateFailed(e))
@@ -83,11 +83,8 @@ internal class AudioArtworkProviderImpl(
         try {
             val format = target.resolveArtworkFormatOrNull ?: throw AudioArtworkException.UnsupportedFormat()
             val uri = target.fileUri.toUri()
-            val descriptor = try {
-                context.contentResolver.openFileDescriptor(uri, "rw")
-            } catch (e: SecurityException) {
-                throw AudioArtworkException.PermissionDenied(e)
-            } ?: throw AudioArtworkException.UpdateFailed()
+            val descriptor = context.contentResolver.openFileDescriptor(uri, "rw")
+                ?: throw AudioArtworkException.UpdateFailed()
 
             descriptor.use { pfd ->
                 FileDescriptorIo(pfd.fileDescriptor).use { io ->
@@ -105,7 +102,7 @@ internal class AudioArtworkProviderImpl(
         } catch (e: AudioArtworkException) {
             Result.failure(e)
         } catch (e: SecurityException) {
-            Result.failure(AudioArtworkException.PermissionDenied(e))
+            Result.failure(e)
         } catch (e: Exception) {
             Log.w(TAG, "Failed to update artwork", e)
             Result.failure(AudioArtworkException.UpdateFailed(e))
