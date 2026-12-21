@@ -1,5 +1,7 @@
 package com.eva.feature_recordings.recordings
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -15,17 +17,14 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,6 +40,11 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.eva.categories.domain.models.RecordingCategoryModel
+import com.eva.designsystem.R
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.feature_recordings.composable.MediaAccessPermissionWrapper
 import com.eva.feature_recordings.recordings.composables.RecordingScreenFloatingActionBar
 import com.eva.feature_recordings.recordings.composables.RecordingsInteractiveList
@@ -51,13 +55,7 @@ import com.eva.feature_recordings.recordings.state.SelectableRecordings
 import com.eva.feature_recordings.recordings.state.UIRecordingSortInfo
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.designsystem.R
-import com.eva.designsystem.animation.SharedElementTransitionKeys
-import com.eva.designsystem.animation.sharedBoundsWrapper
-import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,28 +88,21 @@ internal fun RecordingsScreen(
     }
 
     val isAllSelectedFavourite by remember(recordings) {
-        computedStateOf {
+        derivedStateOf {
             recordings.filter { it.isSelected }
                 .all { it.recording.isFavorite }
         }
     }
 
     var showSheet by rememberSaveable { mutableStateOf(false) }
-    val sheetState = rememberBottomSheetState(
-        initialValue = SheetValue.Hidden,
-        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
-    )
 
     SortOptionsSheet(
-        isShown = sheetState.isVisible || showSheet,
+        isShown = showSheet,
         sortInfo = sortInfo,
         onSortTypeChange = { onScreenEvent(RecordingScreenEvent.OnSortOptionChange(it)) },
         onSortOrderChange = { onScreenEvent(RecordingScreenEvent.OnSortOrderChange(it)) },
         onDismiss = { showSheet = false },
-        sheetState = sheetState,
     )
-
-    val scope = rememberCoroutineScope()
 
     val unSelectBackState = rememberNavigationEventState(currentInfo = NavigationEventInfo.None)
     NavigationBackHandler(
@@ -119,6 +110,13 @@ internal fun RecordingsScreen(
         isBackEnabled = isAnySelected,
         onBackCompleted = { onScreenEvent(RecordingScreenEvent.OnUnSelectAllRecordings) },
     )
+
+    val launcher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocumentTree(),
+    ) { folderUri ->
+        if (folderUri == null) return@rememberLauncherForActivityResult
+        onScreenEvent(RecordingScreenEvent.SaveSelectedRecordingsToFolder(folderUri.toString()))
+    }
 
     Scaffold(
         topBar = {
@@ -130,12 +128,7 @@ internal fun RecordingsScreen(
                 onNavigateToSearch = onNavigateToSearch,
                 onUnSelectAll = { onScreenEvent(RecordingScreenEvent.OnUnSelectAllRecordings) },
                 onSelectAll = { onScreenEvent(RecordingScreenEvent.OnSelectAllRecordings) },
-                onSortItems = {
-                    scope.launch { sheetState.show() }
-                        .invokeOnCompletion {
-                            showSheet = true
-                        }
-                },
+                onSortItems = { showSheet = true },
                 onNavigateToBin = onNavigateToBin,
                 scrollBehavior = scrollBehavior,
             )
@@ -188,6 +181,7 @@ internal fun RecordingsScreen(
                 showRename = selectedCount == 1,
                 isSelectedRecordingsIsFav = isAllSelectedFavourite,
                 onShareSelected = { onScreenEvent(RecordingScreenEvent.ShareSelectedRecordings) },
+                onSaveSelected = { launcher.launch(null) },
                 onItemDelete = { onScreenEvent(RecordingScreenEvent.OnSelectedItemTrashRequest) },
                 onStarItem = { onScreenEvent(RecordingScreenEvent.OnToggleFavourites) },
                 onRename = {
