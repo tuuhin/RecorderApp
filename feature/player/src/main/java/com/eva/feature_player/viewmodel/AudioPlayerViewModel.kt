@@ -44,6 +44,8 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
         .filterNotNull()
         .distinctUntilChangedBy { it.id }
 
+    private var artworkData: ByteArray? = null
+
     val playerMetaData = player.playerMetaDataFlow
         .stateIn(
             scope = viewModelScope,
@@ -120,11 +122,13 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
         }
     }
 
+    fun onUpdateArtwork(artworkData: ByteArray?) {
+        this.artworkData = artworkData
+        player.setMediaItemArtwork(artworkData)
+    }
+
     private fun setControllerIfReady() {
-        combine(
-            player.isControllerReady,
-            _currentFileDistinctById,
-        ) { connected, fileModel ->
+        combine(player.isControllerReady, _currentFileDistinctById) { connected, fileModel ->
             if (!connected) return@combine
 
             val result = player.preparePlayer(fileModel)
@@ -132,6 +136,7 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
                 val message = error.message ?: ""
                 uiEvent.emit(UIEvents.ShowSnackBar(message))
             }
+            if (result.isSuccess) player.setMediaItemArtwork(artworkData)
         }.catch { _ -> uiEvent.tryEmit(UIEvents.ShowSnackBar("Failed to setup player")) }
             .launchIn(viewModelScope)
     }

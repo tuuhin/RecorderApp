@@ -112,7 +112,7 @@ internal fun AudioPlayerScreenContent(
                 bookmarks = bookmarks,
                 bookMarkState = bookMarkState,
                 onBookmarkEvent = onBookmarkEvent,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.align(Alignment.End),
             )
         }
         PlayerActionsAndSlider(

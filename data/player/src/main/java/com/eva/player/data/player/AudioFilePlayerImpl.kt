@@ -3,9 +3,9 @@ package com.eva.player.data.player
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.media3.common.C
+import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
-import com.eva.foundation.concurrency.tryWithLock
 import com.eva.player.data.util.computeIsPlayerPlaying
 import com.eva.player.data.util.computePlayerTrackData
 import com.eva.player.data.util.toMediaItem
@@ -15,6 +15,7 @@ import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerPlayBackSpeed
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.recordings.domain.models.AudioFileModel
+import com.eva.utils.tryWithLock
 import kotlin.time.Duration
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
@@ -67,6 +68,27 @@ internal class AudioFilePlayerImpl(private val player: Player) : AudioFilePlayer
             return
         }
         if (player.volume == .0f) player.unmute() else player.mute()
+    }
+
+    override fun setMediaItemArtwork(artworkData: ByteArray?) {
+        val command = player.isCommandAvailable(Player.COMMAND_CHANGE_MEDIA_ITEMS)
+        if (!command) {
+            Log.w(LOGGER, "CANNOT UPDATE MEDIA ITEM COMMAND NOT AVAILABLE")
+            return
+        }
+        val currentItem = player.currentMediaItem ?: return
+
+        val metadataBuilder = currentItem.mediaMetadata.buildUpon()
+
+        // update the item artwork according to the given config
+        if (artworkData == null) metadataBuilder.setArtworkData(null, null)
+        else metadataBuilder.setArtworkData(artworkData, MediaMetadata.PICTURE_TYPE_FRONT_COVER)
+
+        val updatedItem = currentItem.buildUpon()
+            .setMediaMetadata(metadataBuilder.build())
+            .build()
+        // replaces the current media item with updated metadata
+        player.replaceMediaItem(player.currentMediaItemIndex, updatedItem)
     }
 
     override suspend fun preparePlayer(audio: AudioFileModel): Result<Boolean> {

@@ -5,21 +5,27 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonElevation
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.SplitButtonShapes
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
@@ -216,6 +222,44 @@ object ThreeSplitButtonDefaults {
             interactionSource = interactionSource,
             content = content,
         )
+    }
+
+    /**
+     * Creates a non-interactive middle surface that visually joins the leading and trailing split
+     * buttons. The surface keeps the resting shape of the middle button.
+     *
+     * @param modifier the [Modifier] to be applied to this surface
+     * @param shapes the [SplitButtonShapes] whose resting shape is used for this surface
+     * @param color the container color of this surface
+     * @param contentColor the preferred content color provided by this surface
+     * @param contentPadding spacing values applied between the container and content
+     * @param content the content to be placed in this surface
+     */
+    @Composable
+    fun MiddleSurface(
+        modifier: Modifier = Modifier,
+        shapes: SplitButtonShapes = middleButtonShapesFor(SplitButtonDefaults.SmallContainerHeight),
+        color: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor: Color = contentColorFor(color),
+        contentPadding: PaddingValues = MiddleButtonContentPadding,
+        content: @Composable () -> Unit,
+    ) {
+        Surface(
+            modifier = modifier.defaultMinSize(
+                minWidth = 48.dp,
+                minHeight = SplitButtonDefaults.SmallContainerHeight,
+            ),
+            shape = shapes.shape,
+            color = color,
+            contentColor = contentColor,
+        ) {
+            Box(
+                modifier = Modifier.padding(contentPadding),
+                contentAlignment = Alignment.Center,
+            ) {
+                content()
+            }
+        }
     }
 
     private fun middleButtonShapes(

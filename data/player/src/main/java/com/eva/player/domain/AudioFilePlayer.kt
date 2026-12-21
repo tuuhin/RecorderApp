@@ -4,9 +4,9 @@ import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerPlayBackSpeed
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.recordings.domain.models.AudioFileModel
-import kotlinx.coroutines.flow.Flow
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.flow.Flow
 
 interface AudioFilePlayer {
 
@@ -70,6 +70,12 @@ interface AudioFilePlayer {
 	 * @return [Result] indicating player was prepared correctly
 	 */
 	suspend fun preparePlayer(audio: AudioFileModel): Result<Boolean>
+
+    /**
+     * Updates the current media item artwork without restarting playback.
+     * @param artworkData Compressed image bytes, or `null` to clear the artwork
+     */
+    fun setMediaItemArtwork(artworkData: ByteArray?) {}
 
 	/**
 	 * Seeks the player by n [duration] forward or backward

@@ -131,6 +131,7 @@ dependencies {
     implementation(project(":data:notifications"))
     implementation(project(":data:worker"))
     implementation(project(":data:interactions"))
+    implementation(project(":data:location-play"))
     implementation(project(":data:datastore"))
     implementation(project(":data:recordings"))
     implementation(project(":feature:categories"))
