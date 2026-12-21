@@ -26,7 +26,7 @@ graph TB
     :data:worker["worker"]
     :data:recorder["recorder"]
     :data:use_case["use_case"]
-    :data:location["location"]
+    :data:location-core["location-core"]
     :data:editor["editor"]
     :data:player["player"]
     :data:worker["worker"]
@@ -38,7 +38,9 @@ graph TB
     :data:editor["editor"]
     :data:visualizer["visualizer"]
     :data:recorder["recorder"]
-    :data:location["location"]
+    :data:location-core["location-core"]
+    :data:location-plain["location-plain"]
+    :data:location-play["location-play"]
     :data:visualizer["visualizer"]
     :data:transcribe["transcribe"]
     :data:use_case["use_case"]
@@ -86,9 +88,11 @@ graph TB
   :feature:widget --> :data:recorder
   :feature:widget --> :data:recordings
   :feature:widget --> :data:use_case
-  :data:location --> :testing:runtime
-  :data:location --> :core:utils
-  :data:location --> :data:datastore
+  :data:location-core --> :testing:runtime
+  :data:location-plain --> :testing:runtime
+  :data:location-plain --> :data:location-core
+  :data:location-play --> :testing:runtime
+  :data:location-play --> :data:location-core
   :data:editor --> :testing:runtime
   :data:editor --> :core:utils
   :data:editor --> :data:player
@@ -137,7 +141,7 @@ graph TB
   :data:recorder --> :testing:runtime
   :data:recorder --> :core:utils
   :data:recorder --> :data:use_case
-  :data:recorder --> :data:location
+  :data:recorder --> :data:location-core
   :data:recorder --> :data:datastore
   :data:recorder --> :data:recordings
   :data:recorder --> :data:bookmarks
@@ -183,12 +187,13 @@ graph TB
   :data:recordings --> :core:utils
   :data:recordings --> :data:database
   :data:recordings --> :data:datastore
-  :data:recordings --> :data:location
+  :data:recordings --> :data:location-core
   :data:recordings --> :data:categories
   :app --> :core:utils
   :app --> :core:ui
   :app --> :data:worker
   :app --> :data:interactions
+  :app --> :data:location-play
   :app --> :feature:categories
   :app --> :feature:player
   :app --> :feature:recorder
@@ -216,7 +221,9 @@ class :data:worker android-library
 class :feature:widget android-library
 class :data:recorder android-library
 class :data:use_case android-library
-class :data:location android-library
+class :data:location-core android-library
+class :data:location-plain android-library
+class :data:location-play android-library
 class :data:editor android-library
 class :data:player android-library
 class :feature:recorder android-library

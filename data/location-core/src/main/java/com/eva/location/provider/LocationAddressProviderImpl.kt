@@ -10,15 +10,15 @@ import com.eva.location.domain.BaseLocationModel
 import com.eva.location.domain.exceptions.GeoCoderMissingException
 import com.eva.location.domain.exceptions.InvalidLocationException
 import com.eva.location.domain.repository.LocationAddressProvider
+import java.util.Locale
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.util.Locale
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
-import kotlin.time.Duration.Companion.seconds
 
 private const val TAG = "GEO_CODER"
 
