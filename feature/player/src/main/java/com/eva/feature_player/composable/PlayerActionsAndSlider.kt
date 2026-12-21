@@ -2,6 +2,8 @@ package com.eva.feature_player.composable
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -27,14 +29,14 @@ internal fun PlayerActionsAndSlider(
 	modifier: Modifier = Modifier,
 	isControllerSet: Boolean = true,
 	isPlayerPlaying: Boolean = true,
-	containerShape: Shape = MaterialTheme.shapes.large,
+    containerShape: Shape = MaterialTheme.shapes.extraLargeIncreased,
 	containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
 	contentColor: Color = contentColorFor(backgroundColor = containerColor),
 ) {
 	Column(
-		modifier = modifier,
-		verticalArrangement = Arrangement.spacedBy(8.dp)
-	) {
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
 		PlayerTrackSlider2(
 			trackData = trackData,
 			onSeek = { amount -> onPlayerAction(PlayerEvents.OnSeekingPlayer(amount)) },
@@ -56,6 +58,7 @@ internal fun PlayerActionsAndSlider(
 			shape = containerShape,
 			contentColor = contentColor,
 		)
+        Spacer(modifier = Modifier.height(4.dp))
 	}
 }
 

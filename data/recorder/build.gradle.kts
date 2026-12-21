@@ -22,7 +22,7 @@ dependencies {
     implementation(project(":data:recorder-native"))
     implementation(project(":core:foundation"))
     implementation(project(":data:use_case"))
-    implementation(project(":data:location"))
+    implementation(project(":data:location-core"))
     implementation(project(":data:datastore"))
     implementation(project(":data:recordings"))
     implementation(project(":data:bookmarks"))

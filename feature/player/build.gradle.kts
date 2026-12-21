@@ -13,7 +13,8 @@ android {
 
 dependencies {
     //navigation
-    implementation(libs.bundles.navigation3)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.navigation.compose)
 
     //core
@@ -21,10 +22,14 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
 
+    // coil
+    implementation(libs.coil.compose)
+
     //data
     implementation(project(":data:player"))
     implementation(project(":data:bookmarks"))
     implementation(project(":data:recordings"))
+    implementation(project(":data:audio-tagger"))
     implementation(project(":data:interactions"))
     implementation(project(":data:datastore"))
     implementation(project(":data:speech-enhancements"))

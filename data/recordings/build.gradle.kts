@@ -14,13 +14,11 @@ android {
 dependencies {
 	// activity
 	implementation(libs.androidx.activity.compose)
-	// audio tagger to set metadata
-	implementation(libs.kotlinx.io.core)
-	implementation(libs.jaudiotagger.kmp)
 	//local
-    implementation(project(":core:foundation"))
+	implementation(project(":core:utils"))
+    implementation(project(":data:audio-tagger"))
 	implementation(project(":data:database"))
 	implementation(project(":data:datastore"))
-	implementation(project(":data:location"))
+    implementation(project(":data:location-core"))
 	implementation(project(":data:categories"))
 }
