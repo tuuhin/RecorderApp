@@ -1,7 +1,8 @@
 package com.eva.feature_recordings.recordings.composables
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -39,7 +40,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.res.painterResource
@@ -71,6 +74,17 @@ internal fun RecordingScreenFloatingActionBar(
         fabContentColor = MaterialTheme.colorScheme.onPrimary,
     )
 
+    val buttonSize = IconButtonDefaults.smallContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)
+
+    val renameTransition = updateTransition(targetState = showRename, label = "Rename action visibility")
+    val renameButtonProgress = renameTransition.animateFloat(
+        transitionSpec = {
+            if (targetState) motionScheme.defaultSpatialSpec()
+            else motionScheme.fastSpatialSpec()
+        },
+        label = "Rename action width",
+    ) { visible -> if (visible) 1f else 0f }
+
     AnimatedVisibility(
         visible = isVisible,
         enter = slideInVertically(animationSpec = motionScheme.defaultEffectsSpec()) { height -> height } + scaleIn(
@@ -92,40 +106,51 @@ internal fun RecordingScreenFloatingActionBar(
                     contentColor = vibrantColors.fabContentColor,
                 )
             },
-            modifier = Modifier.animateContentSize(motionScheme.slowSpatialSpec()),
+            modifier = Modifier,
         ) {
             ExtendedToolbarActions(onMoveToCategory = onMoveToCategory, onSaveSelected = onSaveSelected)
-
-            AnimatedVisibility(
-                visible = showRename,
-                enter = scaleIn(motionScheme.slowSpatialSpec()) + fadeIn(),
-                exit = scaleOut(motionScheme.fastSpatialSpec()) + fadeOut(),
-            ) {
-                TooltipBox(
-                    positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                        TooltipAnchorPosition.Above,
+            Box(
+                modifier = Modifier
+                    .clipToBounds()
+                    .animatedWidth(
+                        progress = { renameButtonProgress.value },
+                        fullWidth = buttonSize.width,
                     ),
-                    tooltip = {
-                        PlainTooltip {
-                            Text(text = stringResource(id = R.string.rename_recording_action))
-                        }
-                    },
-                    state = rememberTooltipState(),
+                contentAlignment = Alignment.Center,
+            ) {
+                this@HorizontalFloatingToolbar.AnimatedVisibility(
+                    visible = showRename,
+                    enter = scaleIn(motionScheme.defaultSpatialSpec(), initialScale = .8f) +
+                        fadeIn(motionScheme.defaultEffectsSpec()),
+                    exit = scaleOut(motionScheme.fastSpatialSpec(), targetScale = .8f) +
+                        fadeOut(motionScheme.fastEffectsSpec()),
                 ) {
-                    IconButton(
-                        onClick = onRename,
-                        modifier = Modifier
-                            .minimumInteractiveComponentSize()
-                            .size(IconButtonDefaults.smallContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
-                        shapes = IconButtonDefaults.shapes(
-                            shape = IconButtonDefaults.extraSmallRoundShape,
-                            pressedShape = IconButtonDefaults.extraSmallPressedShape,
+                    TooltipBox(
+                        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+                            TooltipAnchorPosition.Above,
                         ),
+                        tooltip = {
+                            PlainTooltip {
+                                Text(text = stringResource(id = R.string.rename_recording_action))
+                            }
+                        },
+                        state = rememberTooltipState(),
                     ) {
-                        Icon(
-                            painter = painterResource(UiR.drawable.ic_rename),
-                            contentDescription = stringResource(id = R.string.rename_recording_action),
-                        )
+                        IconButton(
+                            onClick = onRename,
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .size(buttonSize),
+                            shapes = IconButtonDefaults.shapes(
+                                shape = IconButtonDefaults.extraSmallRoundShape,
+                                pressedShape = IconButtonDefaults.extraSmallPressedShape,
+                            ),
+                        ) {
+                            Icon(
+                                painter = painterResource(UiR.drawable.ic_rename),
+                                contentDescription = stringResource(id = R.string.rename_recording_action),
+                            )
+                        }
                     }
                 }
             }
