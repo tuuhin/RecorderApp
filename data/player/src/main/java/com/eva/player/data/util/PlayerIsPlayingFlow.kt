@@ -77,12 +77,8 @@ fun Player.computePlayerPlayState(): Flow<PlayerPlayState> = callbackFlow {
 			)
 			// if its any of the reason set it to play when ready
 			if (reason !in reasons) return
-			val newState = when (playbackState) {
-				Player.STATE_READY -> PlayerPlayState.PLAYING
-				else -> PlayerPlayState.PAUSED
-			}
 			Log.d(TAG, "MEDIA ITEM TRANSITIONS")
-			trySend(newState)
+            trySend(currentPlayState())
 		}
 	}
 	// adding the listener
