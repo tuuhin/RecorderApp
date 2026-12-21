@@ -23,6 +23,8 @@ internal sealed interface RecordingScreenEvent {
 
 	data object ShareSelectedRecordings : RecordingScreenEvent
 
+    data class SaveSelectedRecordingsToFolder(val folderUri: String) : RecordingScreenEvent
+
 	data class OnPostTrashRequest(val message: String = "") : RecordingScreenEvent
 
 	data class OnCategoryChanged(val categoryModel: RecordingCategoryModel) : RecordingScreenEvent

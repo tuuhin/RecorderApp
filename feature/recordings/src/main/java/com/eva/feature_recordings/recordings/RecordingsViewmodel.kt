@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.datastore.domain.repository.RecordingListPreferencesRepo
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_recordings.recordings.state.RecordingScreenEvent
 import com.eva.feature_recordings.recordings.state.SelectableRecordings
 import com.eva.feature_recordings.recordings.state.UIRecordingSortInfo
@@ -17,11 +19,10 @@ import com.eva.feature_recordings.recordings.state.toUIOrder
 import com.eva.feature_recordings.util.DeleteOrTrashRequestEvent
 import com.eva.foundation.result.Resource
 import com.eva.interactions.domain.ShareRecordingsUtil
+import com.eva.interactions.domain.file_saver.RecordingFolderSaver
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
 import com.eva.recordings.domain.provider.TrashRecordingsProvider
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.use_case.usecases.RecordingsFromCategoriesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -51,6 +52,7 @@ internal class RecordingsViewmodel @Inject constructor(
     private val categoriesProvider: RecordingCategoryProvider,
     private val secondaryDataProvider: RecordingsSecondaryDataProvider,
     private val shareUtils: ShareRecordingsUtil,
+    private val folderSaver: RecordingFolderSaver,
     private val recordingListPreferences: RecordingListPreferencesRepo,
 ) : AppViewModel() {
 
@@ -165,6 +167,7 @@ internal class RecordingsViewmodel @Inject constructor(
             RecordingScreenEvent.OnSelectedItemTrashRequest -> onTrashSelectedRecordings()
 
             RecordingScreenEvent.ShareSelectedRecordings -> shareSelectedRecordings()
+            is RecordingScreenEvent.SaveSelectedRecordingsToFolder -> onSaveSelectedRecordingsToFolder(event.folderUri)
             RecordingScreenEvent.PopulateRecordings -> populateRecordings()
             is RecordingScreenEvent.OnCategoryChanged -> _selectedCategory.update { event.categoryModel }
             RecordingScreenEvent.OnToggleFavourites -> onToggleFavourites()
@@ -291,5 +294,22 @@ internal class RecordingsViewmodel @Inject constructor(
 
             else -> {}
         }
+    }
+
+    private fun onSaveSelectedRecordingsToFolder(folderUri: String) = viewModelScope.launch {
+        if (selectedRecordings.isEmpty()) return@launch
+
+        val result = folderSaver.saveAudioFilesToFolder(selectedRecordings, folderUri)
+        result.fold(
+            onSuccess = {
+                val message = "Recordings saved"
+                uiEvent.emit(UIEvents.ShowSnackBar(message))
+                onSelectOrUnSelectAllRecordings(false)
+            },
+            onFailure = { error ->
+                val message = error.message ?: "SOME ERROR SAVING RECORDINGS"
+                uiEvent.emit(UIEvents.ShowSnackBar(message))
+            },
+        )
     }
 }

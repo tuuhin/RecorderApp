@@ -10,5 +10,11 @@
         android:name="android.support.FILE_PROVIDER_PATHS"
         android:resource="@xml/test_file_paths" />
     </provider>
+
+      <provider
+          android:name="com.eva.interactions.testing.TestDocumentsProvider"
+          android:authorities="${applicationId}.documents"
+          android:exported="false"
+          android:grantUriPermissions="true" />
   </application>
 </manifest>

@@ -11,20 +11,20 @@ import androidx.test.espresso.intent.matcher.IntentMatchers.hasType
 import androidx.test.espresso.intent.rule.IntentsRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.eva.bookmarks.domain.AudioBookmarkModel
+import com.eva.bookmarks.domain.provider.BookMarksExportRepository
 import com.eva.foundation.result.Resource
-import com.eva.interactions.domain.ShareRecordingsUtil
+import com.eva.interactions.data.ShareRecordingsUtilImpl
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import dagger.hilt.android.testing.HiltAndroidRule
-import dagger.hilt.android.testing.HiltAndroidTest
 import java.io.File
 import java.time.LocalDateTime
-import javax.inject.Inject
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalTime
@@ -34,154 +34,158 @@ import org.hamcrest.CoreMatchers.`is`
 import org.junit.Rule
 import org.junit.runner.RunWith
 
-@HiltAndroidTest
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
 class ShareRecordingsIntentTest {
 
-	lateinit var context: Context
+    lateinit var context: Context
+    private lateinit var shareUtil: ShareRecordingsUtilImpl
 
-	@get:Rule
-	val intentRule = IntentsRule()
+    @get:Rule
+    val intentRule = IntentsRule()
 
-	@get:Rule
-	val hiltRule = HiltAndroidRule(this)
+    @BeforeTest
+    fun setup() {
+        context = ApplicationProvider.getApplicationContext()
+        shareUtil = ShareRecordingsUtilImpl(
+            context,
+            object : BookMarksExportRepository {
+                override suspend fun invoke(points: List<AudioBookmarkModel>): String {
+                    return "content://${context.packageName}.provider/bookmarks.csv"
+                }
+            },
+        )
+    }
 
-	@Inject
-	lateinit var shareUtil: ShareRecordingsUtil
+    private fun File.toContentURI() =
+        FileProvider.getUriForFile(context, "${context.packageName}.provider", this)
 
-	@BeforeTest
-	fun setup() {
-		context = ApplicationProvider.getApplicationContext()
-		hiltRule.inject()
-	}
+    @Test
+    fun check_if_sharing_intent_is_shown_for_single_audio_file() = runTest {
 
-	private fun File.toContentURI() =
-		FileProvider.getUriForFile(context, "${context.packageName}.provider", this)
+        val someFile = withContext(Dispatchers.IO) {
+            File(context.cacheDir, "some.mp3").apply { createNewFile() }
+        }
+        advanceUntilIdle()
 
-	@Test
-	fun check_if_sharing_intent_is_shown_for_single_audio_file() = runTest {
+        val contentURI = someFile.toContentURI()
 
-		val someFile = withContext(Dispatchers.IO) {
-			File(context.cacheDir, "some.mp3").apply { createNewFile() }
-		}
+        val audioFile = AudioFileModel(
+            id = 0L,
+            title = "Voice_001",
+            displayName = "Voice_001.abc",
+            duration = 5.minutes,
+            size = 1024 * 20,
+            lastModified = LocalDateTime.now().toKotlinLocalDateTime(),
+            fileUri = contentURI.toString(),
+            mimeType = "audio/mp3",
+            path = "",
+        )
 
-		val contentURI = someFile.toContentURI()
+        try {
+            val result = shareUtil.shareAudioFile(audioFile)
+            assertTrue(result is Resource.Success, message = "Intent was successfully launched")
 
-		val audioFile = AudioFileModel(
-			id = 0L,
-			title = "Voice_001",
-			displayName = "Voice_001.abc",
-			duration = 5.minutes,
-			size = 1024 * 20,
-			lastModified = LocalDateTime.now().toKotlinLocalDateTime(),
-			fileUri = contentURI.toString(),
-			mimeType = "audio/mp3",
-			path = "",
-		)
+            Intents.intended(
+                allOf(
+                    hasAction(Intent.ACTION_CHOOSER),
+                    hasExtra(
+                        `is`(Intent.EXTRA_INTENT),
+                        allOf(
+                            hasAction(Intent.ACTION_SEND),
+                            hasType("audio/*"),
+                        ),
+                    ),
+                ),
+            )
 
-		try {
-			val result = shareUtil.shareAudioFile(audioFile)
-			assertTrue(result is Resource.Success, message = "Intent was successfully launched")
+        } finally {
+            // clear the uri when done
+            withContext(Dispatchers.IO) {
+                someFile.delete()
+            }
+        }
+    }
 
-			Intents.intended(
-				allOf(
-					hasAction(Intent.ACTION_CHOOSER),
-					hasExtra(
-						`is`(Intent.EXTRA_INTENT),
-						allOf(
-							hasAction(Intent.ACTION_SEND),
-							hasType("audio/*")
-						)
-					)
-				)
-			)
+    @Test
+    fun check_if_sharing_intent_is_shown_for_list_of_recordings() = runTest {
 
-		} finally {
-			// clear the uri when done
-			withContext(Dispatchers.IO) {
-				someFile.delete()
-			}
-		}
-	}
+        val someFile = withContext(Dispatchers.IO) {
+            File(context.cacheDir, "some.mp3").apply { createNewFile() }
+        }
+        advanceUntilIdle()
 
-	@Test
-	fun check_if_sharing_intent_is_shown_for_list_of_recordings() = runTest {
+        val contentURI = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.provider",
+            someFile,
+        )
 
-		val someFile = withContext(Dispatchers.IO) {
-			File(context.cacheDir, "some.mp3").apply { createNewFile() }
-		}
+        val fakeModel = RecordedVoiceModel(
+            id = 0L,
+            title = "Voice_001",
+            displayName = "Voice_001.abc",
+            duration = 5.minutes,
+            sizeInBytes = 1024 * 20,
+            modifiedAt = LocalDateTime.now().toKotlinLocalDateTime(),
+            recordedAt = LocalDateTime.now().toKotlinLocalDateTime(),
+            fileUri = contentURI.toString(),
+            mimeType = "audio/mp3",
+        )
 
-		val contentURI = FileProvider.getUriForFile(
-			context,
-			"${context.packageName}.provider",
-			someFile
-		)
+        val models = List(10) { fakeModel.copy(id = it.toLong()) }
 
-		val fakeModel = RecordedVoiceModel(
-			id = 0L,
-			title = "Voice_001",
-			displayName = "Voice_001.abc",
-			duration = 5.minutes,
-			sizeInBytes = 1024 * 20,
-			modifiedAt = LocalDateTime.now().toKotlinLocalDateTime(),
-			recordedAt = LocalDateTime.now().toKotlinLocalDateTime(),
-			fileUri = contentURI.toString(),
-			mimeType = "audio/mp3"
-		)
+        try {
+            val result = shareUtil.shareAudioFiles(models)
+            assertTrue(result is Resource.Success, message = "Intent was successfully launched")
 
-		val models = List(10) { fakeModel.copy(id = it.toLong()) }
+            Intents.intended(
+                allOf(
+                    hasAction(Intent.ACTION_CHOOSER),
+                    hasExtra(
+                        `is`(Intent.EXTRA_INTENT),
+                        allOf(
+                            hasAction(Intent.ACTION_SEND_MULTIPLE),
+                            hasType("audio/*"),
+                        ),
+                    ),
+                ),
+            )
 
-		try {
-			val result = shareUtil.shareAudioFiles(models)
-			assertTrue(result is Resource.Success, message = "Intent was successfully launched")
+        } finally {
+            // clear the uri when done
+            withContext(Dispatchers.IO) {
+                someFile.delete()
+            }
+        }
+    }
 
-			Intents.intended(
-				allOf(
-					hasAction(Intent.ACTION_CHOOSER),
-					hasExtra(
-						`is`(Intent.EXTRA_INTENT),
-						allOf(
-							hasAction(Intent.ACTION_SEND_MULTIPLE),
-							hasType("audio/*")
-						)
-					)
-				)
-			)
+    @Test
+    fun check_sharing_intent_for_bookmarks_shown() = runTest {
 
-		} finally {
-			// clear the uri when done
-			withContext(Dispatchers.IO) {
-				someFile.delete()
-			}
-		}
-	}
+        val bookMarks = List(10) {
+            AudioBookmarkModel(
+                bookMarkId = it.toLong(),
+                text = "Some test",
+                recordingId = 0,
+                timeStamp = LocalTime(0, it),
+            )
+        }
+        val result = shareUtil.shareBookmarksCsv(bookMarks)
+        advanceUntilIdle()
+        assertTrue(result is Resource.Success, message = "Bookmark intent is launched")
 
-	@Test
-	fun check_sharing_intent_for_bookmarks_shown() = runTest {
-
-		val bookMarks = List(10) {
-			AudioBookmarkModel(
-				bookMarkId = it.toLong(),
-				text = "Some test",
-				recordingId = 0,
-				timeStamp = LocalTime(0, it)
-			)
-		}
-		val result = shareUtil.shareBookmarksCsv(bookMarks)
-
-		assertTrue(result is Resource.Success, message = "Bookmark intent is launched")
-
-		Intents.intended(
-			allOf(
-				hasAction(Intent.ACTION_CHOOSER),
-				hasExtra(
-					`is`(Intent.EXTRA_INTENT),
-					allOf(
-						hasAction(Intent.ACTION_SEND),
-						hasType("text/csv")
-					)
-				)
-			)
-		)
-	}
+        Intents.intended(
+            allOf(
+                hasAction(Intent.ACTION_CHOOSER),
+                hasExtra(
+                    `is`(Intent.EXTRA_INTENT),
+                    allOf(
+                        hasAction(Intent.ACTION_SEND),
+                        hasType("text/csv"),
+                    ),
+                ),
+            ),
+        )
+    }
 }
