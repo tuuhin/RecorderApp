@@ -36,12 +36,13 @@ import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_categories.CategoriesPreviewFakes
 import com.eva.feature_categories.composable.SelectableCategoriesCardGrid
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
+import com.eva.designsystem.R as UiR
+import com.eva.feature_categories.R
 
 @Composable
 internal fun CategoryPickerScreen(
@@ -110,10 +111,10 @@ internal fun CategoryPickerScreen(
             categories = categories,
             onItemClick = { onEvent(CategoryPickerEvent.SelectCategory(it)) },
             contentPadding = PaddingValues(
-                start = dimensionResource(id = R.dimen.sc_padding) + scPadding.calculateStartPadding(layoutDirection),
-                end = dimensionResource(id = R.dimen.sc_padding) + scPadding.calculateEndPadding(layoutDirection),
-                top = dimensionResource(id = R.dimen.sc_padding_secondary) + scPadding.calculateTopPadding(),
-                bottom = dimensionResource(id = R.dimen.sc_padding_secondary) + scPadding.calculateBottomPadding(),
+                start = dimensionResource(id = UiR.dimen.sc_padding) + scPadding.calculateStartPadding(layoutDirection),
+                end = dimensionResource(id = UiR.dimen.sc_padding) + scPadding.calculateEndPadding(layoutDirection),
+                top = dimensionResource(id = UiR.dimen.sc_padding_secondary) + scPadding.calculateTopPadding(),
+                bottom = dimensionResource(id = UiR.dimen.sc_padding_secondary) + scPadding.calculateBottomPadding(),
             ),
             modifier = Modifier.fillMaxSize(),
         )
@@ -142,7 +143,7 @@ private fun CategoryPicketScreenPreview(
         navigation = {
             Icon(
                 imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(R.string.back_arrow),
+                contentDescription = stringResource(UiR.string.back_arrow),
             )
         },
     )

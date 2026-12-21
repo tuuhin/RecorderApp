@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">ট্রান্সক্রিপশন</string>
+    <string name="transcriptions_more_options">আরও বিকল্প</string>
+    <string name="transcriptions_generate">ট্রান্সক্রিপশন তৈরি করুন</string>
+    <string name="transcriptions_generate_action">তৈরি করুন</string>
+    <string name="transcriptions_regenerate">আবার তৈরি করুন</string>
+    <string name="transcriptions_no_transcription_title">এখনও কোনো ট্রান্সক্রিপশন নেই</string>
+    <string name="transcriptions_no_transcription_desc">এই রেকর্ডিংটি টেক্সট হিসেবে পড়তে ডিভাইসেই একটি ট্রান্সক্রিপশন তৈরি করুন।</string>
+    <string name="transcriptions_delete">মুছে ফেলুন</string>
+    <string name="transcriptions_delete_dialog_title">ট্রান্সক্রিপশন মুছে ফেলবেন?</string>
+    <string name="transcriptions_delete_dialog_text">এটি এই রেকর্ডিংয়ের ট্রান্সক্রিপশন মুছে ফেলবে। আপনি পরে আবার তৈরি করতে পারবেন।</string>
+    <string name="transcriptions_delete_confirm">মুছে ফেলুন</string>
+    <string name="transcriptions_cancel">বাতিল করুন</string>
+    <string name="transcriptions_generation_running">ট্রান্সক্রিপশন করা হচ্ছে…</string>
+    <string name="transcriptions_generation_enqueued">শুরুর জন্য অপেক্ষা করা হচ্ছে…</string>
+    <string name="transcriptions_generation_blocked">অন্য একটি কাজ শেষ হওয়ার অপেক্ষায়…</string>
+    <string name="transcriptions_generation_failed">ট্রান্সক্রিপশন ব্যর্থ হয়েছে</string>
+    <string name="transcriptions_generation_canceled">ট্রান্সক্রিপশন বাতিল করা হয়েছে</string>
+    <string name="transcriptions_cancel_generation">বাতিল করুন</string>
+    <string name="transcriptions_retry_generation">আবার চেষ্টা করুন</string>
+    <string name="transcriptions_model_sheet_title">একটি মডেল বেছে নিন</string>
+    <string name="transcriptions_model_sheet_desc">এই রেকর্ডিং ট্রান্সক্রিপ্ট করতে ডিভাইসে ইনস্টল করা একটি মডেল বেছে নিন।</string>
+    <string name="transcriptions_no_models_title">কোনো ট্রান্সক্রিপশন মডেল ইনস্টল করা নেই</string>
+    <string name="transcriptions_no_models_desc">শুরু করতে ট্রান্সক্রিপশন সেটিংস থেকে একটি মডেল ডাউনলোড করুন।</string>
+    <string name="transcriptions_open_settings">ট্রান্সক্রিপশন সেটিংস খুলুন</string>
+    <string name="transcriptions_model_locale">লোকেল: %1$s</string>
+    <string name="transcriptions_export">রপ্তানি</string>
+    <string name="transcriptions_export_sheet_title">ট্রান্সক্রিপশন রপ্তানি করুন</string>
+    <string name="transcriptions_export_sheet_desc">এই ট্রান্সক্রিপশন রপ্তানি করতে একটি ফাইল ফরম্যাট বেছে নিন।</string>
+    <string name="transcriptions_export_action">রপ্তানি</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">ভিডিও প্লেয়ারের জন্য সাবটাইটেল</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">ব্রাউজারের জন্য সাবটাইটেল</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">অডিও প্লেয়ারের জন্য সিঙ্ক করা লিরিক্স</string>
+    <string name="transcriptions_export_name_dialog_title">আপনার ফাইলের নাম দিন</string>
+    <string name="transcriptions_export_name_label">ফাইলের নাম</string>
+</resources>

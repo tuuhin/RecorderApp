@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">Fichier audio introuvable</string>
+    <string name="music_file_not_found_desc">Vérifiez que ce fichier existe dans votre espace de stockage</string>
+    <string name="audio_content_preparing">Préparation de l’audio</string>
+    <string name="move_back_to_list">Retour à la liste</string>
+</resources>

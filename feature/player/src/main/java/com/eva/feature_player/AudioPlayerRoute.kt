@@ -23,21 +23,21 @@ import com.eva.feature_player.composable.ControllerLifeCycleObserver
 import com.eva.feature_player.speech_enhancer.SpeechEnhancementViewModel
 import com.eva.feature_player.viewmodel.AudioPlayerViewModel
 import com.eva.feature_player.viewmodel.PlayerViewmodelFactory
+import com.eva.foundation.navigation.NavDeepLinks
 import com.eva.player_shared.PlayerMetadataViewmodel
 import com.eva.player_shared.PlayerVisualizerViewmodel
 import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
 import com.eva.player_shared.factory.PlayerVisualizerViewmodelFactory
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.navigation.BackArrow
-import com.eva.ui.navigation.NavDialogs
-import com.eva.ui.navigation.NavRoutes
-import com.eva.ui.navigation.PlayerSubGraph
-import com.eva.ui.navigation.animatedComposable
-import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
-import com.eva.ui.utils.UiEventsHandler
-import com.eva.ui.utils.sharedViewmodel
-import com.eva.utils.NavDeepLinks
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.navigation.BackArrow
+import com.eva.navigation.NavDialogs
+import com.eva.navigation.NavRoutes
+import com.eva.navigation.PlayerSubGraph
+import com.eva.navigation.animatedComposable
+import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.designsystem.utils.UiEventsHandler
+import com.eva.navigation.utils.sharedViewmodel
 import kotlinx.coroutines.flow.merge
 
 fun NavGraphBuilder.audioPlayerRoute(controller: NavHostController) =

@@ -45,8 +45,9 @@ import com.eva.feature_settings.utils.SpeechEnhancerDownloadState
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsEvents
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsUIModel
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 private enum class SpeechEnhancerSection { DOWNLOAD, DOWNLOADING, INSTALLED }
 
@@ -104,7 +105,7 @@ internal fun SpeechEnhancerSettingsContent(
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 shapes = ListItemDefaults.shapes(shape = MaterialTheme.shapes.large),
             ) {
-                Text(text = stringResource(R.string.option_enable))
+                Text(text = stringResource(UiR.string.option_enable))
             }
         }
         SpeechEnhancerModelCard(uiModel = uiModel)
@@ -143,7 +144,7 @@ internal fun SpeechEnhancerSettingsContent(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_delete),
+                        painter = painterResource(UiR.drawable.ic_delete),
                         contentDescription = null,
                         modifier = Modifier.size(ButtonDefaults.MediumIconSize),
                     )

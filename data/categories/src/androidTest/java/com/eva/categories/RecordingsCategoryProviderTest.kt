@@ -9,13 +9,9 @@ import com.eva.categories.domain.models.CategoryType
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.database.dao.RecordingCategoryDao
-import com.eva.utils.Resource
+import com.eva.foundation.result.Resource
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.runTest
-import org.junit.Rule
-import org.junit.runner.RunWith
 import javax.inject.Inject
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -24,6 +20,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import org.junit.runner.RunWith
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)

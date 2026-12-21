@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recording_permanent_delete_dialog_text">Записи буде видалено назавжди. Ви впевнена, що хочете їх видалити? Відновити їх пізніше буде неможливо.</string>
+</resources>

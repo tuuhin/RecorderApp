@@ -25,14 +25,15 @@ import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.composables.transcribe.TranscriptionSettingsContent
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.feature_settings.utils.TranscriptionSettingsEvents
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @Composable
 internal fun TranscriptionSettingsScreen(
@@ -84,7 +85,7 @@ internal fun TranscriptionSettingsScreen(
             onRemoveAllLegacyModels = { onEvent(TranscriptionSettingsEvents.OnRemoveAllLegacyModels) },
             onDownloadAddon = { addon -> onEvent(TranscriptionSettingsEvents.OnDownloadAddon(addon)) },
             onDeleteAddon = { addon -> onEvent(TranscriptionSettingsEvents.OnDeleteAddon(addon)) },
-            contentPadding = PaddingValues(all = dimensionResource(R.dimen.sc_padding)),
+            contentPadding = PaddingValues(all = dimensionResource(UiR.dimen.sc_padding)),
             modifier = Modifier.padding(scPadding),
         )
     }
@@ -102,7 +103,7 @@ private fun TranscriptionSettingsScreenPreview() = RecorderAppTheme {
         navigation = {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.back_arrow),
+                contentDescription = stringResource(UiR.string.back_arrow),
             )
         },
     )

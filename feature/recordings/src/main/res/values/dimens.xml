@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dialog_min_constraint_width">280dp</dimen>
+    <dimen name="dialog_min_constraint_height">560dp</dimen>
+    <dimen name="empty_list_icon_size">180dp</dimen>
+</resources>

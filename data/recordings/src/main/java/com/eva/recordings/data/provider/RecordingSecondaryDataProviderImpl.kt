@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteException
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.database.dao.RecordingsMetadataDao
 import com.eva.database.entity.RecordingsMetaDataEntity
+import com.eva.foundation.result.Resource
 import com.eva.recordings.R
 import com.eva.recordings.data.utils.toMetadataEntity
 import com.eva.recordings.data.utils.toModel
@@ -15,7 +16,6 @@ import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.provider.ExtraRecordingMetaDataList
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
 import com.eva.recordings.domain.provider.VoiceRecordingModels
-import com.eva.utils.Resource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow

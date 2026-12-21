@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">Transkripsi berhasil dibuat</string>
     <string name="transcription_worker_failed_text">Tidak dapat membuat transkripsi</string>
     <string name="transcription_worker_invalid_input_text">ID rekaman atau ID model tidak ada</string>
+    <string name="save_edit_item_work_title">Menyimpan Media</string>
+    <string name="save_edit_item_work_text">Menyimpan media yang diedit ke penyimpanan</string>
 </resources>

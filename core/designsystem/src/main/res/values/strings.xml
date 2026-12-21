@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name" translatable="false">RecorderApp</string>
+    <string name="recorder_action_pause">Pause</string>
+    <string name="recorder_action_resume">Resume</string>
+    <string name="back_arrow" translatable="false">Back Arrow</string>
+    <string name="allow_permissions">Allow permission</string>
+    <string name="menu_option_recycle_bin">Recycle Bin</string>
+    <string name="menu_more_option">More Options</string>
+    <string name="recording_action_delete">Delete</string>
+    <string name="recording_top_bar_title">Recordings</string>
+    <string name="recording_action_trash">Remove</string>
+    <string name="no_recordings">No recording to display</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="rename_label_text">Enter category name</string>
+    <string name="player_action_edit">Edit</string>
+    <string name="menu_option_create">Create</string>
+    <string name="menu_option_favourite">Favourite</string>
+    <string name="category_icon_category">Category Icon for %s</string>
+    <string name="option_enable">Enabled</string>
+    <string name="app_settings_transcriptions">Transcription</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="menu_option_speech_enhancement">Speech Enhancer</string>
+    <string name="speech_enhancement_experimental_label">Experimental</string>
+    <string name="speech_enhancement_corrupted">Stored model files are corrupted, download them again</string>
+    <string name="appearance_screen_title">Appearance</string>
+    <string name="recorder_action_stop">Stop</string>
+    <string name="recorder_action_cancel">Cancel</string>
+    <string name="recording_trash_request_success">Recordings Trashed</string>
+    <string name="recording_trash_request_failed">Cannot move recordings to trash</string>
+    <string name="recording_restore_request_failed">Restore failed</string>
+    <string name="share_intent_choose_title">Select an application to share files</string>
+    <string name="player_channel_resource_id" translatable="false">player_channel</string>
+    <string name="app_shortcuts_open_last_played">Last Played Item</string>
+    <string name="app_shortcuts_open_last_played_text">Opens the last played audio file</string>
+    <string name="app_shortcuts_recordings">Recordings</string>
+    <string name="app_shortcuts_recordings_text">Shows all the recordings of the app</string>
+    <string name="rename_recording_success">Renamed Recording Successfully</string>
+    <string name="restore_recordings_success">Selected Recordings Restored</string>
+    <string name="share_audio_extra_subject">Sharing recorded audio files</string>
+    <string name="recordings_add_to_favourite_success">Favourites marked</string>
+    <string name="recordings_remove_favourite_failed">Favourites removed</string>
+    <string name="sharing_bookmarks">Sharing bookmarks</string>
+</resources>

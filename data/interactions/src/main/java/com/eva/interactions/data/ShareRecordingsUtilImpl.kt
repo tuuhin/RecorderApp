@@ -9,11 +9,11 @@ import androidx.core.net.toUri
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.bookmarks.domain.exceptions.ExportBookMarksFailedException
 import com.eva.bookmarks.domain.provider.BookMarksExportRepository
+import com.eva.foundation.result.Resource
 import com.eva.interactions.R
 import com.eva.interactions.domain.ShareRecordingsUtil
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.utils.Resource
 
 internal class ShareRecordingsUtilImpl(
     private val context: Context,

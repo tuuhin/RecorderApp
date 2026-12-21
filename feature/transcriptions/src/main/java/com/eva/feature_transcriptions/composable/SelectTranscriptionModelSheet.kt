@@ -44,13 +44,14 @@ import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameter
 import androidx.compose.ui.unit.dp
 import com.eva.feature_transcriptions.PreviewFakes
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
+import com.eva.feature_transcriptions.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -163,7 +164,7 @@ private fun LazyListScope.emptyModelsList(onOpenSettings: () -> Unit) = item {
             modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_settings), contentDescription = null,
+                painter = painterResource(UiR.drawable.ic_settings), contentDescription = null,
                 modifier = Modifier.size(ButtonDefaults.IconSize),
             )
             Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))

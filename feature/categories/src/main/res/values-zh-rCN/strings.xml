@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">删除</string>
+    <string name="manage_categories_top_bar_title">管理类别</string>
+    <string name="no_categories_found">尚未添加类别</string>
+    <string name="create_category_title">创建类别</string>
+    <string name="create_new_category_text">使用自定义类别整理项目。</string>
+    <string name="delete_category_dialog_title">移除类别</string>
+    <string name="delete_category_dialog_text">移除类别不会删除音频项目，只会删除相关引用。</string>
+    <string name="edit_category_title">编辑类别</string>
+    <string name="set_recording_category_action">设置类别</string>
+    <string name="create_category_action">创建</string>
+    <string name="edit_category_action">编辑</string>
+    <string name="add_new_category">新类别</string>
+    <string name="category_icon_picker_title">选择图标</string>
+    <string name="category_color_title">选择颜色</string>
+    <string name="category_type_label">标签</string>
+    <string name="category_type_important">重要</string>
+    <string name="category_type_work">工作</string>
+    <string name="category_type_music">音乐</string>
+    <string name="category_type_group">群组</string>
+    <string name="category_type_song">歌曲</string>
+    <string name="category_type_study">学习</string>
+    <string name="category_type_message">消息</string>
+    <string name="category_type_unknown">未知</string>
+    <string name="menu_option_edit">编辑</string>
+    <string name="select_category_screen">选择类别</string>
+</resources>

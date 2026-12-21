@@ -43,14 +43,14 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
 import com.materialkolor.hct.Hct
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
+import com.eva.feature_apperance.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

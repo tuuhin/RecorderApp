@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">السمة</string>
+    <string name="appearance_theme_mode_title">سمة التطبيق</string>
+    <string name="appearance_theme_mode_system">النظام</string>
+    <string name="appearance_theme_mode_light">فاتح</string>
+    <string name="appearance_theme_mode_dark">داكن</string>
+    <string name="appearance_dynamic_color_title">سمة Material</string>
+    <string name="appearance_dynamic_color_desc">سمة مبنية على خلفية الشاشة</string>
+    <string name="appearance_section_palette">لوحة الألوان</string>
+    <string name="appearance_seed_color_title">لون الأساس</string>
+    <string name="appearance_seed_color_desc">اللون الذي تُولَّد منه لوحة الألوان</string>
+    <string name="appearance_seed_color_from_image">صورة</string>
+    <string name="appearance_picker_title">لون الأساس</string>
+    <string name="appearance_picker_hue">درجة اللون</string>
+    <string name="appearance_picker_chroma">التشبع اللوني</string>
+    <string name="appearance_picker_tone">النغمة</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">النغمات</string>
+    <string name="appearance_picker_tone_stop">النغمة %1$d</string>
+    <string name="appearance_picker_tones_chroma">عند التشبع اللوني %1$d</string>
+    <string name="appearance_picker_tone_top">النغمة %1$d</string>
+    <string name="appearance_picker_chroma_span">التشبع اللوني إلى %1$d</string>
+    <string name="appearance_picker_cancel">إلغاء</string>
+    <string name="appearance_picker_done">تم</string>
+    <string name="appearance_palette_style_title">نمط لوحة الألوان</string>
+    <string name="appearance_palette_style_picker_title">نمط لوحة الألوان</string>
+    <string name="appearance_palette_style_tonal_spot">النغمة الموضعية</string>
+    <string name="appearance_palette_style_vibrant">حيوي</string>
+    <string name="appearance_palette_style_expressive">معبّر</string>
+    <string name="appearance_palette_style_fidelity">وفاء</string>
+    <string name="appearance_palette_style_content">محتوى</string>
+    <string name="appearance_palette_style_rainbow">قوس قزح</string>
+    <string name="appearance_palette_style_fruit_salad">سلطة فواكه</string>
+    <string name="appearance_palette_style_monochrome">أحادي اللون</string>
+    <string name="appearance_amoled_title">لوحة ألوان AMOLED</string>
+    <string name="appearance_amoled_desc">خلفية سوداء بالكامل في الوضع الداكن</string>
+    <string name="appearance_seed_color_pick">اختر</string>
+</resources>

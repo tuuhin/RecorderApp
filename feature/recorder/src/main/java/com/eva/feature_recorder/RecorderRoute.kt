@@ -11,11 +11,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.navDeepLink
 import com.eva.feature_recorder.screen.RecorderViewModel
 import com.eva.feature_recorder.screen.VoiceRecorderScreen
-import com.eva.ui.navigation.NavRoutes
-import com.eva.ui.navigation.animatedComposable
-import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
-import com.eva.ui.utils.UiEventsHandler
-import com.eva.utils.NavDeepLinks
+import com.eva.foundation.navigation.NavDeepLinks
+import com.eva.navigation.NavRoutes
+import com.eva.navigation.animatedComposable
+import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.designsystem.utils.UiEventsHandler
 
 fun NavGraphBuilder.recorderRoute(navController: NavHostController) =
     animatedComposable<NavRoutes.VoiceRecorder>(

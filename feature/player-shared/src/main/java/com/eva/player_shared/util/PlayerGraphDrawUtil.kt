@@ -14,13 +14,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eva.utils.LocalTimeFormats
-import com.eva.utils.RecorderConstants
-import com.eva.utils.toLocalTime
-import kotlinx.datetime.format
+import com.eva.foundation.audio.RecorderConstants
+import com.eva.foundation.time.LocalTimeFormats
+import com.eva.foundation.time.toLocalTime
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.datetime.format
 
 fun DrawScope.drawGraph(
 	waves: FloatArray,

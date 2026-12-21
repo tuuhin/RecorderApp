@@ -43,9 +43,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import java.util.Locale
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recorder.R
 
 @Composable
 internal fun TranscriptionsDialog(
@@ -153,7 +154,7 @@ internal fun TranscriptionsDialog(
                         ),
                     ) {
                         Text(
-                            text = stringResource(R.string.action_open_settings),
+                            text = stringResource(UiR.string.action_open_settings),
                             style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                         )
                     }
@@ -196,12 +197,12 @@ private fun SelectedModelCard(
         contentColor = contentColorFor(containerColor),
     ) {
         Row(
-            modifier = Modifier.padding(dimensionResource(R.dimen.card_padding)),
+            modifier = Modifier.padding(dimensionResource(UiR.dimen.card_padding)),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Icon(
-                painter = painterResource(if (isLegacy) R.drawable.ic_ai_failed else R.drawable.ic_language),
+                painter = painterResource(if (isLegacy) UiR.drawable.ic_ai_failed else UiR.drawable.ic_language),
                 contentDescription = null,
                 modifier = Modifier.size(24.dp),
             )
@@ -234,7 +235,7 @@ private fun LegacyModelNotice(modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_info),
+            painter = painterResource(UiR.drawable.ic_info),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(18.dp),

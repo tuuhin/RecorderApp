@@ -41,11 +41,12 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.feature_categories.composable.CategoryColorPicker
 import com.eva.feature_categories.composable.CategoryTypePicker
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
+import com.eva.designsystem.R as UiR
+import com.eva.feature_categories.R
 
 @Composable
 internal fun CreateCategoryScreen(
@@ -75,8 +76,8 @@ internal fun CreateCategoryScreen(
                 onClick = { onEvent(CreateCategoryEvent.OnCreateOrEditCategory) },
                 icon = {
                     Icon(
-                        painter = painterResource(R.drawable.ic_edit),
-                        contentDescription = stringResource(R.string.player_action_edit),
+                        painter = painterResource(UiR.drawable.ic_edit),
+                        contentDescription = stringResource(UiR.string.player_action_edit),
                     )
                 },
                 text = {
@@ -99,10 +100,10 @@ internal fun CreateCategoryScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    start = dimensionResource(id = R.dimen.sc_padding) + scPadding.calculateStartPadding(layoutDirection),
-                    end = dimensionResource(id = R.dimen.sc_padding) + scPadding.calculateEndPadding(layoutDirection),
-                    top = dimensionResource(id = R.dimen.sc_padding_secondary) + scPadding.calculateTopPadding(),
-                    bottom = dimensionResource(id = R.dimen.sc_padding_secondary) + scPadding.calculateBottomPadding(),
+                    start = dimensionResource(id = UiR.dimen.sc_padding) + scPadding.calculateStartPadding(layoutDirection),
+                    end = dimensionResource(id = UiR.dimen.sc_padding) + scPadding.calculateEndPadding(layoutDirection),
+                    top = dimensionResource(id = UiR.dimen.sc_padding_secondary) + scPadding.calculateTopPadding(),
+                    bottom = dimensionResource(id = UiR.dimen.sc_padding_secondary) + scPadding.calculateBottomPadding(),
                 ),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -114,7 +115,7 @@ internal fun CreateCategoryScreen(
             )
             OutlinedTextField(
                 state = state.textFieldState,
-                label = { Text(text = stringResource(id = R.string.rename_label_text)) },
+                label = { Text(text = stringResource(id = UiR.string.rename_label_text)) },
                 lineLimits = TextFieldLineLimits.SingleLine,
                 isError = state.hasError,
                 shape = MaterialTheme.shapes.medium,
@@ -170,7 +171,7 @@ private fun CreateCategoryDialogContentPreview() = RecorderAppTheme {
         navigation = {
             Icon(
                 imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(R.string.back_arrow),
+                contentDescription = stringResource(UiR.string.back_arrow),
             )
         },
     )

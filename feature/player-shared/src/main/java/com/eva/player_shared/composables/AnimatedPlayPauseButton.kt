@@ -41,8 +41,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player_core.R
 
 
 @Composable
@@ -137,15 +138,15 @@ fun AnimatedPlayPauseButton(
             ) { playing ->
                 if (playing)
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_pause),
-                        contentDescription = stringResource(R.string.recorder_action_pause),
+                        painter = painterResource(id = UiR.drawable.ic_pause),
+                        contentDescription = stringResource(UiR.string.recorder_action_pause),
                         modifier = Modifier
                             .size(iconSize)
                             .graphicsLayer { rotationZ = -rotation.value * progress },
                     )
                 else Icon(
-                    painter = painterResource(id = R.drawable.ic_play),
-                    contentDescription = stringResource(R.string.recorder_action_resume),
+                    painter = painterResource(id = UiR.drawable.ic_play),
+                    contentDescription = stringResource(UiR.string.recorder_action_resume),
                     modifier = Modifier
                         .size(iconSize)
                         .graphicsLayer { rotationZ = -rotation.value * progress },

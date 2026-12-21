@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recorder_action_pause">Duraklat</string>
+    <string name="recorder_action_resume">Devam Et</string>
+    <string name="allow_permissions">İzin Ver</string>
+    <string name="menu_option_recycle_bin">Geri Dönüşüm Kutusu</string>
+    <string name="menu_more_option">Daha Fazla Seçenek</string>
+    <string name="recording_action_delete">Sil</string>
+    <string name="recording_top_bar_title">Kayıtlar</string>
+    <string name="recording_action_trash">Kaldır</string>
+    <string name="no_recordings">Görüntülenecek kayıt yok</string>
+    <string name="action_cancel">İptal</string>
+    <string name="rename_label_text">Kategori adını girin</string>
+    <string name="player_action_edit">Düzenle</string>
+    <string name="menu_option_create">Oluştur</string>
+    <string name="menu_option_favourite">Favori</string>
+    <string name="app_settings_transcriptions">Deşifre</string>
+    <string name="option_enable">Etkin</string>
+    <string name="category_icon_category">%s kategori simgesi</string>
+    <string name="action_open_settings">Ayarları aç</string>
+    <string name="menu_option_speech_enhancement">Konuşma İyileştirici</string>
+    <string name="speech_enhancement_experimental_label">Deneysel</string>
+    <string name="speech_enhancement_corrupted">Kaydedilen model dosyaları bozuk; yeniden indirin</string>
+    <string name="recorder_action_stop">Durdur</string>
+    <string name="recorder_action_cancel">İptal</string>
+    <string name="recording_trash_request_success">Kayıtlar Çöp Kutusuna Taşındı</string>
+    <string name="recording_trash_request_failed">Kayıtlar çöp kutusuna taşınamadı</string>
+    <string name="recording_restore_request_failed">Geri yükleme başarısız oldu</string>
+    <string name="share_intent_choose_title">Dosyaları paylaşmak için bir uygulama seçin</string>
+    <string name="app_shortcuts_open_last_played">Son Çalınan Öğe</string>
+    <string name="app_shortcuts_open_last_played_text">Son çalınan ses dosyasını açar</string>
+    <string name="app_shortcuts_recordings">Kayıtlar</string>
+    <string name="app_shortcuts_recordings_text">Uygulamadaki tüm kayıtları gösterir</string>
+    <string name="rename_recording_success">Kayıt Başarıyla Yeniden Adlandırıldı</string>
+    <string name="restore_recordings_success">Seçilen Kayıtlar Geri Yüklendi</string>
+    <string name="share_audio_extra_subject">Kaydedilen ses dosyaları paylaşılıyor</string>
+    <string name="recordings_add_to_favourite_success">Favorilere eklendi</string>
+    <string name="recordings_remove_favourite_failed">Favorilerden kaldırıldı</string>
+    <string name="sharing_bookmarks">Yer işaretleri paylaşılıyor</string>
+    <string name="appearance_screen_title">Görünüm</string>
+</resources>

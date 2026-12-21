@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">ऑडियो फ़ाइल नहीं मिली</string>
+    <string name="music_file_not_found_desc">सुनिश्चित करें कि यह फ़ाइल आपके स्टोरेज में मौजूद है</string>
+    <string name="audio_content_preparing">ऑडियो तैयार किया जा रहा है</string>
+    <string name="move_back_to_list">सूची पर वापस जाएँ</string>
+</resources>

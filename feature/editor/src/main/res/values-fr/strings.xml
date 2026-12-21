@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Modifier</string>
+    <string name="action_save">Enregistrer</string>
+    <string name="action_export">Exporter</string>
+    <string name="tooltip_text_editor_cut">Supprimer la région sélectionnée</string>
+    <string name="tooltip_text_editor_crop">Supprimer la région non sélectionnée</string>
+    <string name="export_bottom_sheet_text">Transformation terminée ; exportez le fichier pour l’enregistrer dans le stockage</string>
+    <string name="transform_bottom_sheet_text">Prêt à transformer le contenu</string>
+    <string name="transforming_media_bottom_sheet_text">Transformation du média</string>
+    <string name="action_transform">Transformer</string>
+    <string name="action_transforming">Transformation en cours</string>
+    <string name="action_undo">Annuler</string>
+    <string name="action_redo">Rétablir</string>
+    <string name="action_exit">Quitter</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Annuler la modification</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Quitter l’écran de l’éditeur annulera votre modification en cours</string>
+    <string name="editor_action_cut_description">Action de découpe</string>
+    <string name="editor_action_crop_description">Action de recadrage</string>
+    <string name="editor_subtract_second_description">Soustraire une seconde</string>
+    <string name="editor_add_second_description">Ajouter une seconde</string>
+    <string name="editor_undo_description">Annuler l’action</string>
+    <string name="editor_redo_description">Rétablir l’action</string>
+    <string name="editor_transformation_description">Transformation</string>
+    <string name="editor_success_description">Réussite</string>
+    <string name="action_cut">Couper</string>
+    <string name="action_crop">Rogner</string>
+    <string name="transform_sheet_subtitle">Transformez et exportez vos modifications</string>
+</resources>

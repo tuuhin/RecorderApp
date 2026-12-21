@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="delete_stt_model_dialog_text">Ви впевнений, що хочете видалити файл транскрипції? Після цього транскрипція в реальному часі стане недоступною.</string>
+</resources>

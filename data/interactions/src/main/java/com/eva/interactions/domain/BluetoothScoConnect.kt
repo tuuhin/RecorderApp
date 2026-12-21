@@ -1,9 +1,9 @@
 package com.eva.interactions.domain
 
 
+import com.eva.foundation.result.Resource
 import com.eva.interactions.domain.enums.BtSCOChannelState
 import com.eva.interactions.domain.models.AudioDevice
-import com.eva.utils.Resource
 import kotlinx.coroutines.flow.Flow
 
 interface BluetoothScoConnect {

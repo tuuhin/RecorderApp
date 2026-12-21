@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">মুছে ফেলুন</string>
+    <string name="manage_categories_top_bar_title">বিভাগ পরিচালনা করুন</string>
+    <string name="no_categories_found">কোন বিভাগ যোগ করা হয়নি</string>
+    <string name="create_category_title">বিভাগ তৈরি করুন</string>
+    <string name="create_new_category_text">ক্যাটাগরি, রেকর্ডিংকে একসাথে গোষ্ঠীবদ্ধ করতে সাহায্য করে।</string>
+    <string name="delete_category_dialog_title">বিভাগ সরান</string>
+    <string name="delete_category_dialog_text">একটি বিভাগ সরানো একটি অডিও আইটেম মুছে ফেলা হবে না, শুধুমাত্র রেফারেন্স মুছে ফেলা হয়</string>
+    <string name="edit_category_title">বিভাগ সম্পাদনা করুন</string>
+    <string name="set_recording_category_action">বিভাগ সেট করুন</string>
+    <string name="create_category_action">তৈরি করুন</string>
+    <string name="edit_category_action">সম্পাদনা করুন</string>
+    <string name="add_new_category">নতুন ক্যাটাগরি</string>
+    <string name="category_icon_picker_title">বিভাগ প্রকার</string>
+    <string name="category_color_title">ক্যাটাগরি কালার</string>
+    <string name="category_type_label">লেবেল</string>
+    <string name="category_type_important">গুরুত্বপূর্ণ</string>
+    <string name="category_type_work">কাজ</string>
+    <string name="category_type_music">সঙ্গীত</string>
+    <string name="category_type_group">দল</string>
+    <string name="category_type_song">গান</string>
+    <string name="category_type_study">অধ্যয়ন</string>
+    <string name="category_type_message">বার্তা</string>
+    <string name="category_type_unknown">অজানা</string>
+    <string name="menu_option_edit">সম্পাদনা</string>
+    <string name="select_category_screen">বিভাগ নির্বাচন করুন</string>
+</resources>

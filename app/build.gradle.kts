@@ -83,7 +83,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-        resValues = true
     }
     packaging {
         resources {
@@ -126,8 +125,10 @@ dependencies {
     implementation(libs.coil.core)
     implementation(libs.androidx.profileinstaller)
 
-    implementation(project(":core:utils"))
-    implementation(project(":core:ui"))
+    implementation(project(":core:foundation"))
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:navigation"))
+    implementation(project(":data:notifications"))
     implementation(project(":data:worker"))
     implementation(project(":data:interactions"))
     implementation(project(":data:location-play"))

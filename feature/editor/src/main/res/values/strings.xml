@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Edit</string>
+    <string name="action_save">Save</string>
+    <string name="action_export">Export</string>
+    <string name="action_cut">Cut</string>
+    <string name="tooltip_text_editor_cut">Remove the selected region</string>
+    <string name="action_crop">Crop</string>
+    <string name="tooltip_text_editor_crop">"Remove the un selected region "</string>
+    <string name="export_bottom_sheet_text">Transformation completed, export the file to save it to storage</string>
+    <string name="transform_bottom_sheet_text">Ready to transform the contents</string>
+    <string name="transforming_media_bottom_sheet_text">Transforming media</string>
+    <string name="action_transform">Transform</string>
+    <string name="action_transforming">Transforming</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_exit">Exit</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Cancel Edit</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Exiting the editor screen will cancel your ongoing editing</string>
+    <string name="editor_action_cut_description">Cut action</string>
+    <string name="editor_action_crop_description">Crop action</string>
+    <string name="editor_subtract_second_description">Subtract one second</string>
+    <string name="editor_add_second_description">Add one second</string>
+    <string name="editor_undo_description">Undo action</string>
+    <string name="editor_redo_description">Redo action</string>
+    <string name="editor_transformation_description">Transformation</string>
+    <string name="editor_success_description">Success</string>
+    <string name="transform_sheet_subtitle">Transform and export your changes</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">إيقاف مؤقت</string>
+    <string name="recorder_permission_not_found">لم يتم العثور على إذن التسجيل</string>
+    <string name="recorder_permission_not_found_desc">هذا تطبيق تسجيل؛ يجب السماح بتسجيل الصوت ليعمل</string>
+    <string name="menu_option_settings">الإعدادات</string>
+    <string name="recorder_top_bar_title">مسجّل الصوت</string>
+    <string name="recorder_action_start">تسجيل</string>
+    <string name="recorder_state_preparing">جارٍ التهيئة</string>
+    <string name="show_recordings_list">القائمة</string>
+    <string name="dialog_action_discard">تجاهل</string>
+    <string name="cancel_recording_dialog_title">إلغاء التسجيل</string>
+    <string name="cancel_recording_dialog_text">هل أنت متأكد من إلغاء هذا التسجيل؟ بعد الإلغاء لن يمكن استعادته</string>
+    <string name="dialog_action_done">تم</string>
+    <string name="save_recording_dialog_title">حفظ التسجيل</string>
+    <string name="save_recording_dialog_text">هل انتهيت من التسجيل؟</string>
+    <string name="add_recording_bookmark">إشارة مرجعية</string>
+    <string name="recorder_transcriptions_about_dialog_title">النسخ المباشر</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">النسخ المباشر غير مفعّل. فعّله من الإعدادات لتلقي النسخ المباشر أثناء التسجيل</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">النسخ المباشر مفعّل، لكن لم يتم اختيار أي نموذج. اختر نموذجًا من الإعدادات لبدء النسخ</string>
+    <string name="recorder_transcriptions_status_enabled">النسخ المباشر مفعّل وسيبدأ تلقائياً عند بدء التسجيل</string>
+    <string name="recorder_transcriptions_status_off">النسخ المباشر متوقف.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">لم يعد هذا النموذج مدعومًا ولن يقوم بالنسخ. يرجى اختيار نموذج مختلف من الإعدادات.</string>
+    <string name="recorder_transcription_listening">جارٍ الاستماع.</string>
+    <string name="recorder_transcription_failed">فشل النسخ</string>
+    <string name="action_play">تشغيل</string>
+</resources>

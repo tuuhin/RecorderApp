@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Pause</string>
+    <string name="recorder_permission_not_found">Autorisation d’enregistrement introuvable</string>
+    <string name="recorder_permission_not_found_desc">Il s’agit d’une application d’enregistrement ; vous devez autoriser l’enregistrement audio pour qu’elle fonctionne</string>
+    <string name="menu_option_settings">Paramètres</string>
+    <string name="recorder_top_bar_title">Enregistreur vocal</string>
+    <string name="recorder_action_start">Enregistrer</string>
+    <string name="recorder_state_preparing">Initialisation</string>
+    <string name="show_recordings_list">Liste</string>
+    <string name="dialog_action_discard">Ignorer</string>
+    <string name="cancel_recording_dialog_title">Annuler l’enregistrement</string>
+    <string name="cancel_recording_dialog_text">Voulez-vous vraiment annuler cet enregistrement ? Une fois annulé, il ne pourra pas être récupéré</string>
+    <string name="dialog_action_done">Terminé</string>
+    <string name="save_recording_dialog_title">Enregistrer</string>
+    <string name="save_recording_dialog_text">Avez-vous terminé votre enregistrement ?</string>
+    <string name="add_recording_bookmark">Signet</string>
+    <string name="recorder_transcriptions_about_dialog_title">Transcriptions en direct</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Les transcriptions en direct ne sont pas activées. Activez-les dans les paramètres pour obtenir une transcription pendant l’enregistrement</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Les transcriptions en direct sont activées, mais aucun modèle n’est sélectionné. Choisissez un modèle dans les paramètres pour commencer la transcription</string>
+    <string name="recorder_transcriptions_status_enabled">La transcription en direct est activée et démarrera automatiquement au début de l’enregistrement</string>
+    <string name="recorder_transcriptions_status_off">Les transcriptions en direct sont désactivées.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Ce modèle n’est plus pris en charge et ne transcrira pas. Veuillez choisir un autre modèle dans les paramètres.</string>
+    <string name="recorder_transcription_listening">Écoute en cours.</string>
+    <string name="recorder_transcription_failed">Échec de la transcription</string>
+    <string name="action_play">Lire</string>
+</resources>

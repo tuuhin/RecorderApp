@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">Permissões</string>
+    <string name="onboarding_page_title_permissions_text">Lista das permissões necessárias para a aplicação funcionar corretamente. Existem outras que não são importantes</string>
+    <string name="onboarding_page_permission_mic">Gravar áudio</string>
+    <string name="onboarding_page_permission_mic_desc">A permissão para gravar áudio permite efetuar gravações</string>
+    <string name="onboarding_page_permission_notification">Enviar notificações</string>
+    <string name="onboarding_page_permission_notification_desc">Mostrar a gravação e reprodução de áudio em curso</string>
+    <string name="onboarding_page_permission_media">Ler ficheiros de áudio</string>
+    <string name="onboarding_page_permission_media_desc">Ler ficheiros de áudio no dispositivo</string>
+    <string name="onboarding_page_permission_all_granted">Todas as permissões necessárias foram concedidas</string>
+    <string name="onboarding_page_feature_title">Gravar, reproduzir, editar e organizar</string>
+    <string name="onboarding_page_feature_desc">Grave, aperfeiçoe e guarde cada nota num só lugar.</string>
+    <string name="onboarding_page_welcome_page_text">Grave, transcreva e aperfeiçoe as suas notas de áudio — tudo no seu dispositivo.</string>
+    <string name="onboarding_feature_record">Grave áudio de alta qualidade de imediato</string>
+    <string name="onboarding_feature_codecs">Codecs FLAC e WAV sem perdas</string>
+    <string name="onboarding_feature_play">Reproduza com controlos completos</string>
+    <string name="onboarding_feature_edit">Corte e apara com precisão</string>
+    <string name="onboarding_feature_organize">Organize com categorias e marcadores</string>
+    <string name="onboarding_page_smart_title">Funcionalidades inteligentes, no seu dispositivo</string>
+    <string name="onboarding_smart_transcribe">Transcrição de voz privada</string>
+    <string name="onboarding_smart_live">Transcrição em direto</string>
+    <string name="onboarding_smart_enhance">Melhoria de voz</string>
+    <string name="onboarding_page_smart_desc">Transcreva, legende e limpe — nada sai do seu telemóvel.</string>
+    <string name="onboarding_page_permission_denied_text">Algumas permissões foram recusadas. Pode ativá-las a qualquer momento nas definições.</string>
+    <string name="action_get_started">Começar</string>
+    <string name="action_skip">Ignorar</string>
+    <string name="action_previous">Anterior</string>
+    <string name="action_continue">Continuar</string>
+    <string name="onboarding_page_welcome_message">Bem-vindo à aplicação %s</string>
+</resources>

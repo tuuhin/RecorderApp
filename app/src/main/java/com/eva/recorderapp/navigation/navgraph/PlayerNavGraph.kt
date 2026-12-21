@@ -6,7 +6,7 @@ import androidx.navigation.navigation
 import com.eva.feature_editor.audioEditorRoute
 import com.eva.feature_player.audioPlayerRoute
 import com.eva.feature_transcriptions.transcriptionsRoute
-import com.eva.ui.navigation.PlayerSubGraph
+import com.eva.navigation.PlayerSubGraph
 
 fun NavGraphBuilder.playerNavGraph(controller: NavHostController) =
 	navigation<PlayerSubGraph.NavGraph>(

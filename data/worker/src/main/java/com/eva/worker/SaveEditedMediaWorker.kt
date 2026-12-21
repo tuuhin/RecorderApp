@@ -18,15 +18,15 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.notifications.domain.NotificationConstants
 import com.eva.recordings.domain.tasks.SaveEditMediaItemTask
-import com.eva.ui.R
-import com.eva.utils.NotificationConstants
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.eva.designsystem.R as UiR
 
 
 @HiltWorker
@@ -117,7 +117,7 @@ class SaveEditedMediaWorker @AssistedInject constructor(
 
         val notification =
             Notification.Builder(applicationContext, NotificationConstants.RECORDING_CHANNEL_ID)
-                .setSmallIcon(R.drawable.ic_edit)
+                .setSmallIcon(UiR.drawable.ic_edit)
                 .setOngoing(true)
                 .setContentTitle(title)
                 .setProgress(100, progress, false)

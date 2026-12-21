@@ -8,8 +8,8 @@ import com.eva.feature_apperance.models.toDomainTheme
 import com.eva.feature_apperance.models.toUIModel
 import com.eva.feature_apperance.state.AppearanceSettingsEvent
 import com.eva.feature_apperance.state.UIAppearanceSettingsModel
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow

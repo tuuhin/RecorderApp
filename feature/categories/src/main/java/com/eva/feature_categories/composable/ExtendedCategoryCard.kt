@@ -47,10 +47,11 @@ import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_categories.CategoriesPreviewFakes
 import com.eva.feature_categories.mapper.colorResource
 import com.eva.feature_categories.mapper.painter
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_categories.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -91,7 +92,7 @@ internal fun ExtendedCategoryCard(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = dimensionResource(id = R.dimen.card_padding)),
+                .padding(all = dimensionResource(id = UiR.dimen.card_padding)),
         ) {
             Surface(
                 shape = MaterialShapes.Square.toShape(),
@@ -107,7 +108,7 @@ internal fun ExtendedCategoryCard(
                 Icon(
                     painter = category.categoryType.painter,
                     contentDescription = stringResource(
-                        R.string.category_icon_category,
+                        UiR.string.category_icon_category,
                         category.name,
                     ),
                     tint = contentColorFor(iconBackground),
@@ -139,7 +140,7 @@ internal fun ExtendedCategoryCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.MoreVert,
-                        contentDescription = stringResource(R.string.menu_more_option),
+                        contentDescription = stringResource(UiR.string.menu_more_option),
                     )
                 }
                 DropdownMenu(
@@ -151,7 +152,7 @@ internal fun ExtendedCategoryCard(
                         text = { Text(text = stringResource(R.string.menu_option_edit)) },
                         leadingIcon = {
                             Icon(
-                                painter = painterResource(R.drawable.ic_edit),
+                                painter = painterResource(UiR.drawable.ic_edit),
                                 contentDescription = null,
                             )
                         },
@@ -164,7 +165,7 @@ internal fun ExtendedCategoryCard(
                         text = { Text(text = stringResource(R.string.menu_option_delete)) },
                         leadingIcon = {
                             Icon(
-                                painter = painterResource(R.drawable.ic_delete),
+                                painter = painterResource(UiR.drawable.ic_delete),
                                 contentDescription = null,
                             )
                         },

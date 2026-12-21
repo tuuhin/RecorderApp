@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">文字起こし</string>
+    <string name="transcriptions_more_options">その他のオプション</string>
+    <string name="transcriptions_generate">文字起こしを生成</string>
+    <string name="transcriptions_generate_action">生成</string>
+    <string name="transcriptions_regenerate">再生成</string>
+    <string name="transcriptions_no_transcription_title">文字起こしはまだありません</string>
+    <string name="transcriptions_no_transcription_desc">この録音をテキストとして読むには、端末上で文字起こしを生成してください。</string>
+    <string name="transcriptions_delete">削除</string>
+    <string name="transcriptions_delete_dialog_title">文字起こしを削除しますか？</string>
+    <string name="transcriptions_delete_dialog_text">この録音の文字起こしが削除されます。後で再生成できます。</string>
+    <string name="transcriptions_delete_confirm">削除</string>
+    <string name="transcriptions_cancel">キャンセル</string>
+    <string name="transcriptions_generation_running">文字起こし中…</string>
+    <string name="transcriptions_generation_enqueued">開始を待っています…</string>
+    <string name="transcriptions_generation_blocked">他のタスクの完了を待っています…</string>
+    <string name="transcriptions_generation_failed">文字起こしに失敗しました</string>
+    <string name="transcriptions_generation_canceled">文字起こしをキャンセルしました</string>
+    <string name="transcriptions_cancel_generation">キャンセル</string>
+    <string name="transcriptions_retry_generation">再試行</string>
+    <string name="transcriptions_model_sheet_title">モデルを選択</string>
+    <string name="transcriptions_model_sheet_desc">この録音を文字起こしするには、端末にインストールされたモデルを選択してください。</string>
+    <string name="transcriptions_no_models_title">文字起こしモデルがインストールされていません</string>
+    <string name="transcriptions_no_models_desc">開始するには、文字起こしの設定からモデルをダウンロードしてください。</string>
+    <string name="transcriptions_open_settings">文字起こしの設定を開く</string>
+    <string name="transcriptions_model_locale">ロケール: %1$s</string>
+    <string name="transcriptions_export">エクスポート</string>
+    <string name="transcriptions_export_sheet_title">文字起こしをエクスポート</string>
+    <string name="transcriptions_export_sheet_desc">この文字起こしをエクスポートするファイル形式を選択してください。</string>
+    <string name="transcriptions_export_action">エクスポート</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">動画プレーヤー用の字幕</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">ブラウザ用の字幕</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">オーディオプレーヤー用の同期歌詞</string>
+    <string name="transcriptions_export_name_dialog_title">ファイル名を入力</string>
+    <string name="transcriptions_export_name_label">ファイル名</string>
+</resources>

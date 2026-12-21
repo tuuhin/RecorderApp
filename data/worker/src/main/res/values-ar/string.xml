@@ -19,4 +19,6 @@
     <string name="transcription_worker_completed_text">تم إنشاء النسخ بنجاح</string>
     <string name="transcription_worker_failed_text">تعذّر إنشاء النسخ</string>
     <string name="transcription_worker_invalid_input_text">معرّف التسجيل أو معرّف النموذج مفقود</string>
+    <string name="save_edit_item_work_title">جارٍ حفظ الوسائط</string>
+    <string name="save_edit_item_work_text">جارٍ حفظ الوسائط المحرّرة في مساحة التخزين</string>
 </resources>

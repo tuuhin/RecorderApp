@@ -5,6 +5,7 @@ import com.eva.database.entity.RecordingTranscriptionEntity
 import com.eva.database.entity.enums.TranscriptionSource
 import com.eva.database.entity.enums.TranscriptionStatus
 import com.eva.database.entity.relations.TranscriptionWithBlocks
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
 import com.eva.transcribe_offline.data.mapper.toEntity
 import com.eva.transcribe_offline.data.mapper.toModel
@@ -12,7 +13,6 @@ import com.eva.transcribe_offline.domain.exceptions.TranscriptionNotFoundExcepti
 import com.eva.transcribe_offline.domain.models.TranscriptionBlockModel
 import com.eva.transcribe_offline.domain.models.TranscriptionModel
 import com.eva.transcribe_offline.domain.provider.RecordingsTranscriptionProvider
-import com.eva.utils.Resource
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher

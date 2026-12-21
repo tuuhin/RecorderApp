@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">النسخ</string>
+    <string name="transcriptions_more_options">خيارات أكثر</string>
+    <string name="transcriptions_generate">إنشاء نسخ</string>
+    <string name="transcriptions_generate_action">إنشاء</string>
+    <string name="transcriptions_regenerate">إعادة الإنشاء</string>
+    <string name="transcriptions_no_transcription_title">لا يوجد نسخ بعد</string>
+    <string name="transcriptions_no_transcription_desc">أنشئ نسخًا على الجهاز لقراءة هذا التسجيل كنص.</string>
+    <string name="transcriptions_delete">حذف</string>
+    <string name="transcriptions_delete_dialog_title">حذف النسخ؟</string>
+    <string name="transcriptions_delete_dialog_text">سيؤدي هذا إلى حذف نسخ هذا التسجيل. يمكنك إنشاءه مرة أخرى لاحقًا.</string>
+    <string name="transcriptions_delete_confirm">حذف</string>
+    <string name="transcriptions_cancel">إلغاء</string>
+    <string name="transcriptions_generation_running">جارٍ النسخ…</string>
+    <string name="transcriptions_generation_enqueued">في انتظار البدء…</string>
+    <string name="transcriptions_generation_blocked">في انتظار انتهاء مهمة أخرى…</string>
+    <string name="transcriptions_generation_failed">فشل النسخ</string>
+    <string name="transcriptions_generation_canceled">تم إلغاء النسخ</string>
+    <string name="transcriptions_cancel_generation">إلغاء</string>
+    <string name="transcriptions_retry_generation">إعادة المحاولة</string>
+    <string name="transcriptions_model_sheet_title">اختر نموذجًا</string>
+    <string name="transcriptions_model_sheet_desc">اختر نموذجًا مثبّتًا على الجهاز لنسخ هذا التسجيل.</string>
+    <string name="transcriptions_no_models_title">لا يوجد نموذج نسخ مثبّت</string>
+    <string name="transcriptions_no_models_desc">نزّل نموذجًا من إعدادات النسخ للبدء.</string>
+    <string name="transcriptions_open_settings">فتح إعدادات النسخ</string>
+    <string name="transcriptions_model_locale">اللغة: %1$s</string>
+    <string name="transcriptions_export">تصدير</string>
+    <string name="transcriptions_export_sheet_title">تصدير النسخ</string>
+    <string name="transcriptions_export_sheet_desc">اختر صيغة ملف لتصدير هذا النسخ.</string>
+    <string name="transcriptions_export_action">تصدير</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">ترجمات لمشغّلات الفيديو</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">ترجمات للمتصفحات</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">كلمات أغانٍ متزامنة لمشغّلات الصوت</string>
+    <string name="transcriptions_export_name_dialog_title">أدخل اسم الملف</string>
+    <string name="transcriptions_export_name_label">اسم الملف</string>
+</resources>

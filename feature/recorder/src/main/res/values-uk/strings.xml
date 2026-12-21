@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Пауза</string>
+    <string name="recorder_permission_not_found">Не знайдено дозвіл на запис</string>
+    <string name="recorder_permission_not_found_desc">Це застосунок для запису. Щоб він працював, потрібно надати дозвіл на запис аудіо.</string>
+    <string name="menu_option_settings">Налаштування</string>
+    <string name="recorder_top_bar_title">Диктофон</string>
+    <string name="recorder_action_start">Записати</string>
+    <string name="recorder_state_preparing">Ініціалізація</string>
+    <string name="show_recordings_list">Список</string>
+    <string name="dialog_action_discard">Відхилити</string>
+    <string name="cancel_recording_dialog_title">Скасувати запис</string>
+    <string name="cancel_recording_dialog_text">Ви впевнені, що хочете скасувати цей запис? Після скасування його неможливо буде відновити.</string>
+    <string name="dialog_action_done">Готово</string>
+    <string name="save_recording_dialog_title">Зберегти запис</string>
+    <string name="save_recording_dialog_text">Ви завершили запис?</string>
+    <string name="add_recording_bookmark">Закладка</string>
+    <string name="recorder_transcriptions_about_dialog_title">Транскрипція наживо</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Транскрипцію наживо не ввімкнено. Увімкніть її в налаштуваннях, щоб отримувати транскрипцію під час запису.</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Транскрипція наживо ввімкнена, але модель не вибрано. Виберіть модель у налаштуваннях, щоб почати транскрипцію</string>
+    <string name="recorder_transcriptions_status_enabled">Транскрипція наживо увімкнена та почнеться автоматично з початком запису.</string>
+    <string name="recorder_transcriptions_status_off">Транскрипцію наживо вимкнено.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Ця модель більше не підтримується й не транскрибуватиме. Будь ласка, виберіть іншу модель у налаштуваннях.</string>
+    <string name="recorder_transcription_listening">Слухаю.</string>
+    <string name="recorder_transcription_failed">Помилка транскрипції</string>
+    <string name="action_play">Відтворити</string>
+</resources>

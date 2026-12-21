@@ -8,8 +8,8 @@ import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.speech_enhancements.model_manager.SpeechModelManager
 import com.eva.speech_enhancements.model_manager.data.SpeechEnhancerModelMetadata
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow

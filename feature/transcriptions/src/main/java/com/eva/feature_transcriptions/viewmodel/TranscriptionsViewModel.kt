@@ -5,6 +5,7 @@ import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
 import com.eva.feature_transcriptions.state.TranscriptionContentState
 import com.eva.feature_transcriptions.state.TranscriptionGenerationState
 import com.eva.feature_transcriptions.state.TranscriptionsEvents
+import com.eva.foundation.result.Resource
 import com.eva.interactions.domain.ShareRecordingsUtil
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.provider.PlayerFileProvider
@@ -14,9 +15,8 @@ import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import com.eva.transcribe_offline.domain.exports.TranscriptionExportRepository
 import com.eva.transcribe_offline.domain.models.TranscriptionExportFormat
 import com.eva.transcribe_offline.domain.provider.RecordingsTranscriptionProvider
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
-import com.eva.utils.Resource
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.worker.controller.TranscriptionGenerationController
 import com.eva.worker.domain.WorkResource
 import dagger.assisted.Assisted

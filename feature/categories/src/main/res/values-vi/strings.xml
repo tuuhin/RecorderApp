@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">Xóa</string>
+    <string name="manage_categories_top_bar_title">Quản lý danh mục</string>
+    <string name="no_categories_found">Chưa có danh mục nào</string>
+    <string name="create_category_title">Tạo danh mục</string>
+    <string name="create_new_category_text">Nhóm các danh mục của bạn với danh mục tùy chỉnh.</string>
+    <string name="delete_category_dialog_title">Xóa danh mục</string>
+    <string name="delete_category_dialog_text">Xóa danh mục sẽ không xóa mục âm thanh, chỉ xóa tham chiếu.</string>
+    <string name="edit_category_title">Sửa danh mục</string>
+    <string name="set_recording_category_action">Đặt danh mục</string>
+    <string name="create_category_action">Tạo</string>
+    <string name="edit_category_action">Sửa</string>
+    <string name="add_new_category">Danh mục mới</string>
+    <string name="category_icon_picker_title">Chọn biểu tượng</string>
+    <string name="category_color_title">Chọn màu</string>
+    <string name="category_type_label">Nhãn</string>
+    <string name="category_type_important">Quan trọng</string>
+    <string name="category_type_work">Công việc</string>
+    <string name="category_type_music">Âm nhạc</string>
+    <string name="category_type_group">Nhóm</string>
+    <string name="category_type_song">Bài hát</string>
+    <string name="category_type_study">Học tập</string>
+    <string name="category_type_message">Tin nhắn</string>
+    <string name="category_type_unknown">Không rõ</string>
+    <string name="menu_option_edit">Sửa</string>
+    <string name="select_category_screen">Chọn danh mục</string>
+</resources>

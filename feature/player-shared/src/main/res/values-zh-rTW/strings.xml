@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">找不到音訊檔案</string>
+    <string name="music_file_not_found_desc">請確認此檔案存在於您的儲存空間</string>
+    <string name="audio_content_preparing">正在準備音訊</string>
+    <string name="move_back_to_list">返回清單</string>
+</resources>

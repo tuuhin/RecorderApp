@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<resources>
+    <string name="recorder_action_pause">বিরতি</string>
+    <string name="recorder_action_resume">পুনরায় শুরু করুন</string>
+    <string name="allow_permissions">অনুমতি দিন</string>
+    <string name="menu_option_recycle_bin">রিসাইকেল বিন</string>
+    <string name="menu_more_option">আরও বিকল্প</string>
+    <string name="recording_action_delete">মুছে দিন</string>
+    <string name="recording_top_bar_title">রেকর্ডিং</string>
+    <string name="recording_action_trash">রিসাইকেল বিনে পাঠান</string>
+    <string name="no_recordings">প্রদর্শনের জন্য কোনো রেকর্ডিং নেই</string>
+    <string name="action_cancel">বাতিল করুন</string>
+    <string name="rename_label_text">নতুন নাম</string>
+    <string name="player_action_edit">সম্পাদনা করুন</string>
+    <string name="menu_option_create">তৈরি করুন</string>
+    <string name="menu_option_favourite">প্রিয়</string>
+    <string name="option_enable">সক্রিয়</string>
+    <string name="app_settings_transcriptions">ট্রান্সক্রিপশন</string>
+    <string name="category_icon_category">%s এর ক্যাটাগরি আইকন</string>
+    <string name="action_open_settings">সেটিংস খুলুন</string>
+    <string name="menu_option_speech_enhancement">কণ্ঠস্বর সংবর্ধক</string>
+    <string name="speech_enhancement_experimental_label">পরীক্ষামূলক</string>
+    <string name="speech_enhancement_corrupted">সংরক্ষিত মডেল ফাইলগুলি নষ্ট হয়েছে, আবার ডাউনলোড করুন</string>
+    <string name="recorder_action_stop">বন্ধ করুন</string>
+    <string name="recorder_action_cancel">বাতিল করুন</string>
+    <string name="recording_trash_request_success">রেকর্ডিংগুলো রিসাইকেল বিনে পাঠানো হয়েছে</string>
+    <string name="recording_trash_request_failed">রেকর্ডিংগুলো রিসাইকেল বিনে সরানো সম্ভব নয়</string>
+    <string name="recording_restore_request_failed">পুনরুদ্ধার ব্যর্থ হয়েছে</string>
+    <string name="share_intent_choose_title">ফাইল শেয়ার করতে একটি অ্যাপ্লিকেশন নির্বাচন করুন</string>
+    <string name="app_shortcuts_open_last_played">শেষ খেলা আইটেম</string>
+    <string name="app_shortcuts_open_last_played_text">শেষ প্লে করা অডিও ফাইল খোলে</string>
+    <string name="app_shortcuts_recordings">রেকর্ডিং</string>
+    <string name="app_shortcuts_recordings_text">অ্যাপের সমস্ত রেকর্ডিং দেখায়</string>
+    <string name="rename_recording_success">রেকর্ডিং সফলভাবে নামকরণ করা হয়েছে৷</string>
+    <string name="restore_recordings_success">নির্বাচিত রেকর্ডিং পুনরুদ্ধার করা হয়েছে</string>
+    <string name="share_audio_extra_subject">রেকর্ড করা অডিও ফাইল শেয়ার করা</string>
+    <string name="recordings_add_to_favourite_success">পছন্দসই চিহ্নিত</string>
+    <string name="recordings_remove_favourite_failed">প্রিয় সরানো হয়েছে</string>
+    <string name="sharing_bookmarks">বুকমার্ক শেয়ার করুনা</string>
+    <string name="appearance_screen_title">চেহারা</string>
+</resources>

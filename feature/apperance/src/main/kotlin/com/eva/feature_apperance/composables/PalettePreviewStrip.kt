@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eva.ui.theme.UIPaletteStyle
+import com.eva.designsystem.theme.UIPaletteStyle
 import com.materialkolor.material3.dynamicColorScheme
 
 @Composable

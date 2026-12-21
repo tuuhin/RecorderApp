@@ -56,6 +56,11 @@ jobs:
                     curl -LsSf https://astral.sh/uv/install.sh | sh
                     echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
+            -   name: Install dependencies for test assets
+                run: |
+                    sudo apt-get update
+                    sudo apt-get install -y ffmpeg
+
             # speech-enhancements needs the prepared streaming ONNX graphs plus the noisy/clean
             # audio clips; the script downloads and SHA-256 verifies them. recorder-native and
             # compression need no test assets.

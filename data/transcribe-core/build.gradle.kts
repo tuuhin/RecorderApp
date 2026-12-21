@@ -19,7 +19,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:utils"))
+    implementation(project(":core:foundation"))
     implementation(project(":data:transcribe-model-manager"))
     implementation(project(":data:transcribe-native"))
 

@@ -1,8 +1,8 @@
 package com.eva.transcribe_core.data.transcription.respository
 
+import com.eva.foundation.result.Resource
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
-import com.eva.utils.Resource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 

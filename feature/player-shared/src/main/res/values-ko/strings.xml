@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">오디오 파일을 찾을 수 없습니다</string>
+    <string name="music_file_not_found_desc">저장소에 해당 파일이 있는지 확인하세요</string>
+    <string name="audio_content_preparing">오디오 준비 중</string>
+    <string name="move_back_to_list">목록으로 돌아가기</string>
+</resources>

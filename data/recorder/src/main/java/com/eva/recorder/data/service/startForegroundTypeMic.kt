@@ -10,11 +10,12 @@ import android.util.Log
 
 private const val LOGGER_TAG = "MIC_FOREGROUND_SERVICE"
 
-internal fun Service.startVoiceRecorderService(id: Int, notification: Notification) {
-	try {
+internal fun Service.startVoiceRecorderService(id: Int, notification: Notification): Boolean {
+    return try {
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
 			startForeground(id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
 		else startForeground(id, notification)
+        true
 	} catch (e: Exception) {
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && e is ForegroundServiceTypeException)
 			Log.e(LOGGER_TAG, "WRONG FG TYPE", e)
@@ -22,5 +23,6 @@ internal fun Service.startVoiceRecorderService(id: Int, notification: Notificati
 			Log.e(LOGGER_TAG, "FG-SERVICE NOT ALLOWED TO START", e)
 		else
 			Log.e(LOGGER_TAG, "SOME EXCEPTION OCCURRED", e)
+        false
 	}
 }

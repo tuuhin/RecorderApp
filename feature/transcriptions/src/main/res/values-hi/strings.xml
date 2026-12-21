@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">ट्रांसक्रिप्शन</string>
+    <string name="transcriptions_more_options">और विकल्प</string>
+    <string name="transcriptions_generate">ट्रांसक्रिप्शन बनाएँ</string>
+    <string name="transcriptions_generate_action">बनाएँ</string>
+    <string name="transcriptions_regenerate">दोबारा बनाएँ</string>
+    <string name="transcriptions_no_transcription_title">अभी कोई ट्रांसक्रिप्शन नहीं</string>
+    <string name="transcriptions_no_transcription_desc">इस रिकॉर्डिंग को टेक्स्ट के रूप में पढ़ने के लिए डिवाइस पर ट्रांसक्रिप्शन बनाएँ।</string>
+    <string name="transcriptions_delete">हटाएँ</string>
+    <string name="transcriptions_delete_dialog_title">ट्रांसक्रिप्शन हटाएँ?</string>
+    <string name="transcriptions_delete_dialog_text">इससे इस रिकॉर्डिंग का ट्रांसक्रिप्शन हट जाएगा। आप इसे बाद में फिर से बना सकते हैं।</string>
+    <string name="transcriptions_delete_confirm">हटाएँ</string>
+    <string name="transcriptions_cancel">रद्द करें</string>
+    <string name="transcriptions_generation_running">ट्रांसक्राइब किया जा रहा है…</string>
+    <string name="transcriptions_generation_enqueued">शुरू होने की प्रतीक्षा…</string>
+    <string name="transcriptions_generation_blocked">किसी और कार्य के पूरा होने की प्रतीक्षा…</string>
+    <string name="transcriptions_generation_failed">ट्रांसक्रिप्शन विफल रहा</string>
+    <string name="transcriptions_generation_canceled">ट्रांसक्रिप्शन रद्द किया गया</string>
+    <string name="transcriptions_cancel_generation">रद्द करें</string>
+    <string name="transcriptions_retry_generation">फिर से कोशिश करें</string>
+    <string name="transcriptions_model_sheet_title">मॉडल चुनें</string>
+    <string name="transcriptions_model_sheet_desc">इस रिकॉर्डिंग को ट्रांसक्राइब करने के लिए डिवाइस पर इंस्टॉल किया गया मॉडल चुनें।</string>
+    <string name="transcriptions_no_models_title">कोई ट्रांसक्रिप्शन मॉडल इंस्टॉल नहीं है</string>
+    <string name="transcriptions_no_models_desc">शुरू करने के लिए ट्रांसक्रिप्शन सेटिंग्स से मॉडल डाउनलोड करें।</string>
+    <string name="transcriptions_open_settings">ट्रांसक्रिप्शन सेटिंग्स खोलें</string>
+    <string name="transcriptions_model_locale">भाषा: %1$s</string>
+    <string name="transcriptions_export">निर्यात करें</string>
+    <string name="transcriptions_export_sheet_title">ट्रांसक्रिप्शन निर्यात करें</string>
+    <string name="transcriptions_export_sheet_desc">इस ट्रांसक्रिप्शन को निर्यात करने के लिए फ़ाइल फ़ॉर्मैट चुनें।</string>
+    <string name="transcriptions_export_action">निर्यात करें</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">वीडियो प्लेयर के लिए उपशीर्षक</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">ब्राउज़र के लिए उपशीर्षक</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">ऑडियो प्लेयर के लिए सिंक किए गए बोल</string>
+    <string name="transcriptions_export_name_dialog_title">अपनी फ़ाइल का नाम दें</string>
+    <string name="transcriptions_export_name_label">फ़ाइल नाम</string>
+</resources>

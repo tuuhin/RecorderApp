@@ -6,10 +6,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import com.eva.ui.navigation.BackArrow
-import com.eva.ui.navigation.NavRoutes
-import com.eva.ui.navigation.animatedComposable
-import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.navigation.BackArrow
+import com.eva.navigation.NavRoutes
+import com.eva.navigation.animatedComposable
+import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 
 fun NavGraphBuilder.appearanceSettingsRoute(controller: NavController) =
     animatedComposable<NavRoutes.AppearanceSettings> {

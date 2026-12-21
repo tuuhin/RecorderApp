@@ -15,6 +15,8 @@ import android.util.Log
 import androidx.core.database.getLongOrNull
 import androidx.core.database.getStringOrNull
 import androidx.core.net.toUri
+import com.eva.foundation.result.Resource
+import com.eva.foundation.time.toLocalDateTime
 import com.eva.recordings.BuildConfig
 import com.eva.recordings.data.utils.evaluateWithTimeRead
 import com.eva.recordings.data.wrapper.RecordingsConstants
@@ -24,8 +26,6 @@ import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.provider.AudioInfoExtractor
 import com.eva.recordings.domain.provider.PlayerFileProvider
 import com.eva.recordings.domain.provider.ResourcedDetailedRecordingModel
-import com.eva.utils.Resource
-import com.eva.utils.toLocalDateTime
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds

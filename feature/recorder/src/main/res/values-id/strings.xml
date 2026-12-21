@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Jeda</string>
+    <string name="recorder_permission_not_found">Izin perekam tidak ditemukan</string>
+    <string name="recorder_permission_not_found_desc">Ini adalah aplikasi perekam; Anda perlu mengizinkan perekaman audio agar aplikasi berfungsi</string>
+    <string name="menu_option_settings">Pengaturan</string>
+    <string name="recorder_top_bar_title">Perekam Suara</string>
+    <string name="recorder_action_start">Rekam</string>
+    <string name="recorder_state_preparing">Menyiapkan</string>
+    <string name="show_recordings_list">Daftar</string>
+    <string name="dialog_action_discard">Buarkan</string>
+    <string name="cancel_recording_dialog_title">Batalkan Rekaman</string>
+    <string name="cancel_recording_dialog_text">Apakah Anda yakin ingin membatalkan rekaman ini? Setelah dibatalkan, rekaman tidak dapat dipulihkan</string>
+    <string name="dialog_action_done">Selesai</string>
+    <string name="save_recording_dialog_title">Simpan rekaman</string>
+    <string name="save_recording_dialog_text">Apakah Anda sudah selesai merekam?</string>
+    <string name="add_recording_bookmark">Bookmark</string>
+    <string name="recorder_transcriptions_about_dialog_title">Transkripsi Langsung</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Transkripsi Langsung tidak aktif. Aktifkan dari pengaturan untuk menerima transkripsi langsung saat merekam</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Transkripsi Langsung aktif, tetapi belum ada model yang dipilih. Pilih model di pengaturan untuk mulai mentranskripsi</string>
+    <string name="recorder_transcriptions_status_enabled">Transkripsi langsung aktif dan akan dimulai otomatis saat rekaman dimulai</string>
+    <string name="recorder_transcriptions_status_off">Transkripsi Langsung dimatikan.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Model ini tidak lagi didukung dan tidak akan mentranskripsi. Silakan pilih model lain di pengaturan.</string>
+    <string name="recorder_transcription_listening">Mendengarkan.</string>
+    <string name="recorder_transcription_failed">Transkripsi gagal</string>
+    <string name="action_play">Putar</string>
+</resources>

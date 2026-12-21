@@ -16,7 +16,7 @@ import com.eva.feature_widget.data.RefreshWidgetActions
 import com.eva.feature_widget.recordings.composables.RECORDING_SEGMENT_DIVIDER_TAG
 import com.eva.feature_widget.recordings.composables.RecordingsWidgetContent
 import com.eva.feature_widget.utils.WidgetPreviewFakes
-import com.eva.utils.Resource
+import com.eva.foundation.result.Resource
 import kotlin.test.Test
 import org.junit.runner.RunWith
 

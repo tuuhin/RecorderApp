@@ -30,8 +30,8 @@ import androidx.glance.text.TextStyle
 import com.eva.feature_widget.R
 import com.eva.feature_widget.recorder.models.RecorderModel
 import com.eva.feature_widget.utils.RecorderAppWidgetTheme
+import com.eva.foundation.time.LocalTimeFormats
 import com.eva.recorder.domain.models.RecorderState
-import com.eva.utils.LocalTimeFormats
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format
 

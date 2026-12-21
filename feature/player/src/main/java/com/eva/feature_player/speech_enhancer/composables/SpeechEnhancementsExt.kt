@@ -3,7 +3,7 @@ package com.eva.feature_player.speech_enhancer.composables
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.eva.datastore.domain.enums.EnhancementPreset
-import com.eva.ui.R
+import com.eva.feature_player.R
 
 internal val EnhancementPreset.titleResString: String
     @Composable

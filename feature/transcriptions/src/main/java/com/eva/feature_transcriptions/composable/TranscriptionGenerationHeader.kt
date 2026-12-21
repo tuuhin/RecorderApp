@@ -33,9 +33,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.eva.feature_transcriptions.state.TranscriptionGenerationState
-import com.eva.ui.R
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_transcriptions.R
 
 @Composable
 internal fun TranscriptionGenerationHeader(

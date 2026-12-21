@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">Дозволи</string>
+    <string name="onboarding_page_title_permissions_text">Перелік дозволів, потрібних для належної роботи застосунку. Є й інші, менш важливі.</string>
+    <string name="onboarding_page_permission_mic">Запис аудіо</string>
+    <string name="onboarding_page_permission_mic_desc">Дозвіл на запис аудіо, щоб можна було записувати</string>
+    <string name="onboarding_page_permission_notification">Показ сповіщень</string>
+    <string name="onboarding_page_permission_notification_desc">Показувати активний запис і відтворення аудіо</string>
+    <string name="onboarding_page_permission_media">Читання аудіофайлів</string>
+    <string name="onboarding_page_permission_media_desc">Читати аудіофайли на пристрої</string>
+    <string name="onboarding_page_permission_all_granted">Усі потрібні дозволи надано</string>
+    <string name="onboarding_page_feature_title">Записуйте, відтворюйте, редагуйте й упорядковуйте</string>
+    <string name="onboarding_page_feature_desc">Записуйте, вдосконалюйте та зберігайте кожну нотатку в одному місці.</string>
+    <string name="onboarding_page_welcome_page_text">Записуйте, розшифровуйте та вдосконалюйте аудіонотатки — усе на вашому пристрої.</string>
+    <string name="onboarding_feature_record">Записуйте аудіо високої якості миттєво</string>
+    <string name="onboarding_feature_codecs">Кодеки FLAC і WAV без втрат</string>
+    <string name="onboarding_feature_play">Відтворюйте з повним набором елементів керування</string>
+    <string name="onboarding_feature_edit">Обрізайте й вирізайте з точністю</string>
+    <string name="onboarding_feature_organize">Упорядковуйте за категоріями та закладками</string>
+    <string name="onboarding_page_smart_title">Розумні функції — на вашому пристрої</string>
+    <string name="onboarding_smart_transcribe">Приватне розпізнавання мовлення</string>
+    <string name="onboarding_smart_live">Розпізнавання в реальному часі</string>
+    <string name="onboarding_smart_enhance">Покращення мовлення</string>
+    <string name="onboarding_page_smart_desc">Розшифровуйте, додавайте субтитри й очищуйте — нічого не залишає телефон.</string>
+    <string name="onboarding_page_permission_denied_text">Деякі дозволи відхилено. Ви можете ввімкнути їх будь-коли в налаштуваннях.</string>
+    <string name="action_get_started">Почати</string>
+    <string name="action_skip">Пропустити</string>
+    <string name="action_previous">Назад</string>
+    <string name="action_continue">Продовжити</string>
+    <string name="onboarding_page_welcome_message">Вітаємо в %s</string>
+</resources>

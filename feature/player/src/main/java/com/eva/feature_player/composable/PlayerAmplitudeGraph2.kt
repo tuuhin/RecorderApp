@@ -30,7 +30,7 @@ import com.eva.feature_player.views.WaveformStyle
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.util.PlayRatio
 import com.eva.player_shared.util.PlayerGraphData
-import com.eva.ui.R
+import com.eva.designsystem.R
 import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf

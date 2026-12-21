@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Tạm dừng</string>
+    <string name="recorder_permission_not_found">Không tìm thấy quyền ghi âm</string>
+    <string name="recorder_permission_not_found_desc">Đây là ứng dụng ghi âm; bạn cần cho phép ghi âm để ứng dụng hoạt động</string>
+    <string name="menu_option_settings">Cài đặt</string>
+    <string name="recorder_top_bar_title">Máy ghi âm</string>
+    <string name="recorder_action_start">Ghi âm</string>
+    <string name="recorder_state_preparing">Đang khởi tạo</string>
+    <string name="show_recordings_list">Danh sách</string>
+    <string name="dialog_action_discard">Bỏ</string>
+    <string name="cancel_recording_dialog_title">Hủy ghi âm</string>
+    <string name="cancel_recording_dialog_text">Bạn có chắc muốn hủy bản ghi này? Sau khi hủy sẽ không thể khôi phục</string>
+    <string name="dialog_action_done">Xong</string>
+    <string name="save_recording_dialog_title">Lưu bản ghi</string>
+    <string name="save_recording_dialog_text">Bạn đã hoàn tất bản ghi chưa?</string>
+    <string name="add_recording_bookmark">Đánh dấu</string>
+    <string name="recorder_transcriptions_about_dialog_title">Phiên âm trực tiếp</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Phiên âm trực tiếp chưa được bật. Hãy bật trong cài đặt để nhận phiên âm trực tiếp khi ghi âm</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Phiên âm trực tiếp đã bật nhưng chưa chọn mô hình. Hãy chọn mô hình trong cài đặt để bắt đầu phiên âm</string>
+    <string name="recorder_transcriptions_status_enabled">Phiên âm trực tiếp đã bật và sẽ tự động bắt đầu khi ghi âm.</string>
+    <string name="recorder_transcriptions_status_off">Phiên âm trực tiếp đã tắt.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Mô hình này không còn được hỗ trợ và sẽ không phiên âm. Vui lòng chọn mô hình khác trong cài đặt.</string>
+    <string name="recorder_transcription_listening">Đang nghe.</string>
+    <string name="recorder_transcription_failed">Phiên âm thất bại</string>
+    <string name="action_play">Phát</string>
+</resources>

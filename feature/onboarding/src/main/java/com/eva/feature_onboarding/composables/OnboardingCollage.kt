@@ -33,9 +33,10 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
-import com.eva.ui.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.eva.designsystem.R as UiR
+import com.eva.feature_onboarding.R
 
 
 @Composable
@@ -85,12 +86,12 @@ private fun loadCollageIcons(
     R.drawable.ic_illus_bookmark,
     R.drawable.ic_illus_transcript,
     R.drawable.ic_illus_sparkles,
-    R.drawable.ic_list,
-    R.drawable.ic_location,
-    R.drawable.ic_music_lib,
+    UiR.drawable.ic_list,
+    UiR.drawable.ic_location,
+    UiR.drawable.ic_music_lib,
     R.drawable.ic_record_player,
-    R.drawable.ic_category_group,
-    R.drawable.ic_mic_variant,
+    UiR.drawable.ic_category_group,
+    UiR.drawable.ic_mic_variant,
 ).mapNotNull { id ->
     runCatching {
         id to ImageVector.vectorResource(theme = context.theme, res = context.resources, resId = id)
@@ -150,17 +151,17 @@ private fun CollageContent() {
             containerColor = tertiaryContainer, contentColor = onTertiaryContainer,
         ),
         CollageTile(
-            icon = R.drawable.ic_list,
+            icon = UiR.drawable.ic_list,
             centerX = .09f, centerY = .60f, size = 72.dp, rotation = 8f, scale = 0.9f,
             contentColor = onPrimaryContainer,
         ),
         CollageTile(
-            icon = R.drawable.ic_location,
+            icon = UiR.drawable.ic_location,
             centerX = .55f, centerY = .64f, size = 70.dp, rotation = -10f, scale = 0.88f,
             contentColor = onSecondaryContainer,
         ),
         CollageTile(
-            icon = R.drawable.ic_music_lib,
+            icon = UiR.drawable.ic_music_lib,
             centerX = .87f, centerY = .55f, size = 84.dp, rotation = 14f, scale = 0.96f,
             shape = MaterialShapes.Cookie9Sided,
             containerColor = primaryContainer, contentColor = onPrimaryContainer,
@@ -171,12 +172,12 @@ private fun CollageContent() {
             contentColor = onPrimaryContainer,
         ),
         CollageTile(
-            icon = R.drawable.ic_category_group,
+            icon = UiR.drawable.ic_category_group,
             centerX = .82f, centerY = .80f, size = 76.dp, rotation = -8f, scale = 0.94f,
             contentColor = onTertiaryContainer,
         ),
         CollageTile(
-            icon = R.drawable.ic_mic_variant,
+            icon = UiR.drawable.ic_mic_variant,
             centerX = .12f, centerY = .84f, size = 80.dp, rotation = -6f, scale = 1.0f,
             contentColor = onTertiaryContainer,
         ),
@@ -207,7 +208,7 @@ private fun CollageContent() {
             contentColor = onPrimaryContainer,
         ),
         CollageTile(
-            icon = R.drawable.ic_list,
+            icon = UiR.drawable.ic_list,
             centerX = .36f, centerY = .91f, size = 66.dp, rotation = -9f, scale = 0.84f,
             contentColor = onSecondaryContainer,
         ),

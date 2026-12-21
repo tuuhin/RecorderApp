@@ -4,9 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import com.eva.foundation.intent.IntentConstants
 import com.eva.recorder.domain.RecorderWidgetInteractor
 import com.eva.recorder.domain.models.RecorderState
-import com.eva.utils.IntentConstants
 import kotlinx.datetime.LocalTime
 
 private const val TAG = "RECORDER_WIDGET_INTERACTION"

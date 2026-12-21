@@ -11,6 +11,7 @@ import com.eva.database.dao.RecordingsMetadataDao
 import com.eva.database.dao.TrashFileDao
 import com.eva.database.entity.RecordingsMetaDataEntity
 import com.eva.database.entity.TrashFileEntity
+import com.eva.foundation.result.Resource
 import com.eva.recordings.R
 import com.eva.recordings.data.utils.toEntity
 import com.eva.recordings.data.utils.toModel
@@ -22,7 +23,6 @@ import com.eva.recordings.domain.models.TrashRecordingModel
 import com.eva.recordings.domain.provider.ResourcedTrashRecordingModels
 import com.eva.recordings.domain.provider.TrashRecordingsProvider
 import com.eva.recordings.domain.provider.TrashVoiceRecordings
-import com.eva.utils.Resource
 import java.io.File
 import java.io.IOException
 import kotlin.time.Clock

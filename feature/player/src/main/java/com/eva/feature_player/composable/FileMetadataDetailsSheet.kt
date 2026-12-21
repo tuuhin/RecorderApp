@@ -16,7 +16,7 @@ import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.ui.composables.AppSheetDefaults
+import com.eva.designsystem.composables.AppSheetDefaults
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

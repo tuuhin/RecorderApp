@@ -59,9 +59,10 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe_models.domain.models.STTModelState
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.math.roundToInt
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -122,7 +123,7 @@ internal fun STTModelOptionCard(
                 modifier = Modifier.size(42.dp),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_check_plain),
+                    painter = painterResource(UiR.drawable.ic_check_plain),
                     contentDescription = "Model selected",
                     modifier = Modifier.padding(8.dp),
                     tint = contentColorFor(if (enabled) cardContainerColor else disabledContainerColor),

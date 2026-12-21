@@ -20,4 +20,6 @@
     <string name="transcription_worker_completed_text">ট্রান্সক্রিপশন সফলভাবে তৈরি হয়েছে</string>
     <string name="transcription_worker_failed_text">ট্রান্সক্রিপশন তৈরি করা যায়নি</string>
     <string name="transcription_worker_invalid_input_text">রেকর্ডিং আইডি বা মডেল আইডি অনুপস্থিত</string>
+    <string name="save_edit_item_work_title">মিডিয়া সংরক্ষণ</string>
+    <string name="save_edit_item_work_text">সম্পাদিত মিডিয়া স্টোরেজে সংরক্ষণ করা হচ্ছে</string>
 </resources>

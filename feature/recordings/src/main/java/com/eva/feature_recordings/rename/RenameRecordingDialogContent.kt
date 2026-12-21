@@ -35,8 +35,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.feature_recordings.rename.state.RenameRecordingEvent
 import com.eva.feature_recordings.rename.state.RenameRecordingState
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @Composable
 internal fun RenameRecordingsDialogContent(
@@ -99,7 +100,7 @@ private fun RenameRecordingDialogContent(
             )
             OutlinedTextField(
                 state = state,
-                label = { Text(text = stringResource(id = R.string.rename_label_text)) },
+                label = { Text(text = stringResource(id = UiR.string.rename_label_text)) },
                 isError = hasError,
                 shape = MaterialTheme.shapes.medium,
                 onKeyboardAction = {
@@ -133,7 +134,7 @@ private fun RenameRecordingDialogContent(
                     contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.ExtraSmallContainerHeight),
                 ) {
                     Text(
-                        text = stringResource(id = R.string.action_cancel),
+                        text = stringResource(id = UiR.string.action_cancel),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                     )
                 }

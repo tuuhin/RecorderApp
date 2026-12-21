@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">Deşifreler</string>
+    <string name="transcriptions_more_options">Daha fazla seçenek</string>
+    <string name="transcriptions_generate">Deşifre oluştur</string>
+    <string name="transcriptions_generate_action">Oluştur</string>
+    <string name="transcriptions_regenerate">Yeniden oluştur</string>
+    <string name="transcriptions_no_transcription_title">Henüz deşifre yok</string>
+    <string name="transcriptions_no_transcription_desc">Bu kaydı metin olarak okumak için cihazda bir deşifre oluşturun.</string>
+    <string name="transcriptions_delete">Sil</string>
+    <string name="transcriptions_delete_dialog_title">Deşifre silinsin mi?</string>
+    <string name="transcriptions_delete_dialog_text">Bu, bu kaydın deşifresini kaldırır. Daha sonra yeniden oluşturabilirsiniz.</string>
+    <string name="transcriptions_delete_confirm">Sil</string>
+    <string name="transcriptions_cancel">İptal</string>
+    <string name="transcriptions_generation_running">Deşifre ediliyor…</string>
+    <string name="transcriptions_generation_enqueued">Başlaması bekleniyor…</string>
+    <string name="transcriptions_generation_blocked">Başka bir görevin bitmesi bekleniyor…</string>
+    <string name="transcriptions_generation_failed">Deşifre başarısız oldu</string>
+    <string name="transcriptions_generation_canceled">Deşifre iptal edildi</string>
+    <string name="transcriptions_cancel_generation">İptal</string>
+    <string name="transcriptions_retry_generation">Yeniden dene</string>
+    <string name="transcriptions_model_sheet_title">Bir model seçin</string>
+    <string name="transcriptions_model_sheet_desc">Bu kaydı deşifre etmek için cihazda yüklü bir model seçin.</string>
+    <string name="transcriptions_no_models_title">Yüklü deşifre modeli yok</string>
+    <string name="transcriptions_no_models_desc">Başlamak için deşifre ayarlarından bir model indirin.</string>
+    <string name="transcriptions_open_settings">Deşifre ayarlarını aç</string>
+    <string name="transcriptions_model_locale">Dil: %1$s</string>
+    <string name="transcriptions_export">Dışa Aktar</string>
+    <string name="transcriptions_export_sheet_title">Deşifreleri dışa aktar</string>
+    <string name="transcriptions_export_sheet_desc">Bu deşifreyi dışa aktarmak için bir dosya biçimi seçin.</string>
+    <string name="transcriptions_export_action">Dışa Aktar</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">Video oynatıcılar için altyazılar</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">Tarayıcılar için altyazılar</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">Ses oynatıcılar için senkronize şarkı sözleri</string>
+    <string name="transcriptions_export_name_dialog_title">Dosyanıza ad verin</string>
+    <string name="transcriptions_export_name_label">Dosya adı</string>
+</resources>

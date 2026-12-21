@@ -28,7 +28,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.CategoryColor
 import com.eva.feature_categories.mapper.colorResource
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 
 @Composable
 internal fun CategoryColorPicker(

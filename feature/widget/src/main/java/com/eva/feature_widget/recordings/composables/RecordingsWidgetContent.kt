@@ -22,8 +22,8 @@ import com.eva.feature_widget.recordings.RecordedModelsList
 import com.eva.feature_widget.utils.GlancePreviewRecordings
 import com.eva.feature_widget.utils.RecorderAppWidgetTheme
 import com.eva.feature_widget.utils.WidgetPreviewFakes
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.provider.ResourcedVoiceRecordingModels
-import com.eva.utils.Resource
 
 @Composable
 @GlanceComposable

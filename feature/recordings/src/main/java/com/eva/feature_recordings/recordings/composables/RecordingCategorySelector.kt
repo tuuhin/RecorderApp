@@ -16,7 +16,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.feature_recordings.recordings.state.SelectableRecordings
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 
 @Composable

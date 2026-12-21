@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eva.foundation.audio.RecorderConstants
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.util.PlayRatio
 import com.eva.player_shared.util.PlayerGraphData
@@ -32,9 +33,8 @@ import com.eva.player_shared.util.PlayerPreviewFakes
 import com.eva.player_shared.util.drawGraph
 import com.eva.player_shared.util.drawTimeLineWithBookMarks
 import com.eva.player_shared.util.drawTrackPointer
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.utils.RecorderConstants
+import com.eva.designsystem.R
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf

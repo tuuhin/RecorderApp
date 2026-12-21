@@ -25,7 +25,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.eva.feature_settings.utils.SettingsTabs
-import com.eva.ui.R
+import com.eva.designsystem.R
 import kotlinx.coroutines.launch
 
 @Composable

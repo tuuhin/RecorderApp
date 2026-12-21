@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">İzinler</string>
+    <string name="onboarding_page_title_permissions_text">Uygulamanın sorunsuz çalışması için gerekli izinlerin listesi. Önemli olmayan başka izinler de bulunmaktadır.</string>
+    <string name="onboarding_page_permission_mic">Ses Kaydetme</string>
+    <string name="onboarding_page_permission_mic_desc">Kayıt yapılabilmesi için ses kaydetme izni</string>
+    <string name="onboarding_page_permission_notification">Bildirim Gönderme</string>
+    <string name="onboarding_page_permission_notification_desc">Devam eden ses kaydını ve oynatmayı gösterir</string>
+    <string name="onboarding_page_permission_media">Ses Dosyalarını Okuma</string>
+    <string name="onboarding_page_permission_media_desc">Cihazdaki ses dosyalarını okuma</string>
+    <string name="onboarding_page_permission_all_granted">Gerekli tüm izinler verildi</string>
+    <string name="onboarding_page_feature_title">Kaydedin, Çalın, Düzenleyin ve Organize Edin</string>
+    <string name="onboarding_page_feature_desc">Her notu kaydedin, geliştirin ve tek yerde saklayın.</string>
+    <string name="onboarding_page_welcome_page_text">Ses notlarınızı kaydedin, dönüştürün ve geliştirin — hepsi cihazınızda.</string>
+    <string name="onboarding_feature_record">Yüksek kaliteli sesi anında kaydedin</string>
+    <string name="onboarding_feature_codecs">Kayıpsız FLAC ve WAV desteği</string>
+    <string name="onboarding_feature_play">Tam kontrollerle oynatın</string>
+    <string name="onboarding_feature_edit">Hassasiyetle kırpın ve kesin</string>
+    <string name="onboarding_feature_organize">Kategoriler ve yer işaretleriyle düzenleyin</string>
+    <string name="onboarding_page_smart_title">Akıllı özellikler, cihazınızda</string>
+    <string name="onboarding_smart_transcribe">Cihaz içi konuşmadan metne dönüştürme</string>
+    <string name="onboarding_smart_live">Canlı dönüştürme</string>
+    <string name="onboarding_smart_enhance">Konuşma iyileştirme</string>
+    <string name="onboarding_page_smart_desc">Dönüştürün, altyazı ekleyin ve temizleyin — hiçbir şey telefonunuzdan çıkmaz.</string>
+    <string name="onboarding_page_permission_denied_text">Bazı izinler reddedildi. Bunları istediğiniz zaman Ayarlar’dan etkinleştirebilirsiniz.</string>
+    <string name="action_get_started">Başla</string>
+    <string name="action_skip">Atla</string>
+    <string name="action_previous">Geri</string>
+    <string name="action_continue">Devam Et</string>
+    <string name="onboarding_page_welcome_message">%s Uygulamasına Hoş Geldiniz</string>
+</resources>

@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.glance.GlanceTheme
 import androidx.glance.LocalContext
 import androidx.glance.material3.ColorProviders
-import com.eva.ui.theme.AppPalette
+import com.eva.designsystem.theme.AppPalette
 import com.materialkolor.material3.rememberDynamicMaterialThemeState
 
 @Composable

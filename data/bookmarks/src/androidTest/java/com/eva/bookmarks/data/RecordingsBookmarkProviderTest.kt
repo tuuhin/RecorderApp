@@ -5,15 +5,10 @@ import app.cash.turbine.test
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.bookmarks.domain.provider.RecordingBookmarksProvider
 import com.eva.database.dao.RecordingsBookmarkDao
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.exceptions.InvalidRecordingIdException
-import com.eva.utils.Resource
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.LocalTime
-import org.junit.Rule
-import org.junit.runner.RunWith
 import javax.inject.Inject
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -21,6 +16,11 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalTime
+import org.junit.Rule
+import org.junit.runner.RunWith
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)

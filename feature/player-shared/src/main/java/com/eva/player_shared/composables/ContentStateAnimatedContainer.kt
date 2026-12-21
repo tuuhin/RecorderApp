@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.player_shared.util.AudioFileModelLoadState
 import com.eva.player_shared.util.PlayerPreviewFakes
-import com.eva.ui.R
+import com.eva.feature_player_core.R
 
 @Composable
 fun <T> ContentStateAnimatedContainer(

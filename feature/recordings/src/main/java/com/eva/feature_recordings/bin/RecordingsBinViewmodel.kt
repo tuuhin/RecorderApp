@@ -8,11 +8,11 @@ import com.eva.feature_recordings.bin.state.SelectableTrashRecordings
 import com.eva.feature_recordings.bin.state.TrashRecordingScreenEvent
 import com.eva.feature_recordings.bin.state.toSelectableRecordings
 import com.eva.feature_recordings.util.DeleteOrTrashRequestEvent
+import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.TrashRecordingModel
 import com.eva.recordings.domain.provider.TrashRecordingsProvider
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
-import com.eva.utils.Resource
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">테마</string>
+    <string name="appearance_theme_mode_title">앱 테마</string>
+    <string name="appearance_theme_mode_system">시스템</string>
+    <string name="appearance_theme_mode_light">라이트</string>
+    <string name="appearance_theme_mode_dark">다크</string>
+    <string name="appearance_dynamic_color_title">Material 테마</string>
+    <string name="appearance_dynamic_color_desc">배경 화면 기반 테마</string>
+    <string name="appearance_section_palette">팔레트</string>
+    <string name="appearance_seed_color_title">시드 색상</string>
+    <string name="appearance_seed_color_desc">팔레트 생성의 기준이 되는 색상</string>
+    <string name="appearance_seed_color_from_image">이미지</string>
+    <string name="appearance_picker_title">시드 색상</string>
+    <string name="appearance_picker_hue">색조</string>
+    <string name="appearance_picker_chroma">채도</string>
+    <string name="appearance_picker_tone">톤</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">톤</string>
+    <string name="appearance_picker_tone_stop">톤 %1$d</string>
+    <string name="appearance_picker_tones_chroma">채도 %1$d</string>
+    <string name="appearance_picker_tone_top">톤 %1$d</string>
+    <string name="appearance_picker_chroma_span">채도 %1$d까지</string>
+    <string name="appearance_picker_cancel">취소</string>
+    <string name="appearance_picker_done">완료</string>
+    <string name="appearance_palette_style_title">팔레트 스타일</string>
+    <string name="appearance_palette_style_picker_title">팔레트 스타일</string>
+    <string name="appearance_palette_style_tonal_spot">토널 스팟</string>
+    <string name="appearance_palette_style_vibrant">선명함</string>
+    <string name="appearance_palette_style_expressive">표현력</string>
+    <string name="appearance_palette_style_fidelity">충실도</string>
+    <string name="appearance_palette_style_content">콘텐츠</string>
+    <string name="appearance_palette_style_rainbow">무지개</string>
+    <string name="appearance_palette_style_fruit_salad">과일 샐러드</string>
+    <string name="appearance_palette_style_monochrome">단색</string>
+    <string name="appearance_amoled_title">AMOLED 팔레트</string>
+    <string name="appearance_amoled_desc">다크 모드에서 순수 검정 배경</string>
+    <string name="appearance_seed_color_pick">선택</string>
+</resources>

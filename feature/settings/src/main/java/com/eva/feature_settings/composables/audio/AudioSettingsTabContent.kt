@@ -34,8 +34,8 @@ import com.eva.datastore.domain.models.RecorderAudioSettings
 import com.eva.feature_settings.composables.SettingsItemTitle
 import com.eva.feature_settings.composables.SettingsItemWithSwitch
 import com.eva.feature_settings.utils.AudioSettingsEvent
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_settings.R
 
 @Composable
 internal fun AudioSettingsTabContent(

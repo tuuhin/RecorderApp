@@ -28,8 +28,9 @@ rootProject.name = "RecorderApp"
 // app
 include(":app")
 // core layer
-include(":core:ui")
-include(":core:utils")
+include(":core:designsystem")
+include(":core:navigation")
+include(":core:foundation")
 // data layer
 include(":data:location-core")
 include(":data:location-plain")
@@ -55,6 +56,8 @@ include(":data:use_case")
 include(":data:compression")
 include(":data:archiver")
 include(":data:speech-enhancements")
+include(":data:editor")
+include(":data:notifications")
 // ui features cons
 include(":feature:recorder")
 include(":feature:settings")
@@ -64,7 +67,6 @@ include(":feature:player")
 include(":feature:transcriptions")
 include(":feature:widget")
 include(":feature:editor")
-include(":data:editor")
 include(":feature:player-shared")
 include(":feature:onboarding")
 include(":feature:app_metadata")

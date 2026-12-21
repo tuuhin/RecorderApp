@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">Разрешения</string>
+    <string name="onboarding_page_title_permissions_text">Список разрешений, необходимых для корректной работы приложения. Есть и другие, необязательные разрешения</string>
+    <string name="onboarding_page_permission_mic">Запись аудио</string>
+    <string name="onboarding_page_permission_mic_desc">Разрешение на запись аудио позволяет вести запись</string>
+    <string name="onboarding_page_permission_notification">Показывать уведомления</string>
+    <string name="onboarding_page_permission_notification_desc">Показывать текущую запись и воспроизведение аудио</string>
+    <string name="onboarding_page_permission_media">Чтение аудиофайлов</string>
+    <string name="onboarding_page_permission_media_desc">Читать аудиофайлы на устройстве</string>
+    <string name="onboarding_page_permission_all_granted">Все необходимые разрешения предоставлены</string>
+    <string name="onboarding_page_feature_title">Записывайте, слушайте, редактируйте и упорядочивайте</string>
+    <string name="onboarding_page_feature_desc">Записывайте, улучшайте и храните каждую заметку в одном месте.</string>
+    <string name="onboarding_page_welcome_page_text">Записывайте, расшифровывайте и улучшайте аудиозаметки — всё на вашем устройстве.</string>
+    <string name="onboarding_feature_record">Записывайте аудио высокого качества мгновенно</string>
+    <string name="onboarding_feature_codecs">Кодеки FLAC и WAV без потерь</string>
+    <string name="onboarding_feature_play">Воспроизводите с полным набором элементов управления</string>
+    <string name="onboarding_feature_edit">Обрезайте и вырезайте с точностью</string>
+    <string name="onboarding_feature_organize">Упорядочивайте по категориям и закладкам</string>
+    <string name="onboarding_page_smart_title">Умные функции — на вашем устройстве</string>
+    <string name="onboarding_smart_transcribe">Приватное распознавание речи</string>
+    <string name="onboarding_smart_live">Распознавание в реальном времени</string>
+    <string name="onboarding_smart_enhance">Улучшение речи</string>
+    <string name="onboarding_page_smart_desc">Расшифровывайте, добавляйте субтитры и очищайте — ничего не покидает телефон.</string>
+    <string name="onboarding_page_permission_denied_text">Некоторые разрешения отклонены. Вы можете включить их в любой момент в настройках.</string>
+    <string name="action_get_started">Начать</string>
+    <string name="action_skip">Пропустить</string>
+    <string name="action_previous">Назад</string>
+    <string name="action_continue">Продолжить</string>
+    <string name="onboarding_page_welcome_message">Добро пожаловать в %s</string>
+</resources>

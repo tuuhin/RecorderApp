@@ -29,7 +29,8 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -69,7 +70,7 @@ fun EmptyRecordingsListContainer(isCategorySelected: Boolean, modifier: Modifier
             )
             Icon(
                 painter = painterResource(id = R.drawable.ic_recorder),
-                contentDescription = stringResource(R.string.no_recordings),
+                contentDescription = stringResource(UiR.string.no_recordings),
                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier
                     .matchParentSize()
@@ -79,7 +80,7 @@ fun EmptyRecordingsListContainer(isCategorySelected: Boolean, modifier: Modifier
         Spacer(modifier = Modifier.height(20.dp))
         Text(
             text = if (isCategorySelected) stringResource(R.string.no_recordings_in_category)
-            else stringResource(id = R.string.no_recordings),
+            else stringResource(id = UiR.string.no_recordings),
             style = MaterialTheme.typography.titleMediumEmphasized,
             color = MaterialTheme.colorScheme.tertiary,
         )

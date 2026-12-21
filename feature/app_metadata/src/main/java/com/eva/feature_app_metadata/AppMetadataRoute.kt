@@ -17,10 +17,10 @@ import com.eva.feature_app_metadata.screens.PrivacyScreen
 import com.eva.feature_app_metadata.utils.AppIntentActions
 import com.eva.feature_app_metadata.utils.AppIntentLauncherContract
 import com.eva.feature_app_metadata.utils.AppIntentRequest
-import com.eva.ui.navigation.AppMetadataSubGraph
-import com.eva.ui.navigation.BackArrow
-import com.eva.ui.navigation.animatedComposable
-import com.eva.ui.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.navigation.AppMetadataSubGraph
+import com.eva.navigation.BackArrow
+import com.eva.navigation.animatedComposable
+import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 
 fun NavGraphBuilder.appMetadataNavGraph(

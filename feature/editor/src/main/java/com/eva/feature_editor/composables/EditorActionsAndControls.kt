@@ -32,8 +32,8 @@ import com.eva.feature_editor.event.EditorScreenEvent
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.composables.AnimatedPlayPauseButton
 import com.eva.player_shared.composables.PlayerTrackSlider2
-import com.eva.ui.R
 import kotlin.time.Duration
+import com.eva.feature_editor.R
 
 @Composable
 private fun EditorActionsAndControls(

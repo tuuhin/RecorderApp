@@ -60,10 +60,11 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -173,7 +174,7 @@ internal fun RecordingsScreenTopBar(
                 scrollBehavior = scrollBehavior,
             )
         } else MediumTopAppBar(
-            title = { Text(text = stringResource(id = R.string.recording_top_bar_title)) },
+            title = { Text(text = stringResource(id = UiR.string.recording_top_bar_title)) },
             actions = {
                 SplitButtonLayout(
                     modifier = Modifier.sharedBoundsWrapper(
@@ -202,7 +203,7 @@ internal fun RecordingsScreenTopBar(
                             ),
                             tooltip = {
                                 PlainTooltip {
-                                    Text(text = stringResource(id = R.string.menu_option_recycle_bin))
+                                    Text(text = stringResource(id = UiR.string.menu_option_recycle_bin))
                                 }
                             },
                             state = rememberTooltipState(),
@@ -223,7 +224,7 @@ internal fun RecordingsScreenTopBar(
                                 ),
                                 tooltip = {
                                     PlainTooltip {
-                                        Text(text = stringResource(id = R.string.menu_more_option))
+                                        Text(text = stringResource(id = UiR.string.menu_more_option))
                                     }
                                 },
                                 state = rememberTooltipState(),
@@ -233,7 +234,7 @@ internal fun RecordingsScreenTopBar(
                                     onCheckedChange = { showDropDown = it },
                                 ) {
                                     Icon(
-                                        painter = painterResource(R.drawable.ic_keyboard_arrow_down),
+                                        painter = painterResource(UiR.drawable.ic_keyboard_arrow_down),
                                         modifier =
                                             Modifier
                                                 .size(SplitButtonDefaults.TrailingIconSize)
@@ -327,7 +328,7 @@ private fun RecordingsTopBarSelectedPreview(
         navigation = {
             Icon(
                 imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(R.string.back_arrow),
+                contentDescription = stringResource(UiR.string.back_arrow),
             )
         },
     )

@@ -54,13 +54,14 @@ import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameter
 import androidx.compose.ui.unit.dp
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
+import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,9 +112,9 @@ private fun AudioBookmarksListContent(
     onDismiss: () -> Unit = {},
     onExportBookmarks: () -> Unit = {},
     contentPadding: PaddingValues = PaddingValues(
-        start = dimensionResource(R.dimen.sheet_padding_horizontal),
-        end = dimensionResource(R.dimen.sheet_padding_horizontal),
-        bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+        start = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+        end = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+        bottom = dimensionResource(UiR.dimen.sheet_padding_bottom),
     ),
 ) {
     val isLocalInspectionMode = LocalInspectionMode.current
@@ -232,7 +233,7 @@ internal fun ExportRecordingsButton(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_export),
+                    painter = painterResource(UiR.drawable.ic_export),
                     contentDescription = "Export bookmarks",
                     modifier = Modifier.size(ButtonDefaults.IconSize),
                 )
@@ -266,9 +267,9 @@ private fun AudioBookMarksListContent(
             onDeleteBookMark = {},
             onEditBookMark = {},
             contentPadding = PaddingValues(
-                start = dimensionResource(R.dimen.sheet_padding_horizontal),
-                end = dimensionResource(R.dimen.sheet_padding_horizontal),
-                bottom = dimensionResource(R.dimen.sheet_padding_bottom),
+                start = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+                end = dimensionResource(UiR.dimen.sheet_padding_horizontal),
+                bottom = dimensionResource(UiR.dimen.sheet_padding_bottom),
             ),
         )
     }

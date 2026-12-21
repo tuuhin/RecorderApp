@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">Tema</string>
+    <string name="appearance_theme_mode_title">Uygulama teması</string>
+    <string name="appearance_theme_mode_system">Sistem</string>
+    <string name="appearance_theme_mode_light">Açık</string>
+    <string name="appearance_theme_mode_dark">Koyu</string>
+    <string name="appearance_dynamic_color_title">Material teması</string>
+    <string name="appearance_dynamic_color_desc">Duvar kağıdınıza dayalı tema</string>
+    <string name="appearance_section_palette">Palet</string>
+    <string name="appearance_seed_color_title">Tohum rengi</string>
+    <string name="appearance_seed_color_desc">Paletin oluşturulduğu renk</string>
+    <string name="appearance_seed_color_from_image">Görsel</string>
+    <string name="appearance_picker_title">Tohum rengi</string>
+    <string name="appearance_picker_hue">Renk tonu</string>
+    <string name="appearance_picker_chroma">Kroma</string>
+    <string name="appearance_picker_tone">Ton</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">Tonlar</string>
+    <string name="appearance_picker_tone_stop">Ton %1$d</string>
+    <string name="appearance_picker_tones_chroma">Kroma %1$d değerinde</string>
+    <string name="appearance_picker_tone_top">Ton %1$d</string>
+    <string name="appearance_picker_chroma_span">Kroma %1$d değerine</string>
+    <string name="appearance_picker_cancel">İptal</string>
+    <string name="appearance_picker_done">Bitti</string>
+    <string name="appearance_palette_style_title">Palet stili</string>
+    <string name="appearance_palette_style_picker_title">Palet stili</string>
+    <string name="appearance_palette_style_tonal_spot">Tonlu nokta</string>
+    <string name="appearance_palette_style_vibrant">Canlı</string>
+    <string name="appearance_palette_style_expressive">Etkileyici</string>
+    <string name="appearance_palette_style_fidelity">Sadakat</string>
+    <string name="appearance_palette_style_content">İçerik</string>
+    <string name="appearance_palette_style_rainbow">Gökkuşağı</string>
+    <string name="appearance_palette_style_fruit_salad">Meyve salatası</string>
+    <string name="appearance_palette_style_monochrome">Tek renk</string>
+    <string name="appearance_amoled_title">AMOLED paleti</string>
+    <string name="appearance_amoled_desc">Koyu modda saf siyah arka plan</string>
+    <string name="appearance_seed_color_pick">Seç</string>
+</resources>

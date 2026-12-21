@@ -36,11 +36,11 @@ import com.eva.feature_recordings.bin.state.SelectableTrashRecordings
 import com.eva.feature_recordings.bin.state.TrashRecordingScreenEvent
 import com.eva.feature_recordings.composable.MediaAccessPermissionWrapper
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
-import com.eva.ui.R
-import com.eva.ui.animation.SharedElementTransitionKeys
-import com.eva.ui.animation.sharedBoundsWrapper
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.ui.utils.LocalSnackBarProvider
+import com.eva.designsystem.R
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 

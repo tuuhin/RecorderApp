@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">主題</string>
+    <string name="appearance_theme_mode_title">應用程式主題</string>
+    <string name="appearance_theme_mode_system">系統</string>
+    <string name="appearance_theme_mode_light">淺色</string>
+    <string name="appearance_theme_mode_dark">深色</string>
+    <string name="appearance_dynamic_color_title">Material 主題</string>
+    <string name="appearance_dynamic_color_desc">以您的桌布為基礎的主題</string>
+    <string name="appearance_section_palette">調色盤</string>
+    <string name="appearance_seed_color_title">種子色</string>
+    <string name="appearance_seed_color_desc">用於產生調色盤的顏色</string>
+    <string name="appearance_seed_color_from_image">圖片</string>
+    <string name="appearance_picker_title">種子色</string>
+    <string name="appearance_picker_hue">色相</string>
+    <string name="appearance_picker_chroma">彩度</string>
+    <string name="appearance_picker_tone">色調</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">色調</string>
+    <string name="appearance_picker_tone_stop">色調 %1$d</string>
+    <string name="appearance_picker_tones_chroma">彩度 %1$d 時</string>
+    <string name="appearance_picker_tone_top">色調 %1$d</string>
+    <string name="appearance_picker_chroma_span">彩度至 %1$d</string>
+    <string name="appearance_picker_cancel">取消</string>
+    <string name="appearance_picker_done">完成</string>
+    <string name="appearance_palette_style_title">調色盤樣式</string>
+    <string name="appearance_palette_style_picker_title">調色盤樣式</string>
+    <string name="appearance_palette_style_tonal_spot">色調斑點</string>
+    <string name="appearance_palette_style_vibrant">鮮豔</string>
+    <string name="appearance_palette_style_expressive">表現力</string>
+    <string name="appearance_palette_style_fidelity">忠實</string>
+    <string name="appearance_palette_style_content">內容</string>
+    <string name="appearance_palette_style_rainbow">彩虹</string>
+    <string name="appearance_palette_style_fruit_salad">水果沙拉</string>
+    <string name="appearance_palette_style_monochrome">單色</string>
+    <string name="appearance_amoled_title">AMOLED 調色盤</string>
+    <string name="appearance_amoled_desc">深色模式下的純黑背景</string>
+    <string name="appearance_seed_color_pick">選擇</string>
+</resources>

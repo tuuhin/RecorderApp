@@ -35,9 +35,10 @@ import androidx.compose.ui.unit.dp
 import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe_models.domain.models.STTModelState
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.math.roundToInt
+import com.eva.designsystem.R as UiR
+import com.eva.feature_settings.R
 
 private const val BUNDLED_VAD_SIZE_BYTES = 643_854L
 
@@ -127,7 +128,7 @@ internal fun STTAddonOptionCard(
                         )
 
                         else -> Icon(
-                            painter = painterResource(R.drawable.ic_delete),
+                            painter = painterResource(UiR.drawable.ic_delete),
                             contentDescription = "Delete add-on",
                         )
                     }

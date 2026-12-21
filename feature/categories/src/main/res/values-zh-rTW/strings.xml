@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">刪除</string>
+    <string name="manage_categories_top_bar_title">管理分類</string>
+    <string name="no_categories_found">尚未新增分類</string>
+    <string name="create_category_title">建立分類</string>
+    <string name="create_new_category_text">使用自訂分類整理項目。</string>
+    <string name="delete_category_dialog_title">移除分類</string>
+    <string name="delete_category_dialog_text">移除分類不會刪除音訊項目，只會移除相關參照。</string>
+    <string name="edit_category_title">編輯分類</string>
+    <string name="set_recording_category_action">設定分類</string>
+    <string name="create_category_action">建立</string>
+    <string name="edit_category_action">編輯</string>
+    <string name="add_new_category">新增分類</string>
+    <string name="category_icon_picker_title">選擇圖示</string>
+    <string name="category_color_title">選擇顏色</string>
+    <string name="category_type_label">標籤</string>
+    <string name="category_type_important">重要</string>
+    <string name="category_type_work">工作</string>
+    <string name="category_type_music">音樂</string>
+    <string name="category_type_group">群組</string>
+    <string name="category_type_song">歌曲</string>
+    <string name="category_type_study">學習</string>
+    <string name="category_type_message">訊息</string>
+    <string name="category_type_unknown">未知</string>
+    <string name="menu_option_edit">編輯</string>
+    <string name="select_category_screen">選取分類</string>
+</resources>

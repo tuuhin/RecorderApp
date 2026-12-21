@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">已暫停</string>
+    <string name="recorder_permission_not_found">找不到錄音權限</string>
+    <string name="recorder_permission_not_found_desc">這是一款錄音應用程式，請允許錄音權限，應用程式才能正常運作</string>
+    <string name="menu_option_settings">設定</string>
+    <string name="recorder_top_bar_title">錄音機</string>
+    <string name="recorder_action_start">錄音</string>
+    <string name="recorder_state_preparing">正在初始化</string>
+    <string name="show_recordings_list">清單</string>
+    <string name="dialog_action_discard">捨棄</string>
+    <string name="cancel_recording_dialog_title">取消錄音</string>
+    <string name="cancel_recording_dialog_text">確定要取消這段錄音嗎？取消後將無法復原</string>
+    <string name="dialog_action_done">完成</string>
+    <string name="save_recording_dialog_title">儲存錄音</string>
+    <string name="save_recording_dialog_text">確定已完成錄音嗎？</string>
+    <string name="add_recording_bookmark">書籤</string>
+    <string name="recorder_transcriptions_about_dialog_title">即時轉錄</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">尚未啟用即時轉錄。請前往設定開啟，以便在錄音時進行即時轉錄</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">即時轉錄已啟用，但尚未選擇模型。請在設定中選擇模型以開始轉錄</string>
+    <string name="recorder_transcriptions_status_enabled">即時轉錄已開啟，將在開始錄音時自動啟動。</string>
+    <string name="recorder_transcriptions_status_off">即時轉錄已關閉。</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">此模型已不再支援，將無法轉錄。請在設定中選擇其他模型。</string>
+    <string name="recorder_transcription_listening">正在聆聽。</string>
+    <string name="recorder_transcription_failed">轉錄失敗</string>
+    <string name="action_play">播放</string>
+</resources>

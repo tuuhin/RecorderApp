@@ -29,8 +29,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.R as UiR
+import com.eva.feature_onboarding.R
 
 @Composable
 internal fun WelcomePage(
@@ -55,7 +56,7 @@ internal fun WelcomePage(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_microphone),
+                painter = painterResource(UiR.drawable.ic_microphone),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(52.dp),
@@ -69,7 +70,7 @@ internal fun WelcomePage(
             Text(
                 text = stringResource(
                     R.string.onboarding_page_welcome_message,
-                    stringResource(R.string.app_name),
+                    stringResource(UiR.string.app_name),
                 ),
                 style = MaterialTheme.typography.headlineLargeEmphasized,
                 color = MaterialTheme.colorScheme.primary,

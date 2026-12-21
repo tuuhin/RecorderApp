@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">Transkripsi</string>
+    <string name="transcriptions_more_options">Opsi lainnya</string>
+    <string name="transcriptions_generate">Buat transkripsi</string>
+    <string name="transcriptions_generate_action">Buat</string>
+    <string name="transcriptions_regenerate">Buat ulang</string>
+    <string name="transcriptions_no_transcription_title">Belum ada transkripsi</string>
+    <string name="transcriptions_no_transcription_desc">Buat transkripsi di perangkat untuk membaca rekaman ini sebagai teks.</string>
+    <string name="transcriptions_delete">Hapus</string>
+    <string name="transcriptions_delete_dialog_title">Hapus transkripsi?</string>
+    <string name="transcriptions_delete_dialog_text">Ini menghapus transkripsi untuk rekaman ini. Anda dapat membuatnya lagi nanti.</string>
+    <string name="transcriptions_delete_confirm">Hapus</string>
+    <string name="transcriptions_cancel">Batal</string>
+    <string name="transcriptions_generation_running">Mentranskripsi…</string>
+    <string name="transcriptions_generation_enqueued">Menunggu dimulai…</string>
+    <string name="transcriptions_generation_blocked">Menunggu tugas lain selesai…</string>
+    <string name="transcriptions_generation_failed">Transkripsi gagal</string>
+    <string name="transcriptions_generation_canceled">Transkripsi dibatalkan</string>
+    <string name="transcriptions_cancel_generation">Batal</string>
+    <string name="transcriptions_retry_generation">Coba lagi</string>
+    <string name="transcriptions_model_sheet_title">Pilih model</string>
+    <string name="transcriptions_model_sheet_desc">Pilih model terpasang di perangkat untuk mentranskripsi rekaman ini.</string>
+    <string name="transcriptions_no_models_title">Tidak ada model transkripsi terpasang</string>
+    <string name="transcriptions_no_models_desc">Unduh model dari pengaturan transkripsi untuk memulai.</string>
+    <string name="transcriptions_open_settings">Buka pengaturan transkripsi</string>
+    <string name="transcriptions_model_locale">Lokal: %1$s</string>
+    <string name="transcriptions_export">Ekspor</string>
+    <string name="transcriptions_export_sheet_title">Ekspor transkripsi</string>
+    <string name="transcriptions_export_sheet_desc">Pilih format file untuk mengekspor transkripsi ini.</string>
+    <string name="transcriptions_export_action">Ekspor</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">Subtitle untuk pemutar video</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">Subtitle untuk peramban</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">Lirik tersinkron untuk pemutar audio</string>
+    <string name="transcriptions_export_name_dialog_title">Beri nama file Anda</string>
+    <string name="transcriptions_export_name_label">Nama file</string>
+</resources>

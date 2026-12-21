@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Pausa</string>
+    <string name="recorder_permission_not_found">Permiso del grabador no encontrado</string>
+    <string name="recorder_permission_not_found_desc">Es una aplicación de grabación; debes permitir la grabación de audio para que funcione</string>
+    <string name="menu_option_settings">Ajustes</string>
+    <string name="recorder_top_bar_title">Grabadora de voz</string>
+    <string name="recorder_action_start">Grabar</string>
+    <string name="recorder_state_preparing">Inicializando</string>
+    <string name="show_recordings_list">Lista</string>
+    <string name="dialog_action_discard">Descartar</string>
+    <string name="cancel_recording_dialog_title">Cancelar grabación</string>
+    <string name="cancel_recording_dialog_text">¿Seguro que quieres cancelar esta grabación? Una vez cancelada no se podrá recuperar</string>
+    <string name="dialog_action_done">Listo</string>
+    <string name="save_recording_dialog_title">Guardar grabación</string>
+    <string name="save_recording_dialog_text">¿Has terminado con tu grabación?</string>
+    <string name="add_recording_bookmark">Marcador</string>
+    <string name="recorder_transcriptions_about_dialog_title">Transcripciones en directo</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Las transcripciones en directo no están activadas. Actívalas en los ajustes para recibir transcripciones mientras grabas</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Las transcripciones en directo están activadas, pero no hay ningún modelo seleccionado. Elige un modelo en los ajustes para empezar a transcribir</string>
+    <string name="recorder_transcriptions_status_enabled">La transcripción en directo está activada y se iniciará automáticamente al comenzar a grabar</string>
+    <string name="recorder_transcriptions_status_off">Las transcripciones en directo están desactivadas.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Este modelo ya no es compatible y no transcribirá. Elige otro modelo en los ajustes.</string>
+    <string name="recorder_transcription_listening">Escuchando.</string>
+    <string name="recorder_transcription_failed">Error en la transcripción</string>
+    <string name="action_play">Reproducir</string>
+</resources>

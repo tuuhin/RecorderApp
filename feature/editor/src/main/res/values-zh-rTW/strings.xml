@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">編輯</string>
+    <string name="action_save">儲存</string>
+    <string name="action_export">匯出</string>
+    <string name="tooltip_text_editor_cut">移除所選區段</string>
+    <string name="tooltip_text_editor_crop">移除未選取的區段</string>
+    <string name="export_bottom_sheet_text">轉換完成，請匯出檔案以儲存至儲存空間</string>
+    <string name="transform_bottom_sheet_text">已準備好轉換內容</string>
+    <string name="transforming_media_bottom_sheet_text">正在轉換媒體</string>
+    <string name="action_transform">轉換</string>
+    <string name="action_transforming">正在轉換</string>
+    <string name="action_undo">復原</string>
+    <string name="action_redo">重做</string>
+    <string name="action_exit">離開</string>
+    <string name="editor_screen_exiting_warning_dialog_title">取消編輯</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">離開編輯器畫面將會取消目前的編輯</string>
+    <string name="editor_action_cut_description">剪下操作</string>
+    <string name="editor_action_crop_description">裁切操作</string>
+    <string name="editor_subtract_second_description">減少一秒</string>
+    <string name="editor_add_second_description">增加一秒</string>
+    <string name="editor_undo_description">復原操作</string>
+    <string name="editor_redo_description">重做操作</string>
+    <string name="editor_transformation_description">轉換</string>
+    <string name="editor_success_description">成功</string>
+    <string name="action_cut">剪下</string>
+    <string name="action_crop">裁剪</string>
+    <string name="transform_sheet_subtitle">轉換並匯出您的變更</string>
+</resources>

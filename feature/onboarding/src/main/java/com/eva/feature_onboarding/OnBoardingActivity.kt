@@ -17,10 +17,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.eva.feature_onboarding.screen.OnBoardingState
 import com.eva.feature_onboarding.screen.OnBoardingViewmodel
 import com.eva.feature_onboarding.screen.OnboardingScreen
-import com.eva.ui.R
-import com.eva.ui.activity.animateOnExit
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.utils.IntentConstants
+import com.eva.foundation.intent.IntentConstants
+import com.eva.designsystem.R
+import com.eva.designsystem.activity.animateOnExit
+import com.eva.designsystem.theme.RecorderAppTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch

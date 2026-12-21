@@ -26,10 +26,11 @@ import com.eva.recorder.utils.DeferredRecordedPointList
 import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.ui.R
-import com.eva.ui.theme.DownloadableFonts
-import com.eva.ui.theme.RecorderAppTheme
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.datetime.LocalTime
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recorder.R
 
 @Composable
 internal fun RecorderContent(
@@ -116,7 +117,7 @@ private fun RecorderContentPreview(
             onRecorderAction = {},
             transcriptionSettings = TranscriptionSettings(isEnabled = false),
             modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.sc_padding))
+                .padding(horizontal = dimensionResource(UiR.dimen.sc_padding))
                 .fillMaxSize(),
         )
     }
@@ -138,7 +139,7 @@ private fun RecorderContentWithTranscriptionsPreview() = RecorderAppTheme {
                 segment = TranscriptionSegmentModel(1, "Hello world how are you doing"),
             ),
             modifier = Modifier
-                .padding(horizontal = dimensionResource(R.dimen.sc_padding))
+                .padding(horizontal = dimensionResource(UiR.dimen.sc_padding))
                 .fillMaxSize(),
         )
     }

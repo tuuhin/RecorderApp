@@ -23,7 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.eva.ui.R
+import com.eva.designsystem.R as UiR
+import com.eva.feature_recorder.R
 
 
 @Composable
@@ -89,14 +90,14 @@ internal fun RecorderPausePlayAction(
             ) { isPaused ->
                 if (isPaused) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_play),
+                        painter = painterResource(id = UiR.drawable.ic_play),
                         contentDescription = stringResource(id = R.string.action_play),
                         modifier = Modifier.size(IconButtonDefaults.mediumIconSize),
                     )
                 } else {
 
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_pause),
+                        painter = painterResource(id = UiR.drawable.ic_pause),
                         contentDescription = stringResource(id = R.string.action_paused),
                         modifier = Modifier.size(IconButtonDefaults.mediumIconSize),
                     )
@@ -125,8 +126,8 @@ internal fun RecorderPausePlayAction(
             ),
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_close),
-                contentDescription = stringResource(id = R.string.recorder_action_cancel),
+                painter = painterResource(id = UiR.drawable.ic_close),
+                contentDescription = stringResource(id = UiR.string.recorder_action_cancel),
                 modifier = Modifier.size(IconButtonDefaults.mediumIconSize),
             )
         }
@@ -151,8 +152,8 @@ internal fun RecorderPausePlayAction(
             ),
         ) {
             Icon(
-                painter = painterResource(id = R.drawable.ic_stop),
-                contentDescription = stringResource(id = R.string.recorder_action_stop),
+                painter = painterResource(id = UiR.drawable.ic_stop),
+                contentDescription = stringResource(id = UiR.string.recorder_action_stop),
                 modifier = Modifier.size(IconButtonDefaults.mediumIconSize),
             )
         }

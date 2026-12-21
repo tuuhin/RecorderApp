@@ -5,6 +5,7 @@ import androidx.core.net.toFile
 import androidx.core.net.toUri
 import com.eva.database.dao.STTModelsDao
 import com.eva.database.entity.STTModelEntity
+import com.eva.foundation.result.Resource
 import com.eva.transcribe_models.data.AssetsMetadataReader
 import com.eva.transcribe_models.data.mappers.encodeFilesManifest
 import com.eva.transcribe_models.data.mappers.toEntity
@@ -13,7 +14,6 @@ import com.eva.transcribe_models.domain.exceptions.STTModelEntryUpdateFailedExce
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.models.STTModelState
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
-import com.eva.utils.Resource
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher

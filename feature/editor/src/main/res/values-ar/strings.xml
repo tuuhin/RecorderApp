@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">تحرير</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_export">تصدير</string>
+    <string name="action_cut">قص</string>
+    <string name="tooltip_text_editor_cut">إزالة المنطقة المحددة</string>
+    <string name="action_crop">اقتطاع</string>
+    <string name="tooltip_text_editor_crop">إزالة المنطقة غير المحددة</string>
+    <string name="export_bottom_sheet_text">اكتمل التحويل، صدّر الملف لحفظه في مساحة التخزين</string>
+    <string name="transform_bottom_sheet_text">جاهز لتحويل المحتوى</string>
+    <string name="transforming_media_bottom_sheet_text">جارٍ تحويل الوسائط</string>
+    <string name="action_transform">تحويل</string>
+    <string name="action_transforming">جارٍ التحويل</string>
+    <string name="action_undo">تراجع</string>
+    <string name="action_redo">إعادة</string>
+    <string name="action_exit">خروج</string>
+    <string name="editor_screen_exiting_warning_dialog_title">إلغاء التحرير</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">الخروج من شاشة التحرير سيُلغي التحرير الجاري</string>
+    <string name="editor_action_cut_description">إجراء القص</string>
+    <string name="editor_action_crop_description">إجراء الاقتطاع</string>
+    <string name="editor_subtract_second_description">طرح ثانية واحدة</string>
+    <string name="editor_add_second_description">إضافة ثانية واحدة</string>
+    <string name="editor_undo_description">إجراء التراجع</string>
+    <string name="editor_redo_description">إجراء الإعادة</string>
+    <string name="editor_transformation_description">التحويل</string>
+    <string name="editor_success_description">نجاح</string>
+    <string name="transform_sheet_subtitle">حوّل تغييراتك وصدّرها</string>
+</resources>
