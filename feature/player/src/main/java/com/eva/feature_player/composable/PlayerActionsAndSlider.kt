@@ -29,7 +29,7 @@ internal fun PlayerActionsAndSlider(
 	modifier: Modifier = Modifier,
 	isControllerSet: Boolean = true,
 	isPlayerPlaying: Boolean = true,
-	containerShape: Shape = MaterialTheme.shapes.large,
+    containerShape: Shape = MaterialTheme.shapes.extraLargeIncreased,
 	containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
 	contentColor: Color = contentColorFor(backgroundColor = containerColor),
 ) {
@@ -58,7 +58,7 @@ internal fun PlayerActionsAndSlider(
 			shape = containerShape,
 			contentColor = contentColor,
 		)
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 	}
 }
 

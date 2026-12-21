@@ -89,7 +89,7 @@ internal fun AudioPlayerActions(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = Alignment.Bottom,
             ) {
                 PlayerSeekAction(
                     iconRes = R.drawable.ic_fast_rewind,
@@ -132,7 +132,7 @@ private fun PlayerSeekAction(
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         FilledTonalIconButton(
             onClick = onClick,
@@ -157,7 +157,7 @@ private fun PlayerSeekAction(
         }
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMediumEmphasized,
+            style = MaterialTheme.typography.labelLargeEmphasized,
             fontWeight = FontWeight.SemiBold,
             color = MaterialTheme.colorScheme.onSurface,
         )
