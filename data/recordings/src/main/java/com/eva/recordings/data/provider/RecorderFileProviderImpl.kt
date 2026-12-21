@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Log
+import com.eva.audio_tagger.domain.provider.AudioTagWriter
 import com.eva.database.dao.RecordingsMetadataDao
 import com.eva.database.entity.RecordingsMetaDataEntity
 import com.eva.datastore.domain.enums.AudioFileNamingFormat
@@ -16,7 +17,6 @@ import com.eva.datastore.domain.models.RecorderFileSettings
 import com.eva.datastore.domain.repository.RecorderFileSettingsRepo
 import com.eva.recordings.data.wrapper.RecordingsConstants
 import com.eva.recordings.domain.exceptions.MediastoreOperationException
-import com.eva.recordings.domain.provider.AudioTagWriter
 import com.eva.recordings.domain.provider.RecorderFileProvider
 import com.eva.utils.LocalTimeFormats
 import java.io.File

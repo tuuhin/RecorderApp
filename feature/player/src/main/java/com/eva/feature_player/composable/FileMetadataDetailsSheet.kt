@@ -8,9 +8,12 @@ import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import com.eva.feature_player.artwork.events.ArtworkEvents
+import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.ui.composables.AppSheetDefaults
@@ -18,7 +21,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FileMetadataDetailsSheet(
+internal fun FileMetadataDetailsSheet(
     contentLoadState: ContentLoadState<AudioFileModel>,
     showBottomSheet: Boolean,
     onSheetDismiss: () -> Unit,
@@ -29,8 +32,15 @@ fun FileMetadataDetailsSheet(
     ),
     tonalElevation: Dp = BottomSheetDefaults.Elevation,
     contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
+    artworkState: ArtworkUIState = ArtworkUIState(),
+    onLoadArtwork: () -> Unit = {},
+    onArtworkEvent: (ArtworkEvents) -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
+
+    LaunchedEffect(showBottomSheet) {
+        if (showBottomSheet) onLoadArtwork()
+    }
 
     if (!showBottomSheet || contentLoadState !is ContentLoadState.Content) return
     val fileModel = contentLoadState.data
@@ -47,6 +57,8 @@ fun FileMetadataDetailsSheet(
                 scope.launch { sheetState.hide() }.invokeOnCompletion { onSheetDismiss() }
             },
             contentPadding = contentPadding,
+            artworkState = artworkState,
+            onArtworkEvent = onArtworkEvent,
         )
     }
 }

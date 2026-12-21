@@ -42,7 +42,6 @@ class PlayerMetadataViewmodel @AssistedInject constructor(
     private val _currentAudio = MutableStateFlow<AudioFileModel?>(null)
     private val _isAudioLoaded = MutableStateFlow(false)
 
-
     val loadState = combine(_isAudioLoaded, _currentAudio, transform = ::prepareLoadState)
         .onStart {
             loadAudioFile()
@@ -53,7 +52,6 @@ class PlayerMetadataViewmodel @AssistedInject constructor(
             started = SharingStarted.WhileSubscribed(8_000),
             initialValue = ContentLoadState.Loading,
         )
-
 
     override val uiEvent: SharedFlow<UIEvents>
         field = MutableSharedFlow<UIEvents>()
@@ -96,7 +94,6 @@ class PlayerMetadataViewmodel @AssistedInject constructor(
                 }
             }
         }.launchIn(viewModelScope)
-
 
     fun onFileEvent(event: UserAudioAction) {
         when (event) {
