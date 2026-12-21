@@ -21,6 +21,7 @@
     <string name="sort_options_title">Ordenar por</string>
     <string name="sort_order_title">Ordem</string>
     <string name="action_share">Partilhar</string>
+    <string name="action_export_to_folder">Exportar para pasta</string>
     <string name="rename_recording_dialog_title">Mudar o nome da gravação</string>
     <string name="rename_recording_dialog_text">Mude o nome da gravação selecionada. Não é necessário adicionar uma extensão.</string>
     <string name="rename_recording_action">Mudar o nome</string>

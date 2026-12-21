@@ -21,6 +21,7 @@
     <string name="sort_options_title">排序依據</string>
     <string name="sort_order_title">順序</string>
     <string name="action_share">分享</string>
+    <string name="action_export_to_folder">匯出至資料夾</string>
     <string name="rename_recording_dialog_title">重新命名錄音</string>
     <string name="rename_recording_dialog_text">重新命名所選錄音，無需加入副檔名。</string>
     <string name="rename_recording_action">重新命名</string>

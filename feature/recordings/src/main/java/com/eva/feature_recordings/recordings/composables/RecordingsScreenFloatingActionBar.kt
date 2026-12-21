@@ -247,7 +247,7 @@ private fun ExtendedToolbarActions(
                 },
             )
             DropdownMenuItem(
-                text = { Text(text = stringResource(id = R.string.action_save_as)) },
+                text = { Text(text = stringResource(id = R.string.action_export_to_folder)) },
                 onClick = {
                     showOverflowMenu = false
                     onSaveSelected()
@@ -255,7 +255,7 @@ private fun ExtendedToolbarActions(
                 leadingIcon = {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_save_as),
-                        contentDescription = stringResource(id = R.string.action_save_as),
+                        contentDescription = stringResource(id = R.string.action_export_to_folder),
                     )
                 },
             )

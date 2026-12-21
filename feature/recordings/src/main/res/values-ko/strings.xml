@@ -21,6 +21,7 @@
     <string name="sort_options_title">정렬 기준</string>
     <string name="sort_order_title">정렬 순서</string>
     <string name="action_share">공유</string>
+    <string name="action_export_to_folder">폴더로 내보내기</string>
     <string name="rename_recording_dialog_title">녹음 이름 변경</string>
     <string name="rename_recording_dialog_text">선택한 녹음의 이름을 변경합니다. 확장자는 입력할 필요가 없습니다.</string>
     <string name="rename_recording_action">이름 변경</string>

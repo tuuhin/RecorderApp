@@ -21,6 +21,7 @@
     <string name="sort_options_title">並べ替え</string>
     <string name="sort_order_title">順序</string>
     <string name="action_share">共有</string>
+    <string name="action_export_to_folder">フォルダーにエクスポート</string>
     <string name="rename_recording_dialog_title">録音の名前を変更</string>
     <string name="rename_recording_dialog_text">選択した録音の名前を変更します。拡張子は不要です。</string>
     <string name="rename_recording_action">名前を変更</string>

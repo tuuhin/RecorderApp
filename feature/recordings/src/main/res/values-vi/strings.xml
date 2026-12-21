@@ -21,6 +21,7 @@
     <string name="sort_options_title">Sắp xếp theo</string>
     <string name="sort_order_title">Thứ tự</string>
     <string name="action_share">Chia sẻ</string>
+    <string name="action_export_to_folder">Xuất ra thư mục</string>
     <string name="rename_recording_dialog_title">Đổi tên bản ghi</string>
     <string name="rename_recording_dialog_text">Đổi tên bản ghi đã chọn, không cần thêm phần mở rộng.</string>
     <string name="rename_recording_action">Đổi tên</string>

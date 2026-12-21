@@ -24,6 +24,7 @@
     <string name="sort_recordings_sheet_title">Sort Recordings</string>
     <string name="sort_recordings_sheet_desc">Sort your recording via given order</string>
     <string name="action_share">Share</string>
+    <string name="action_export_to_folder">Export</string>
     <string name="rename_recording_dialog_title">Rename Recording</string>
     <string name="rename_recording_dialog_text">Rename selected recording, no need to add extension.</string>
     <string name="rename_recording_action">Rename</string>

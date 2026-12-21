@@ -21,6 +21,7 @@
     <string name="sort_options_title">Сортировка</string>
     <string name="sort_order_title">Порядок</string>
     <string name="action_share">Поделиться</string>
+    <string name="action_export_to_folder">Экспорт в папку</string>
     <string name="rename_recording_dialog_title">Переименовать запись</string>
     <string name="rename_recording_dialog_text">Переименуйте выбранную запись. Добавлять расширение не нужно.</string>
     <string name="rename_recording_action">Переименовать</string>

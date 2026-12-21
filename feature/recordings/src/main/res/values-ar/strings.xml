@@ -21,6 +21,7 @@
     <string name="sort_options_title">الفرز حسب</string>
     <string name="sort_order_title">الترتيب</string>
     <string name="action_share">مشاركة</string>
+    <string name="action_export_to_folder">تصدير إلى مجلد</string>
     <string name="rename_recording_dialog_title">إعادة تسمية التسجيل</string>
     <string name="rename_recording_dialog_text">أعد تسمية التسجيل المحدد؛ لا حاجة لإضافة الامتداد.</string>
     <string name="rename_recording_action">إعادة تسمية</string>

@@ -21,6 +21,7 @@
     <string name="sort_options_title">Urutkan Berdasarkan</string>
     <string name="sort_order_title">Urutan</string>
     <string name="action_share">Bagikan</string>
+    <string name="action_export_to_folder">Ekspor ke folder</string>
     <string name="rename_recording_dialog_title">Ganti Nama Rekaman</string>
     <string name="rename_recording_dialog_text">Ganti nama rekaman yang dipilih; tidak perlu menambahkan ekstensi.</string>
     <string name="rename_recording_action">Ganti Nama</string>
