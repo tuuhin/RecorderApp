@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">प्लेबैक गति</string>
     <string name="player_playback_speed_subtitle">प्लेयर के लिए प्लेबैक गति सेट करें</string>
     <string name="bookmarks_list_subtitle">चिह्नित बुकमार्क की सूची</string>
+    <string name="audio_metadata_section_file">फ़ाइल</string>
+    <string name="audio_metadata_section_audio">ऑडियो</string>
+    <string name="audio_metadata_section_tags">टैग</string>
+    <string name="audio_metadata_section_location">स्थान</string>
+    <string name="audio_artwork_title">कवर</string>
+    <string name="audio_artwork_not_set">कोई कवर नहीं</string>
+    <string name="audio_artwork_set">कस्टम कवर</string>
+    <string name="audio_artwork_add">जोड़ें</string>
+    <string name="audio_artwork_change">बदलें</string>
+    <string name="audio_artwork_remove">कवर हटाएँ</string>
+    <string name="audio_artwork_loading">कवर लोड हो रहा है</string>
+    <string name="audio_artwork_crop_title">कवर क्रॉप करें</string>
+    <string name="audio_artwork_crop_hint">वर्गाकार क्षेत्र चुनने के लिए खींचें और पिंच करें</string>
+    <string name="audio_artwork_crop_apply">उपयोग करें</string>
 </resources>

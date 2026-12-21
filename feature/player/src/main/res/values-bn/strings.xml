@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">প্লেব্যাকের গতি</string>
     <string name="player_playback_speed_subtitle">প্লেয়ারের জন্য প্লেব্যাকের গতি সেট করুন</string>
     <string name="bookmarks_list_subtitle">চিহ্নিত বুকমার্কের তালিকা</string>
+    <string name="audio_metadata_section_file">ফাইল</string>
+    <string name="audio_metadata_section_audio">অডিও</string>
+    <string name="audio_metadata_section_tags">ট্যাগ</string>
+    <string name="audio_metadata_section_location">অবস্থান</string>
+    <string name="audio_artwork_title">কভার</string>
+    <string name="audio_artwork_not_set">কোনো কভার নেই</string>
+    <string name="audio_artwork_set">কাস্টম কভার</string>
+    <string name="audio_artwork_add">যোগ করুন</string>
+    <string name="audio_artwork_change">পরিবর্তন করুন</string>
+    <string name="audio_artwork_remove">কভার সরান</string>
+    <string name="audio_artwork_loading">কভার লোড হচ্ছে</string>
+    <string name="audio_artwork_crop_title">কভার ক্রপ করুন</string>
+    <string name="audio_artwork_crop_hint">বর্গাকার এলাকা বেছে নিতে টানুন এবং পিঞ্চ করুন</string>
+    <string name="audio_artwork_crop_apply">ব্যবহার করুন</string>
 </resources>

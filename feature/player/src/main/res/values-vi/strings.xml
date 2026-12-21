@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">Tốc độ phát</string>
     <string name="player_playback_speed_subtitle">Đặt tốc độ phát cho trình phát</string>
     <string name="bookmarks_list_subtitle">Danh sách dấu mốc đã đánh dấu</string>
+    <string name="audio_metadata_section_file">Tệp</string>
+    <string name="audio_metadata_section_audio">Âm thanh</string>
+    <string name="audio_metadata_section_tags">Thẻ</string>
+    <string name="audio_metadata_section_location">Vị trí</string>
+    <string name="audio_artwork_title">Ảnh bìa</string>
+    <string name="audio_artwork_not_set">Không có ảnh bìa</string>
+    <string name="audio_artwork_set">Ảnh bìa tùy chỉnh</string>
+    <string name="audio_artwork_add">Thêm</string>
+    <string name="audio_artwork_change">Thay đổi</string>
+    <string name="audio_artwork_remove">Xóa ảnh bìa</string>
+    <string name="audio_artwork_loading">Đang tải ảnh bìa</string>
+    <string name="audio_artwork_crop_title">Cắt ảnh bìa</string>
+    <string name="audio_artwork_crop_hint">Kéo và chụm để chọn vùng vuông</string>
+    <string name="audio_artwork_crop_apply">Sử dụng</string>
 </resources>

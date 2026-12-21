@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">Швидкість відтворення</string>
     <string name="player_playback_speed_subtitle">Задайте швидкість відтворення для плеєра</string>
     <string name="bookmarks_list_subtitle">Список позначених закладок</string>
+    <string name="audio_metadata_section_file">Файл</string>
+    <string name="audio_metadata_section_audio">Аудіо</string>
+    <string name="audio_metadata_section_tags">Теги</string>
+    <string name="audio_metadata_section_location">Місцеположення</string>
+    <string name="audio_artwork_title">Обкладинка</string>
+    <string name="audio_artwork_not_set">Немає обкладинки</string>
+    <string name="audio_artwork_set">Власна обкладинка</string>
+    <string name="audio_artwork_add">Додати</string>
+    <string name="audio_artwork_change">Змінити</string>
+    <string name="audio_artwork_remove">Видалити обкладинку</string>
+    <string name="audio_artwork_loading">Завантаження обкладинки</string>
+    <string name="audio_artwork_crop_title">Обрізати обкладинку</string>
+    <string name="audio_artwork_crop_hint">Перетягніть і стисніть, щоб вибрати квадратну область</string>
+    <string name="audio_artwork_crop_apply">Використати</string>
 </resources>

@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">Kecepatan Pemutaran</string>
     <string name="player_playback_speed_subtitle">Atur kecepatan pemutaran untuk pemutar</string>
     <string name="bookmarks_list_subtitle">Daftar bookmark yang ditandai</string>
+    <string name="audio_metadata_section_file">Berkas</string>
+    <string name="audio_metadata_section_audio">Audio</string>
+    <string name="audio_metadata_section_tags">Tag</string>
+    <string name="audio_metadata_section_location">Lokasi</string>
+    <string name="audio_artwork_title">Sampul</string>
+    <string name="audio_artwork_not_set">Tidak ada sampul</string>
+    <string name="audio_artwork_set">Sampul kustom</string>
+    <string name="audio_artwork_add">Tambah</string>
+    <string name="audio_artwork_change">Ubah</string>
+    <string name="audio_artwork_remove">Hapus sampul</string>
+    <string name="audio_artwork_loading">Memuat sampul</string>
+    <string name="audio_artwork_crop_title">Potong sampul</string>
+    <string name="audio_artwork_crop_hint">Geser dan cubit untuk memilih area persegi</string>
+    <string name="audio_artwork_crop_apply">Gunakan</string>
 </resources>

@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">Vitesse de lecture</string>
     <string name="player_playback_speed_subtitle">Définissez la vitesse de lecture du lecteur</string>
     <string name="bookmarks_list_subtitle">Liste des signets enregistrés</string>
+    <string name="audio_metadata_section_file">Fichier</string>
+    <string name="audio_metadata_section_audio">Audio</string>
+    <string name="audio_metadata_section_tags">Étiquettes</string>
+    <string name="audio_metadata_section_location">Emplacement</string>
+    <string name="audio_artwork_title">Pochette</string>
+    <string name="audio_artwork_not_set">Aucune pochette</string>
+    <string name="audio_artwork_set">Pochette personnalisée</string>
+    <string name="audio_artwork_add">Ajouter</string>
+    <string name="audio_artwork_change">Modifier</string>
+    <string name="audio_artwork_remove">Supprimer la pochette</string>
+    <string name="audio_artwork_loading">Chargement de la pochette</string>
+    <string name="audio_artwork_crop_title">Recadrer la pochette</string>
+    <string name="audio_artwork_crop_hint">Faites glisser et pincez pour choisir la zone carrée</string>
+    <string name="audio_artwork_crop_apply">Utiliser</string>
 </resources>

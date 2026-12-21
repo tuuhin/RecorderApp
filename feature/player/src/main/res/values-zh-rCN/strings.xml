@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">播放速度</string>
     <string name="player_playback_speed_subtitle">设置播放器的播放速度</string>
     <string name="bookmarks_list_subtitle">已标记书签列表</string>
+    <string name="audio_metadata_section_file">文件</string>
+    <string name="audio_metadata_section_audio">音频</string>
+    <string name="audio_metadata_section_tags">标签</string>
+    <string name="audio_metadata_section_location">位置</string>
+    <string name="audio_artwork_title">封面</string>
+    <string name="audio_artwork_not_set">无封面</string>
+    <string name="audio_artwork_set">自定义封面</string>
+    <string name="audio_artwork_add">添加</string>
+    <string name="audio_artwork_change">更改</string>
+    <string name="audio_artwork_remove">移除封面</string>
+    <string name="audio_artwork_loading">正在加载封面</string>
+    <string name="audio_artwork_crop_title">裁剪封面</string>
+    <string name="audio_artwork_crop_hint">拖动并捏合以选择方形区域</string>
+    <string name="audio_artwork_crop_apply">使用</string>
 </resources>

@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">Velocidad de reproducción</string>
     <string name="player_playback_speed_subtitle">Establece la velocidad de reproducción del reproductor</string>
     <string name="bookmarks_list_subtitle">Lista de marcadores guardados</string>
+    <string name="audio_metadata_section_file">Archivo</string>
+    <string name="audio_metadata_section_audio">Audio</string>
+    <string name="audio_metadata_section_tags">Etiquetas</string>
+    <string name="audio_metadata_section_location">Ubicación</string>
+    <string name="audio_artwork_title">Carátula</string>
+    <string name="audio_artwork_not_set">Sin carátula</string>
+    <string name="audio_artwork_set">Carátula personalizada</string>
+    <string name="audio_artwork_add">Añadir</string>
+    <string name="audio_artwork_change">Cambiar</string>
+    <string name="audio_artwork_remove">Quitar carátula</string>
+    <string name="audio_artwork_loading">Cargando carátula</string>
+    <string name="audio_artwork_crop_title">Recortar carátula</string>
+    <string name="audio_artwork_crop_hint">Arrastra y pellizca para elegir el área cuadrada</string>
+    <string name="audio_artwork_crop_apply">Usar</string>
 </resources>

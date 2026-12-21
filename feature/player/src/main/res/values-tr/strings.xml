@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">Oynatma Hızı</string>
     <string name="player_playback_speed_subtitle">Oynatıcı için oynatma hızını ayarlayın</string>
     <string name="bookmarks_list_subtitle">İşaretlenen yer işaretlerinin listesi</string>
+    <string name="audio_metadata_section_file">Dosya</string>
+    <string name="audio_metadata_section_audio">Ses</string>
+    <string name="audio_metadata_section_tags">Etiketler</string>
+    <string name="audio_metadata_section_location">Konum</string>
+    <string name="audio_artwork_title">Kapak</string>
+    <string name="audio_artwork_not_set">Kapak yok</string>
+    <string name="audio_artwork_set">Özel kapak</string>
+    <string name="audio_artwork_add">Ekle</string>
+    <string name="audio_artwork_change">Değiştir</string>
+    <string name="audio_artwork_remove">Kapağı kaldır</string>
+    <string name="audio_artwork_loading">Kapak yükleniyor</string>
+    <string name="audio_artwork_crop_title">Kapağı kırp</string>
+    <string name="audio_artwork_crop_hint">Kare alanı seçmek için sürükleyin ve sıkıştırın</string>
+    <string name="audio_artwork_crop_apply">Kullan</string>
 </resources>

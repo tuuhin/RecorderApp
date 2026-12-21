@@ -63,4 +63,18 @@
     <string name="player_playback_speed_title">سرعة التشغيل</string>
     <string name="player_playback_speed_subtitle">ضبط سرعة التشغيل للمشغّل</string>
     <string name="bookmarks_list_subtitle">قائمة الإشارات المرجعية المحددة</string>
+    <string name="audio_metadata_section_file">ملف</string>
+    <string name="audio_metadata_section_audio">الصوت</string>
+    <string name="audio_metadata_section_tags">الوسوم</string>
+    <string name="audio_metadata_section_location">الموقع</string>
+    <string name="audio_artwork_title">الغلاف</string>
+    <string name="audio_artwork_not_set">لا يوجد غلاف</string>
+    <string name="audio_artwork_set">غلاف مخصص</string>
+    <string name="audio_artwork_add">إضافة</string>
+    <string name="audio_artwork_change">تغيير</string>
+    <string name="audio_artwork_remove">إزالة الغلاف</string>
+    <string name="audio_artwork_loading">جارٍ تحميل الغلاف</string>
+    <string name="audio_artwork_crop_title">قص الغلاف</string>
+    <string name="audio_artwork_crop_hint">اسحب وقرّب لاختيار المنطقة المربعة</string>
+    <string name="audio_artwork_crop_apply">استخدام</string>
 </resources>
