@@ -5,9 +5,7 @@ import android.os.Build
 import android.util.Log
 import androidx.activity.result.IntentSenderRequest
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.eva.feature_recordings.rename.state.RenamePermissionEvent
 import com.eva.feature_recordings.rename.state.RenameRecordingEvent
 import com.eva.feature_recordings.rename.state.RenameRecordingState
@@ -18,8 +16,10 @@ import com.eva.navigation.NavDialogs
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.use_case.usecases.RenameRecordingUseCase
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -33,15 +33,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
-@HiltViewModel
-internal class RenameDialogViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = RenameDialogViewModel.Factory::class)
+internal class RenameDialogViewModel @AssistedInject constructor(
     private val renameUseCase: RenameRecordingUseCase,
     private val recordingsProvider: VoiceRecordingsProvider,
-    private val savedStateHandle: SavedStateHandle,
+    @Assisted private val route: NavDialogs.RenameRecordingDialog,
 ) : AppViewModel() {
-
-    private val route: NavDialogs.RenameRecordingDialog
-        get() = savedStateHandle.toRoute()
 
     private val recordingId: Long
         get() = route.recordingId
@@ -163,5 +160,11 @@ internal class RenameDialogViewModel @Inject constructor(
             )
         }
         viewModelScope.launch { _permissionEvent.emit(request) }
+    }
+
+    @AssistedFactory
+    interface Factory {
+
+        fun create(route: NavDialogs.RenameRecordingDialog): RenameDialogViewModel
     }
 }

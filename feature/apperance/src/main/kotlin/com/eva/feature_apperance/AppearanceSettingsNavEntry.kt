@@ -1,0 +1,32 @@
+package com.eva.feature_apperance
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
+import com.eva.navigation.NavDestinations
+import com.eva.navigation.builder.NavDestinationBuilder
+import com.eva.navigation.composales.BackArrow
+import javax.inject.Inject
+
+internal class AppearanceSettingsNavEntry @Inject constructor() : NavDestinationBuilder {
+
+    override fun EntryProviderScope<NavKey>.navEntry(backStack: NavBackStack<NavKey>) =
+        entry<NavDestinations.AppearanceSettings> {
+            val appearanceViewModel = hiltViewModel<AppearanceSettingsViewModel>()
+            val appearanceSettings by appearanceViewModel.settings.collectAsStateWithLifecycle()
+
+            CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
+                AppearanceSettingsScreen(
+                    settings = appearanceSettings,
+                    onEvent = appearanceViewModel::onEvent,
+                    navigation = { BackArrow(backStack) },
+                )
+            }
+        }
+}

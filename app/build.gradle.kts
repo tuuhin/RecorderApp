@@ -117,7 +117,7 @@ baselineProfile {
 dependencies {
 
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.navigation.compose)
+    implementation(libs.bundles.navigation3)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)
@@ -147,6 +147,8 @@ dependencies {
     implementation(project(":feature:apperance"))
     // android testing
     androidTestImplementation(libs.androidx.runner)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.assertk)
     // baseline profile producer module
     baselineProfile(project(":baselineprofile"))
     // leakcanary
