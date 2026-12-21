@@ -21,6 +21,7 @@
     <string name="sort_options_title">Сортувати за</string>
     <string name="sort_order_title">Порядок</string>
     <string name="action_share">Поділитися</string>
+    <string name="action_export_to_folder">Експортувати до папки</string>
     <string name="rename_recording_dialog_title">Перейменувати запис</string>
     <string name="rename_recording_dialog_text">Перейменуйте вибраний запис. Додавати розширення не потрібно.</string>
     <string name="rename_recording_action">Перейменувати</string>

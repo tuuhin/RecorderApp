@@ -14,6 +14,7 @@ dependencies {
 	implementation(project(":data:recordings"))
 
 	// testing
+    androidTestImplementation(libs.assertk)
 	androidTestImplementation(libs.androidx.espresso.intents)
 
 }

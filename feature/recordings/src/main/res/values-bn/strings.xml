@@ -21,6 +21,7 @@
     <string name="sort_options_title">অনুসারে সাজান</string>
     <string name="sort_order_title">ক্রমের ধরন</string>
     <string name="action_share">শেয়ার করুন</string>
+    <string name="action_export_to_folder">ফোল্ডারে রপ্তানি করুন</string>
     <string name="rename_recording_dialog_title">বর্তমানে নির্বাচিত রেকর্ডিংয়ের নাম পরিবর্তন করুন</string>
     <string name="rename_recording_dialog_text">বর্তমানে নির্বাচিত রেকর্ডিংয়ের নাম পরিবর্তন করুন</string>
     <string name="rename_recording_action">নাম পরিবর্তন করুন</string>

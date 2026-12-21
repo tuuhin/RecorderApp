@@ -21,6 +21,7 @@
     <string name="sort_options_title">Sıralama Ölçütü</string>
     <string name="sort_order_title">Sıralama Yönü</string>
     <string name="action_share">Paylaş</string>
+    <string name="action_export_to_folder">Klasöre Dışa Aktar</string>
     <string name="rename_recording_dialog_title">Kaydı Yeniden Adlandır</string>
     <string name="rename_recording_dialog_text">Seçilen kaydı yeniden adlandırın, uzantı eklemenize gerek yoktur.</string>
     <string name="rename_recording_action">Yeniden Adlandır</string>

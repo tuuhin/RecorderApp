@@ -21,6 +21,7 @@
     <string name="sort_options_title">Trier par</string>
     <string name="sort_order_title">Ordre</string>
     <string name="action_share">Partager</string>
+    <string name="action_export_to_folder">Exporter vers un dossier</string>
     <string name="rename_recording_dialog_title">Renommer l’enregistrement</string>
     <string name="rename_recording_dialog_text">Renommez l’enregistrement sélectionné, sans ajouter d’extension.</string>
     <string name="rename_recording_action">Renommer</string>

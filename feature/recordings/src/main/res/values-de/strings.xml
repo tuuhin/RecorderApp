@@ -21,6 +21,7 @@
     <string name="sort_options_title">Sortieren nach</string>
     <string name="sort_order_title">Reihenfolge</string>
     <string name="action_share">Teilen</string>
+    <string name="action_export_to_folder">In Ordner exportieren</string>
     <string name="rename_recording_dialog_title">Aufnahme umbenennen</string>
     <string name="rename_recording_dialog_text">Benenne die ausgewählte Aufnahme um. Eine Dateiendung musst du nicht hinzufügen.</string>
     <string name="rename_recording_action">Umbenennen</string>

@@ -21,6 +21,7 @@
     <string name="sort_options_title">क्रमबद्ध करें</string>
     <string name="sort_order_title">क्रम का प्रकार</string>
     <string name="action_share">साझा करें</string>
+    <string name="action_export_to_folder">फ़ोल्डर में निर्यात करें</string>
     <string name="rename_recording_dialog_title">रिकॉर्डिंग का नाम बदलें</string>
     <string name="rename_recording_dialog_text">चयनित रिकॉर्डिंग का नाम बदलें, एक्सटेंशन जोड़ने की आवश्यकता नहीं है।</string>
     <string name="rename_recording_action">नाम बदलें</string>
