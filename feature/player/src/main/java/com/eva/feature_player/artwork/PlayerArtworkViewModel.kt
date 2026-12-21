@@ -4,14 +4,14 @@ import android.app.RecoverableSecurityException
 import android.os.Build
 import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.viewModelScope
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.artwork.events.ArtworkPermissionEvent
 import com.eva.feature_player.artwork.manager.ArtworkManager
 import com.eva.feature_player.artwork.state.ArtworkCropState
 import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.ui.viewmodel.AppViewModel
-import com.eva.ui.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel

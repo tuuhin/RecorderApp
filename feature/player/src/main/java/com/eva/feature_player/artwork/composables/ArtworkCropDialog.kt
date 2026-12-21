@@ -53,10 +53,11 @@ import coil3.annotation.ExperimentalCoilApi
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_player.R
 import com.eva.feature_player.artwork.ArtworkCropRect
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
 import kotlin.math.max
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun ArtworkCropDialog(
@@ -234,7 +235,7 @@ private fun ArtworkCropDialogContent(
                     contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.ExtraSmallContainerHeight, false),
                 ) {
                     Text(
-                        text = stringResource(R.string.action_cancel),
+                        text = stringResource(UiR.string.action_cancel),
                         style = ButtonDefaults.textStyleFor(ButtonDefaults.ExtraSmallContainerHeight),
                     )
                 }

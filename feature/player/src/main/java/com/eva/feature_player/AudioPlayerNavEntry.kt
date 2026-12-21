@@ -2,6 +2,7 @@ package com.eva.feature_player
 
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -17,6 +18,9 @@ import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
+import com.eva.feature_player.artwork.ArtworkWritePermissionHandler
+import com.eva.feature_player.artwork.PlayerArtworkViewModel
+import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.bookmarks.BookMarksViewModel
 import com.eva.feature_player.bookmarks.BookmarksViewmodelFactory
 import com.eva.feature_player.composable.ControllerLifeCycleObserver
@@ -63,8 +67,11 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
             val speechEnhancementViewModel = hiltViewModel<SpeechEnhancementViewModel>()
             val speechEnhancementState by speechEnhancementViewModel.uiState.collectAsStateWithLifecycle()
 
+            val artworkViewModel = hiltViewModel<PlayerArtworkViewModel>()
+
             val visuals by visualsViewModel.fullVisualization.collectAsStateWithLifecycle()
             val contentState by metaDataViewmodel.loadState.collectAsStateWithLifecycle()
+            val artworkState by artworkViewModel.artworkState.collectAsStateWithLifecycle()
 
             // player states
             val trackData by playerViewModel.trackData.collectAsStateWithLifecycle()
@@ -86,6 +93,7 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                 eventsFlow = {
                     merge(
                         metaDataViewmodel.uiEvent,
+                        artworkViewModel.uiEvent,
                         visualsViewModel.uiEvent,
                         playerViewModel.uiEvent,
                         bookmarkViewmodel.uiEvent,
@@ -94,6 +102,17 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                 },
                 onNavigateBack = { backStack.removeLastOrNull() },
             )
+
+            ArtworkWritePermissionHandler(
+                permissionEvents = artworkViewModel::permissionEvents,
+                onPermissionResult = { isGranted ->
+                    artworkViewModel.onEvent(ArtworkEvents.OnWritePermissionResult(isGranted))
+                },
+            )
+
+            LaunchedEffect(artworkState.thumbnail?.bytes) {
+                playerViewModel.onUpdateArtwork(artworkState.thumbnail?.bytes)
+            }
 
             val lifeCycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
 
@@ -110,6 +129,8 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                     isPlayerPlaying = isPlaying,
                     bookMarkState = bookMarkState,
                     isAppActionsEnabled = route.appActionsEnabled,
+                    artworkState = artworkState,
+                    onArtworkEvent = artworkViewModel::onEvent,
                     onFileEvent = metaDataViewmodel::onFileEvent,
                     onPlayerEvents = playerViewModel::onPlayerEvents,
                     onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,

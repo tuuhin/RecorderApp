@@ -21,14 +21,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.window.DialogProperties
 import com.eva.bookmarks.domain.AudioBookmarkModel
+import com.eva.feature_player.R
 import com.eva.feature_player.bookmarks.composable.AddBookmarkDialogContent
 import com.eva.feature_player.bookmarks.composable.AudioBookmarkSheet
 import com.eva.feature_player.bookmarks.state.BookMarkEvents
 import com.eva.feature_player.bookmarks.state.CreateBookmarkState
 import com.eva.player.domain.model.PlayerTrackData
-import com.eva.ui.R
 import kotlin.time.Duration
 import kotlinx.collections.immutable.ImmutableList
+import com.eva.designsystem.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -95,7 +96,7 @@ private fun PlayerBookMarks(
                 elevation = ButtonDefaults.filledTonalButtonElevation(),
             ) {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_boomark_add),
+                    painter = painterResource(id = UiR.drawable.ic_boomark_add),
                     contentDescription = stringResource(id = R.string.player_action_show_bookmarks),
                     modifier = Modifier.size(SplitButtonDefaults.TrailingIconSize),
                 )

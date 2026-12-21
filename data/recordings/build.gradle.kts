@@ -1,24 +1,24 @@
 plugins {
-	alias(libs.plugins.recorderapp.android.library)
-	alias(libs.plugins.recorderapp.hilt)
+    alias(libs.plugins.recorderapp.android.library)
+    alias(libs.plugins.recorderapp.hilt)
 }
 
 android {
-	namespace = "com.eva.recordings"
+    namespace = "com.eva.recordings"
 
-	buildFeatures {
-		buildConfig = true
-	}
+    buildFeatures {
+        buildConfig = true
+    }
 }
 
 dependencies {
-	// activity
-	implementation(libs.androidx.activity.compose)
-	//local
-	implementation(project(":core:utils"))
+    // activity
+    implementation(libs.androidx.activity.compose)
+    //local
+    implementation(project(":core:foundation"))
     implementation(project(":data:audio-tagger"))
-	implementation(project(":data:database"))
-	implementation(project(":data:datastore"))
+    implementation(project(":data:database"))
+    implementation(project(":data:datastore"))
     implementation(project(":data:location-core"))
-	implementation(project(":data:categories"))
+    implementation(project(":data:categories"))
 }

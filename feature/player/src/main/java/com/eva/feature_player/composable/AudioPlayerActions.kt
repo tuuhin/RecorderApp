@@ -31,12 +31,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_player.R
 import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerPlayBackSpeed
 import com.eva.player.domain.model.PlayerState
 import com.eva.player_shared.composables.AnimatedPlayPauseButton
-import com.eva.ui.R
-import com.eva.ui.theme.RecorderAppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

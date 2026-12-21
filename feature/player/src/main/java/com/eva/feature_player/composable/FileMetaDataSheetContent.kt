@@ -25,18 +25,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_player.R
 import com.eva.feature_player.artwork.composables.ArtworkCropDialog
 import com.eva.feature_player.artwork.composables.ArtworkMetadataItem
 import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.artwork.state.ArtworkCropState
 import com.eva.feature_player.artwork.state.ArtworkUIState
+import com.eva.foundation.time.LocalTimeFormats
 import com.eva.player_shared.util.PlayerPreviewFakes
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.ui.R
-import com.eva.ui.composables.AppSheetDefaults
-import com.eva.ui.composables.SheetTitleBar
-import com.eva.ui.theme.RecorderAppTheme
-import com.eva.utils.LocalTimeFormats
 import kotlinx.datetime.format
 
 @Composable

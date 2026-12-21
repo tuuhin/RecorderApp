@@ -31,8 +31,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
+import com.eva.feature_player.R
 import com.eva.player.domain.model.PlayerPlayBackSpeed
-import com.eva.ui.R
 
 @Composable
 internal fun PlayerSecondaryActionsRow(
