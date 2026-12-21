@@ -96,6 +96,7 @@ internal class ModelDownloadManagerImpl(
 
         // check the hash for each files
         for ((name, _, checksum) in files) {
+            currentCoroutineContext().ensureActive()
             if (!SHA256_REGEX.matches(checksum.trim().lowercase()))
                 throw IllegalStateException("Invalid checksum for file: $name")
         }
@@ -294,6 +295,7 @@ internal class ModelDownloadManagerImpl(
                 fs.deleteRecursively(filePath)
                 Log.d(TAG, "FILE AT PATH :$filePath REMOVED SUCCESSFULLY")
             } catch (e: Exception) {
+                if (e is CancellationException) throw e
                 Log.e(TAG, "ERROR WHILE DELETING: $filePath", e)
             }
         }

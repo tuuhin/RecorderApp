@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.TimeZoneContext
 
 private const val LOGGER_TAG = "VOICE_RECORDINGS_PROVIDER"
 
@@ -44,7 +45,8 @@ internal class VoiceRecordingsProviderImpl(
     private val context: Context,
     private val fileSettingsRepo: RecorderFileSettingsRepo,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-) : RecordingsContentResolverWrapper(context, ioDispatcher), VoiceRecordingsProvider {
+    timeZoneContext: TimeZoneContext,
+) : RecordingsContentResolverWrapper(context, ioDispatcher, timeZoneContext), VoiceRecordingsProvider {
 
     private fun recordingFlowWithExternalReadEnabled(allowExternalRead: Boolean)
         : Flow<VoiceRecordingModels> {

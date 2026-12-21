@@ -41,6 +41,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.TimeZoneContext
 
 private const val LOGGER_TAG = "TRASHED_RECORDINGS_PROVIDER"
 
@@ -49,8 +50,9 @@ internal class TrashRecordingsProviderImpl(
     private val context: Context,
     private val recordingsDao: RecordingsMetadataDao,
     private val fileSettingsRepo: RecorderFileSettingsRepo,
+    timeZoneContext: TimeZoneContext,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-) : RecordingsContentResolverWrapper(context, ioDispatcher), TrashRecordingsProvider {
+) : RecordingsContentResolverWrapper(context, ioDispatcher, timeZoneContext), TrashRecordingsProvider {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override val trashedRecordingsFlow: Flow<ResourcedTrashRecordingModels>

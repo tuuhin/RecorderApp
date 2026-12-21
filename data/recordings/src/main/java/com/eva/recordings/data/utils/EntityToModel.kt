@@ -7,12 +7,12 @@ import com.eva.database.entity.TrashFileEntity
 import com.eva.recordings.domain.models.ExtraRecordingMetadataModel
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.recordings.domain.models.TrashRecordingModel
-import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.ExperimentalTime
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 
 internal fun RecordingsMetaDataEntity.toModel(): ExtraRecordingMetadataModel =
 	ExtraRecordingMetadataModel(
@@ -34,15 +34,15 @@ internal fun TrashRecordingModel.toEntity() = TrashFileEntity(
 	file = fileUri
 )
 
-internal fun TrashFileEntity.toModel() = TrashRecordingModel(
-	id = id,
-	title = title,
-	displayName = displayName,
-	mimeType = mimeType,
-	recordedAt = dateAdded,
-	fileUri = file,
-	expiresAt = expiresAt ?: Clock.System.now().plus(7.days)
-		.toLocalDateTime(TimeZone.currentSystemDefault())
+internal fun TrashFileEntity.toModel(timeZone: TimeZone) = TrashRecordingModel(
+    id = id,
+    title = title,
+    displayName = displayName,
+    mimeType = mimeType,
+    recordedAt = dateAdded,
+    fileUri = file,
+    expiresAt = expiresAt ?: Clock.System.now().plus(7.days)
+        .toLocalDateTime(timeZone),
 )
 
 internal fun RecordedVoiceModel.toEntity(expires: LocalDateTime, fileUri: String) = TrashFileEntity(

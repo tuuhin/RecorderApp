@@ -16,28 +16,31 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.datetime.TimeZoneContext
 
 @Module
 @InstallIn(SingletonComponent::class)
 object RecorderTaskModule {
 
-	@Provides
-	@Singleton
-	fun providesUriPathCorrectorTask(
-		@ApplicationContext context: Context,
-		provider: VoiceRecordingsProvider,
-	): RecordingPathCorrectionTask = RecordingsPathCorrectionTaskImpl(context, provider)
+    @Provides
+    @Singleton
+    fun providesUriPathCorrectorTask(
+        @ApplicationContext context: Context,
+        provider: VoiceRecordingsProvider,
+    ): RecordingPathCorrectionTask = RecordingsPathCorrectionTaskImpl(context, provider)
 
-	@Provides
-	@Singleton
-	fun providesRemoveTrashTask(provider: TrashRecordingsProvider): RemoveTrashRecordingTask =
-		RemoveTrashRecordingTaskImpl(provider)
+    @Provides
+    @Singleton
+    fun providesRemoveTrashTask(
+        provider: TrashRecordingsProvider,
+        timeZoneContext: TimeZoneContext,
+    ): RemoveTrashRecordingTask = RemoveTrashRecordingTaskImpl(provider, timeZoneContext)
 
 
-	@Provides
-	@Singleton
-	fun providesSaveEditItem(
-		@ApplicationContext context: Context,
-		recordingDao: RecordingsMetadataDao
-	): SaveEditMediaItemTask = SaveEditMediaItemTaskImpl(context, recordingDao)
+    @Provides
+    @Singleton
+    fun providesSaveEditItem(
+        @ApplicationContext context: Context,
+        recordingDao: RecordingsMetadataDao,
+    ): SaveEditMediaItemTask = SaveEditMediaItemTaskImpl(context, recordingDao)
 }

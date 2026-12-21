@@ -41,14 +41,15 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 
 internal class PlayerFileProviderImpl(
     private val context: Context,
     private val extractor: AudioInfoExtractor,
+    timeZoneContext: TimeZoneContext,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-) : RecordingsContentResolverWrapper(context, ioDispatcher), PlayerFileProvider {
+) : RecordingsContentResolverWrapper(context, ioDispatcher, timeZoneContext), PlayerFileProvider {
 
     private val _projection: Array<String>
         get() = arrayOf(
@@ -234,8 +235,9 @@ internal class PlayerFileProviderImpl(
                 null
             }
         }
-        return lastModified?.milliseconds?.toLocalDateTime()
-            ?: Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        val timeZone = timeZoneContext.currentTimeZone()
+        return lastModified?.milliseconds?.toLocalDateTime(timeZone)
+            ?: Clock.System.now().toLocalDateTime(timeZone)
     }
 
     private suspend fun Uri.readDuration(): Duration {
@@ -279,6 +281,7 @@ internal class PlayerFileProviderImpl(
         val relPath = cursor.getString(pathColumn)
         val mimeType = cursor.getString(mimeTypeColumn)
         val contentUri = ContentUris.withAppendedId(RecordingsConstants.AUDIO_VOLUME_URI, id)
+        val timeZone = timeZoneContext.currentTimeZone()
 
         AudioFileModel(
             id = id,
@@ -287,7 +290,7 @@ internal class PlayerFileProviderImpl(
             duration = duration.milliseconds,
             size = size,
             fileUri = contentUri.toString(),
-            lastModified = lastModified.seconds.toLocalDateTime(),
+            lastModified = lastModified.seconds.toLocalDateTime(timeZone),
             path = relPath,
             mimeType = mimeType,
         )

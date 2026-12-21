@@ -42,7 +42,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 
 private const val TAG = "TRASH_RECORDING_PROVIDER"
@@ -51,8 +51,9 @@ internal class TrashRecordingsProviderApi29Impl(
     private val context: Context,
     private val trashMediaDao: TrashFileDao,
     private val recordingsDao: RecordingsMetadataDao,
+    timeZoneContext: TimeZoneContext,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
-) : RecordingsContentResolverWrapper(context, ioDispatcher), TrashRecordingsProvider {
+) : RecordingsContentResolverWrapper(context, ioDispatcher, timeZoneContext), TrashRecordingsProvider {
 
     private val folderName = "trash_recordings"
 
@@ -61,21 +62,23 @@ internal class TrashRecordingsProviderApi29Impl(
 
     private val thirtyDaysLater: LocalDateTime
         get() = Clock.System.now().plus(30.days)
-            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .toLocalDateTime(timeZoneContext.currentTimeZone())
 
     override val trashedRecordingsFlow: Flow<ResourcedTrashRecordingModels>
         get() = trashMediaDao.getAllTrashFilesFlow()
             .flowOn(ioDispatcher)
             .map { entries ->
-                val result = entries.map(TrashFileEntity::toModel)
+                val timeZone = timeZoneContext.currentTimeZone()
+                val result = entries.map { it.toModel(timeZone) }
                 Resource.Success<TrashVoiceRecordings, Nothing>(result)
             }
 
     override suspend fun getTrashedVoiceRecordings(queryOthers: Boolean): ResourcedTrashRecordingModels {
         return withContext(ioDispatcher) {
             try {
+                val timeZone = timeZoneContext.currentTimeZone()
                 val trashedItems = trashMediaDao.getAllTrashFiles()
-                    .map(TrashFileEntity::toModel)
+                    .map { it.toModel(timeZone) }
                 Resource.Success(trashedItems)
             } catch (e: SQLException) {
                 Resource.Error(e, "SQL EXCEPTION")

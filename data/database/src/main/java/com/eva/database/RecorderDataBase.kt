@@ -24,6 +24,7 @@ import com.eva.database.entity.RecordingsMetaDataEntity
 import com.eva.database.entity.STTModelEntity
 import com.eva.database.entity.TrashFileEntity
 import kotlinx.coroutines.Dispatchers
+import kotlinx.datetime.TimeZoneContext
 
 
 @Database(
@@ -83,7 +84,10 @@ abstract class RecorderDataBase : RoomDatabase() {
         private val sttStausConvertors = STTModelConvertors()
         private val transcriptionConvertors = TranscriptionSourceAndStatusConvertors()
 
-        fun createDataBase(context: Context): RecorderDataBase {
+        fun createDataBase(
+            context: Context,
+            timeZoneContext: TimeZoneContext,
+        ): RecorderDataBase {
             return synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context,
@@ -94,20 +98,26 @@ abstract class RecorderDataBase : RoomDatabase() {
                     .addColumnTypeConverter(localDateTimeConvertor)
                     .addColumnTypeConverter(sttStausConvertors)
                     .addColumnTypeConverter(transcriptionConvertors)
-                    .addMigrations(DBMigrations.MIGRATE_5_6, DBMigrations.MIGRATE_8_9)
+                    .addMigrations(
+                        DBMigrations.migrate5To6(timeZoneContext),
+                        DBMigrations.MIGRATE_8_9,
+                    )
                     .setQueryCoroutineContext(Dispatchers.IO)
                     .build()
                     .also { db -> instance = db }
             }
         }
 
-        fun createInMemoryDatabase(context: Context): RecorderDataBase {
+        fun createInMemoryDatabase(context: Context, timeZoneContext: TimeZoneContext): RecorderDataBase {
             return Room.inMemoryDatabaseBuilder(context, RecorderDataBase::class.java)
                 .addColumnTypeConverter(localtimeConvertor)
                 .addColumnTypeConverter(localDateTimeConvertor)
                 .addColumnTypeConverter(sttStausConvertors)
                 .addColumnTypeConverter(transcriptionConvertors)
-                .addMigrations(DBMigrations.MIGRATE_5_6, DBMigrations.MIGRATE_8_9)
+                .addMigrations(
+                    DBMigrations.migrate5To6(timeZoneContext),
+                    DBMigrations.MIGRATE_8_9,
+                )
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build()
         }

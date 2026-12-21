@@ -14,6 +14,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.datetime.TimeZoneContext
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -22,7 +23,8 @@ object DatabaseModule {
 	@Singleton
 	fun providesRoomDatabase(
 		@ApplicationContext context: Context,
-	): RecorderDataBase = RecorderDataBase.createDataBase(context)
+        timeZoneContext: TimeZoneContext,
+    ): RecorderDataBase = RecorderDataBase.createDataBase(context, timeZoneContext)
 
 	@Provides
 	@Singleton

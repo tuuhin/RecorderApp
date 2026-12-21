@@ -23,12 +23,13 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 
 internal class RecordingsTranscriptionProviderImpl(
     private val transcriptionDao: RecordingsTranscriptionDao,
     private val recordingsProvider: RecordingsSecondaryDataProvider,
+    private val timeZoneContext: TimeZoneContext,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : RecordingsTranscriptionProvider {
 
@@ -81,7 +82,7 @@ internal class RecordingsTranscriptionProviderImpl(
                     modelLocale = modelLocale,
                     source = if (isRealtime) TranscriptionSource.REALTIME else TranscriptionSource.GENERATED,
                     status = status,
-                    createdAt = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
+                    createdAt = Clock.System.now().toLocalDateTime(timeZoneContext.currentTimeZone()),
                 )
 
                 transcriptionDao.replaceTranscription(entity, blocks.map { it.toEntity() })

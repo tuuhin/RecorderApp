@@ -32,6 +32,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.datetime.TimeZoneContext
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -49,7 +50,12 @@ object RecordingsProviderModule {
     fun providesRecordingsProvider(
         @ApplicationContext context: Context,
         fileSettingsRepo: RecorderFileSettingsRepo,
-    ): VoiceRecordingsProvider = VoiceRecordingsProviderImpl(context, fileSettingsRepo)
+        timeZoneContext: TimeZoneContext,
+    ): VoiceRecordingsProvider = VoiceRecordingsProviderImpl(
+        context = context,
+        fileSettingsRepo = fileSettingsRepo,
+        timeZoneContext = timeZoneContext,
+    )
 
     @Provides
     @Singleton
@@ -58,12 +64,19 @@ object RecordingsProviderModule {
         trashMetaData: TrashFileDao,
         metadataDao: RecordingsMetadataDao,
         fileSettingsRepo: RecorderFileSettingsRepo,
+        timeZoneContext: TimeZoneContext,
     ): TrashRecordingsProvider = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-        TrashRecordingsProviderImpl(context = context, recordingsDao = metadataDao, fileSettingsRepo = fileSettingsRepo)
+        TrashRecordingsProviderImpl(
+            context = context,
+            recordingsDao = metadataDao,
+            fileSettingsRepo = fileSettingsRepo,
+            timeZoneContext = timeZoneContext,
+        )
     else TrashRecordingsProviderApi29Impl(
         context = context,
         trashMediaDao = trashMetaData,
         recordingsDao = metadataDao,
+        timeZoneContext = timeZoneContext,
     )
 
     @Provides
@@ -79,7 +92,8 @@ object RecordingsProviderModule {
     fun providesPlayerFileProvider(
         @ApplicationContext context: Context,
         extractor: AudioInfoExtractor,
-    ): PlayerFileProvider = PlayerFileProviderImpl(context, extractor)
+        timeZoneContext: TimeZoneContext,
+    ): PlayerFileProvider = PlayerFileProviderImpl(context, extractor, timeZoneContext)
 
     @Provides
     @Singleton

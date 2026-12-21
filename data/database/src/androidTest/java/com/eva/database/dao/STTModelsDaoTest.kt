@@ -7,6 +7,7 @@ import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
 import com.eva.database.entity.STTModelEntity
+import com.eva.testing.runtime.TestTimeZoneContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import javax.inject.Inject
@@ -15,7 +16,6 @@ import kotlin.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.junit.Before
 import org.junit.Rule
@@ -34,7 +34,7 @@ class STTModelsDaoTest {
 
 	// the date column stores milliseconds, so the fixture is truncated to survive the round trip
 	private val updatedAt = Instant.fromEpochMilliseconds(Clock.System.now().toEpochMilliseconds())
-		.toLocalDateTime(TimeZone.currentSystemDefault())
+        .toLocalDateTime(TestTimeZoneContext.currentTimeZone())
 
 	private fun createModel(
 		modelId: String = "model-1",

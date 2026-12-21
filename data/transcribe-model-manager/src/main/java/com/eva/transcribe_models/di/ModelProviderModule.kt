@@ -23,6 +23,7 @@ import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import javax.inject.Singleton
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.serialization.json.Json
 
 @Module
@@ -83,8 +84,10 @@ internal object ModelProviderModule {
     fun providesSTTModelsRepo(
         dao: STTModelsDao,
         metadataReader: AssetsMetadataReader,
+        timeZoneContext: TimeZoneContext,
     ): STTModelsRepository = STTModelsRepositoryImpl(
         dao = dao,
         assetsMetadataReader = metadataReader,
+        timeZoneContext = timeZoneContext,
     )
 }

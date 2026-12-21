@@ -33,7 +33,7 @@ internal fun encodeFilesManifest(
 }
 
 internal fun STTModel.toEntity(
-    timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    timeZone: TimeZone,
 ): STTModelEntity = STTModelEntity(
     modelId = modelId,
     name = name,
@@ -93,7 +93,7 @@ internal fun STTModelEntity.toModel(): STTModel {
 }
 
 internal fun ModelMetadataDao.toEntity(
-    timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    timeZone: TimeZone,
 ): STTModelEntity = STTModelEntity(
     modelId = modelId,
     name = name,
@@ -112,7 +112,7 @@ internal fun ModelMetadataDao.toEntity(
 )
 
 internal fun TranscriptionExtrasMetadataDao.toEntity(
-    timeZone: TimeZone = TimeZone.currentSystemDefault(),
+    timeZone: TimeZone,
 ): STTModelEntity = STTModelEntity(
     modelId = utilId,
     name = name,

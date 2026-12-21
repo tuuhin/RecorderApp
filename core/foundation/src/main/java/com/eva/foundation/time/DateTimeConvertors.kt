@@ -33,9 +33,8 @@ fun LocalTime.roundToClosestSeconds(): LocalTime {
     }
 }
 
-fun Duration.toLocalDateTime(): LocalDateTime =
-    Instant.fromEpochMilliseconds(inWholeMilliseconds)
-        .toLocalDateTime(TimeZone.currentSystemDefault())
+fun Duration.toLocalDateTime(timeZone: TimeZone): LocalDateTime =
+    Instant.fromEpochMilliseconds(inWholeMilliseconds).toLocalDateTime(timeZone)
 
 fun Duration.toLocalTime(): LocalTime {
     val totalSeconds = inWholeSeconds

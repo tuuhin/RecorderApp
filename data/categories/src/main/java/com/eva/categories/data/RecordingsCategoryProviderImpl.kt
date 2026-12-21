@@ -2,6 +2,7 @@ package com.eva.categories.data
 
 import android.content.Context
 import android.database.sqlite.SQLiteException
+import com.eva.categories.R
 import com.eva.categories.domain.exceptions.RecordingCategoryNotFoundException
 import com.eva.categories.domain.exceptions.UnModifiableRecordingCategoryException
 import com.eva.categories.domain.models.CategoryColor
@@ -13,25 +14,23 @@ import com.eva.database.dao.RecordingCategoryDao
 import com.eva.database.entity.RecordingCategoryEntity
 import com.eva.foundation.result.Resource
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
-import com.eva.categories.R
 
 internal class RecordingsCategoryProviderImpl(
 	private val context: Context,
 	private val categoryDao: RecordingCategoryDao,
+    private val timeZoneContext: TimeZoneContext,
 ) : RecordingCategoryProvider {
 
-	@OptIn(ExperimentalTime::class)
 	private val localtimeNow: LocalDateTime
-		get() = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        get() = Clock.System.now().toLocalDateTime(timeZoneContext.currentTimeZone())
 
 	override val recordingCategoryAsResourceFlow: Flow<Resource<RecordingCategoriesModels, Exception>>
 		get() = categoryDao.getAllCategoryAsFlow()
@@ -60,6 +59,7 @@ internal class RecordingsCategoryProviderImpl(
 		} catch (e: SQLiteException) {
 			Resource.Error(e, "SQL EXCEPTION")
 		} catch (e: Exception) {
+            if (e is CancellationException) throw e
 			e.printStackTrace()
 			Resource.Error(e)
 		}

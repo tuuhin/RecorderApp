@@ -9,13 +9,12 @@ import androidx.test.platform.app.InstrumentationRegistry
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isTrue
+import com.eva.testing.runtime.TestTimeZoneContext
 import java.io.File
 import kotlin.time.Clock
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.offsetAt
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -38,7 +37,7 @@ class DBMigrationsTests {
 
     private val offsetMs: Long
         get() {
-            val timeZone = TimeZone.currentSystemDefault()
+            val timeZone = TestTimeZoneContext.currentTimeZone()
             val instant = Clock.System.now()
 
             val utcOffset = timeZone.offsetAt(instant)
@@ -297,7 +296,7 @@ class DBMigrationsTests {
         }
         db.close()
 
-        db = testHelper.runMigrationsAndValidate(8, listOf(DBMigrations.MIGRATE_5_6))
+        db = testHelper.runMigrationsAndValidate(8, listOf(DBMigrations.migrate5To6(TestTimeZoneContext)))
         advanceUntilIdle()
 
         db.prepare("SELECT DATE_ADDED, DATE_EXPIRES FROM trash_files_data_table").use { statement ->
@@ -327,7 +326,7 @@ class DBMigrationsTests {
         }
         db.close()
 
-        db = testHelper.runMigrationsAndValidate(6, listOf(DBMigrations.MIGRATE_5_6))
+        db = testHelper.runMigrationsAndValidate(6, listOf(DBMigrations.migrate5To6(TestTimeZoneContext)))
         advanceUntilIdle()
 
         db.prepare("SELECT BOOKMARK_TIMESTAMP FROM recording_bookmark_table").use { statement ->
@@ -354,7 +353,7 @@ class DBMigrationsTests {
         }
         db.close()
 
-        db = testHelper.runMigrationsAndValidate(6, listOf(DBMigrations.MIGRATE_5_6))
+        db = testHelper.runMigrationsAndValidate(6, listOf(DBMigrations.migrate5To6(TestTimeZoneContext)))
         advanceUntilIdle()
 
         db.prepare("SELECT DATE_ADDED, DATE_EXPIRES FROM trash_files_data_table").use { statement ->

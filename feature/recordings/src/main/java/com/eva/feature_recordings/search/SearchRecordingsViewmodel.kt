@@ -5,13 +5,13 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.viewModelScope
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.categories.domain.provider.RecordingCategoryProvider
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_recordings.search.state.SearchFilterTimeOption
 import com.eva.feature_recordings.search.state.SearchRecordingScreenEvent
 import com.eva.feature_recordings.search.state.SearchRecordingScreenState
 import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.use_case.usecases.RecordingsFromCategoriesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -38,16 +38,17 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.datetime.DatePeriod
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
-import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.todayIn
 
 @HiltViewModel
 internal class SearchRecordingsViewmodel @Inject constructor(
     private val categoriesProvider: RecordingCategoryProvider,
     private val recordingsUseCase: RecordingsFromCategoriesUseCase,
+    private val timeZoneContext: TimeZoneContext,
 ) : AppViewModel() {
 
     private val _categories = MutableStateFlow(emptyList<RecordingCategoryModel>())
@@ -157,7 +158,7 @@ internal class SearchRecordingsViewmodel @Inject constructor(
         // if all is none then it's empty list
         if (query.isEmpty() && timeFilter == null) return emptyList()
 
-        val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        val today = Clock.System.todayIn(timeZoneContext.currentTimeZone())
         val yesterday = today.minus(DatePeriod(days = 1))
         val lastMonth = today.minus(DatePeriod(months = 1))
 

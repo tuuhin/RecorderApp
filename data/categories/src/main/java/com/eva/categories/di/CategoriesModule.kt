@@ -10,15 +10,17 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.datetime.TimeZoneContext
 
 @Module
 @InstallIn(SingletonComponent::class)
 object CategoriesModule {
 
-	@Provides
-	@Singleton
-	fun providesCategoriesProvider(
-		@ApplicationContext context: Context,
-		categoryDao: RecordingCategoryDao,
-	): RecordingCategoryProvider = RecordingsCategoryProviderImpl(context, categoryDao)
+    @Provides
+    @Singleton
+    fun providesCategoriesProvider(
+        @ApplicationContext context: Context,
+        categoryDao: RecordingCategoryDao,
+        timeZoneContext: TimeZoneContext,
+    ): RecordingCategoryProvider = RecordingsCategoryProviderImpl(context, categoryDao, timeZoneContext)
 }

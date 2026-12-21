@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import okio.IOException
 
@@ -34,6 +34,7 @@ import okio.IOException
 internal class STTModelsRepositoryImpl(
     private val dao: STTModelsDao,
     private val assetsMetadataReader: AssetsMetadataReader,
+    private val timeZoneContext: TimeZoneContext,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : STTModelsRepository {
 
@@ -68,7 +69,7 @@ internal class STTModelsRepositoryImpl(
 
     override suspend fun updateSTTModel(model: STTModel): Result<STTModel> {
         return try {
-            dao.updateOrInsertEntity(model.toEntity())
+            dao.updateOrInsertEntity(model.toEntity(timeZoneContext.currentTimeZone()))
             val readModel = dao.readModelById(model.modelId)
                 ?: return Result.failure(STTModelEntryUpdateFailedException())
             Result.success(readModel.toModel())
@@ -93,7 +94,7 @@ internal class STTModelsRepositoryImpl(
 
             val updatedModel =
                 model.copy(localModelURI = null, state = STTModelState.UN_AVAILABLE)
-                    .toEntity()
+                    .toEntity(timeZoneContext.currentTimeZone())
 
             dao.updateOrInsertEntity(updatedModel)
             val readModel = dao.readModelById(model.modelId)
@@ -119,9 +120,8 @@ internal class STTModelsRepositoryImpl(
         }
     }
 
-    suspend fun syncAssetsToManifest(
-        timeZone: TimeZone = TimeZone.currentSystemDefault(),
-    ): Result<Boolean> {
+    suspend fun syncAssetsToManifest(): Result<Boolean> {
+        val timeZone = timeZoneContext.currentTimeZone()
         val metadataResult = assetsMetadataReader.readModelsCatalogue()
 
         if (metadataResult.isFailure) {

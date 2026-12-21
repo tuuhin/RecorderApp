@@ -18,6 +18,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import kotlinx.datetime.TimeZoneContext
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -28,8 +29,8 @@ object OfflineTranscriptionsModule {
     fun providesRecordingsTranscriptionProvider(
         dao: RecordingsTranscriptionDao,
         recordingsProvider: RecordingsSecondaryDataProvider,
-    ): RecordingsTranscriptionProvider =
-        RecordingsTranscriptionProviderImpl(dao, recordingsProvider)
+        timeZoneContext: TimeZoneContext,
+    ): RecordingsTranscriptionProvider = RecordingsTranscriptionProviderImpl(dao, recordingsProvider, timeZoneContext)
 
     @Provides
     @Singleton

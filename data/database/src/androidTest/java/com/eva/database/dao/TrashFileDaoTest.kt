@@ -7,21 +7,21 @@ import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isGreaterThan
 import com.eva.database.entity.TrashFileEntity
+import com.eva.testing.runtime.TestTimeZoneContext
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+import javax.inject.Inject
+import kotlin.time.Clock
+import kotlin.time.Instant
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import javax.inject.Inject
-import kotlin.time.Clock
-import kotlin.time.Instant
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -35,7 +35,7 @@ class TrashFileDaoTest {
 
 	// the date column stores milliseconds, so the fixture is truncated to survive the round trip
 	private val randomDate = Instant.fromEpochMilliseconds(Clock.System.now().toEpochMilliseconds())
-		.toLocalDateTime(TimeZone.currentSystemDefault())
+        .toLocalDateTime(TestTimeZoneContext.currentTimeZone())
 
 	private fun trashFile(
 		id: Long,

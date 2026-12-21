@@ -6,17 +6,16 @@ import androidx.room3.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 import kotlin.time.Clock
-import kotlinx.datetime.TimeZone
-import kotlinx.datetime.offsetAt
+import kotlinx.datetime.TimeZoneContext
 
 object DBMigrations {
 
     // Updated the timezone issue in localtime
-    val MIGRATE_5_6 = object : Migration(5, 6) {
+    fun migrate5To6(timeZoneContext: TimeZoneContext): Migration = object : Migration(5, 6) {
 
         private val offset: Long
             get() {
-                val timeZone = TimeZone.currentSystemDefault()
+                val timeZone = timeZoneContext.currentTimeZone()
                 val instant = Clock.System.now()
 
                 val utcOffset = timeZone.offsetAt(instant)

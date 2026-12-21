@@ -13,13 +13,16 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 
 private const val TAG = "REMOVE_TRASH_RECORDING_TASK"
 
-class RemoveTrashRecordingTaskImpl(val provider: TrashRecordingsProvider) :
-	RemoveTrashRecordingTask {
+class RemoveTrashRecordingTaskImpl(
+    val provider: TrashRecordingsProvider,
+    private val timeZoneContext: TimeZoneContext,
+) : RemoveTrashRecordingTask {
 
 	override suspend fun invoke(): Result<Unit> = withContext(Dispatchers.IO) {
 		// no need to do anything for Api 30 as removing trash files is handled by the system
@@ -55,7 +58,10 @@ class RemoveTrashRecordingTaskImpl(val provider: TrashRecordingsProvider) :
 		// delete-now is always positive except the case of
 		// expires then delete-now is negative
 		val expiredByTime = items.filter { model ->
-			val deleteInstant = model.expiresAt.toInstant(TimeZone.currentSystemDefault())
+            val deleteInstant = model.expiresAt.toInstant(
+                timeZoneContext.currentTimeZone(),
+                TransitionHandler.USE_OFFSET_BEFORE,
+            )
 			val diff = deleteInstant.minus(currentInstant)
 			// the difference is less than an hour
 			diff < 1.hours

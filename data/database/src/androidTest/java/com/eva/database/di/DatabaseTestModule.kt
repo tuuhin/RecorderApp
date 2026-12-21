@@ -14,6 +14,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.hilt.testing.TestInstallIn
 import javax.inject.Singleton
+import kotlinx.datetime.TimeZoneContext
 
 @Module
 @TestInstallIn(
@@ -26,7 +27,8 @@ object DatabaseTestModule {
 	@Singleton
 	fun providesInMemoryRoomDatabase(
 		@ApplicationContext context: Context,
-	): RecorderDataBase = RecorderDataBase.createInMemoryDatabase(context)
+        timeZoneContext: TimeZoneContext,
+    ): RecorderDataBase = RecorderDataBase.createInMemoryDatabase(context, timeZoneContext)
 
 	@Provides
 	@Singleton

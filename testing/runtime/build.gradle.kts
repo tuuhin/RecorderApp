@@ -31,6 +31,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":data:database"))
+    implementation(libs.kotlinx.datetime)
     implementation(libs.hilt.android)
     implementation(libs.hilt.test)
     implementation(libs.androidx.runner)

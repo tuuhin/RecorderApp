@@ -24,10 +24,12 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.TimeZoneContext
 
 internal abstract class RecordingsContentResolverWrapper(
     private val context: Context,
     private val dispatcher: CoroutineDispatcher,
+    protected val timeZoneContext: TimeZoneContext,
 ) {
 
     val epochSeconds: Long
@@ -75,6 +77,7 @@ internal abstract class RecordingsContentResolverWrapper(
         val dataColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DATA)
         val packageNameColumn =
             cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.OWNER_PACKAGE_NAME)
+        val timeZone = timeZoneContext.currentTimeZone()
 
         return buildList {
 
@@ -103,8 +106,8 @@ internal abstract class RecordingsContentResolverWrapper(
                     displayName = displayName,
                     duration = duration.milliseconds,
                     sizeInBytes = size,
-                    modifiedAt = dateUpdated.seconds.toLocalDateTime(),
-                    recordedAt = dateAdded.seconds.toLocalDateTime(),
+                    modifiedAt = dateUpdated.seconds.toLocalDateTime(timeZone),
+                    recordedAt = dateAdded.seconds.toLocalDateTime(timeZone),
                     fileUri = uriString,
                     mimeType = mimeType,
                     owner = packageName,
@@ -123,6 +126,7 @@ internal abstract class RecordingsContentResolverWrapper(
         val expiresColumn = cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.DATE_EXPIRES)
         val ownerColumn =
             cursor.getColumnIndexOrThrow(MediaStore.Audio.AudioColumns.OWNER_PACKAGE_NAME)
+        val timeZone = timeZoneContext.currentTimeZone()
 
         return buildList {
 
@@ -143,11 +147,11 @@ internal abstract class RecordingsContentResolverWrapper(
                     id = id,
                     title = title,
                     displayName = displayName,
-                    recordedAt = dateAdded.seconds.toLocalDateTime(),
+                    recordedAt = dateAdded.seconds.toLocalDateTime(timeZone),
                     fileUri = uriString,
                     mimeType = mimeType,
                     owner = owner,
-                    expiresAt = expires.seconds.toLocalDateTime(),
+                    expiresAt = expires.seconds.toLocalDateTime(timeZone),
                 )
                 add(model)
             }
