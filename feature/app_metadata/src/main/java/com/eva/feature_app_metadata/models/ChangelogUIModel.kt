@@ -15,6 +15,24 @@ internal data class ChangelogUIModel(
 
 internal object ChangelogInfo {
 
+    private val v160: ImmutableList<ChangelogEntry> = persistentListOf(
+        ChangelogEntry(
+            id = "1_6_0_artwork",
+            title = "Custom Artwork",
+            text = "Add, change or remove cover art for any recording from its details, with a pinch-to-crop editor before saving.",
+        ),
+        ChangelogEntry(
+            id = "1_6_0_export_folder",
+            title = "Export to Folder",
+            text = "Pick any folder to save selected recordings to straight from the recordings screen.",
+        ),
+        ChangelogEntry(
+            id = "1_6_0_player_ui",
+            title = "A Better Player",
+            text = "The player and editor get refreshed Material 3 Expressive controls, tidier metadata details and smoother transitions.",
+        ),
+    )
+
     private val v160RC02: ImmutableList<ChangelogEntry> = persistentListOf(
         ChangelogEntry(
             id = "1_6_0_rc02_appearance",
@@ -38,46 +56,8 @@ internal object ChangelogInfo {
         ),
     )
 
-    private val v160RC: ImmutableList<ChangelogEntry> = persistentListOf(
-        ChangelogEntry(
-            id = "1_6_0_rc_speech_enhancer",
-            title = "Speech Enhancer",
-            text = "Remove background noise while playing back a recording, with presets for quiet rooms, offices, streets and more.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc_transcription_engine",
-            title = "Faster Transcription",
-            text = "On-device transcription now uses a new engine, with voice activity detection, punctuation and live word-by-word results.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc_transcription_settings",
-            title = "Transcription Settings",
-            text = "A dedicated screen to manage transcription models, add-ons and voice detection settings in one place.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc_lossless_editing",
-            title = "Edit Lossless Recordings",
-            text = "Lossless FLAC and WAV recordings can now be trimmed and exported like any other format.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc_languages",
-            title = "More Languages",
-            text = "Ten new languages including Arabic with right-to-left layout, plus regional variants and grammatical gender support.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc_new_ui",
-            title = "Refreshed Look",
-            text = "Updated theme with new shapes and typography throughout the app and its widgets.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc_startup",
-            title = "Quicker Startup",
-            text = "The app launches faster and animates more smoothly thanks to baseline profiles and performance tuning.",
-        ),
-    )
-
     val currentData = ChangelogUIModel(
-        new = v160RC02,
-        previous = v160RC,
+        new = v160,
+        previous = v160RC02,
     )
 }

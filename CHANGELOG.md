@@ -3,6 +3,42 @@
 All notable changes to RecorderApp will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.0] - 2026-12-22
+
+Everything merged from `dev` since `1.6.0-RC02`.
+
+### New Features
+
+- Audio artwork management: add, change and remove cover art for recordings from the details
+  sheet, with drag-and-pinch cropping, write-permission handling and live updates in the player.
+- Export recordings to a folder of your choice from the recordings screen.
+- Refreshed player and audio editor controls using Material 3 Expressive components, including
+  updated bookmarks, playback actions and metadata UI.
+
+### Bugfixes
+
+- Fixed recorder foreground service start failures by reporting an error when the service cannot
+  start.
+- Restored the player navigation flow that was missed during a merge.
+- Fixed animated width handling for the recordings bottom floating bar.
+- Simplified the navigation back arrow and added animated visibility handling.
+
+### Additional
+
+- Migrated navigation from Navigation 2 to Navigation 3, with modular destination builders,
+  feature-owned deep-link matchers, NavigationEvent back handlers and a shared ViewModel store
+  decorator.
+- Modularized the codebase: split `:core:ui` into `:core:designsystem` and feature-owned
+  resources, renamed `:core:utils` to `:core:foundation`, split location into `:core`, `:plain`
+  and `:play` modules, extracted `:data:notifications`, and moved audio tagger logic into
+  `:data:audio-tagger`.
+- Refactored shared-element transitions to support shape morphing with `PolygonShape`.
+- Adopted kotlinx-datetime new `TimeZoneContext` api across database, data providers and
+  view models for consistent time zone handling.
+- Updated dependency versions in the version catalog.
+- Expanded test coverage for artwork cropping, folder export, deep-link resolution and navigation,
+  with updated docs and player screenshots.
+
 ## [1.6.0-RC02] - 2026-12-16
 
 Everything merged from `dev` since `1.6.0-rc`.

@@ -55,8 +55,10 @@ For more [screenshots](./screenshots).
   device.
 - 🛎️ **Convenient Notifications**: Control your recordings directly from the notification, without
   having to return to the app.
-- 🗄️ **File Management**: Organize, delete, share or rename your own recordings with ease. On API
-  level `31`+ you can also read other apps' recordings.
+- 🗄️ **File Management**: Organize, delete, share or rename your own recordings with ease, or
+  export them to any folder. On API level `31`+ you can also read other apps' recordings.
+- 🖼️ **Artwork & Metadata**: Add, change or remove a recording's cover art with cropping, and view
+  detailed file, audio, tag and location information.
 - 📦 **Category Management**: Sort your recordings into categories so the one you need is always
   easy to find.
 - ⏺️ **Built-in Player**: Listen to your recordings directly within the app, complete with a media
@@ -66,7 +68,8 @@ For more [screenshots](./screenshots).
   You can also export the bookmarks as a `CSV` file.
 - ✳️ **Widgets and Shortcuts**: The app ships with two `widgets` and a few `shortcuts` to speed up
   common actions.
-- 🗣️ **On-device Transcription**: Preview real-time speech-to-text with downloadable ZipFormer models.
+- 🗣️ **On-device Transcription**: Preview real-time speech-to-text with downloadable ZipFormer models,
+  then export transcripts as `SRT`, `VTT` or `LRC` files.
 - ✨ **Speech Enhancer**: Remove background noise from recordings with presets, custom tuning and downloadable models.
 - 🎨 **Appearance Customization**: Choose light, dark or system theme, use Material You dynamic colors, pick a palette
   style, or design your own seed color — even from an image.
