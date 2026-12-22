@@ -1,0 +1,3 @@
+# kotlinx-datetime 0.9.0's JvmTimeZone.toString() references the JDK-only SPI class
+# java.time.zone.ZoneRulesProvider, which is not part of the Android platform API.
+-dontwarn java.time.zone.ZoneRulesProvider
