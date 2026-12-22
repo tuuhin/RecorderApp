@@ -21,9 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -63,8 +60,8 @@ import androidx.compose.ui.unit.dp
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
 import com.eva.feature_recordings.R
+import com.eva.designsystem.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -253,7 +250,7 @@ internal fun RecordingsScreenTopBar(
                                     onClick = onManageCategories,
                                     leadingIcon = {
                                         Icon(
-                                            imageVector = Icons.Default.Category,
+                                            painter = painterResource(UiR.drawable.ic_folder),
                                             contentDescription = stringResource(R.string.menu_option_categories),
                                             modifier = Modifier.size(24.dp),
                                         )
@@ -264,7 +261,7 @@ internal fun RecordingsScreenTopBar(
                                     onClick = onSortItems,
                                     leadingIcon = {
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Filled.Sort,
+                                            painter = painterResource(UiR.drawable.ic_sort),
                                             contentDescription = stringResource(id = R.string.menu_option_sort_order),
                                         )
                                     },
@@ -274,7 +271,7 @@ internal fun RecordingsScreenTopBar(
                                     onClick = onNavigateToSearch,
                                     leadingIcon = {
                                         Icon(
-                                            imageVector = Icons.Default.Search,
+                                            painter = painterResource(UiR.drawable.ic_search),
                                             contentDescription = stringResource(R.string.menu_option_search),
                                         )
                                     },
