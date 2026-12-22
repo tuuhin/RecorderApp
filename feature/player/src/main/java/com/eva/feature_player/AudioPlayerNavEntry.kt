@@ -1,10 +1,14 @@
 package com.eva.feature_player
 
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.foundation.shape.CornerRounding
+import androidx.compose.foundation.shape.PolygonShape
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -46,6 +50,9 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
         entry<PlayerNavDestinations.AudioPlayerRoute>(
             clazzContentKey = { route -> route.parentKeyId() },
         ) { route ->
+
+            val fromShape = remember { PolygonShape.rectangle() }
+            val toShape = remember { PolygonShape.rectangle(CornerRounding.dp(16.dp)) }
 
             // shared view models live in this entry's store and are reused by the editor
             val visualsViewModel = hiltViewModel<PlayerVisualizerViewmodel, PlayerVisualizerViewmodelFactory>(
@@ -159,6 +166,8 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                         key = SharedElementTransitionKeys.recordSharedEntryContainer(route.audioId),
                         placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
                         resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                        fromShape = fromShape,
+                        toShape = toShape,
                     ),
                 )
             }

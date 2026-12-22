@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CornerRounding
+import androidx.compose.foundation.shape.PolygonShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalRippleThemeConfiguration
@@ -51,16 +53,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.feature_recordings.util.RecordingsPreviewFakes
-import com.eva.foundation.time.LocalTimeFormats
-import com.eva.recordings.domain.models.RecordedVoiceModel
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_recordings.R
+import com.eva.feature_recordings.util.RecordingsPreviewFakes
+import com.eva.foundation.time.LocalTimeFormats
+import com.eva.recordings.domain.models.RecordedVoiceModel
 import kotlinx.datetime.format
 import com.eva.designsystem.R as UiR
-import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -79,6 +81,9 @@ internal fun RecordingCard(
     val resources = LocalResources.current
     val context = LocalContext.current
     val isInspectionMode = LocalInspectionMode.current
+
+    val fromShape = remember { PolygonShape.rectangle(CornerRounding.dp(16.dp)) }
+    val toShape = remember { PolygonShape.rectangle() }
 
     val otherAppText = remember(music.owner, context) {
         if (isInspectionMode || music.owner == context.packageName) return@remember null
@@ -104,6 +109,8 @@ internal fun RecordingCard(
                 key = SharedElementTransitionKeys.recordSharedEntryContainer(music.id),
                 placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
                 resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                fromShape = fromShape,
+                toShape = toShape,
             ),
     ) {
         Row(

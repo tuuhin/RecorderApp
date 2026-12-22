@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CornerRounding
+import androidx.compose.foundation.shape.PolygonShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,14 +45,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.eva.player_shared.state.ContentLoadState
-import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.composables.ThreeSplitButtonDefaults
 import com.eva.designsystem.composables.ThreeSplitButtonLayout
-import com.eva.designsystem.R as UiR
 import com.eva.feature_player.R
+import com.eva.player_shared.state.ContentLoadState
+import com.eva.recordings.domain.models.AudioFileModel
+import com.eva.designsystem.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,6 +77,9 @@ internal fun AudioPlayerScreenTopBar(
         targetValue = if (showDropDown) 180f else 0f,
         label = "Player More Icon Rotation",
     )
+
+    val editButtonFromShape = remember { PolygonShape.rectangle(CornerRounding.dp(4.dp)) }
+    val editButtonToShape = remember { PolygonShape.rectangle() }
 
     when (loadState) {
         is ContentLoadState.Content -> {
@@ -153,7 +158,8 @@ internal fun AudioPlayerScreenTopBar(
                                             contentScale = ContentScale.FillWidth,
                                             Alignment.TopEnd,
                                         ),
-                                        clipShape = MaterialTheme.shapes.large,
+                                        fromShape = editButtonFromShape,
+                                        toShape = editButtonToShape,
                                     ),
                                 ) {
                                     Icon(

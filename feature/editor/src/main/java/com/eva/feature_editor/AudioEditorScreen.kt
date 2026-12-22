@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CornerRounding
+import androidx.compose.foundation.shape.PolygonShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,6 +40,14 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import com.eva.designsystem.R
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.animation.sharedTransitionSkipChildPosition
+import com.eva.designsystem.animation.sharedTransitionSkipChildSize
+import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.editor.domain.model.AudioClipConfig
 import com.eva.feature_editor.composables.AudioClipChipRow
 import com.eva.feature_editor.composables.EditorActionsAndControls
@@ -57,14 +67,6 @@ import com.eva.player_shared.state.ContentLoadState
 import com.eva.player_shared.util.PlayerGraphData
 import com.eva.player_shared.util.PlayerPreviewFakes
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.designsystem.R
-import com.eva.designsystem.animation.SharedElementTransitionKeys
-import com.eva.designsystem.animation.sharedBoundsWrapper
-import com.eva.designsystem.animation.sharedTransitionSkipChildPosition
-import com.eva.designsystem.animation.sharedTransitionSkipChildSize
-import com.eva.designsystem.theme.DownloadableFonts
-import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.launch
@@ -88,6 +90,9 @@ internal fun AudioEditorScreen(
 ) {
     val snackBarHostProvider = LocalSnackBarProvider.current
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
+
+    val editorFromShape = remember { PolygonShape.rectangle() }
+    val editorToShape = remember { PolygonShape.rectangle(CornerRounding.dp(4.dp)) }
 
     val isBackHandlerEnabled by rememberSaveable(undoRedoState.holdHistory) {
         mutableStateOf(undoRedoState.holdHistory)
@@ -149,7 +154,8 @@ internal fun AudioEditorScreen(
                 contentScale = ContentScale.FillWidth,
                 Alignment.TopStart,
             ),
-            clipShape = MaterialTheme.shapes.large,
+            toShape = editorToShape,
+            fromShape = editorFromShape,
         ),
     ) { scPadding ->
         ContentStateAnimatedContainer(
