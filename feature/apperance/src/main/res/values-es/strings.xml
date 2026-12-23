@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">Cancelar</string>
     <string name="appearance_picker_done">Listo</string>
     <string name="appearance_palette_style_title">Estilo de paleta</string>
+    <string name="appearance_palette_style_desc">Elige un color de tu elección</string>
     <string name="appearance_palette_style_picker_title">Estilo de paleta</string>
     <string name="appearance_palette_style_tonal_spot">Punto tonal</string>
     <string name="appearance_palette_style_vibrant">Vibrante</string>

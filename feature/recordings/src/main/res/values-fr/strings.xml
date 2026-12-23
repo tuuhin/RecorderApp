@@ -3,6 +3,8 @@
     <string name="selected_recording_count">%d sélectionné(s)</string>
     <string name="cancel_selection">Fermer les actions</string>
     <string name="select_all_action">Tout sélectionner</string>
+    <string name="deselect_recordings_action">Tout désélectionner</string>
+    <string name="select_recording_action">Sélectionner</string>
     <string name="no_recordings_in_bin">Aucun enregistrement dans la corbeille</string>
     <string name="recording_bin_top_bar_title">Corbeille</string>
     <string name="recording_info_expires_at">Expire le : %s</string>

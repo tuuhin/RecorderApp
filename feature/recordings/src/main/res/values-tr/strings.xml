@@ -3,6 +3,8 @@
     <string name="selected_recording_count">%d seçildi</string>
     <string name="cancel_selection">Seçimi Kapat</string>
     <string name="select_all_action">Tümünü Seç</string>
+    <string name="deselect_recordings_action">Tüm Seçimi Kaldır</string>
+    <string name="select_recording_action">Seç</string>
     <string name="no_recordings_in_bin">Geri dönüşüm kutusunda kayıt yok</string>
     <string name="recording_bin_top_bar_title">Geri Dönüşüm Kutusu</string>
     <string name="recording_info_expires_at">Silinme tarihi: %s</string>

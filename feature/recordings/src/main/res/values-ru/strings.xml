@@ -3,6 +3,8 @@
     <string name="selected_recording_count">Выбрано: %d</string>
     <string name="cancel_selection">Закрыть действия</string>
     <string name="select_all_action">Выбрать все</string>
+    <string name="deselect_recordings_action">Снять выделение со всех</string>
+    <string name="select_recording_action">Выбрать</string>
     <string name="no_recordings_in_bin">В корзине нет записей</string>
     <string name="recording_bin_top_bar_title">Корзина</string>
     <string name="recording_info_expires_at">Истекает: %s</string>

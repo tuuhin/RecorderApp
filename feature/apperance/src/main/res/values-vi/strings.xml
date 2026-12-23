@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">Hủy</string>
     <string name="appearance_picker_done">Xong</string>
     <string name="appearance_palette_style_title">Kiểu bảng màu</string>
+    <string name="appearance_palette_style_desc">Chọn màu bạn thích</string>
     <string name="appearance_palette_style_picker_title">Kiểu bảng màu</string>
     <string name="appearance_palette_style_tonal_spot">Điểm tông màu</string>
     <string name="appearance_palette_style_vibrant">Rực rỡ</string>

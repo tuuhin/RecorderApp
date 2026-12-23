@@ -3,6 +3,8 @@
     <string name="selected_recording_count">%d dipilih</string>
     <string name="cancel_selection">Tutup Aksi</string>
     <string name="select_all_action">Pilih Semua</string>
+    <string name="deselect_recordings_action">Batalkan Semua Pilihan</string>
+    <string name="select_recording_action">Pilih</string>
     <string name="no_recordings_in_bin">Tidak ada rekaman di tempat sampah</string>
     <string name="recording_bin_top_bar_title">Tempat Sampah</string>
     <string name="recording_info_expires_at">Kedaluwarsa pada: %s</string>

@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">Batal</string>
     <string name="appearance_picker_done">Selesai</string>
     <string name="appearance_palette_style_title">Gaya palet</string>
+    <string name="appearance_palette_style_desc">Pilih warna sesuai selera Anda</string>
     <string name="appearance_palette_style_picker_title">Gaya palet</string>
     <string name="appearance_palette_style_tonal_spot">Titik tonal</string>
     <string name="appearance_palette_style_vibrant">Cerah</string>

@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">取消</string>
     <string name="appearance_picker_done">完成</string>
     <string name="appearance_palette_style_title">調色盤樣式</string>
+    <string name="appearance_palette_style_desc">選擇你喜歡的顏色</string>
     <string name="appearance_palette_style_picker_title">調色盤樣式</string>
     <string name="appearance_palette_style_tonal_spot">色調斑點</string>
     <string name="appearance_palette_style_vibrant">鮮豔</string>

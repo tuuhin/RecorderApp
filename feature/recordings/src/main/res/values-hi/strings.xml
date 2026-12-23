@@ -3,6 +3,8 @@
     <string name="selected_recording_count">%d चयनित</string>
     <string name="cancel_selection">चयन रद्द करें</string>
     <string name="select_all_action">सभी चुनें</string>
+    <string name="deselect_recordings_action">सभी का चयन रद्द करें</string>
+    <string name="select_recording_action">चुनें</string>
     <string name="no_recordings_in_bin">बिन में कोई रिकॉर्डिंग मौजूद नहीं है</string>
     <string name="recording_bin_top_bar_title">बिन</string>
     <string name="recording_info_expires_at">समाप्ति तिथि: %s</string>

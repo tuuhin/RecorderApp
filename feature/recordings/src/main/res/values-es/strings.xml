@@ -3,6 +3,8 @@
     <string name="selected_recording_count">%d seleccionadas</string>
     <string name="cancel_selection">Cerrar acción</string>
     <string name="select_all_action">Seleccionar todo</string>
+    <string name="deselect_recordings_action">Deseleccionar todo</string>
+    <string name="select_recording_action">Seleccionar</string>
     <string name="no_recordings_in_bin">No hay grabaciones en la papelera</string>
     <string name="recording_bin_top_bar_title">Papelera</string>
     <string name="recording_info_expires_at">Caduca el: %s</string>
