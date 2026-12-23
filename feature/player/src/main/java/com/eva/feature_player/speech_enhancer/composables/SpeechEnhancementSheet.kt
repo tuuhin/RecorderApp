@@ -25,6 +25,8 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -97,6 +99,8 @@ internal fun SpeechEnhancementSheetContent(
         bottom = dimensionResource(UiR.dimen.sheet_padding_bottom),
     ),
 ) {
+    val haptics = LocalHapticFeedback.current
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -118,7 +122,12 @@ internal fun SpeechEnhancementSheetContent(
             exit = slideOutVertically(),
         ) {
             ListItem(
-                onClick = { onEvent(SpeechEnhancerEvents.OnToggleEnhancement) },
+                onClick = {
+                    val feedback = if (state.settings.isEnabled) HapticFeedbackType.ToggleOff
+                    else HapticFeedbackType.ToggleOn
+                    haptics.performHapticFeedback(feedback)
+                    onEvent(SpeechEnhancerEvents.OnToggleEnhancement)
+                },
                 trailingContent = {
                     Switch(checked = state.settings.isEnabled, onCheckedChange = null)
                 },

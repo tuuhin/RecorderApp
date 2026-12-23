@@ -40,6 +40,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -158,6 +160,7 @@ fun AudioPlaybackSpeedSelectorUnconfined(
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     shape: Shape = MaterialTheme.shapes.extraLarge,
 ) {
+    val haptics = LocalHapticFeedback.current
 
     // follow externally selected speeds while the user is not dragging
     LaunchedEffect(selectedSpeed, sliderState) {
@@ -182,6 +185,7 @@ fun AudioPlaybackSpeedSelectorUnconfined(
                     val newAmount = sliderState.value - .1f
                     if (newAmount > 0f) {
                         sliderState.value = newAmount
+                        haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                         onSpeedSelected(PlayerPlayBackSpeed.CustomSpeed(newAmount))
                     }
                 },
@@ -207,6 +211,7 @@ fun AudioPlaybackSpeedSelectorUnconfined(
                 state = sliderState,
                 onValueChange = { sliderState.value = it },
                 onValueChangeFinished = {
+                    haptics.performHapticFeedback(HapticFeedbackType.GestureEnd)
                     onSpeedSelected(PlayerPlayBackSpeed.CustomSpeed(sliderState.value))
                 },
                 modifier = Modifier.weight(1f),
@@ -216,6 +221,7 @@ fun AudioPlaybackSpeedSelectorUnconfined(
                     val newAmount = sliderState.value + .1f
                     if (newAmount <= 2f) {
                         sliderState.value = newAmount
+                        haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                         onSpeedSelected(PlayerPlayBackSpeed.CustomSpeed(newAmount))
                     }
                 },
@@ -249,6 +255,7 @@ private fun AudioPlayBackSpeedSelectorConfined(
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     shape: Shape = MaterialTheme.shapes.extraLarge,
 ) {
+    val haptics = LocalHapticFeedback.current
     val entries = remember {
         listOf(
             PlayerPlayBackSpeed.VerySlow,
@@ -277,7 +284,12 @@ private fun AudioPlayBackSpeedSelectorConfined(
             for ((idx, speed) in entries.withIndex()) {
                 ToggleButton(
                     checked = speed == selectedSpeed,
-                    onCheckedChange = { onSpeedSelected(speed) },
+                    onCheckedChange = {
+                        if (speed != selectedSpeed) {
+                            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            onSpeedSelected(speed)
+                        }
+                    },
                     colors = ToggleButtonDefaults.colors(
                         checkedContainerColor = MaterialTheme.colorScheme.primary,
                         checkedContentColor = MaterialTheme.colorScheme.onPrimary,

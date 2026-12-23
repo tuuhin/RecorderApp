@@ -14,16 +14,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.eva.feature_settings.R
 import com.eva.feature_settings.composables.SettingsItemTitle
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe_models.domain.models.STTModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import com.eva.designsystem.R as UiR
-import com.eva.feature_settings.R
 
 @Composable
 internal fun TranscriptionSettingsContent(
@@ -46,6 +48,7 @@ internal fun TranscriptionSettingsContent(
 ) {
 
     val isInspectionMode = LocalInspectionMode.current
+    val haptics = LocalHapticFeedback.current
 
     val listKey: ((Int, SpeechToTextUIModel) -> Any)? =
         remember { if (isInspectionMode) null else { _, content -> content.model.modelId } }
@@ -75,7 +78,12 @@ internal fun TranscriptionSettingsContent(
                 trailingContent = {
                     Switch(
                         checked = isTranscriptionActive,
-                        onCheckedChange = onToggleTranscriptionActive,
+                        onCheckedChange = { isChecked ->
+                            val feedback = if (isChecked) HapticFeedbackType.ToggleOn
+                            else HapticFeedbackType.ToggleOff
+                            haptics.performHapticFeedback(feedback)
+                            onToggleTranscriptionActive(isChecked)
+                        },
                     )
                 },
                 shapes = ListItemDefaults.shapes(MaterialTheme.shapes.extraLarge),

@@ -16,6 +16,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -43,6 +45,7 @@ private fun PlayerBookMarks(
     textFieldState: TextFieldState = rememberTextFieldState(),
     isBookmarkUpdate: Boolean = false,
 ) {
+    val haptics = LocalHapticFeedback.current
     var isSheetOpen by remember { mutableStateOf(false) }
 
     AudioBookmarkSheet(
@@ -64,6 +67,7 @@ private fun PlayerBookMarks(
                 textFieldState = textFieldState,
                 onDismiss = { onBookmarkEvent(BookMarkEvents.OnCloseDialog) },
                 onConfirm = {
+                    haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                     val currentTime = trackCurrentTime()
                     onBookmarkEvent(BookMarkEvents.OnAddOrUpdateBookMark(currentTime))
                 },

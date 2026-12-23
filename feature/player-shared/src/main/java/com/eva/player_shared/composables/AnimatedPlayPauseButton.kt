@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -42,8 +44,8 @@ import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
 import com.eva.feature_player_core.R
+import com.eva.designsystem.R as UiR
 
 
 @Composable
@@ -63,6 +65,7 @@ fun AnimatedPlayPauseButton(
     val buttonContainerColor = if (enabled) containerColor else disabledColor
 
     val motionScheme = MaterialTheme.motionScheme
+    val haptics = LocalHapticFeedback.current
     val rotation = remember { Animatable(initialValue = 0f) }
 
     LaunchedEffect(isPlaying) {
@@ -109,7 +112,12 @@ fun AnimatedPlayPauseButton(
     }
 
     Surface(
-        onClick = { if (isPlaying) onPause() else onPlay() },
+        onClick = {
+            val feedback = if (isPlaying) HapticFeedbackType.ToggleOff
+            else HapticFeedbackType.ToggleOn
+            haptics.performHapticFeedback(feedback)
+            if (isPlaying) onPause() else onPlay()
+        },
         enabled = enabled,
         contentColor = contentColorFor(buttonContainerColor),
         color = buttonContainerColor,

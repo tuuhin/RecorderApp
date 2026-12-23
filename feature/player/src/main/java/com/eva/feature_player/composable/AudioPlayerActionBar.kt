@@ -27,6 +27,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,6 +48,7 @@ internal fun PlayerSecondaryActionsRow(
     isActionEnabled: Boolean = true,
 ) {
     val interactionSources = remember { List(3) { MutableInteractionSource() } }
+    val haptics = LocalHapticFeedback.current
 
     val toggleColors = ToggleButtonDefaults.colors(
         checkedContainerColor = MaterialTheme.colorScheme.primary,
@@ -70,7 +73,12 @@ internal fun PlayerSecondaryActionsRow(
     ) {
         playerActionButton(
             checked = isMuted,
-            onClick = onMuteStream,
+            onClick = {
+                val feedback = if (isMuted) HapticFeedbackType.ToggleOff
+                else HapticFeedbackType.ToggleOn
+                haptics.performHapticFeedback(feedback)
+                onMuteStream()
+            },
             enabled = isActionEnabled,
             colors = toggleColors,
             shapes = leadingButton,
@@ -93,7 +101,12 @@ internal fun PlayerSecondaryActionsRow(
 
         playerActionButton(
             checked = isRepeating,
-            onClick = onRepeatModeChange,
+            onClick = {
+                val feedback = if (isRepeating) HapticFeedbackType.ToggleOff
+                else HapticFeedbackType.ToggleOn
+                haptics.performHapticFeedback(feedback)
+                onRepeatModeChange()
+            },
             enabled = isActionEnabled,
             colors = toggleColors,
             shapes = middleButton,

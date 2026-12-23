@@ -27,6 +27,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -36,12 +38,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastRoundToInt
 import com.eva.datastore.domain.enums.EnhancementPreset
 import com.eva.datastore.domain.models.SpeechEnhancementSettings
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_player.R
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerEvents
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.R as UiR
-import com.eva.feature_player.R
 
 @Composable
 internal fun SpeechEnhancementPresetSection(
@@ -49,13 +51,20 @@ internal fun SpeechEnhancementPresetSection(
     onEvent: (SpeechEnhancerEvents) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = LocalHapticFeedback.current
+
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
     ) {
         EnhancementPreset.entries.forEachIndexed { index, preset ->
             ListItem(
-                onClick = { onEvent(SpeechEnhancerEvents.OnSelectPreset(preset)) },
+                onClick = {
+                    if (preset != state.settings.preset) {
+                        haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                    }
+                    onEvent(SpeechEnhancerEvents.OnSelectPreset(preset))
+                },
                 leadingContent = {
                     RadioButton(
                         selected = state.settings.preset == preset,
@@ -91,6 +100,7 @@ private fun CustomPresetControls(
     onEvent: (SpeechEnhancerEvents) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val haptics = LocalHapticFeedback.current
     val sliderState = rememberSliderState()
 
     val sliderRoundValue by remember(sliderState) {
@@ -126,7 +136,10 @@ private fun CustomPresetControls(
             Slider(
                 state = sliderState,
                 onValueChange = { sliderState.value = it },
-                onValueChangeFinished = { onEvent(SpeechEnhancerEvents.OnCustomStrengthChange(sliderState.value)) },
+                onValueChangeFinished = {
+                    haptics.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                    onEvent(SpeechEnhancerEvents.OnCustomStrengthChange(sliderState.value))
+                },
             )
             Spacer(modifier = Modifier.height(8.dp))
             Row(
@@ -140,7 +153,12 @@ private fun CustomPresetControls(
                 )
                 Switch(
                     checked = state.settings.customAdaptive,
-                    onCheckedChange = { onEvent(SpeechEnhancerEvents.OnCustomAdaptiveChange(it)) },
+                    onCheckedChange = {
+                        val feedback = if (it) HapticFeedbackType.ToggleOn
+                        else HapticFeedbackType.ToggleOff
+                        haptics.performHapticFeedback(feedback)
+                        onEvent(SpeechEnhancerEvents.OnCustomAdaptiveChange(it))
+                    },
                 )
             }
         }
