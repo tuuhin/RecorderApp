@@ -9,8 +9,8 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ConcatenatingMediaSource2
 import com.eva.editor.domain.AudioConfigToActionList
 import com.eva.editor.domain.AudioConfigsList
+import com.eva.editor.domain.EditorAudioPlayer
 import com.eva.editor.domain.EditorComposer
-import com.eva.editor.domain.SimpleAudioPlayer
 import com.eva.editor.domain.exceptions.AudioClipException
 import com.eva.editor.domain.exceptions.InvalidPlayerException
 import com.eva.editor.domain.model.AudioClipConfig
@@ -33,7 +33,7 @@ private const val TAG = "EDITOR_AUDIO_PLAYER"
 internal class EditableAudioPlayerImpl(
 	private val player: Player,
 	private val sourceFactory: MediaSourceFactory,
-) : SimpleAudioPlayer {
+) : EditorAudioPlayer {
 
 	private val _lock = Mutex()
 

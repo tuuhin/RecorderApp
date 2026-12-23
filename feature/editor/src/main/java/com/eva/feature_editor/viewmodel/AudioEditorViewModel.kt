@@ -2,10 +2,12 @@ package com.eva.feature_editor.viewmodel
 
 import androidx.core.net.toUri
 import androidx.lifecycle.viewModelScope
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.editor.domain.AudioConfigToAction
 import com.eva.editor.domain.AudioTransformer
 import com.eva.editor.domain.EditedItemSaver
-import com.eva.editor.domain.SimpleAudioPlayer
+import com.eva.editor.domain.EditorAudioPlayer
 import com.eva.editor.domain.model.AudioClipConfig
 import com.eva.editor.domain.model.AudioEditAction
 import com.eva.feature_editor.event.EditorScreenEvent
@@ -16,11 +18,11 @@ import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.state.PlayerTrackUIState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.provider.PlayerFileProvider
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlin.math.abs
+import kotlin.time.Duration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -38,8 +40,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
-import kotlin.math.abs
-import kotlin.time.Duration
 
 @HiltViewModel(assistedFactory = EditorViewmodelFactory::class)
 internal class AudioEditorViewModel @AssistedInject constructor(
@@ -47,7 +47,7 @@ internal class AudioEditorViewModel @AssistedInject constructor(
 	private val fileProvider: PlayerFileProvider,
 	private val transformer: AudioTransformer,
 	private val saver: EditedItemSaver,
-	private val player: SimpleAudioPlayer,
+    private val player: EditorAudioPlayer,
 ) : AppViewModel() {
 
 	private val _trackUIState = PlayerTrackUIState()
@@ -286,6 +286,5 @@ internal class AudioEditorViewModel @AssistedInject constructor(
 	override fun onCleared() {
 		player.cleanUp()
 		_undoRedoManager.clearHistory()
-		super.onCleared()
 	}
 }

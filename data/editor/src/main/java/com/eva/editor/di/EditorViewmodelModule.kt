@@ -9,7 +9,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import com.eva.editor.data.EditableAudioPlayerImpl
-import com.eva.editor.domain.SimpleAudioPlayer
+import com.eva.editor.domain.EditorAudioPlayer
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -45,5 +45,5 @@ object EditorViewmodelModule {
 	fun providesEditorPlayer(
 		@Named("EDITOR_PLAYER") player: Player,
 		mediaSourceFactory: MediaSource.Factory,
-	): SimpleAudioPlayer = EditableAudioPlayerImpl(player, mediaSourceFactory)
+    ): EditorAudioPlayer = EditableAudioPlayerImpl(player, mediaSourceFactory)
 }
