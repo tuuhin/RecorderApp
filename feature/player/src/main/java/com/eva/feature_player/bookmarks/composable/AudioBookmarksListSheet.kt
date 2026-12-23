@@ -53,15 +53,15 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.eva.bookmarks.domain.AudioBookmarkModel
-import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_player.R
+import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
-import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,7 +97,7 @@ internal fun AudioBookmarkSheet(
             onExportBookmarks = onExportBookmarks,
             onDismiss = {
                 scope.launch { sheetState.hide() }
-                    .invokeOnCompletion { onDismiss() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onDismiss() }
             },
         )
     }

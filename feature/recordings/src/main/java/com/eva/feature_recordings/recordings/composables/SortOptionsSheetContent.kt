@@ -39,15 +39,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.feature_recordings.recordings.state.UIRecordingSortInfo
-import com.eva.feature_recordings.recordings.state.UISortIdentifier
-import com.eva.feature_recordings.recordings.state.UISortOrder
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_recordings.R
+import com.eva.feature_recordings.recordings.state.UIRecordingSortInfo
+import com.eva.feature_recordings.recordings.state.UISortIdentifier
+import com.eva.feature_recordings.recordings.state.UISortOrder
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
-import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,7 +78,7 @@ internal fun SortOptionsSheet(
             sortInfo = sortInfo,
             onDismissSheet = {
                 scope.launch { sheetState.hide() }
-                    .invokeOnCompletion { onDismiss() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onDismiss() }
             },
             onSortTypeChange = onSortTypeChange,
             onSortOrderChange = onSortOrderChange,

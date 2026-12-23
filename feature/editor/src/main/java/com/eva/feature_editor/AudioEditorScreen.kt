@@ -26,7 +26,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -69,7 +68,6 @@ import com.eva.player_shared.util.PlayerPreviewFakes
 import com.eva.recordings.domain.models.AudioFileModel
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -104,15 +102,10 @@ internal fun AudioEditorScreen(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
-    val scope = rememberCoroutineScope()
-
     val totalTrackDuration by remember { derivedStateOf { trackData().total } }
 
     TransformBottomSheet(
-        onDismiss = {
-            scope.launch { bottomSheetState.hide() }
-                .invokeOnCompletion { showSheet = false }
-        },
+        onDismiss = { showSheet = false },
         state = transformationState,
         onEvent = onEvent,
         sheetState = bottomSheetState,

@@ -32,16 +32,16 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.composables.AppSheetDefaults
+import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_player.R
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerEvents
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.designsystem.composables.AppSheetDefaults
-import com.eva.designsystem.composables.SheetTitleBar
-import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
-import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -71,7 +71,10 @@ internal fun SpeechEnhancementSheet(
             state = state,
             onEvent = onEvent,
             onOpenSettings = onOpenSettings,
-            onDismiss = { scope.launch { sheetState.hide() }.invokeOnCompletion { onSheetDismiss() } },
+            onDismiss = {
+                scope.launch { sheetState.hide() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onSheetDismiss() }
+            },
             audioSampleRate = fileModel.metaData?.sampleRate?.takeIf { it > 0 },
             audioChannelCount = fileModel.metaData?.channelCount?.takeIf { it > 0 },
             contentPadding = contentPadding,

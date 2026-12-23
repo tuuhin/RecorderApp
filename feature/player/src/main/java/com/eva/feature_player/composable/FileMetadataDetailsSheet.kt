@@ -12,11 +12,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.recordings.domain.models.AudioFileModel
-import com.eva.designsystem.composables.AppSheetDefaults
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -54,7 +54,8 @@ internal fun FileMetadataDetailsSheet(
         FileMetaDataSheetContent(
             audio = fileModel,
             onDismiss = {
-                scope.launch { sheetState.hide() }.invokeOnCompletion { onSheetDismiss() }
+                scope.launch { sheetState.hide() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onSheetDismiss() }
             },
             contentPadding = contentPadding,
             artworkState = artworkState,

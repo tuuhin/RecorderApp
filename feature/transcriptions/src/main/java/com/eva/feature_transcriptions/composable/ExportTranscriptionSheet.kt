@@ -29,12 +29,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.transcribe_offline.domain.models.TranscriptionExportFormat
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
-import kotlinx.coroutines.launch
 import com.eva.feature_transcriptions.R
+import com.eva.transcribe_offline.domain.models.TranscriptionExportFormat
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -79,7 +79,7 @@ internal fun ExportTranscriptionSheet(
             modifier = modifier,
             onDismiss = {
                 scope.launch { sheetState.hide() }
-                    .invokeOnCompletion { onDismiss() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onDismiss() }
             },
             selectedFormat = selectedExportFormat,
             isActionEnabled = isExportEnabled,
@@ -88,7 +88,6 @@ internal fun ExportTranscriptionSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ExportTranscriptionSheetContent(
     onSelectFormat: (TranscriptionExportFormat) -> Unit,
