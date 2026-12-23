@@ -26,26 +26,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_recordings.R
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.foundation.time.LocalTimeFormats
 import com.eva.recordings.domain.models.TrashRecordingModel
-import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.datetime.format
-import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun TrashRecordingsCard(
     trashRecording: TrashRecordingModel,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     isSelectable: Boolean = false,
     isSelected: Boolean = false,
@@ -57,6 +61,7 @@ internal fun TrashRecordingsCard(
 ) {
     val resources = LocalResources.current
     val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
     val isInspectionMode = LocalInspectionMode.current
     val motionScheme = MaterialTheme.motionScheme
 
@@ -113,7 +118,16 @@ internal fun TrashRecordingsCard(
                 }
             }
         },
-        onClick = onClick,
+        onClick = {
+            if (isSelectable) {
+                val feedback = if (isSelected) HapticFeedbackType.ToggleOff
+                else HapticFeedbackType.ToggleOn
+                haptics.performHapticFeedback(feedback)
+            }
+            onClick()
+        },
+        onLongClick = { if (!isSelected) onLongClick() },
+        onLongClickLabel = stringResource(R.string.select_recording_action),
         selected = isSelected,
         shapes = shapes,
         colors = colors,
@@ -137,5 +151,6 @@ private fun TrashRecordingsSelectableCardPreview(
         isSelected = isSelected,
         trashRecording = RecordingsPreviewFakes.FAKE_TRASH_RECORDINGS_MODEL,
         onClick = { },
+        onLongClick = { },
     )
 }

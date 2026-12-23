@@ -12,6 +12,7 @@ import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
 import com.eva.designsystem.utils.UiEventsHandler
 import com.eva.feature_recordings.handlers.DeleteItemRequestHandler
 import com.eva.navigation.NavDestinations
+import com.eva.navigation.PlayerNavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
 import com.eva.navigation.composales.BackArrow
 import javax.inject.Inject
@@ -36,7 +37,8 @@ internal class TrashRecordingsNavEntry @Inject constructor() : NavDestinationBui
                 RecordingsBinScreen(
                     isRecordingsLoaded = isLoaded,
                     recordings = recordings,
-                    onScreenEvent = viewModel::onScreenEvent,
+                    onEvent = viewModel::onScreenEvent,
+                    onNavigateToPlayer = { recording -> backStack.add(PlayerNavDestinations.SimplePlayerRoute(mediaURI = recording.fileUri)) },
                     navigation = { BackArrow(backStack) },
                 )
             }
