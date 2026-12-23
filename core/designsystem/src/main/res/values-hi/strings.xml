@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
+    <string name="app_name">वॉइस रिकॉर्डर</string>
     <string name="recorder_action_pause">रोकें</string>
     <string name="recorder_action_resume">शुरू करें</string>
     <string name="allow_permissions">अनुमति दें</string>

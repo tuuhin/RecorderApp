@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">RecorderApp</string>
+    <string name="app_name">RecorderApp</string>
     <string name="recorder_action_pause">Pause</string>
     <string name="recorder_action_resume">Resume</string>
     <string name="back_arrow" translatable="false">Back Arrow</string>

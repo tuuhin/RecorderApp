@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Диктофон</string>
     <string name="recorder_action_pause">Пауза</string>
     <string name="recorder_action_resume">Продолжить</string>
     <string name="allow_permissions">Разрешить доступ</string>

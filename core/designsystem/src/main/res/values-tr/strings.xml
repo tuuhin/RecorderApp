@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Ses Kaydedici</string>
     <string name="recorder_action_pause">Duraklat</string>
     <string name="recorder_action_resume">Devam Et</string>
     <string name="allow_permissions">İzin Ver</string>

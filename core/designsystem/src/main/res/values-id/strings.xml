@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">Perekam Suara</string>
     <string name="recorder_action_pause">Jeda</string>
     <string name="recorder_action_resume">Lanjutkan</string>
     <string name="allow_permissions">Berikan izin</string>

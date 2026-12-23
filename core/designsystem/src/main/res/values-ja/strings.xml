@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">ボイスレコーダー</string>
     <string name="recorder_action_pause">一時停止</string>
     <string name="recorder_action_resume">再開</string>
     <string name="allow_permissions">権限を許可</string>

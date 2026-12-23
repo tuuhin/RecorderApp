@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Enregistreur vocal</string>
     <string name="recorder_action_pause">Pause</string>
     <string name="recorder_action_resume">Reprendre</string>
     <string name="allow_permissions">Autoriser l’accès</string>
