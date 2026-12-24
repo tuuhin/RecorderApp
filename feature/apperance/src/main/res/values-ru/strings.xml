@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">Отмена</string>
     <string name="appearance_picker_done">Готово</string>
     <string name="appearance_palette_style_title">Стиль палитры</string>
+    <string name="appearance_palette_style_desc">Выберите цвет по своему вкусу</string>
     <string name="appearance_palette_style_picker_title">Стиль палитры</string>
     <string name="appearance_palette_style_tonal_spot">Тональное пятно</string>
     <string name="appearance_palette_style_vibrant">Яркая</string>

@@ -136,6 +136,7 @@ dependencies {
     implementation(project(":data:recordings"))
     implementation(project(":feature:categories"))
     implementation(project(":feature:player"))
+    implementation(project(":feature:player-simple"))
     implementation(project(":feature:transcriptions"))
     implementation(project(":feature:recorder"))
     implementation(project(":feature:recordings"))

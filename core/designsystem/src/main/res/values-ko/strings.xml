@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">음성 녹음기</string>
     <string name="recorder_action_pause">일시정지</string>
     <string name="recorder_action_resume">다시 시작</string>
     <string name="allow_permissions">권한 허용</string>

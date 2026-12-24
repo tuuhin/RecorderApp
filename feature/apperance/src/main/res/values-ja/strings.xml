@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">キャンセル</string>
     <string name="appearance_picker_done">完了</string>
     <string name="appearance_palette_style_title">パレットスタイル</string>
+    <string name="appearance_palette_style_desc">お好みの色を選択してください</string>
     <string name="appearance_palette_style_picker_title">パレットスタイル</string>
     <string name="appearance_palette_style_tonal_spot">トーナルスポット</string>
     <string name="appearance_palette_style_vibrant">ビビッド</string>

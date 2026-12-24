@@ -3,6 +3,8 @@
     <string name="selected_recording_count">%d selected</string>
     <string name="cancel_selection">Close Action</string>
     <string name="select_all_action">Select All</string>
+    <string name="deselect_recordings_action">Deselect All</string>
+    <string name="select_recording_action">Select</string>
     <string name="no_recordings_in_bin">No recordings present in bin</string>
     <string name="recording_bin_top_bar_title">Bin</string>
     <string name="recording_info_expires_at">Expiring at: %s</string>

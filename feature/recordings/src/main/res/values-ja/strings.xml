@@ -3,6 +3,8 @@
     <string name="selected_recording_count">%d件選択中</string>
     <string name="cancel_selection">操作を閉じる</string>
     <string name="select_all_action">すべて選択</string>
+    <string name="deselect_recordings_action">すべて選択解除</string>
+    <string name="select_recording_action">選択</string>
     <string name="no_recordings_in_bin">ゴミ箱に録音がありません</string>
     <string name="recording_bin_top_bar_title">ゴミ箱</string>
     <string name="recording_info_expires_at">有効期限: %s</string>

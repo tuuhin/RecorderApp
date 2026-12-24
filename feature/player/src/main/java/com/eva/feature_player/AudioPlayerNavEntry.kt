@@ -81,7 +81,7 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
             val artworkState by artworkViewModel.artworkState.collectAsStateWithLifecycle()
 
             // player states
-            val trackData by playerViewModel.trackData.collectAsStateWithLifecycle()
+            val trackData = playerViewModel.trackData.collectAsStateWithLifecycle()
             val isPlaying by playerViewModel.isPlayerPlaying.collectAsStateWithLifecycle()
             val playerMetadata by playerViewModel.playerMetaData.collectAsStateWithLifecycle()
             val isControllerReady by playerViewModel.isControllerReady.collectAsStateWithLifecycle()
@@ -130,7 +130,7 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                     loadState = contentState,
                     bookmarks = bookMarks,
                     waveforms = { visuals },
-                    trackData = { trackData },
+                    trackData = { trackData.value },
                     playerMetaData = playerMetadata,
                     isControllerReady = isControllerReady,
                     isPlayerPlaying = isPlaying,

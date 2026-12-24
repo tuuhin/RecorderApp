@@ -10,6 +10,8 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.eva.designsystem.theme.RecorderAppTheme
 
@@ -28,6 +30,8 @@ internal fun SettingsItemWithSwitch(
     ),
     shapes: ListItemShapes = ListItemDefaults.shapes(),
 ) {
+    val haptics = LocalHapticFeedback.current
+
     ListItem(
         supportingContent = { Text(text = text) },
         trailingContent = {
@@ -43,7 +47,12 @@ internal fun SettingsItemWithSwitch(
         leadingContent = leading,
         checked = isSelected,
         enabled = enabled,
-        onCheckedChange = { onSelect(it) },
+        onCheckedChange = { isChecked ->
+            val feedback = if (isChecked) HapticFeedbackType.ToggleOn
+            else HapticFeedbackType.ToggleOff
+            haptics.performHapticFeedback(feedback)
+            onSelect(isChecked)
+        },
         shapes = shapes,
         colors = colors,
         modifier = modifier,

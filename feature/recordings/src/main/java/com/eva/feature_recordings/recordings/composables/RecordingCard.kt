@@ -44,7 +44,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
@@ -80,6 +82,7 @@ internal fun RecordingCard(
     val motionScheme = MaterialTheme.motionScheme
     val resources = LocalResources.current
     val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
     val isInspectionMode = LocalInspectionMode.current
 
     val fromShape = remember { PolygonShape.rectangle(CornerRounding.dp(16.dp)) }
@@ -101,7 +104,11 @@ internal fun RecordingCard(
             .recordingCardCombinedClick(
                 isSelectable = isSelectable,
                 onItemClick = onItemClick,
-                onItemSelect = onItemSelect,
+                onItemSelect = {
+                    val feedback = if (isSelected) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
+                    haptics.performHapticFeedback(feedback)
+                    onItemSelect()
+                },
                 clipShape = shape,
                 interactionSource = interactionSource,
             )
@@ -258,6 +265,7 @@ private fun Modifier.recordingCardCombinedClick(
             onLongClick = onItemSelectUpdatedState,
             onClickLabel = "Item Clicked",
             onLongClickLabel = "Item Selected",
+            hapticFeedbackEnabled = false,
             interactionSource = interactionSource,
             indication = ripple(
                 focusRingShape = clipShape,

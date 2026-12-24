@@ -26,19 +26,21 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.feature_apperance.models.AppSeedColors
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.theme.UIPaletteStyle
-import com.eva.designsystem.R as UiR
 import com.eva.feature_apperance.R
+import com.eva.feature_apperance.models.AppSeedColors
+import kotlinx.coroutines.launch
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun PaletteStyleListItem(
@@ -87,6 +89,7 @@ internal fun PaletteStyleSheet(
     ),
     contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
 ) {
+    val scope = rememberCoroutineScope()
 
     if (!isVisible) return
 
@@ -100,8 +103,11 @@ internal fun PaletteStyleSheet(
         ) {
             SheetTitleBar(
                 title = stringResource(R.string.appearance_palette_style_picker_title),
-                subtitle = "Pick a color of your choice",
-                onDismiss = onDismissRequest,
+                subtitle = stringResource(R.string.appearance_palette_style_desc),
+                onDismiss = {
+                    scope.launch { sheetState.hide() }
+                        .invokeOnCompletion { if (!sheetState.isVisible) onDismissRequest() }
+                },
                 modifier = Modifier.fillMaxWidth(),
             )
             LazyColumn(
@@ -111,7 +117,10 @@ internal fun PaletteStyleSheet(
                 itemsIndexed(items = UIPaletteStyle.entries) { idx, style ->
                     ListItem(
                         checked = style == selectedStyle,
-                        onCheckedChange = { onStyleSelected(style) },
+                        onCheckedChange = {
+                            scope.launch { sheetState.hide() }
+                                .invokeOnCompletion { if (!sheetState.isVisible) onStyleSelected(style) }
+                        },
                         leadingContent = {
                             AnimatedVisibility(
                                 visible = style == selectedStyle,

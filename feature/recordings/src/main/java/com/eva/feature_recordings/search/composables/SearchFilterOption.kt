@@ -41,16 +41,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.RecordingCategoryModel
-import com.eva.feature_recordings.search.state.SearchFilterTimeOption
-import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_recordings.R
+import com.eva.feature_recordings.search.state.SearchFilterTimeOption
+import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
-import com.eva.feature_recordings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,7 +88,7 @@ internal fun SearchFilterTimeOptionsSheet(
             contentPadding = contentPadding,
             onDismissSheet = {
                 scope.launch { sheetState.hide() }
-                    .invokeOnCompletion { onDismiss() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onDismiss() }
             },
         )
     }

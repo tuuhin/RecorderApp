@@ -67,7 +67,7 @@ internal class AudioEditorNavEntry @Inject constructor() : NavDestinationBuilder
             val isVisualsReady by visualsViewmodel.isVisualsReady.collectAsStateWithLifecycle()
 
             val isPlaying by editorViewModel.isPlayerPlaying.collectAsStateWithLifecycle()
-            val trackData by editorViewModel.trackData.collectAsStateWithLifecycle()
+            val trackData = editorViewModel.trackData.collectAsStateWithLifecycle()
             val clipConfig by editorViewModel.clipConfig.collectAsStateWithLifecycle()
             val transformationState by editorViewModel.transformationState.collectAsStateWithLifecycle()
             val undoRedoState by editorViewModel.undoRedoState.collectAsStateWithLifecycle()
@@ -117,7 +117,7 @@ internal class AudioEditorNavEntry @Inject constructor() : NavDestinationBuilder
             ) {
                 AudioEditorScreen(
                     loadState = loadState,
-                    trackData = { trackData },
+                    trackData = { trackData.value },
                     graphData = { compressedVisuals },
                     onEvent = editorViewModel::onEvent,
                     isVisualsReady = isVisualsReady,

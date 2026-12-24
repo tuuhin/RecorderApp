@@ -25,12 +25,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.eva.inapp_language.AppLanguage
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
+import com.eva.feature_settings.R
+import com.eva.inapp_language.AppLanguage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
-import com.eva.feature_settings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,7 +69,7 @@ internal fun AppLanguageSheet(
                 subtitle = stringResource(R.string.app_language_sheet_text),
                 onDismiss = {
                     scope.launch { sheetState.hide() }
-                        .invokeOnCompletion { onDismissRequest() }
+                        .invokeOnCompletion { if (!sheetState.isVisible) onDismissRequest() }
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -84,7 +84,7 @@ internal fun AppLanguageSheet(
                         isSelected = selectedLanguageTag == null,
                         onClick = {
                             scope.launch { sheetState.hide() }
-                                .invokeOnCompletion { onLanguageSelected(null) }
+                                .invokeOnCompletion { if (!sheetState.isVisible) onLanguageSelected(null) }
                         },
                         shape = ListItemDefaults.segmentedShapes(0, languages.size + 1),
                     )
@@ -98,7 +98,7 @@ internal fun AppLanguageSheet(
                         isSelected = language.matches(selectedLanguageTag),
                         onClick = {
                             scope.launch { sheetState.hide() }
-                                .invokeOnCompletion { onLanguageSelected(language.tag) }
+                                .invokeOnCompletion { if (!sheetState.isVisible) onLanguageSelected(language.tag) }
                         },
                         shape = ListItemDefaults.segmentedShapes(idx + 1, languages.size + 1),
                     )

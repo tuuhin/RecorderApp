@@ -27,4 +27,8 @@ sealed interface PlayerNavDestinations : NavKey {
     data class TranscriptionsRoute(
         @SerialName("audioId") val audioId: Long,
     ) : PlayerNavDestinations
+
+    // A base simple player that can be plugged in via any media uri
+    @Serializable
+    data class SimplePlayerRoute(@SerialName("uri") val mediaURI: String) : PlayerNavDestinations
 }

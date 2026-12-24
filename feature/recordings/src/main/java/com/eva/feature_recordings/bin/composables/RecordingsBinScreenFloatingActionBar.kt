@@ -32,11 +32,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.eva.designsystem.R as UiR
 import com.eva.feature_recordings.R
+import com.eva.designsystem.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,7 +48,10 @@ internal fun RecordingsBinScreenFloatingActionBar(
     onDelete: () -> Unit,
     isVisible: Boolean,
     modifier: Modifier = Modifier,
+    isAllSelected: Boolean = false,
 ) {
+    val haptics = LocalHapticFeedback.current
+
     val motionScheme = MaterialTheme.motionScheme
     val vibrantColors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(
         toolbarContainerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -80,13 +85,17 @@ internal fun RecordingsBinScreenFloatingActionBar(
                 positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
                 tooltip = {
                     PlainTooltip {
-                        Text(text = stringResource(id = R.string.select_all_action))
+                        Text(text = stringResource(if (isAllSelected) R.string.deselect_recordings_action else R.string.select_all_action))
                     }
                 },
                 state = rememberTooltipState(),
             ) {
                 IconButton(
-                    onClick = onSelectAll,
+                    onClick = {
+                        val feedback = if (isAllSelected) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn
+                        haptics.performHapticFeedback(feedback)
+                        onSelectAll()
+                    },
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
                         .size(IconButtonDefaults.smallContainerSize(IconButtonDefaults.IconButtonWidthOption.Wide)),
@@ -97,7 +106,7 @@ internal fun RecordingsBinScreenFloatingActionBar(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.ic_done_all),
-                        contentDescription = stringResource(id = R.string.select_all_action),
+                        contentDescription = stringResource(if (isAllSelected) R.string.deselect_recordings_action else R.string.select_all_action),
                     )
                 }
             }

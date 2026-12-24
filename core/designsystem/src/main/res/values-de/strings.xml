@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Sprachrekorder</string>
     <string name="recorder_action_pause">Pausieren</string>
     <string name="recorder_action_resume">Fortsetzen</string>
     <string name="allow_permissions">Berechtigung erlauben</string>

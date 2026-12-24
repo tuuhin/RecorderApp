@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Máy ghi âm</string>
     <string name="recorder_action_pause">Tạm dừng</string>
     <string name="recorder_action_resume">Tiếp tục</string>
     <string name="allow_permissions">Cho phép truy cập</string>

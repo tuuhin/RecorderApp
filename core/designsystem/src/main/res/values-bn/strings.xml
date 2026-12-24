@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
+    <string name="app_name">ভয়েস রেকর্ডার</string>
     <string name="recorder_action_pause">বিরতি</string>
     <string name="recorder_action_resume">পুনরায় শুরু করুন</string>
     <string name="allow_permissions">অনুমতি দিন</string>

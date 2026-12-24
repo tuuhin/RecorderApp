@@ -33,19 +33,20 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.composables.ListLoadingAnimation
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_recordings.R
 import com.eva.feature_recordings.bin.state.SelectableTrashRecordings
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.recordings.domain.models.TrashRecordingModel
-import com.eva.designsystem.composables.ListLoadingAnimation
-import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import com.eva.designsystem.R as UiR
-import com.eva.feature_recordings.R
 
 @Composable
 internal fun TrashRecordingsInteractiveList(
     isRecordingsLoaded: Boolean,
     recordings: ImmutableList<SelectableTrashRecordings>,
+    onItemClick: (TrashRecordingModel) -> Unit,
     onItemSelect: (TrashRecordingModel) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp),
@@ -88,7 +89,11 @@ internal fun TrashRecordingsInteractiveList(
                         trashRecording = record.trashRecording,
                         isSelected = record.isSelected,
                         isSelectable = isAnySelected,
-                        onClick = { onItemSelect(record.trashRecording) },
+                        onClick = {
+                            if (isAnySelected) onItemSelect(record.trashRecording)
+                            else onItemClick(record.trashRecording)
+                        },
+                        onLongClick = { onItemSelect(record.trashRecording) },
                         shapes = ListItemDefaults.segmentedShapes(idx, items.size),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -148,6 +153,7 @@ private fun RecordingsInteractiveListTrashRecordingsPreview() = RecorderAppTheme
         TrashRecordingsInteractiveList(
             isRecordingsLoaded = true,
             recordings = RecordingsPreviewFakes.FAKE_TRASH_RECORDINGS_MODELS,
+            onItemClick = {},
             onItemSelect = {},
             contentPadding = PaddingValues(10.dp),
         )

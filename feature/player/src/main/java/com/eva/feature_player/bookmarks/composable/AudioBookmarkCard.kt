@@ -20,18 +20,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.bookmarks.domain.AudioBookmarkModel
-import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
-import com.eva.foundation.time.LocalTimeFormats
 import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_player.R
+import com.eva.feature_player.bookmarks.utils.BookmarksPreviewFakes
+import com.eva.foundation.time.LocalTimeFormats
 import kotlinx.datetime.format
 import com.eva.designsystem.R as UiR
-import com.eva.feature_player.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -50,12 +52,16 @@ internal fun AudioBookMarkCard(
     }
 
     val bookmarkText = bookmark.text.ifBlank { stringResource(R.string.enter_your_bookmark) }
+    val haptics = LocalHapticFeedback.current
 
     ListItem(
         onClick = onEdit,
         trailingContent = {
             IconButton(
-                onClick = onDelete,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.Confirm)
+                    onDelete()
+                },
                 colors = IconButtonDefaults.iconButtonColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,

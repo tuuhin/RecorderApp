@@ -3,6 +3,8 @@
     <string name="selected_recording_count">%d개 선택됨</string>
     <string name="cancel_selection">작업 닫기</string>
     <string name="select_all_action">전체 선택</string>
+    <string name="deselect_recordings_action">전체 선택 해제</string>
+    <string name="select_recording_action">선택</string>
     <string name="no_recordings_in_bin">휴지통에 녹음이 없습니다</string>
     <string name="recording_bin_top_bar_title">휴지통</string>
     <string name="recording_info_expires_at">만료 시간: %s</string>

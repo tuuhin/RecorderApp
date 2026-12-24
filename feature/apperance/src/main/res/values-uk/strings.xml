@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">Скасувати</string>
     <string name="appearance_picker_done">Готово</string>
     <string name="appearance_palette_style_title">Стиль палітри</string>
+    <string name="appearance_palette_style_desc">Виберіть колір на свій смак</string>
     <string name="appearance_palette_style_picker_title">Стиль палітри</string>
     <string name="appearance_palette_style_tonal_spot">Тональна пляма</string>
     <string name="appearance_palette_style_vibrant">Яскрава</string>

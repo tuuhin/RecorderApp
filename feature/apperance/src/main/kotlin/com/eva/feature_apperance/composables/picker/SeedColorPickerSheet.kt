@@ -47,10 +47,10 @@ import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_apperance.R
 import com.materialkolor.hct.Hct
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
-import com.eva.feature_apperance.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,10 +77,13 @@ internal fun SeedColorPickerSheet(
         SeedColorPickerContent(
             state = state,
             contentPadding = contentPadding,
-            onColorPicked = onColorPicked,
+            onColorPicked = { color ->
+                scope.launch { sheetState.hide() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onColorPicked(color) }
+            },
             onDismissRequest = {
                 scope.launch { sheetState.hide() }
-                    .invokeOnCompletion { onDismissRequest() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onDismissRequest() }
             },
         )
     }

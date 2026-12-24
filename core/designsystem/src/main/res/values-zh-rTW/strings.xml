@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">錄音機</string>
     <string name="recorder_action_pause">暫停</string>
     <string name="recorder_action_resume">繼續</string>
     <string name="allow_permissions">允許權限</string>

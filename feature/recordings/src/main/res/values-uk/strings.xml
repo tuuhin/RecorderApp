@@ -3,6 +3,8 @@
     <string name="selected_recording_count">Вибрано: %d</string>
     <string name="cancel_selection">Закрити дію</string>
     <string name="select_all_action">Вибрати все</string>
+    <string name="deselect_recordings_action">Зняти вибір з усіх</string>
+    <string name="select_recording_action">Вибрати</string>
     <string name="no_recordings_in_bin">У кошику немає записів</string>
     <string name="recording_bin_top_bar_title">Кошик</string>
     <string name="recording_info_expires_at">Термін дії спливає: %s</string>

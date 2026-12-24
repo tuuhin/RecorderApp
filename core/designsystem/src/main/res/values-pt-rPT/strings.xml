@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">Gravador de voz</string>
     <string name="recorder_action_pause">Pausar</string>
     <string name="recorder_action_resume">Retomar</string>
     <string name="allow_permissions">Permitir acesso</string>

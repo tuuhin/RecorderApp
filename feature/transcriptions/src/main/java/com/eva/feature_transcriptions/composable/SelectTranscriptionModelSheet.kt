@@ -42,16 +42,16 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.eva.feature_transcriptions.PreviewFakes
-import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_transcriptions.PreviewFakes
+import com.eva.feature_transcriptions.R
+import com.eva.transcribe_models.domain.models.STTModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
-import com.eva.feature_transcriptions.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,7 +87,7 @@ internal fun SelectTranscriptionModelSheet(
             onConfirm = { selectedId?.let(onConfirm) },
             onDismiss = {
                 scope.launch { sheetState.hide() }
-                    .invokeOnCompletion { onDismiss() }
+                    .invokeOnCompletion { if (!sheetState.isVisible) onDismiss() }
             },
             onOpenSettings = onOpenSettings,
             contentPadding = contentPadding,

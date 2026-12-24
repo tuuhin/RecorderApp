@@ -4,15 +4,17 @@ import android.app.RecoverableSecurityException
 import android.os.Build
 import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.viewModelScope
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_recordings.bin.state.SelectableTrashRecordings
 import com.eva.feature_recordings.bin.state.TrashRecordingScreenEvent
 import com.eva.feature_recordings.bin.state.toSelectableRecordings
+import com.eva.feature_recordings.bin.state.toggleAllSelection
+import com.eva.feature_recordings.bin.state.toggleSelection
 import com.eva.feature_recordings.util.DeleteOrTrashRequestEvent
 import com.eva.foundation.result.Resource
 import com.eva.recordings.domain.models.TrashRecordingModel
 import com.eva.recordings.domain.provider.TrashRecordingsProvider
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.collections.immutable.persistentListOf
@@ -89,6 +91,7 @@ internal class RecordingsBinViewmodel @Inject constructor(
             TrashRecordingScreenEvent.PopulateTrashRecordings -> populateRecordings()
             TrashRecordingScreenEvent.OnSelectTrashRecording -> onSelectOrUnSelectAll(true)
             TrashRecordingScreenEvent.OnUnSelectTrashRecording -> onSelectOrUnSelectAll(false)
+            TrashRecordingScreenEvent.OnToggleSelectAll -> _trashedRecordings.update { recordings -> recordings.toggleAllSelection() }
             TrashRecordingScreenEvent.OnSelectItemDeleteForeEver -> onPermanentDelete()
             TrashRecordingScreenEvent.OnSelectItemRestore -> onRecordingsRestore()
             is TrashRecordingScreenEvent.OnRecordingSelectOrUnSelect -> onToggleSelection(event.recording)
@@ -169,12 +172,6 @@ internal class RecordingsBinViewmodel @Inject constructor(
 
 
     private fun onToggleSelection(recording: TrashRecordingModel) {
-        _trashedRecordings.update { recordings ->
-            recordings.map { record ->
-                if (record.trashRecording == recording)
-                    record.copy(isSelected = !record.isSelected)
-                else record
-            }
-        }
+        _trashedRecordings.update { recordings -> recordings.toggleSelection(recording) }
     }
 }

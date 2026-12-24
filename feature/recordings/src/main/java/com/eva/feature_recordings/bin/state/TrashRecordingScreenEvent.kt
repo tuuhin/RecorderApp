@@ -10,6 +10,8 @@ interface TrashRecordingScreenEvent {
 		val recording: TrashRecordingModel
 	) : TrashRecordingScreenEvent
 
+    data object OnToggleSelectAll : TrashRecordingScreenEvent
+
 	data object OnSelectTrashRecording : TrashRecordingScreenEvent
 
 	data object OnUnSelectTrashRecording : TrashRecordingScreenEvent

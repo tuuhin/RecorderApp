@@ -8,13 +8,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.window.DialogProperties
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
 import com.eva.feature_recorder.R
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun SaveRecordingDialog(
@@ -28,6 +30,8 @@ internal fun SaveRecordingDialog(
     textColor: Color = AlertDialogDefaults.textContentColor,
     containerColor: Color = AlertDialogDefaults.containerColor,
 ) {
+    val haptics = LocalHapticFeedback.current
+
     if (!showDialog) return
 
     AlertDialog(
@@ -35,6 +39,7 @@ internal fun SaveRecordingDialog(
         confirmButton = {
             TextButton(
                 onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                     onDismiss()
                     onSave()
                 },

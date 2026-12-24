@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">Abbrechen</string>
     <string name="appearance_picker_done">Fertig</string>
     <string name="appearance_palette_style_title">Palettenstil</string>
+    <string name="appearance_palette_style_desc">Wähle eine Farbe nach deinem Geschmack</string>
     <string name="appearance_palette_style_picker_title">Palettenstil</string>
     <string name="appearance_palette_style_tonal_spot">Tonaler Punkt</string>
     <string name="appearance_palette_style_vibrant">Lebendig</string>

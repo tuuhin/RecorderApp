@@ -34,20 +34,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.feature_apperance.models.isDark
-import com.eva.feature_apperance.state.AppearanceSettingsEvent
-import com.eva.feature_apperance.state.UIAppearanceSettingsModel
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.theme.UIPaletteStyle
 import com.eva.designsystem.theme.UIThemeMode
-import com.eva.designsystem.R as UiR
 import com.eva.feature_apperance.R
+import com.eva.feature_apperance.models.isDark
+import com.eva.feature_apperance.state.AppearanceSettingsEvent
+import com.eva.feature_apperance.state.UIAppearanceSettingsModel
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun AppearanceSettingsContent(
@@ -167,6 +169,8 @@ private fun SwitchListItem(
     colors: ListItemColors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
     shapes: ListItemShapes = ListItemDefaults.shapes(),
 ) {
+    val haptics = LocalHapticFeedback.current
+
     ListItem(
         leadingContent = {
             Surface(
@@ -185,7 +189,12 @@ private fun SwitchListItem(
         trailingContent = { Switch(checked = isChecked, onCheckedChange = null) },
         supportingContent = { Text(text = description) },
         checked = isChecked,
-        onCheckedChange = onCheckedChange,
+        onCheckedChange = { checked ->
+            val feedback = if (checked) HapticFeedbackType.ToggleOn
+            else HapticFeedbackType.ToggleOff
+            haptics.performHapticFeedback(feedback)
+            onCheckedChange(checked)
+        },
         enabled = enabled,
         colors = colors,
         shapes = shapes,

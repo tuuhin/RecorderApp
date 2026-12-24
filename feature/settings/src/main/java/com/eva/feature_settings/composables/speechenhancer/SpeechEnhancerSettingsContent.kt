@@ -33,6 +33,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -40,14 +42,14 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_settings.R
 import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.utils.SpeechEnhancerDownloadState
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsEvents
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsUIModel
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.R as UiR
-import com.eva.feature_settings.R
 
 private enum class SpeechEnhancerSection { DOWNLOAD, DOWNLOADING, INSTALLED }
 
@@ -59,6 +61,7 @@ internal fun SpeechEnhancerSettingsContent(
     contentPadding: PaddingValues = PaddingValues(),
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
+    val haptics = LocalHapticFeedback.current
 
     DeleteSpeechEnhancerModelDialog(
         showDialog = showDeleteDialog,
@@ -98,7 +101,12 @@ internal fun SpeechEnhancerSettingsContent(
             exit = slideOutVertically(),
         ) {
             ListItem(
-                onClick = { onEvent(SpeechEnhancerSettingsEvents.OnToggleEnhancement) },
+                onClick = {
+                    val feedback = if (uiModel.settings.isEnabled) HapticFeedbackType.ToggleOff
+                    else HapticFeedbackType.ToggleOn
+                    haptics.performHapticFeedback(feedback)
+                    onEvent(SpeechEnhancerSettingsEvents.OnToggleEnhancement)
+                },
                 trailingContent = {
                     Switch(checked = uiModel.settings.isEnabled, onCheckedChange = null)
                 },

@@ -21,10 +21,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import com.eva.designsystem.R as UiR
 import com.eva.feature_recorder.R
+import com.eva.designsystem.R as UiR
 
 
 @Composable
@@ -39,6 +41,7 @@ internal fun RecorderPausePlayAction(
 ) {
 
     val motionScheme = MaterialTheme.motionScheme
+    val haptics = LocalHapticFeedback.current
 
     var showCancelDialog by remember { mutableStateOf(false) }
     var showSaveDialog by remember { mutableStateOf(false) }
@@ -61,7 +64,12 @@ internal fun RecorderPausePlayAction(
         contentAlignment = Alignment.Center,
     ) {
         IconButton(
-            onClick = if (showPausedAction) onResume else onPause,
+            onClick = {
+                val feedback = if (showPausedAction) HapticFeedbackType.Confirm
+                else HapticFeedbackType.ToggleOff
+                haptics.performHapticFeedback(feedback)
+                if (showPausedAction) onResume() else onPause()
+            },
             enabled = enabled,
             colors = IconButtonDefaults.iconButtonColors(
                 containerColor = MaterialTheme.colorScheme.tertiary,

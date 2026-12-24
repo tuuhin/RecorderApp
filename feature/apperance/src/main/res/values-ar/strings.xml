@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">إلغاء</string>
     <string name="appearance_picker_done">تم</string>
     <string name="appearance_palette_style_title">نمط لوحة الألوان</string>
+    <string name="appearance_palette_style_desc">اختر لونًا من اختيارك</string>
     <string name="appearance_palette_style_picker_title">نمط لوحة الألوان</string>
     <string name="appearance_palette_style_tonal_spot">النغمة الموضعية</string>
     <string name="appearance_palette_style_vibrant">حيوي</string>

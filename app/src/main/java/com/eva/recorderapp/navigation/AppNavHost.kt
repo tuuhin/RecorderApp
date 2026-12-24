@@ -26,6 +26,7 @@ import com.eva.navigation.animations.nav3SlideOutToLeftAndFadeOut
 import com.eva.navigation.animations.nav3SlideOutToRightAndFadeOut
 import com.eva.navigation.builder.NavDestinationBuilder
 import com.eva.navigation.decorators.rememberSharedVMStoreNavEntryDecorator
+import com.eva.navigation.scene.BottomSheetSceneStrategy
 
 @Composable
 fun AppNavHost(
@@ -35,6 +36,14 @@ fun AppNavHost(
     onSetBackStack: (NavBackStack<NavKey>) -> Unit = {},
 ) {
     val backStack = rememberNavBackStack(*startStack.toTypedArray())
+
+    val sceneStrategy = remember {
+        listOf(
+            BottomSheetSceneStrategy<NavKey>(),
+            DialogSceneStrategy(),
+            SinglePaneSceneStrategy(),
+        )
+    }
 
     LaunchedEffect(backStack) {
         onSetBackStack(backStack)
@@ -51,30 +60,21 @@ fun AppNavHost(
                 backStack = backStack,
                 onBack = { backStack.removeLastOrNull() },
                 modifier = modifier,
-                entryDecorators =
-                    listOf(
-                        rememberSaveableStateHolderNavEntryDecorator(),
-                        rememberSharedVMStoreNavEntryDecorator(),
-                    ),
-                sceneStrategies =
-                    remember {
-                        listOf(DialogSceneStrategy(), SinglePaneSceneStrategy())
-                    },
+                entryDecorators = listOf(
+                    rememberSaveableStateHolderNavEntryDecorator(),
+                    rememberSharedVMStoreNavEntryDecorator(),
+                ),
+                sceneStrategies = sceneStrategy,
                 sharedTransitionScope = this@SharedTransitionLayout,
                 sizeTransform = Nav3SizeTransform,
-                transitionSpec = {
-                    nav3SlideInFromRightAndFadeIn togetherWith nav3SlideOutToLeftAndFadeOut
+                transitionSpec = { nav3SlideInFromRightAndFadeIn togetherWith nav3SlideOutToLeftAndFadeOut },
+                popTransitionSpec = { nav3SlideInFromLeftAndFadeIn togetherWith nav3SlideOutToRightAndFadeOut },
+                predictivePopTransitionSpec = { nav3SlideInFromLeftAndFadeIn togetherWith nav3SlideOutToRightAndFadeOut },
+                entryProvider = entryProvider {
+                    entryBuilders.forEach { builder ->
+                        builder.apply { navEntry(backStack) }
+                    }
                 },
-                popTransitionSpec = {
-                    nav3SlideInFromLeftAndFadeIn togetherWith nav3SlideOutToRightAndFadeOut
-                },
-                predictivePopTransitionSpec = {
-                    nav3SlideInFromLeftAndFadeIn togetherWith nav3SlideOutToRightAndFadeOut
-                },
-                entryProvider =
-                    entryProvider {
-                        entryBuilders.forEach { builder -> builder.apply { navEntry(backStack) } }
-                    },
             )
         }
     }

@@ -1,4 +1,5 @@
 <resources>
+    <string name="app_name">مسجّل الصوت</string>
     <string name="recorder_action_pause">إيقاف مؤقت</string>
     <string name="recorder_action_resume">متابعة</string>
     <string name="allow_permissions">السماح بالإذن</string>

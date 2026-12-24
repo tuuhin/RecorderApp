@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">İptal</string>
     <string name="appearance_picker_done">Bitti</string>
     <string name="appearance_palette_style_title">Palet stili</string>
+    <string name="appearance_palette_style_desc">Beğendiğiniz bir rengi seçin</string>
     <string name="appearance_palette_style_picker_title">Palet stili</string>
     <string name="appearance_palette_style_tonal_spot">Tonlu nokta</string>
     <string name="appearance_palette_style_vibrant">Canlı</string>

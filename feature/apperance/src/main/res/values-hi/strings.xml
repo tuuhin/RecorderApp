@@ -26,6 +26,7 @@
     <string name="appearance_picker_cancel">रद्द करें</string>
     <string name="appearance_picker_done">पूर्ण</string>
     <string name="appearance_palette_style_title">पैलेट शैली</string>
+    <string name="appearance_palette_style_desc">अपनी पसंद का कोई रंग चुनें</string>
     <string name="appearance_palette_style_picker_title">पैलेट शैली</string>
     <string name="appearance_palette_style_tonal_spot">टोनल स्पॉट</string>
     <string name="appearance_palette_style_vibrant">जीवंत</string>
