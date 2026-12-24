@@ -1,0 +1,10 @@
+{
+    "plugins": [
+        "prettier-plugin-astro"
+    ],
+    "printWidth": 100,
+    "singleQuote": true,
+    "trailingComma": "all",
+    "tabWidth": 2,
+    "semi": true
+}

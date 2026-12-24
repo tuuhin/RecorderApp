@@ -144,16 +144,9 @@ The debug APK is written to `app/build/outputs/apk/debug/`.
 
 ## 👩‍🍳 Contributing
 
-Contributions are always welcome from the community.
-
-- Fork the repository.
-- Create your feature branch (`git checkout -b feature/YourFeature`).
-- Commit your changes (`git commit -am 'Add some feature'`).
-- Push to the branch (`git push origin feature/YourFeature`).
-- Open a pull request against the **`dev`** branch of the upstream project.
-
-`main` is the default branch and is what CI builds on every push and pull request; changes land
-there from `dev` once they are ready.
+Contributions are always welcome from the community. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
+development setup, branch workflow, coding guidelines, translation help and license terms for
+contributions.
 
 ## 💬 Translations
 
@@ -178,5 +171,10 @@ performance issues or crashes by [opening an issue](https://github.com/tuuhin/Re
 
 ## 📄 License
 
-This project is licensed under the **MIT License**. See [LICENCE](LICENCE) for the full text.
+RecorderApp is licensed under the **GNU General Public License v3.0 or later**
+(GPL-3.0-or-later). See [LICENCE](LICENCE) for the full text.
+
+Earlier releases (through v1.6.0) were published under the MIT License; those permissions remain
+in effect.
+
 Copyright © 2024-2027 Tuhin Bhowmick.
