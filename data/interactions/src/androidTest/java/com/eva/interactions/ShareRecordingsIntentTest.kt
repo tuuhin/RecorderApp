@@ -2,6 +2,7 @@ package com.eva.interactions
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.core.content.FileProvider
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.intent.Intents
@@ -31,6 +32,8 @@ import kotlinx.datetime.LocalTime
 import kotlinx.datetime.toKotlinLocalDateTime
 import org.hamcrest.CoreMatchers.allOf
 import org.hamcrest.CoreMatchers.`is`
+import org.hamcrest.Description
+import org.hamcrest.TypeSafeMatcher
 import org.junit.Rule
 import org.junit.runner.RunWith
 
@@ -60,6 +63,39 @@ class ShareRecordingsIntentTest {
     private fun File.toContentURI() =
         FileProvider.getUriForFile(context, "${context.packageName}.provider", this)
 
+    private fun chooserSharing(action: String, mimeType: String, uris: List<Uri>) =
+        object : TypeSafeMatcher<Intent>() {
+
+            override fun describeTo(description: Description) {
+                description.appendText("chooser for $action/$mimeType with readable URIs $uris")
+            }
+
+            @Suppress("DEPRECATION")
+            override fun matchesSafely(chooser: Intent): Boolean {
+                if (chooser.action != Intent.ACTION_CHOOSER) return false
+                if (chooser.flags and Intent.FLAG_ACTIVITY_NEW_TASK == 0) return false
+                if (chooser.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION == 0) return false
+
+                val sendIntent = chooser.getParcelableExtra(Intent.EXTRA_INTENT) as? Intent
+                    ?: return false
+
+                if (sendIntent.action != action || sendIntent.type != mimeType) return false
+                if (sendIntent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION == 0) return false
+
+                val clip = sendIntent.clipData ?: return false
+                if (clip.itemCount != uris.size) return false
+                if (uris.indices.any { clip.getItemAt(it).uri != uris[it] }) return false
+
+                return if (action == Intent.ACTION_SEND) {
+                    // if single we check the stream
+                    (sendIntent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri) == uris.single()
+                } else {
+                    // otherwise parcelable list extra
+                    sendIntent.getParcelableArrayListExtra<android.net.Uri>(Intent.EXTRA_STREAM) == uris
+                }
+            }
+        }
+
     @Test
     fun check_if_sharing_intent_is_shown_for_single_audio_file() = runTest {
 
@@ -86,18 +122,7 @@ class ShareRecordingsIntentTest {
             val result = shareUtil.shareAudioFile(audioFile)
             assertTrue(result is Resource.Success, message = "Intent was successfully launched")
 
-            Intents.intended(
-                allOf(
-                    hasAction(Intent.ACTION_CHOOSER),
-                    hasExtra(
-                        `is`(Intent.EXTRA_INTENT),
-                        allOf(
-                            hasAction(Intent.ACTION_SEND),
-                            hasType("audio/*"),
-                        ),
-                    ),
-                ),
-            )
+            Intents.intended(chooserSharing(Intent.ACTION_SEND, "audio/*", listOf(contentURI)))
 
         } finally {
             // clear the uri when done
@@ -140,17 +165,48 @@ class ShareRecordingsIntentTest {
             assertTrue(result is Resource.Success, message = "Intent was successfully launched")
 
             Intents.intended(
-                allOf(
-                    hasAction(Intent.ACTION_CHOOSER),
-                    hasExtra(
-                        `is`(Intent.EXTRA_INTENT),
-                        allOf(
-                            hasAction(Intent.ACTION_SEND_MULTIPLE),
-                            hasType("audio/*"),
-                        ),
-                    ),
-                ),
+                chooserSharing(Intent.ACTION_SEND_MULTIPLE, "audio/*", List(10) { contentURI }),
             )
+
+        } finally {
+            // clear the uri when done
+            withContext(Dispatchers.IO) {
+                someFile.delete()
+            }
+        }
+    }
+
+    @Test
+    fun check_if_sharing_intent_is_sent_as_single_file_for_one_selected_recording() = runTest {
+
+        val someFile = withContext(Dispatchers.IO) {
+            File(context.cacheDir, "some.mp3").apply { createNewFile() }
+        }
+        advanceUntilIdle()
+
+        val contentURI = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.provider",
+            someFile,
+        )
+
+        val fakeModel = RecordedVoiceModel(
+            id = 0L,
+            title = "Voice_001",
+            displayName = "Voice_001.abc",
+            duration = 5.minutes,
+            sizeInBytes = 1024 * 20,
+            modifiedAt = LocalDateTime.now().toKotlinLocalDateTime(),
+            recordedAt = LocalDateTime.now().toKotlinLocalDateTime(),
+            fileUri = contentURI.toString(),
+            mimeType = "audio/mp3",
+        )
+
+        try {
+            val result = shareUtil.shareAudioFiles(listOf(fakeModel))
+            assertTrue(result is Resource.Success, message = "Intent was successfully launched")
+
+            Intents.intended(chooserSharing(Intent.ACTION_SEND, "audio/mp3", listOf(contentURI)))
 
         } finally {
             // clear the uri when done

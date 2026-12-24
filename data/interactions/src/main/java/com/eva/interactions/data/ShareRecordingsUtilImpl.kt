@@ -1,6 +1,7 @@
 package com.eva.interactions.data
 
 import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -21,22 +22,30 @@ internal class ShareRecordingsUtilImpl(
 ) : ShareRecordingsUtil {
 
     override fun shareAudioFiles(collection: List<RecordedVoiceModel>): Resource<Unit, Exception> {
+        if (collection.isEmpty()) return Resource.Success(Unit)
 
-        val extras = arrayListOf<Uri>()
         val uris = collection.map { item -> item.fileUri.toUri() }
-        extras.addAll(uris)
-        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-            type = "audio/*"
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+
+        val intent = if (uris.size == 1) {
+            // simple send
+            Intent(Intent.ACTION_SEND).apply {
+                type = collection.first().mimeType.ifBlank { "audio/*" }
+                putExtra(Intent.EXTRA_STREAM, uris.first())
+            }
+        } else {
+            // send multiple
+            Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                type = "audio/*"
+                putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
+            }
+        }.apply {
             putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_audio_extra_subject))
-            putParcelableArrayListExtra(Intent.EXTRA_STREAM, extras)
+            grantReadAccess(uris)
         }
 
         val intentChooser = Intent
             .createChooser(intent, context.getString(R.string.share_intent_choose_title))
-            .apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
+            .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 
         return try {
             context.startActivity(intentChooser)
@@ -54,16 +63,14 @@ internal class ShareRecordingsUtilImpl(
 
         val intent = Intent(Intent.ACTION_SEND).apply {
             setDataAndType(uri, "audio/*")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_audio_extra_subject))
+            grantReadAccess(listOf(uri))
         }
 
         val intentChooser = Intent
             .createChooser(intent, context.getString(R.string.share_intent_choose_title))
-            .apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
+            .apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 
         return try {
             context.startActivity(intentChooser)
@@ -127,6 +134,16 @@ internal class ShareRecordingsUtilImpl(
             Log.e(TAG, "FAILED TO SHARE FILE", e)
             Result.failure(e)
         }
+    }
+
+    private fun Intent.grantReadAccess(uris: List<Uri>) {
+        // attaching  clip data to uris
+        val clip = ClipData.newRawUri(null, uris.first())
+        uris.drop(1).forEach { uri -> clip.addItem(ClipData.Item(uri)) }
+        // android needs clipdata+ extra stream for preview
+        clipData = clip
+        // grant temp read permission to the receiving app
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 
     companion object {
