@@ -3,7 +3,6 @@ package com.eva.interactions.data
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.util.Log
 import androidx.core.net.toUri
 import com.eva.bookmarks.domain.AudioBookmarkModel
@@ -22,14 +21,22 @@ internal class ShareRecordingsUtilImpl(
 
     override fun shareAudioFiles(collection: List<RecordedVoiceModel>): Resource<Unit, Exception> {
 
-        val extras = arrayListOf<Uri>()
         val uris = collection.map { item -> item.fileUri.toUri() }
-        extras.addAll(uris)
-        val intent = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-            type = "audio/*"
+
+        // "Save as" targets of file managers only accept ACTION_SEND
+        val intent = if (uris.size == 1) {
+            Intent(Intent.ACTION_SEND).apply {
+                type = collection.first().mimeType.ifBlank { "audio/*" }
+                putExtra(Intent.EXTRA_STREAM, uris.first())
+            }
+        } else {
+            Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                type = "audio/*"
+                putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
+            }
+        }.apply {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_audio_extra_subject))
-            putParcelableArrayListExtra(Intent.EXTRA_STREAM, extras)
         }
 
         val intentChooser = Intent

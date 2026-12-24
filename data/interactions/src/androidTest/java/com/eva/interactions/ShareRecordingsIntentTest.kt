@@ -161,6 +161,58 @@ class ShareRecordingsIntentTest {
     }
 
     @Test
+    fun check_if_sharing_intent_is_sent_as_single_file_for_one_selected_recording() = runTest {
+
+        val someFile = withContext(Dispatchers.IO) {
+            File(context.cacheDir, "some.mp3").apply { createNewFile() }
+        }
+        advanceUntilIdle()
+
+        val contentURI = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.provider",
+            someFile,
+        )
+
+        val fakeModel = RecordedVoiceModel(
+            id = 0L,
+            title = "Voice_001",
+            displayName = "Voice_001.abc",
+            duration = 5.minutes,
+            sizeInBytes = 1024 * 20,
+            modifiedAt = LocalDateTime.now().toKotlinLocalDateTime(),
+            recordedAt = LocalDateTime.now().toKotlinLocalDateTime(),
+            fileUri = contentURI.toString(),
+            mimeType = "audio/mp3",
+        )
+
+        try {
+            val result = shareUtil.shareAudioFiles(listOf(fakeModel))
+            assertTrue(result is Resource.Success, message = "Intent was successfully launched")
+
+            Intents.intended(
+                allOf(
+                    hasAction(Intent.ACTION_CHOOSER),
+                    hasExtra(
+                        `is`(Intent.EXTRA_INTENT),
+                        allOf(
+                            hasAction(Intent.ACTION_SEND),
+                            hasType("audio/mp3"),
+                            hasExtra(Intent.EXTRA_STREAM, contentURI),
+                        ),
+                    ),
+                ),
+            )
+
+        } finally {
+            // clear the uri when done
+            withContext(Dispatchers.IO) {
+                someFile.delete()
+            }
+        }
+    }
+
+    @Test
     fun check_sharing_intent_for_bookmarks_shown() = runTest {
 
         val bookMarks = List(10) {
