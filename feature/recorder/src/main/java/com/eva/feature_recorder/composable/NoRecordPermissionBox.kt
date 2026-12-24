@@ -36,7 +36,7 @@ internal fun NoRecordPermissionBox(
             painter = painterResource(id = R.drawable.ic_no_mic_allowed),
             contentDescription = stringResource(id = R.string.recorder_permission_not_found),
             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
-            modifier = Modifier.size(180.dp),
+            modifier = Modifier.size(160.dp),
         )
 		Text(
             text = stringResource(id = R.string.recorder_permission_not_found),

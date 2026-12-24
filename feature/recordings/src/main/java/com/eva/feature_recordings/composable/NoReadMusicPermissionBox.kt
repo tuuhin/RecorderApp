@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,79 +32,87 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
 import com.eva.feature_recordings.R
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun NoReadMusicPermissionBox(
-	onPermissionChanged: (Boolean) -> Unit,
-	modifier: Modifier = Modifier,
+    onPermissionChanged: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
 
-	val context = LocalContext.current
+    val context = LocalContext.current
 
-	var hasExternalStoragePermission by remember {
-		val perms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-			ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_AUDIO)
-		else
-			ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
+    var hasExternalStoragePermission by remember {
+        val perms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+            ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_AUDIO)
+        else
+            ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
 
-		mutableStateOf(perms == PermissionChecker.PERMISSION_GRANTED)
-	}
+        mutableStateOf(perms == PermissionChecker.PERMISSION_GRANTED)
+    }
 
 
-	val launcher = rememberLauncherForActivityResult(
-		contract = ActivityResultContracts.RequestPermission()
-	) { isGranted ->
-		hasExternalStoragePermission = isGranted
-		onPermissionChanged(hasExternalStoragePermission)
-	}
+    val launcher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { isGranted ->
+        hasExternalStoragePermission = isGranted
+        onPermissionChanged(hasExternalStoragePermission)
+    }
 
-	Column(
-		modifier = modifier,
-		horizontalAlignment = Alignment.CenterHorizontally,
-		verticalArrangement = Arrangement.spacedBy(12.dp)
-	) {
-		Image(
-			painter = painterResource(id = UiR.drawable.ic_music_lib),
-			contentDescription = stringResource(id = R.string.recordings_permissions_not_found),
-			colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
-			modifier = Modifier.size(120.dp)
-		)
-		Text(
-			text = stringResource(id = R.string.recordings_permissions_not_found),
-			style = MaterialTheme.typography.titleMedium
-		)
-		Text(
-			text = stringResource(id = R.string.recordings_permissions_not_found_desc),
-			style = MaterialTheme.typography.bodyMedium,
-			textAlign = TextAlign.Center
-		)
-		Button(
-			onClick = {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Image(
+            painter = painterResource(id = UiR.drawable.ic_music_lib),
+            contentDescription = stringResource(id = R.string.recordings_permissions_not_found),
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary),
+            modifier = Modifier.size(160.dp),
+        )
+        Text(
+            text = stringResource(id = R.string.recordings_permissions_not_found),
+            style = MaterialTheme.typography.titleLargeEmphasized,
+        )
+        Text(
+            text = stringResource(id = R.string.recordings_permissions_not_found_desc),
+            style = MaterialTheme.typography.bodyLargeEmphasized,
+            textAlign = TextAlign.Center,
+        )
+        Button(
+            onClick = {
 
-				val perms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-					Manifest.permission.READ_MEDIA_AUDIO
-				else Manifest.permission.READ_EXTERNAL_STORAGE
+                val perms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+                    Manifest.permission.READ_MEDIA_AUDIO
+                else Manifest.permission.READ_EXTERNAL_STORAGE
 
-				launcher.launch(perms)
-			},
-			shape = MaterialTheme.shapes.medium,
-		) {
-			Text(text = stringResource(id = UiR.string.allow_permissions))
-		}
-	}
+                launcher.launch(perms)
+            },
+            shapes = ButtonDefaults.shapes(pressedShape = ButtonDefaults.pressedShape, shape = ButtonDefaults.shape),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            ),
+            contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, false),
+        ) {
+            Text(
+                text = stringResource(id = UiR.string.allow_permissions),
+                style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
+            )
+        }
+    }
 }
 
 @PreviewLightDark
 @Composable
 private fun NoReadMusicPermissionBoxPreview() = RecorderAppTheme {
-	Surface {
-		NoReadMusicPermissionBox(
-			onPermissionChanged = {},
-			modifier = Modifier
-				.fillMaxWidth()
-				.padding(12.dp)
-		)
-	}
+    Surface {
+        NoReadMusicPermissionBox(
+            onPermissionChanged = {},
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+        )
+    }
 }

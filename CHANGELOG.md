@@ -3,6 +3,32 @@
 All notable changes to RecorderApp will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.1] - 2026-12-25
+
+Everything merged from `dev` since `1.6.0`.
+
+### New Features
+
+- Added a compact bottom-sheet player for previewing trashed recordings before restoring or
+  permanently deleting them, including direct support for content and file URIs.
+- Integrated subtle haptic feedback across recorder, player, bin selection and settings controls.
+- Made the app name translatable so it follows the system language.
+
+### Bugfixes
+
+- Fixed player duration text composition issues.
+- Added a Select All / Deselect All toggle to the recordings bin.
+- Sharing from the recordings list always used ACTION_SEND_MULTIPLE, now with one recording it uses ACTION_SEND, Apps
+  that only accept ACTION_SEND, were therefore missing from the share sheet.
+
+### Additional
+
+- Added a Navigation 3 bottom-sheet scene strategy, refactored sheet dismissal handling
+- Updated the project license to GPL-3.0-or-later while preserving MIT terms for earlier
+  releases, and added contributing guidelines.
+- Added documentation AI agent guidelines, integrated Prettier formatting and refreshed docs
+  and legal pages.
+
 ## [1.6.0] - 2026-12-22
 
 Everything merged from `dev` since `1.6.0-RC02`.

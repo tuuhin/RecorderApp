@@ -15,6 +15,29 @@ internal data class ChangelogUIModel(
 
 internal object ChangelogInfo {
 
+    private val v161: ImmutableList<ChangelogEntry> = persistentListOf(
+        ChangelogEntry(
+            id = "1_6_1_preview_bin",
+            title = "Preview Before You Delete",
+            text = "Tap a recording in the bin to listen to it in a compact player sheet before restoring or permanently deleting it.",
+        ),
+        ChangelogEntry(
+            id = "1_6_1_haptics",
+            title = "A More Tactile App",
+            text = "Feel subtle haptic feedback while recording, playing back, selecting recordings and changing settings.",
+        ),
+        ChangelogEntry(
+            id = "1_6_1_app_name",
+            title = "Your Language, Your App Name",
+            text = "RecorderApp name now translates with your system language across supported locales.",
+        ),
+        ChangelogEntry(
+            id = "1_6_1_share_sheet",
+            title = "Share sheet shows more options",
+            text = "For single sharing of a recording we use ACTION_SEND , for more ACTION_SEND_MULTIPLE",
+        ),
+    )
+
     private val v160: ImmutableList<ChangelogEntry> = persistentListOf(
         ChangelogEntry(
             id = "1_6_0_artwork",
@@ -33,31 +56,8 @@ internal object ChangelogInfo {
         ),
     )
 
-    private val v160RC02: ImmutableList<ChangelogEntry> = persistentListOf(
-        ChangelogEntry(
-            id = "1_6_0_rc02_appearance",
-            title = "Make It Yours",
-            text = "Pick a light, dark or system theme, choose a Material You palette, or create your own seed color from scratch or from an image.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc02_export_transcripts",
-            title = "Export Transcripts",
-            text = "Save transcriptions as SRT, VTT or LRC subtitle files.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc02_other_apps",
-            title = "Recordings From Other Apps",
-            text = "View, play, delete and restore voice recordings made by other apps, and open audio files shared from anywhere.",
-        ),
-        ChangelogEntry(
-            id = "1_6_0_rc02_new_look",
-            title = "A Fresh Coat of Paint",
-            text = "Recorder, recordings, trash, categories, editor and transcription screens all get the new Material 3 Expressive look and smoother transitions.",
-        ),
-    )
-
     val currentData = ChangelogUIModel(
-        new = v160,
-        previous = v160RC02,
+        new = v161,
+        previous = v160,
     )
 }
