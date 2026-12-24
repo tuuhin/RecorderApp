@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   /* Paper & ink */
@@ -15,8 +15,8 @@
   --color-ink-soft: #555047;
 
   /* Type */
-  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
-  --font-type: "Special Elite", "Courier New", ui-monospace, monospace;
+  --font-hand: 'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+  --font-type: 'Special Elite', 'Courier New', ui-monospace, monospace;
 
   /* Texture */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='0.22'/%3E%3C/svg%3E");
@@ -29,19 +29,22 @@
 
   body {
     background-color: var(--color-paper);
-    background-image: var(--grain),
-      linear-gradient(
-        to right,
-        rgba(196, 106, 86, 0.52) 0 1px,
-        rgba(196, 106, 86, 0) 1px
-      ),
+    background-image:
+      var(--grain),
+      linear-gradient(to right, rgba(196, 106, 86, 0.52) 0 1px, rgba(196, 106, 86, 0) 1px),
       repeating-linear-gradient(
         to bottom,
         rgba(120, 145, 155, 0) 0 31px,
         rgba(120, 145, 155, 0.18) 31px 32px
       );
-    background-size: 160px 160px, 1px 100%, 100% 32px;
-    background-position: 0 0, max(0.9rem, calc(50% - 36rem)) 0, 0 0;
+    background-size:
+      160px 160px,
+      1px 100%,
+      100% 32px;
+    background-position:
+      0 0,
+      max(0.9rem, calc(50% - 36rem)) 0,
+      0 0;
     background-repeat: repeat, no-repeat, repeat;
     background-blend-mode: multiply, normal, normal;
     color: var(--color-ink);
@@ -63,7 +66,10 @@
 
   /* Legal pages share the same page margin as the home page. */
   body.page-legal {
-    background-position: 0 0, max(0.9rem, calc(50% - 36rem)) 0, 0 0;
+    background-position:
+      0 0,
+      max(0.9rem, calc(50% - 36rem)) 0,
+      0 0;
   }
 
   a {
@@ -119,10 +125,13 @@
 
   .kraft {
     background-color: var(--color-kraft);
-    background-image: var(--grain),
-      radial-gradient(120% 90% at 15% 5%, rgba(255, 255, 255, 0.28), transparent 60%),
+    background-image:
+      var(--grain), radial-gradient(120% 90% at 15% 5%, rgba(255, 255, 255, 0.28), transparent 60%),
       radial-gradient(100% 80% at 90% 95%, rgba(90, 62, 40, 0.22), transparent 65%);
-    background-size: 160px 160px, 100% 100%, 100% 100%;
+    background-size:
+      160px 160px,
+      100% 100%,
+      100% 100%;
     background-blend-mode: multiply, soft-light, multiply;
     color: var(--color-ink);
   }
@@ -131,18 +140,23 @@
     background-color: #edeee7;
     background-image:
       linear-gradient(to right, rgba(120, 145, 155, 0.32) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(120, 145, 155, 0.32) 1px, transparent 1px),
-      var(--grain);
-    background-size: 16px 16px, 16px 16px, 160px 160px;
+      linear-gradient(to bottom, rgba(120, 145, 155, 0.32) 1px, transparent 1px), var(--grain);
+    background-size:
+      16px 16px,
+      16px 16px,
+      160px 160px;
     background-blend-mode: normal, normal, multiply;
   }
 
   .band-peach {
     background-color: var(--color-peach);
-    background-image: var(--grain),
-      radial-gradient(110% 90% at 20% 0%, rgba(255, 255, 255, 0.24), transparent 60%),
+    background-image:
+      var(--grain), radial-gradient(110% 90% at 20% 0%, rgba(255, 255, 255, 0.24), transparent 60%),
       radial-gradient(90% 80% at 90% 100%, rgba(120, 60, 40, 0.16), transparent 65%);
-    background-size: 160px 160px, 100% 100%, 100% 100%;
+    background-size:
+      160px 160px,
+      100% 100%,
+      100% 100%;
     background-blend-mode: multiply, soft-light, multiply;
   }
 
@@ -150,45 +164,182 @@
 
   .tear-y {
     clip-path: polygon(
-      0% 1.1%, 4% 0.2%, 8% 1.2%, 13% 0.1%, 17% 0.9%, 22% 0%, 26% 1.3%, 31% 0.3%,
-      35% 1.2%, 40% 0.1%, 44% 1%, 49% 0%, 53% 1.2%, 58% 0.2%, 62% 1.1%, 67% 0%,
-      71% 1.2%, 76% 0.3%, 80% 1%, 85% 0.1%, 89% 1.3%, 94% 0.2%, 98% 1.1%, 100% 0.4%,
-      100% 99.7%, 96% 98.9%, 91% 99.8%, 87% 98.8%, 82% 99.9%, 78% 99%, 73% 99.8%,
-      69% 98.7%, 64% 99.7%, 60% 98.9%, 55% 99.9%, 51% 98.8%, 46% 99.7%, 42% 98.9%,
-      37% 99.8%, 33% 98.7%, 28% 99.9%, 24% 98.9%, 19% 99.8%, 15% 98.8%, 10% 99.7%,
-      6% 98.9%, 2% 99.8%, 0% 99%
+      0% 1.1%,
+      4% 0.2%,
+      8% 1.2%,
+      13% 0.1%,
+      17% 0.9%,
+      22% 0%,
+      26% 1.3%,
+      31% 0.3%,
+      35% 1.2%,
+      40% 0.1%,
+      44% 1%,
+      49% 0%,
+      53% 1.2%,
+      58% 0.2%,
+      62% 1.1%,
+      67% 0%,
+      71% 1.2%,
+      76% 0.3%,
+      80% 1%,
+      85% 0.1%,
+      89% 1.3%,
+      94% 0.2%,
+      98% 1.1%,
+      100% 0.4%,
+      100% 99.7%,
+      96% 98.9%,
+      91% 99.8%,
+      87% 98.8%,
+      82% 99.9%,
+      78% 99%,
+      73% 99.8%,
+      69% 98.7%,
+      64% 99.7%,
+      60% 98.9%,
+      55% 99.9%,
+      51% 98.8%,
+      46% 99.7%,
+      42% 98.9%,
+      37% 99.8%,
+      33% 98.7%,
+      28% 99.9%,
+      24% 98.9%,
+      19% 99.8%,
+      15% 98.8%,
+      10% 99.7%,
+      6% 98.9%,
+      2% 99.8%,
+      0% 99%
     );
   }
 
   .tear-t {
     clip-path: polygon(
-      0% 1.6%, 4% 0.3%, 8% 1.9%, 13% 0.2%, 17% 1.4%, 22% 0%, 26% 2%, 31% 0.5%,
-      35% 1.8%, 40% 0.2%, 44% 1.5%, 49% 0%, 53% 1.9%, 58% 0.3%, 62% 1.7%, 67% 0%,
-      71% 1.8%, 76% 0.4%, 80% 1.5%, 85% 0.2%, 89% 2%, 94% 0.3%, 98% 1.6%, 100% 0.6%,
-      100% 100%, 0% 100%
+      0% 1.6%,
+      4% 0.3%,
+      8% 1.9%,
+      13% 0.2%,
+      17% 1.4%,
+      22% 0%,
+      26% 2%,
+      31% 0.5%,
+      35% 1.8%,
+      40% 0.2%,
+      44% 1.5%,
+      49% 0%,
+      53% 1.9%,
+      58% 0.3%,
+      62% 1.7%,
+      67% 0%,
+      71% 1.8%,
+      76% 0.4%,
+      80% 1.5%,
+      85% 0.2%,
+      89% 2%,
+      94% 0.3%,
+      98% 1.6%,
+      100% 0.6%,
+      100% 100%,
+      0% 100%
     );
   }
 
   .tear-b {
     clip-path: polygon(
-      0% 0%, 100% 0%, 100% 98.4%, 96% 99.8%, 91% 98.7%, 87% 99.9%, 82% 98.8%,
-      78% 99.6%, 73% 98.6%, 69% 99.8%, 64% 98.7%, 60% 99.9%, 55% 98.6%, 51% 99.7%,
-      46% 98.7%, 42% 99.8%, 37% 98.6%, 33% 99.9%, 28% 98.7%, 24% 99.8%, 19% 98.6%,
-      15% 99.7%, 10% 98.7%, 6% 99.9%, 2% 98.7%, 0% 99.6%
+      0% 0%,
+      100% 0%,
+      100% 98.4%,
+      96% 99.8%,
+      91% 98.7%,
+      87% 99.9%,
+      82% 98.8%,
+      78% 99.6%,
+      73% 98.6%,
+      69% 99.8%,
+      64% 98.7%,
+      60% 99.9%,
+      55% 98.6%,
+      51% 99.7%,
+      46% 98.7%,
+      42% 99.8%,
+      37% 98.6%,
+      33% 99.9%,
+      28% 98.7%,
+      24% 99.8%,
+      19% 98.6%,
+      15% 99.7%,
+      10% 98.7%,
+      6% 99.9%,
+      2% 98.7%,
+      0% 99.6%
     );
   }
 
   .tear-all {
     clip-path: polygon(
-      1.2% 2%, 6% 0.6%, 12% 2.2%, 18% 0.4%, 24% 2.4%, 31% 0.8%, 37% 2.1%, 44% 0.5%,
-      50% 2.3%, 57% 0.7%, 63% 2.2%, 70% 0.4%, 76% 2.4%, 83% 0.8%, 89% 2.2%, 95% 0.6%,
-      99.2% 1.8%, 100% 6%, 98.6% 12%, 100% 18%, 98.4% 25%, 99.8% 32%, 98.2% 39%,
-      100% 46%, 98.5% 53%, 99.9% 60%, 98.3% 67%, 100% 74%, 98.4% 81%, 99.8% 88%,
-      98.4% 94%, 99.6% 98.4%, 95% 100%, 88% 98.3%, 81% 99.8%, 74% 98.2%, 67% 99.9%,
-      60% 98.2%, 53% 99.7%, 46% 98.1%, 39% 99.8%, 32% 98.2%, 25% 99.9%, 18% 98.3%,
-      11% 99.8%, 5% 98.4%, 1% 99.6%, 0.4% 95%, 1.8% 88%, 0.3% 81%, 1.9% 74%,
-      0.4% 67%, 1.8% 60%, 0.2% 53%, 1.7% 46%, 0.3% 39%, 1.9% 32%, 0.4% 25%,
-      1.8% 18%, 0.3% 12%, 1.6% 6%
+      1.2% 2%,
+      6% 0.6%,
+      12% 2.2%,
+      18% 0.4%,
+      24% 2.4%,
+      31% 0.8%,
+      37% 2.1%,
+      44% 0.5%,
+      50% 2.3%,
+      57% 0.7%,
+      63% 2.2%,
+      70% 0.4%,
+      76% 2.4%,
+      83% 0.8%,
+      89% 2.2%,
+      95% 0.6%,
+      99.2% 1.8%,
+      100% 6%,
+      98.6% 12%,
+      100% 18%,
+      98.4% 25%,
+      99.8% 32%,
+      98.2% 39%,
+      100% 46%,
+      98.5% 53%,
+      99.9% 60%,
+      98.3% 67%,
+      100% 74%,
+      98.4% 81%,
+      99.8% 88%,
+      98.4% 94%,
+      99.6% 98.4%,
+      95% 100%,
+      88% 98.3%,
+      81% 99.8%,
+      74% 98.2%,
+      67% 99.9%,
+      60% 98.2%,
+      53% 99.7%,
+      46% 98.1%,
+      39% 99.8%,
+      32% 98.2%,
+      25% 99.9%,
+      18% 98.3%,
+      11% 99.8%,
+      5% 98.4%,
+      1% 99.6%,
+      0.4% 95%,
+      1.8% 88%,
+      0.3% 81%,
+      1.9% 74%,
+      0.4% 67%,
+      1.8% 60%,
+      0.2% 53%,
+      1.7% 46%,
+      0.3% 39%,
+      1.9% 32%,
+      0.4% 25%,
+      1.8% 18%,
+      0.3% 12%,
+      1.6% 6%
     );
   }
 
@@ -215,11 +366,7 @@
     z-index: 5;
     width: 5rem;
     height: 1.75rem;
-    background: linear-gradient(
-      180deg,
-      rgba(233, 222, 194, 0.9),
-      rgba(219, 205, 172, 0.75)
-    );
+    background: linear-gradient(180deg, rgba(233, 222, 194, 0.9), rgba(219, 205, 172, 0.75));
     box-shadow: 0 1px 2px rgba(27, 26, 23, 0.12);
     clip-path: polygon(2% 6%, 98% 0%, 100% 94%, 96% 100%, 4% 97%, 0% 8%);
     pointer-events: none;
@@ -235,14 +382,10 @@
   }
 
   .polaroid::before {
-    content: "";
+    content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      128deg,
-      rgba(255, 255, 255, 0.2) 0%,
-      rgba(255, 255, 255, 0) 26%
-    );
+    background: linear-gradient(128deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 26%);
     pointer-events: none;
   }
 
@@ -299,13 +442,13 @@
     color: var(--color-ink);
   }
 
-  .link-nav[aria-current="page"] {
+  .link-nav[aria-current='page'] {
     color: var(--color-ink);
   }
 
-  .link-nav[aria-current="page"]::after,
+  .link-nav[aria-current='page']::after,
   .link-nav:hover::after {
-    content: "";
+    content: '';
     position: absolute;
     left: -0.1rem;
     right: -0.1rem;
@@ -388,7 +531,7 @@
   }
 
   .prose-paper h2::after {
-    content: "";
+    content: '';
     display: block;
     width: 4.5rem;
     height: 2px;
@@ -421,7 +564,7 @@
   }
 
   .prose-paper > ul > li::before {
-    content: "";
+    content: '';
     position: absolute;
     left: 0.1rem;
     top: 0.62em;
