@@ -33,8 +33,13 @@ internal object ChangelogInfo {
         ),
         ChangelogEntry(
             id = "1_6_1_share_sheet",
-            title = "Share sheet shows more options",
-            text = "For single sharing of a recording we use ACTION_SEND , for more ACTION_SEND_MULTIPLE",
+            title = "Share Recordings More Easily",
+            text = "Sharing one recording now works with apps that accept a single file, and sharing multiple recordings uses the right file type and access permissions.",
+        ),
+        ChangelogEntry(
+            id = "1_6_1_select_all",
+            title = "Select All in the Bin",
+            text = "Select or deselect every trashed recording at once before restoring or permanently deleting them.",
         ),
     )
 
