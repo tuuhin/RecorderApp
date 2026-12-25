@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">用於產生調色盤的顏色</string>
     <string name="appearance_seed_color_from_image">圖片</string>
     <string name="appearance_picker_title">種子色</string>
+    <string name="appearance_picker_desc">選擇應用程式的主色</string>
     <string name="appearance_picker_hue">色相</string>
     <string name="appearance_picker_chroma">彩度</string>
     <string name="appearance_picker_tone">色調</string>

@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">パレットの生成元となる色</string>
     <string name="appearance_seed_color_from_image">画像</string>
     <string name="appearance_picker_title">シードカラー</string>
+    <string name="appearance_picker_desc">アプリのプライマリ色を選択してください</string>
     <string name="appearance_picker_hue">色相</string>
     <string name="appearance_picker_chroma">彩度</string>
     <string name="appearance_picker_tone">トーン</string>

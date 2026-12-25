@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">Màu dùng để tạo bảng màu</string>
     <string name="appearance_seed_color_from_image">Hình ảnh</string>
     <string name="appearance_picker_title">Màu gốc</string>
+    <string name="appearance_picker_desc">Chọn màu chính cho ứng dụng</string>
     <string name="appearance_picker_hue">Sắc độ</string>
     <string name="appearance_picker_chroma">Độ bão hòa</string>
     <string name="appearance_picker_tone">Tông</string>

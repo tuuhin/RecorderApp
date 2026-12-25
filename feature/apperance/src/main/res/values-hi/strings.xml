@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">वह रंग जिससे पैलेट बनाया जाता है</string>
     <string name="appearance_seed_color_from_image">छवि</string>
     <string name="appearance_picker_title">सीड रंग</string>
+    <string name="appearance_picker_desc">ऐप के लिए प्राथमिक रंग चुनें</string>
     <string name="appearance_picker_hue">ह्यू</string>
     <string name="appearance_picker_chroma">क्रोमा</string>
     <string name="appearance_picker_tone">टोन</string>

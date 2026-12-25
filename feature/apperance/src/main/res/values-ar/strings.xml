@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">اللون الذي تُولَّد منه لوحة الألوان</string>
     <string name="appearance_seed_color_from_image">صورة</string>
     <string name="appearance_picker_title">لون الأساس</string>
+    <string name="appearance_picker_desc">اختر اللون الأساسي للتطبيق</string>
     <string name="appearance_picker_hue">درجة اللون</string>
     <string name="appearance_picker_chroma">التشبع اللوني</string>
     <string name="appearance_picker_tone">النغمة</string>

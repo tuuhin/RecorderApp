@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">Farbe, aus der die Palette erzeugt wird</string>
     <string name="appearance_seed_color_from_image">Bild</string>
     <string name="appearance_picker_title">Basisfarbe</string>
+    <string name="appearance_picker_desc">Wähle die Primärfarbe für die App</string>
     <string name="appearance_picker_hue">Farbton</string>
     <string name="appearance_picker_chroma">Chroma</string>
     <string name="appearance_picker_tone">Tonwert</string>

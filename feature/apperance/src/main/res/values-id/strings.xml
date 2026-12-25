@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">Warna yang menjadi dasar pembuatan palet</string>
     <string name="appearance_seed_color_from_image">Gambar</string>
     <string name="appearance_picker_title">Warna dasar</string>
+    <string name="appearance_picker_desc">Pilih warna utama untuk aplikasi</string>
     <string name="appearance_picker_hue">Hue</string>
     <string name="appearance_picker_chroma">Kroma</string>
     <string name="appearance_picker_tone">Nada</string>

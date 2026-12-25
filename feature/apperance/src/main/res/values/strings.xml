@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">Color the palette is generated from</string>
     <string name="appearance_seed_color_from_image">Image</string>
     <string name="appearance_picker_title">Seed color</string>
+    <string name="appearance_picker_desc">Select primary color for the app</string>
     <string name="appearance_picker_hue">Hue</string>
     <string name="appearance_picker_chroma">Chroma</string>
     <string name="appearance_picker_tone">Tone</string>

@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">Cor a partir da qual a paleta é gerada</string>
     <string name="appearance_seed_color_from_image">Imagem</string>
     <string name="appearance_picker_title">Cor semente</string>
+    <string name="appearance_picker_desc">Escolha a cor principal do aplicativo</string>
     <string name="appearance_picker_hue">Matiz</string>
     <string name="appearance_picker_chroma">Croma</string>
     <string name="appearance_picker_tone">Tom</string>

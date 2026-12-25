@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">Paletin oluşturulduğu renk</string>
     <string name="appearance_seed_color_from_image">Görsel</string>
     <string name="appearance_picker_title">Tohum rengi</string>
+    <string name="appearance_picker_desc">Uygulamanın birincil rengini seçin</string>
     <string name="appearance_picker_hue">Renk tonu</string>
     <string name="appearance_picker_chroma">Kroma</string>
     <string name="appearance_picker_tone">Ton</string>

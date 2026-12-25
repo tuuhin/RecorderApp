@@ -103,7 +103,7 @@ internal fun SeedColorPickerContent(
     ) {
         SheetTitleBar(
             title = stringResource(R.string.appearance_picker_title),
-            subtitle = "Select seed color for the app",
+            subtitle = stringResource(R.string.appearance_picker_desc),
             onDismiss = onDismissRequest,
             modifier = Modifier.fillMaxWidth(),
         )

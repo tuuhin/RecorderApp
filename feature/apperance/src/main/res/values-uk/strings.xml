@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">Колір, з якого створюється палітра</string>
     <string name="appearance_seed_color_from_image">Зображення</string>
     <string name="appearance_picker_title">Базовий колір</string>
+    <string name="appearance_picker_desc">Виберіть основний колір застосунку</string>
     <string name="appearance_picker_hue">Відтінок</string>
     <string name="appearance_picker_chroma">Насиченість</string>
     <string name="appearance_picker_tone">Тон</string>

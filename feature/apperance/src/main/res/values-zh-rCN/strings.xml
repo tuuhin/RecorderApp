@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">用于生成调色板的颜色</string>
     <string name="appearance_seed_color_from_image">图片</string>
     <string name="appearance_picker_title">种子色</string>
+    <string name="appearance_picker_desc">选择应用的主色</string>
     <string name="appearance_picker_hue">色相</string>
     <string name="appearance_picker_chroma">彩度</string>
     <string name="appearance_picker_tone">色调</string>

@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">যে রং থেকে প্যালেট তৈরি হয়</string>
     <string name="appearance_seed_color_from_image">ছবি</string>
     <string name="appearance_picker_title">সিড রঙ</string>
+    <string name="appearance_picker_desc">অ্যাপের প্রধান রঙ বেছে নিন</string>
     <string name="appearance_picker_hue">হিউ</string>
     <string name="appearance_picker_chroma">ক্রোমা</string>
     <string name="appearance_picker_tone">টোন</string>

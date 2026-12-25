@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">팔레트 생성의 기준이 되는 색상</string>
     <string name="appearance_seed_color_from_image">이미지</string>
     <string name="appearance_picker_title">시드 색상</string>
+    <string name="appearance_picker_desc">앱의 기본 색상을 선택하세요</string>
     <string name="appearance_picker_hue">색조</string>
     <string name="appearance_picker_chroma">채도</string>
     <string name="appearance_picker_tone">톤</string>

@@ -12,6 +12,7 @@
     <string name="appearance_seed_color_desc">Цвет, из которого создаётся палитра</string>
     <string name="appearance_seed_color_from_image">Изображение</string>
     <string name="appearance_picker_title">Базовый цвет</string>
+    <string name="appearance_picker_desc">Выберите основной цвет приложения</string>
     <string name="appearance_picker_hue">Оттенок</string>
     <string name="appearance_picker_chroma">Насыщенность</string>
     <string name="appearance_picker_tone">Тон</string>
