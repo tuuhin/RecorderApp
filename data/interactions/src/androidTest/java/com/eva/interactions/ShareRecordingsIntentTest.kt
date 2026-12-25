@@ -165,7 +165,7 @@ class ShareRecordingsIntentTest {
             assertTrue(result is Resource.Success, message = "Intent was successfully launched")
 
             Intents.intended(
-                chooserSharing(Intent.ACTION_SEND_MULTIPLE, "audio/*", List(10) { contentURI }),
+                chooserSharing(Intent.ACTION_SEND_MULTIPLE, "audio/mp3", List(10) { contentURI }),
             )
 
         } finally {
@@ -173,6 +173,36 @@ class ShareRecordingsIntentTest {
             withContext(Dispatchers.IO) {
                 someFile.delete()
             }
+        }
+    }
+
+    @Test
+    fun check_if_sharing_recordings_with_different_mime_types_uses_generic_audio_type() = runTest {
+        val someFile = withContext(Dispatchers.IO) {
+            File(context.cacheDir, "mixed-mime.mp3").apply { createNewFile() }
+        }
+
+        advanceUntilIdle()
+
+        val contentURI = someFile.toContentURI()
+        val recording = RecordedVoiceModel(
+            id = 0L,
+            title = "Voice_001",
+            displayName = "Voice_001.mp3",
+            duration = 5.minutes,
+            sizeInBytes = 1024 * 20,
+            modifiedAt = LocalDateTime.now().toKotlinLocalDateTime(),
+            recordedAt = LocalDateTime.now().toKotlinLocalDateTime(),
+            fileUri = contentURI.toString(),
+            mimeType = "audio/mp3",
+        )
+
+        try {
+            val result = shareUtil.shareAudioFiles(listOf(recording, recording.copy(id = 1L, mimeType = "audio/ogg")))
+            assertTrue(result is Resource.Success, message = "Intent was successfully launched")
+            Intents.intended(chooserSharing(Intent.ACTION_SEND_MULTIPLE, "audio/*", listOf(contentURI, contentURI)))
+        } finally {
+            withContext(Dispatchers.IO) { someFile.delete() }
         }
     }
 

@@ -27,15 +27,24 @@ internal class ShareRecordingsUtilImpl(
         val uris = collection.map { item -> item.fileUri.toUri() }
 
         val intent = if (uris.size == 1) {
-            // simple send
             Intent(Intent.ACTION_SEND).apply {
                 type = collection.first().mimeType.ifBlank { "audio/*" }
                 putExtra(Intent.EXTRA_STREAM, uris.first())
             }
         } else {
-            // send multiple
+
+            val mimeTypes = collection
+                .mapNotNull { it.mimeType.takeIf(String::isNotBlank) }
+                .distinct()
+
+
+
             Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-                type = "audio/*"
+                // if all are same then distinct will give 1 otherwise use the generic one
+                type = when {
+                    mimeTypes.size == 1 -> mimeTypes.first()
+                    else -> "audio/*"
+                }
                 putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
             }
         }.apply {
@@ -140,7 +149,7 @@ internal class ShareRecordingsUtilImpl(
         // attaching  clip data to uris
         val clip = ClipData.newRawUri(null, uris.first())
         uris.drop(1).forEach { uri -> clip.addItem(ClipData.Item(uri)) }
-        // android needs clipdata+ extra stream for preview
+        // android needs clip data+ extra stream for preview
         clipData = clip
         // grant temp read permission to the receiving app
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
