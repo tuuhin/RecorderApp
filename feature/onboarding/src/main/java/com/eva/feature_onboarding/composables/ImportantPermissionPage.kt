@@ -19,11 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -45,7 +40,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -56,17 +50,17 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_onboarding.R
 import com.eva.feature_onboarding.utils.canRequestPermissionAgain
 import com.eva.feature_onboarding.utils.evaluateMissingPermission
 import com.eva.feature_onboarding.utils.hasNotificationPermission
 import com.eva.feature_onboarding.utils.hasReadAudioPermission
 import com.eva.feature_onboarding.utils.hasRecordAudioPermission
 import com.eva.feature_onboarding.utils.openAppSettings
-import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import com.eva.designsystem.R as UiR
-import com.eva.feature_onboarding.R
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -275,7 +269,7 @@ internal fun PermissionsSelector(
                 trailingContent = {
                     AnimatedVisibility(permission.isGranted) {
                         Icon(
-                            imageVector = Icons.Default.Check,
+                            painter = painterResource(UiR.drawable.ic_check_plain),
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp),
@@ -310,9 +304,9 @@ internal sealed class RequiredPermissions(open val isGranted: Boolean = false) {
     val icon: Painter
         @Composable
         get() = when (this) {
-            is Microphone -> rememberVectorPainter(Icons.Outlined.Mic)
-            is Notification -> rememberVectorPainter(Icons.Outlined.Notifications)
-            is MediaMusic -> rememberVectorPainter(Icons.Outlined.MusicNote)
+            is Microphone -> painterResource(UiR.drawable.ic_microphone)
+            is Notification -> painterResource(R.drawable.ic_bell)
+            is MediaMusic -> painterResource(R.drawable.ic_music_note)
         }
 
     data class Microphone(override val isGranted: Boolean) : RequiredPermissions()

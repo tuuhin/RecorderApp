@@ -4,11 +4,7 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.runtime.Composable
@@ -20,10 +16,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.eva.bookmarks.domain.AudioBookmarkModel
+import com.eva.designsystem.R
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.feature_player.bookmarks.state.BookMarkEvents
@@ -36,6 +34,7 @@ import com.eva.feature_player.speech_enhancer.composables.SpeechEnhancementSheet
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerEvents
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.feature_player.state.PlayerEvents
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.UserAudioAction
@@ -46,9 +45,6 @@ import com.eva.player_shared.state.ContentLoadState
 import com.eva.player_shared.util.AudioFileModelLoadState
 import com.eva.player_shared.util.PlayerGraphData
 import com.eva.player_shared.util.PlayerPreviewFakes
-import com.eva.designsystem.R
-import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -175,13 +171,6 @@ private fun AudioPlayerScreenPreview(
         isControllerReady = true,
         bookmarks = BookmarksPreviewFakes.FAKE_BOOKMARKS_LIST,
         onPlayerEvents = {},
-        navigation = {
-            IconButton(onClick = {}) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                    contentDescription = stringResource(R.string.back_arrow),
-                )
-            }
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

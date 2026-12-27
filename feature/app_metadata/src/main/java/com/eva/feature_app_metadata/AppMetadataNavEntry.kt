@@ -21,7 +21,7 @@ import com.eva.feature_app_metadata.utils.AppIntentLauncherContract
 import com.eva.feature_app_metadata.utils.AppIntentRequest
 import com.eva.navigation.AppMetadataNavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
-import com.eva.navigation.composales.BackArrow
+import com.eva.navigation.composables.BackArrow
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 
 class AppMetadataNavEntry(@RawRes private val licensesRawRes: Int) : NavDestinationBuilder {

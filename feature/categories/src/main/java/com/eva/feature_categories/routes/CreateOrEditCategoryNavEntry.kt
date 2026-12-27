@@ -16,7 +16,7 @@ import com.eva.feature_categories.create_category.CreateCategoryViewModel
 import com.eva.feature_categories.create_category.CreateCategoryViewmodelFactory
 import com.eva.navigation.NavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
-import com.eva.navigation.composales.BackArrow
+import com.eva.navigation.composables.BackArrow
 import javax.inject.Inject
 
 internal class CreateOrEditCategoryNavEntry @Inject constructor() : NavDestinationBuilder {

@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -40,14 +38,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.inapp_language.AppLanguage
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.composables.KeyboardArrowRightMirrorIcon
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_settings.R
+import com.eva.inapp_language.AppLanguage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import com.eva.designsystem.R as UiR
-import com.eva.feature_settings.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -137,12 +136,7 @@ private fun LazyListScope.onDeviceAIHeaders(
                 }
             },
             supportingContent = { ExperimentalBanner() },
-            trailingContent = {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                )
-            },
+            trailingContent = { KeyboardArrowRightMirrorIcon() },
             colors = listItemColors,
             shapes = ListItemDefaults.segmentedShapes(0, 2),
             onClick = onNavigateToTranscription,
@@ -175,12 +169,7 @@ private fun LazyListScope.onDeviceAIHeaders(
                 }
             },
             supportingContent = { ExperimentalBanner() },
-            trailingContent = {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                )
-            },
+            trailingContent = { KeyboardArrowRightMirrorIcon() },
             colors = listItemColors,
             shapes = ListItemDefaults.segmentedShapes(1, 2),
             onClick = onNavigateToSpeechEnhancement,
@@ -233,12 +222,7 @@ private fun LazyListScope.customizationOptions(
                         )
                     }
                 },
-                trailingContent = {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                    )
-                },
+                trailingContent = { KeyboardArrowRightMirrorIcon() },
                 supportingContent = {
                     Text(
                         text = currentLanguageLabel,
@@ -271,12 +255,7 @@ private fun LazyListScope.customizationOptions(
                     )
                 }
             },
-            trailingContent = {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                )
-            },
+            trailingContent = { KeyboardArrowRightMirrorIcon() },
             colors = colors,
             shapes = ListItemDefaults.segmentedShapes(itemCount - 1, itemCount),
             onClick = onNavigateToAppearance,
@@ -326,12 +305,7 @@ private fun LazyListScope.aboutSection(
                     )
                 }
             },
-            trailingContent = {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                )
-            },
+            trailingContent = { KeyboardArrowRightMirrorIcon() },
             colors = colors,
             shapes = ListItemDefaults.segmentedShapes(0, 2),
             onClick = onNavigateToAbout,
@@ -362,12 +336,7 @@ private fun LazyListScope.aboutSection(
                     )
                 }
             },
-            trailingContent = {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                )
-            },
+            trailingContent = { KeyboardArrowRightMirrorIcon() },
             colors = colors,
             shapes = ListItemDefaults.segmentedShapes(1, 2),
             onClick = onNavigateToChangelog,

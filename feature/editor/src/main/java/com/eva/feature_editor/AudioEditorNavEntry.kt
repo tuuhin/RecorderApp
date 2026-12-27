@@ -21,7 +21,7 @@ import com.eva.feature_editor.viewmodel.EditorViewmodelFactory
 import com.eva.navigation.NavDestinations
 import com.eva.navigation.PlayerNavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
-import com.eva.navigation.composales.BackArrow
+import com.eva.navigation.composables.BackArrow
 import com.eva.navigation.decorators.LocalSharedViewModelStoreOwner
 import com.eva.navigation.decorators.SharedVMStoreNavEntryDecorator
 import com.eva.navigation.decorators.parentKeyId

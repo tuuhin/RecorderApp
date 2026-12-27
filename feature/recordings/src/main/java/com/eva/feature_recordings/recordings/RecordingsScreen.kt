@@ -11,10 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -32,7 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
@@ -54,6 +50,7 @@ import com.eva.feature_recordings.recordings.state.RecordingScreenEvent
 import com.eva.feature_recordings.recordings.state.SelectableRecordings
 import com.eva.feature_recordings.recordings.state.UIRecordingSortInfo
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import kotlinx.collections.immutable.ImmutableList
 
@@ -228,11 +225,6 @@ private fun RecordingScreenPreview(
         sortInfo = UIRecordingSortInfo(),
         onScreenEvent = {},
         onRecordingSelect = {},
-        navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(R.string.back_arrow),
-            )
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

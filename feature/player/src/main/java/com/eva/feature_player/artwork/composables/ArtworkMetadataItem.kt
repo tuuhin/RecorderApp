@@ -13,9 +13,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -41,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -49,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.createBitmap
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_player.R
+import com.eva.designsystem.R as UiR
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -110,7 +109,7 @@ internal fun ArtworkMetadataItem(
                             ArtWorkLeadingIconState.IsLoadingBitmap -> LoadingIndicator(modifier = Modifier.size(24.dp))
                             ArtWorkLeadingIconState.NoBitmap ->
                                 Icon(
-                                    imageVector = Icons.Outlined.Image,
+                                    painter = painterResource(UiR.drawable.ic_file_image),
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -157,7 +156,7 @@ internal fun ArtworkMetadataItem(
                         ),
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Delete,
+                            painter = painterResource(UiR.drawable.ic_delete),
                             contentDescription = stringResource(R.string.audio_artwork_remove),
                         )
                     }

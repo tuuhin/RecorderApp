@@ -42,14 +42,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_app_metadata.R
 import com.eva.feature_app_metadata.composables.DeveloperCard
 import com.eva.feature_app_metadata.composables.MetadataListItem
 import com.eva.feature_app_metadata.composables.WaveformBackdrop
-import com.eva.designsystem.animation.SharedElementTransitionKeys
-import com.eva.designsystem.animation.sharedBoundsWrapper
-import com.eva.designsystem.theme.DownloadableFonts
-import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.fontsprovider.common.LocalAppFontFamilies
 import com.eva.designsystem.R as UiR
 
 @Composable
@@ -277,7 +277,7 @@ private fun AboutHeader(
             Text(
                 text = stringResource(R.string.app_metadata_version_format, versionName),
                 style = MaterialTheme.typography.labelLarge,
-                fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                fontFamily = LocalAppFontFamilies.current.splineSansMono,
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
             )
         }

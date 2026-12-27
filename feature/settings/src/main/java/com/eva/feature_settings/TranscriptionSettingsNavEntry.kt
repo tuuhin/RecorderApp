@@ -14,7 +14,7 @@ import com.eva.feature_settings.screen.STTModelsManagerViewModel
 import com.eva.feature_settings.screen.TranscriptionSettingsScreen
 import com.eva.navigation.NavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
-import com.eva.navigation.composales.BackArrow
+import com.eva.navigation.composables.BackArrow
 import javax.inject.Inject
 
 internal class TranscriptionSettingsNavEntry @Inject constructor() : NavDestinationBuilder {

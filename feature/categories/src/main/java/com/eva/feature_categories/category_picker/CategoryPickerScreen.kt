@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
@@ -28,21 +25,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.RecordingCategoryModel
-import com.eva.feature_categories.CategoriesPreviewFakes
-import com.eva.feature_categories.composable.SelectableCategoriesCardGrid
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.utils.LocalSnackBarProvider
+import com.eva.feature_categories.CategoriesPreviewFakes
+import com.eva.feature_categories.R
+import com.eva.feature_categories.composable.SelectableCategoriesCardGrid
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import kotlinx.collections.immutable.ImmutableList
 import com.eva.designsystem.R as UiR
-import com.eva.feature_categories.R
 
 @Composable
 internal fun CategoryPickerScreen(
@@ -94,7 +93,7 @@ internal fun CategoryPickerScreen(
                     elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 2.dp),
                     icon = {
                         Icon(
-                            imageVector = Icons.Default.Check,
+                            painter = painterResource(UiR.drawable.ic_check_plain),
                             contentDescription = stringResource(R.string.set_recording_category_action),
                         )
                     },
@@ -141,10 +140,7 @@ private fun CategoryPicketScreenPreview(
         onEvent = {},
         selectedCategory = selectedCategory,
         navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(UiR.string.back_arrow),
-            )
+            BackArrowIconPlaceholder()
         },
     )
 }

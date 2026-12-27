@@ -18,8 +18,6 @@ dependencies {
 	implementation(libs.bundles.navigation3)
 	implementation(libs.androidx.navigationevent.compose)
 	implementation(libs.androidx.hilt.navigation.compose)
-	//icons
-	implementation(libs.androidx.icons.extended)
 
 	implementation(project(":core:designsystem"))
 	implementation(project(":core:navigation"))

@@ -1,10 +1,6 @@
 package com.eva.feature_transcriptions.composable
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -24,8 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import com.eva.designsystem.R as UiR
 import com.eva.feature_transcriptions.R
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun TranscriptionScreenTopAppBar(
@@ -74,7 +70,7 @@ internal fun TranscriptionScreenTopAppBar(
             Box {
                 IconButton(onClick = { showDropDown = true }) {
                     Icon(
-                        imageVector = Icons.Default.MoreVert,
+                        painter = painterResource(UiR.drawable.ic_more_vert),
                         contentDescription = stringResource(R.string.transcriptions_more_options),
                     )
                 }
@@ -100,7 +96,7 @@ internal fun TranscriptionScreenTopAppBar(
                         text = { Text(text = stringResource(R.string.transcriptions_regenerate)) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.Refresh,
+                                painter = painterResource(UiR.drawable.ic_refresh),
                                 contentDescription = null,
                             )
                         },
@@ -114,7 +110,7 @@ internal fun TranscriptionScreenTopAppBar(
                         text = { Text(text = stringResource(R.string.transcriptions_delete)) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Default.Delete,
+                                painter = painterResource(UiR.drawable.ic_delete),
                                 contentDescription = null,
                             )
                         },

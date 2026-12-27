@@ -4,10 +4,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
@@ -25,16 +22,17 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import com.eva.categories.domain.models.RecordingCategoryModel
-import com.eva.feature_categories.CategoriesPreviewFakes
-import com.eva.feature_categories.composable.CategoriesCardList
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.utils.LocalSnackBarProvider
+import com.eva.feature_categories.CategoriesPreviewFakes
+import com.eva.feature_categories.R
+import com.eva.feature_categories.composable.CategoriesCardList
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import com.eva.designsystem.R as UiR
-import com.eva.feature_categories.R
 
 @Composable
 internal fun ManageCategoriesScreen(
@@ -104,11 +102,6 @@ private fun ManageCategoriesScreenPreview(
         isLoaded = true,
         categories = categories,
         onScreenEvent = {},
-        navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(UiR.string.back_arrow),
-            )
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

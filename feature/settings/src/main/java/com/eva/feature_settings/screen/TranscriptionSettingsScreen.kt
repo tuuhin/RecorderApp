@@ -3,9 +3,6 @@ package com.eva.feature_settings.screen
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -21,19 +18,20 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.eva.datastore.domain.models.TranscriptionSettings
-import com.eva.feature_settings.SettingsPreviewFakes
-import com.eva.feature_settings.composables.transcribe.TranscriptionSettingsContent
-import com.eva.feature_settings.utils.SpeechToTextUIModel
-import com.eva.feature_settings.utils.TranscriptionSettingsEvents
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.utils.LocalSnackBarProvider
+import com.eva.feature_settings.R
+import com.eva.feature_settings.SettingsPreviewFakes
+import com.eva.feature_settings.composables.transcribe.TranscriptionSettingsContent
+import com.eva.feature_settings.utils.SpeechToTextUIModel
+import com.eva.feature_settings.utils.TranscriptionSettingsEvents
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import com.eva.designsystem.R as UiR
-import com.eva.feature_settings.R
 
 @Composable
 internal fun TranscriptionSettingsScreen(
@@ -100,11 +98,6 @@ private fun TranscriptionSettingsScreenPreview() = RecorderAppTheme {
         addons = SettingsPreviewFakes.STT_ADDONS_LIST.toImmutableList(),
         transcriptionSettings = TranscriptionSettings(isEnabled = true),
         onEvent = {},
-        navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(UiR.string.back_arrow),
-            )
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

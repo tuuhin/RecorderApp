@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -50,8 +48,9 @@ import androidx.compose.ui.unit.dp
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
 import com.eva.feature_recorder.R
+import com.eva.navigation.composables.BackArrowIconPlaceholder
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun RecorderTopBar(
@@ -226,11 +225,6 @@ private fun RecorderTopBarPreview(
 ) = RecorderAppTheme {
     RecorderTopBar(
         showActions = showActions,
-        navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = "",
-            )
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

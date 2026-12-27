@@ -18,7 +18,7 @@ import com.eva.navigation.NavDestinations
 import com.eva.navigation.NavDialogs
 import com.eva.navigation.PlayerNavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
-import com.eva.navigation.composales.BackArrow
+import com.eva.navigation.composables.BackArrow
 import javax.inject.Inject
 
 internal class RecordingsNavEntry @Inject constructor() : NavDestinationBuilder {
