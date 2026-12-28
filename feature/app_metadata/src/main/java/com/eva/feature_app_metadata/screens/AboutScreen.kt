@@ -49,7 +49,7 @@ import com.eva.feature_app_metadata.R
 import com.eva.feature_app_metadata.composables.DeveloperCard
 import com.eva.feature_app_metadata.composables.MetadataListItem
 import com.eva.feature_app_metadata.composables.WaveformBackdrop
-import com.eva.fontsprovider.common.LocalAppFontFamilies
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.designsystem.R as UiR
 
 @Composable
@@ -277,7 +277,7 @@ private fun AboutHeader(
             Text(
                 text = stringResource(R.string.app_metadata_version_format, versionName),
                 style = MaterialTheme.typography.labelLarge,
-                fontFamily = LocalAppFontFamilies.current.splineSansMono,
+                fontFamily = LocalAppExternalFonts.current.splineSansMono,
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
             )
         }

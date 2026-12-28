@@ -14,13 +14,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.editor.domain.model.AudioClipConfig
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.foundation.audio.RecorderConstants
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.util.PlayerGraphData
 import com.eva.player_shared.util.PlayerPreviewFakes
-import com.eva.designsystem.theme.DownloadableFonts
-import com.eva.designsystem.theme.RecorderAppTheme
 
 @Composable
 internal fun PlayerTrimSelector(
@@ -48,7 +48,7 @@ internal fun PlayerTrimSelector(
             totalTrackDuration = totalTrackDuration,
             maxGraphPoints = maxGraphPoints,
             graphData = graphData,
-            timelineFontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+            timelineFontFamily = LocalAppExternalFonts.current.splineSansMono,
             modifier = Modifier
                 .padding(contentPadding)
                 .trimOverlay(

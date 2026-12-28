@@ -53,9 +53,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
-import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_player.R
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.player.domain.model.PlayerPlayBackSpeed
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
@@ -128,7 +128,7 @@ private fun PlayBackSpeedSelector(
             modifier = Modifier.align(Alignment.CenterHorizontally),
             style = MaterialTheme.typography.headlineSmallEmphasized,
             color = MaterialTheme.colorScheme.primary,
-            fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+            fontFamily = LocalAppExternalFonts.current.splineSansMono,
             textAlign = TextAlign.Center,
             fontWeight = FontWeight.Bold,
         )

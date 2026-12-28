@@ -10,23 +10,29 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.remember
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.eva.feature_onboarding.screen.OnBoardingState
-import com.eva.feature_onboarding.screen.OnBoardingViewmodel
-import com.eva.feature_onboarding.screen.OnboardingScreen
-import com.eva.foundation.intent.IntentConstants
 import com.eva.designsystem.R
 import com.eva.designsystem.activity.animateOnExit
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_onboarding.screen.OnBoardingState
+import com.eva.feature_onboarding.screen.OnBoardingViewmodel
+import com.eva.feature_onboarding.screen.OnboardingScreen
+import com.eva.fontsprovider.common.AppFontsProvider
+import com.eva.foundation.intent.IntentConstants
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class OnBoardingActivity : ComponentActivity() {
+
+    @Inject
+    lateinit var fontProvider: AppFontsProvider
 
     private val viewmodel by viewModels<OnBoardingViewmodel>()
 
@@ -60,7 +66,8 @@ class OnBoardingActivity : ComponentActivity() {
         }
 
         setContent {
-            RecorderAppTheme {
+            val fontFamilies = remember { fontProvider.readFonts() }
+            RecorderAppTheme(fontFamilies = fontFamilies) {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     OnboardingScreen(onContinueToApp = viewmodel::onSetShowFalse)
                 }

@@ -47,7 +47,7 @@ import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_appearance.R
-import com.eva.fontsprovider.common.LocalAppFontFamilies
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.materialkolor.hct.Hct
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
@@ -207,7 +207,7 @@ private fun PickerHeader(
                 },
                 color = { color },
                 style = MaterialTheme.typography.displayMediumEmphasized,
-                fontFamily = LocalAppFontFamilies.current.splineSansMono,
+                fontFamily = LocalAppExternalFonts.current.splineSansMono,
                 fontStyle = FontStyle.Italic,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.2.sp,

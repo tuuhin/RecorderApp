@@ -18,7 +18,10 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.eva.datastore.domain.models.TranscriptionSettings
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_recorder.R
 import com.eva.feature_recorder.util.RecorderPreviewFakes
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.recorder.domain.models.RecorderAction
 import com.eva.recorder.domain.models.RecorderState
 import com.eva.recorder.utils.DeferredDurationList
@@ -26,11 +29,8 @@ import com.eva.recorder.utils.DeferredRecordedPointList
 import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.designsystem.theme.DownloadableFonts
-import com.eva.designsystem.theme.RecorderAppTheme
 import kotlinx.datetime.LocalTime
 import com.eva.designsystem.R as UiR
-import com.eva.feature_recorder.R
 
 @Composable
 internal fun RecorderContent(
@@ -46,6 +46,8 @@ internal fun RecorderContent(
     selectedModel: STTModel? = null,
     onNavigateToTranscriptionSettings: () -> Unit = {},
 ) {
+    val fonts = LocalAppExternalFonts.current
+
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center,
@@ -57,7 +59,7 @@ internal fun RecorderContent(
         ) {
             RecorderTimerText(
                 time = timer,
-                fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                fontFamily = fonts.splineSansMono,
             )
             AssociatedRecorderActions(
                 onAddBookMark = { onRecorderAction(RecorderAction.AddBookMarkAction) },
@@ -70,12 +72,12 @@ internal fun RecorderContent(
             RecorderAmplitudeGraph(
                 recoderPointsCallback = recordingPointsCallback,
                 bookMarksDeferred = bookMarksDeferred,
-                timelineFontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                timelineFontFamily = fonts.splineSansMono,
                 modifier = Modifier.fillMaxWidth(),
             )
             RealtimeTranscriptionText(
                 state = transcriptions,
-                fontFamily = DownloadableFonts.LILEX_FONT_FAMILY,
+                fontFamily = fonts.lilex,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(height = dimensionResource(id = R.dimen.recorder_transcription_height)),

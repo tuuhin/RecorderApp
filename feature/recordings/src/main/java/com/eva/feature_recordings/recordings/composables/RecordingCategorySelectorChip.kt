@@ -21,10 +21,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import com.eva.categories.domain.models.RecordingCategoryModel
+import com.eva.designsystem.R
 import com.eva.feature_categories.mapper.colorResource
 import com.eva.feature_categories.mapper.painter
-import com.eva.designsystem.R
-import com.eva.designsystem.theme.DownloadableFonts
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 
 @Composable
 internal fun RecordingCategoryChipSelectorChip(
@@ -77,7 +77,7 @@ internal fun RecordingCategoryChipSelectorChip(
             Text(
                 text = "(${selectedCategoryRecordingsCount})",
                 style = MaterialTheme.typography.labelMedium,
-                fontFamily = DownloadableFonts.FIGTREE_FONT_FAMILY,
+                fontFamily = LocalAppExternalFonts.current.figtree,
             )
         }
     }

@@ -26,15 +26,15 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.composables.DurationText
+import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_transcriptions.PreviewFakes
+import com.eva.feature_transcriptions.R
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.transcribe_offline.domain.models.TranscriptionBlockModel
 import com.eva.transcribe_offline.domain.models.TranscriptionModel
-import com.eva.designsystem.composables.DurationText
-import com.eva.designsystem.theme.DownloadableFonts
-import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.time.Duration
 import com.eva.designsystem.R as UiR
-import com.eva.feature_transcriptions.R
 
 @Composable
 internal fun TranscriptionListContent(
@@ -136,7 +136,7 @@ private fun BlockTimestamp(
         modifier = modifier,
         style = MaterialTheme.typography.labelLargeEmphasized,
         color = color,
-        fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+        fontFamily = LocalAppExternalFonts.current.splineSansMono,
         fontWeight = FontWeight.Bold,
         fontStyle = FontStyle.Italic,
     )
