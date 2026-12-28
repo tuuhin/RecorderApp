@@ -1,12 +1,17 @@
 package com.eva.foundation.navigation
 
 object NavDeepLinks {
-    private const val BASE_URI = "app://com.eva.recorderapp"
+    private const val SCHEME = "app"
 
-    const val RECORDER_DESTINATION_PATTERN = BASE_URI
-    const val RECORDING_DESTINATION_PATTERN = "$BASE_URI/recordings"
+    fun baseUri(packageName: String) = "$SCHEME://$packageName"
 
-    const val PLAYER_DESTINATION_PATTERN = "$BASE_URI/player/{audioId}?show_actions={actions}"
+    fun recorderDestinationPattern(packageName: String) = baseUri(packageName)
 
-    fun audioPlayerDestinationUri(id: Long) = BASE_URI + "/player" + "/${id}" + "?show_actions=true"
+    fun recordingDestinationPattern(packageName: String) = "${baseUri(packageName)}/recordings"
+
+    fun playerDestinationPattern(packageName: String) =
+        "${baseUri(packageName)}/player/{audioId}?show_actions={actions}"
+
+    fun audioPlayerDestinationUri(packageName: String, id: Long) =
+        "${baseUri(packageName)}/player/$id?show_actions=true"
 }

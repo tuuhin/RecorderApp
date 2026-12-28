@@ -1,5 +1,6 @@
 package com.eva.feature_player.di
 
+import android.content.Context
 import android.content.Intent
 import androidx.navigation3.runtime.deeplink.DeepLinkMatcher
 import androidx.navigation3.runtime.deeplink.DeepLinkUri
@@ -13,6 +14,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.components.ActivityRetainedComponent
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.multibindings.IntoSet
 import kotlinx.serialization.serializer
 
@@ -22,8 +24,10 @@ internal object PlayerDeepLinkModule {
 
     @Provides
     @IntoSet
-    fun providesPlayerDeepLinkMatcher(): DeepLinkMatcher<*, *> = UriDeepLinkMatcher(
-        uriPattern = DeepLinkUri(NavDeepLinks.PLAYER_DESTINATION_PATTERN),
+    fun providesPlayerDeepLinkMatcher(
+        @ApplicationContext context: Context,
+    ): DeepLinkMatcher<*, *> = UriDeepLinkMatcher(
+        uriPattern = DeepLinkUri(NavDeepLinks.playerDestinationPattern(context.packageName)),
         serializer = serializer<PlayerNavDestinations.AudioPlayerRoute>(),
         filters = listOf(DeepLinkMatcher.actionFilter(Intent.ACTION_VIEW)),
     ).withBackStack { matchResult ->

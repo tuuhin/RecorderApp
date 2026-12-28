@@ -10,29 +10,31 @@ import com.eva.foundation.intent.IntentRequestCodes
 import com.eva.foundation.navigation.NavDeepLinks
 
 internal fun Context.createBackStackIntent(audioId: Long): PendingIntent {
-	val stackBuilder = TaskStackBuilder.create(applicationContext)
+    val packageName = applicationContext.packageName
+
+    val stackBuilder = TaskStackBuilder.create(applicationContext)
+		.addNextIntent(
+            Intent().apply {
+                setClassName(applicationContext, IntentConstants.MAIN_ACTIVITY)
+                data = NavDeepLinks.recorderDestinationPattern(packageName).toUri()
+                action = Intent.ACTION_VIEW
+            },
+        )
 		.addNextIntent(
 			Intent().apply {
 				setClassName(applicationContext, IntentConstants.MAIN_ACTIVITY)
-				data = NavDeepLinks.RECORDER_DESTINATION_PATTERN.toUri()
-				action = Intent.ACTION_VIEW
-			}
-		)
-		.addNextIntent(
-			Intent().apply {
-				setClassName(applicationContext, IntentConstants.MAIN_ACTIVITY)
-				data = NavDeepLinks.RECORDING_DESTINATION_PATTERN.toUri()
+                data = NavDeepLinks.recordingDestinationPattern(packageName).toUri()
 				action = Intent.ACTION_VIEW
 			},
 		)
 	if (audioId != -1L) {
 		stackBuilder.addNextIntent(
-			Intent().apply {
-				setClassName(applicationContext, IntentConstants.MAIN_ACTIVITY)
-				data = NavDeepLinks.audioPlayerDestinationUri(audioId).toUri()
-				action = Intent.ACTION_VIEW
-			}
-		)
+            Intent().apply {
+                setClassName(applicationContext, IntentConstants.MAIN_ACTIVITY)
+                data = NavDeepLinks.audioPlayerDestinationUri(packageName, audioId).toUri()
+                action = Intent.ACTION_VIEW
+            },
+        )
 	}
 	return stackBuilder.getPendingIntent(
 		IntentRequestCodes.PLAYER_BACKSTACK_INTENT.code,
@@ -43,7 +45,10 @@ internal fun Context.createBackStackIntent(audioId: Long): PendingIntent {
 internal fun Context.createPlayerIntent(audioId: Long): PendingIntent {
 	return Intent().apply {
 		setClassName(applicationContext, IntentConstants.MAIN_ACTIVITY)
-		data = NavDeepLinks.audioPlayerDestinationUri(audioId).toUri()
+        data = NavDeepLinks.audioPlayerDestinationUri(
+            applicationContext.packageName,
+            audioId,
+        ).toUri()
 		action = Intent.ACTION_VIEW
 	}.let { intent ->
 		PendingIntent.getActivity(

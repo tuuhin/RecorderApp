@@ -59,7 +59,7 @@ internal class AppRecorderWidget : BaseGlanceWidget() {
                                     IntentConstants.MAIN_ACTIVITY,
                                 )
                                 action = Intent.ACTION_VIEW
-                                data = NavDeepLinks.RECORDER_DESTINATION_PATTERN.toUri()
+                                data = NavDeepLinks.recorderDestinationPattern(context.packageName).toUri()
                                 flags = Intent.FLAG_ACTIVITY_NEW_TASK
                             },
                         ),

@@ -33,6 +33,21 @@ android {
         }
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("base") {
+            dimension = "distribution"
+        }
+        create("play") {
+            dimension = "distribution"
+            applicationIdSuffix = ".play"
+        }
+        create("fdroid") {
+            dimension = "distribution"
+            applicationIdSuffix = ".fdroid"
+        }
+    }
+
     androidResources {
         // will auto generate and add locale config
         generateLocaleConfig = true
@@ -131,7 +146,6 @@ dependencies {
     implementation(project(":data:notifications"))
     implementation(project(":data:worker"))
     implementation(project(":data:interactions"))
-    implementation(project(":data:location-play"))
     implementation(project(":data:datastore"))
     implementation(project(":data:recordings"))
     implementation(project(":feature:categories"))
@@ -145,7 +159,16 @@ dependencies {
     implementation(project(":feature:widget"))
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:app_metadata"))
-    implementation(project(":feature:apperance"))
+    implementation(project(":feature:appearance"))
+    implementation(project(":core:fontsprovider:common"))
+    // location
+    add("baseImplementation", project(":data:location-plain"))
+    add("playImplementation", project(":data:location-play"))
+    add("fdroidImplementation", project(":data:location-plain"))
+    // fonts
+    add("baseImplementation", project(":core:fontsprovider:bundled"))
+    add("playImplementation", project(":core:fontsprovider:play"))
+    add("fdroidImplementation", project(":core:fontsprovider:bundled"))
     // android testing
     androidTestImplementation(libs.androidx.runner)
     androidTestImplementation(libs.androidx.junit)

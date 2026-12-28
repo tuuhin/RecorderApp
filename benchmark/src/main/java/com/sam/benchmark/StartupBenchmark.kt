@@ -7,6 +7,7 @@ import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
+import com.eva.recorderapp.benchmark.BuildConfig
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,9 +37,7 @@ class StartupBenchmark {
     }
 
     companion object {
-        // The macrobenchmark runs against the app's `benchmark` variant (non-debuggable,
-        // profileable), whose applicationId carries the `.benchmark` suffix.
-        private const val PACKAGE_NAME = "com.eva.recorderapp.benchmark"
+        private val PACKAGE_NAME = BuildConfig.TARGET_APP_PACKAGE
         private const val UI_TIMEOUT_MS = 5_000L
     }
 }
