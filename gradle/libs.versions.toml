@@ -54,6 +54,8 @@ palette = "1.1.0"
 navigation3 = "1.2.2"
 navigationeventCompose = "1.2.0"
 savedstateCompose = "1.5.0"
+posthog = "4.7.0"
+measure = "0.24.1"
 
 [libraries]
 #core
@@ -173,6 +175,10 @@ aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3",
 coil-core = { module = "io.coil-kt.coil3:coil", version.ref = "coil" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
+#analytics
+posthog-android = { module = "com.posthog:posthog-android", version.ref = "posthog" }
+#monitoring
+measure-android = { module = "sh.measure:measure-android", version.ref = "measure" }
 
 [bundles]
 navigation3 = ["androidx-navigation3-runtime", "androidx-navigation3-ui"]
