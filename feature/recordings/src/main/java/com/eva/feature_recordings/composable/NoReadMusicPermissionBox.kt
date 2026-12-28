@@ -39,6 +39,8 @@ import com.eva.designsystem.R as UiR
 internal fun NoReadMusicPermissionBox(
     onPermissionChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    onPermissionRequested: () -> Unit = {},
+    onPermissionResult: (Boolean) -> Unit = {},
 ) {
 
     val context = LocalContext.current
@@ -58,6 +60,7 @@ internal fun NoReadMusicPermissionBox(
     ) { isGranted ->
         hasExternalStoragePermission = isGranted
         onPermissionChanged(hasExternalStoragePermission)
+        onPermissionResult(isGranted)
     }
 
     Column(
@@ -87,6 +90,7 @@ internal fun NoReadMusicPermissionBox(
                     Manifest.permission.READ_MEDIA_AUDIO
                 else Manifest.permission.READ_EXTERNAL_STORAGE
 
+                onPermissionRequested()
                 launcher.launch(perms)
             },
             shapes = ButtonDefaults.shapes(pressedShape = ButtonDefaults.pressedShape, shape = ButtonDefaults.shape),

@@ -52,7 +52,7 @@ internal class RecordingsNavEntry @Inject constructor() : NavDestinationBuilder 
                     categories = categories,
                     sortInfo = sortInfo,
                     selectedCategory = selectedCategory,
-                    onScreenEvent = viewModel::onScreenEvent,
+                    onEvent = viewModel::onScreenEvent,
                     onNavigateToBin = dropUnlessResumed { backStack.add(NavDestinations.TrashRecordings) },
                     onNavigateToSearch = dropUnlessResumed { backStack.add(NavDestinations.SearchRecordings) },
                     onNavigationToCategories = dropUnlessResumed { backStack.add(NavDestinations.ManageCategories) },

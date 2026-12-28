@@ -14,6 +14,7 @@ dependencies {
 	//local
     implementation(project(":data:notifications"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:analytics:common"))
 	implementation(project(":core:designsystem"))
 	implementation(project(":data:recordings"))
     implementation(project(":data:transcribe-model-manager"))

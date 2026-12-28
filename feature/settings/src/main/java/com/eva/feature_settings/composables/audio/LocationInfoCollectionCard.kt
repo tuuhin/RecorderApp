@@ -18,9 +18,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
+import com.eva.feature_settings.R
 import com.eva.feature_settings.composables.SettingsItemWithSwitch
 import com.eva.designsystem.R as UiR
-import com.eva.feature_settings.R
 
 @Composable
 internal fun LocationInfoCollectionCard(
@@ -28,6 +28,8 @@ internal fun LocationInfoCollectionCard(
     onActionEnabledChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     shapes: ListItemShapes = ListItemDefaults.shapes(),
+    onPermissionRequested: () -> Unit = {},
+    onPermissionResult: (Boolean) -> Unit = {},
 ) {
     val context = LocalContext.current
     var showDialog by remember { mutableStateOf(false) }
@@ -40,11 +42,15 @@ internal fun LocationInfoCollectionCard(
         contract = ActivityResultContracts.RequestPermission(),
     ) { isGranted ->
         hasPermission = isGranted
+        onPermissionResult(isGranted)
     }
 
     LocationInfoDialog(
         showDialog = showDialog && !hasPermission,
-        onConfirm = { launcher.launch(Manifest.permission.ACCESS_COARSE_LOCATION) },
+        onConfirm = {
+            onPermissionRequested()
+            launcher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+        },
         onDismiss = { showDialog = false },
     )
 

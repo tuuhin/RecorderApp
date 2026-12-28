@@ -1,6 +1,9 @@
 package com.eva.feature_categories.category_picker
 
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.designsystem.viewmodel.AppViewModel
@@ -32,6 +35,7 @@ internal class CategoryPickerViewModel
     @Assisted private val recordingIds: Set<Long>,
     private val categoryProvider: RecordingCategoryProvider,
     private val dataProvider: RecordingsSecondaryDataProvider,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     private val _selected = MutableStateFlow<RecordingCategoryModel?>(null)
@@ -82,6 +86,11 @@ internal class CategoryPickerViewModel
             }
 
             is Resource.Success -> {
+                analyticsManager.track(
+                    event = if (selectedCategory == RecordingCategoryModel.ALL_CATEGORY) AnalyticsEvent.CategoryUnassigned
+                    else AnalyticsEvent.CategoryAssigned,
+                    properties = mapOf(AnalyticsProperty.Count to recordingIds.size),
+                )
                 val message = result.message ?: "Category set"
                 uiEvent.emit(UIEvents.ShowToast(message = message))
                 uiEvent.emit(UIEvents.PopScreen)

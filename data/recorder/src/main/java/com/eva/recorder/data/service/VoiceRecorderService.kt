@@ -8,6 +8,9 @@ import android.os.IBinder
 import android.util.Log
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.bookmarks.domain.provider.RecordingBookmarksProvider
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
 import com.eva.foundation.result.Resource
@@ -83,6 +86,9 @@ internal class VoiceRecorderService : LifecycleService() {
 
     @Inject
     lateinit var recordingsTranscriptionProvider: RecordingsTranscriptionProvider
+
+    @Inject
+    lateinit var analyticsManager: AnalyticsManager
 
     private val binder = LocalBinder()
     private val _bookMarks = MutableStateFlow(emptySet<LocalTime>())
@@ -189,6 +195,7 @@ internal class VoiceRecorderService : LifecycleService() {
             phoneStateObserverUseCase.checkIfAllowedAndRinging(
                 isRecording = it == RecorderState.RECORDING,
                 onPhoneRinging = {
+                    analyticsManager.track(AnalyticsEvent.RecordingCallInterrupted)
                     phoneRingingToast()
                     onPauseRecording()
                 },
@@ -225,6 +232,7 @@ internal class VoiceRecorderService : LifecycleService() {
             onForegroundStartFailed(recorderStarted = false)
             return
         }
+        analyticsManager.track(event = AnalyticsEvent.RecordingBackgroundServiceStarted)
         //start the recorder
         lifecycleScope.launch { voiceRecorder.startRecording() }.invokeOnCompletion {
             // start foreground service
@@ -317,6 +325,7 @@ internal class VoiceRecorderService : LifecycleService() {
             val timeBeforeSave = voiceRecorder.recorderTimer.value
             voiceRecorder.stopRecording().fold(
                 onSuccess = { recordingId ->
+                    analyticsManager.track(AnalyticsEvent.RecordingSaved)
                     clearAndSaveBookMarks(recordingId, timeBeforeSave)
                     // again show the notification
                     notificationHelper.showCompletedNotificationWithIntent(recordingId)
@@ -324,6 +333,10 @@ internal class VoiceRecorderService : LifecycleService() {
                     saveCompletedTranscriptions(recordingId)
                 },
                 onFailure = { error ->
+                    analyticsManager.track(
+                        AnalyticsEvent.RecordingFailed,
+                        mapOf(AnalyticsProperty.Reason to "save_failed"),
+                    )
                     val message = error.message ?: ""
                     showSaveRecordingErrorMessage(message)
                 },
@@ -343,6 +356,10 @@ internal class VoiceRecorderService : LifecycleService() {
 
     private fun onForegroundStartFailed(recorderStarted: Boolean) {
         Log.e(TAG, "FAILED TO START THE FOREGROUND SERVICE")
+        analyticsManager.track(
+            event = AnalyticsEvent.RecordingFailed,
+            properties = mapOf(AnalyticsProperty.Reason to "foreground_start_failed"),
+        )
         _warnings.trySend(getString(R.string.recorder_foreground_start_failed))
         if (recorderStarted) onStopRecording() else stopSelf()
     }
@@ -408,7 +425,13 @@ internal class VoiceRecorderService : LifecycleService() {
 
         // Add it to bookmarks being a set if its already present its ignored
         Log.d(TAG, "BOOKMARKS ADDED :$closestSecond")
-        _bookMarks.update { it + closestSecond }
+        if (closestSecond !in _bookMarks.value) {
+            _bookMarks.update { it + closestSecond }
+            analyticsManager.track(
+                AnalyticsEvent.BookmarkCreated,
+                mapOf(AnalyticsProperty.Source to "recorder"),
+            )
+        }
     }
 
     private suspend fun clearAndSaveBookMarks(recordingId: Long, lastRecordedTime: LocalTime) {

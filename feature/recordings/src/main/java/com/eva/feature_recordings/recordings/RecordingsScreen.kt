@@ -62,7 +62,7 @@ internal fun RecordingsScreen(
     sortInfo: UIRecordingSortInfo,
     recordings: ImmutableList<SelectableRecordings>,
     categories: ImmutableList<RecordingCategoryModel>,
-    onScreenEvent: (RecordingScreenEvent) -> Unit,
+    onEvent: (RecordingScreenEvent) -> Unit,
     onRecordingSelect: (RecordedVoiceModel) -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToBin: () -> Unit = {},
@@ -96,8 +96,8 @@ internal fun RecordingsScreen(
     SortOptionsSheet(
         isShown = showSheet,
         sortInfo = sortInfo,
-        onSortTypeChange = { onScreenEvent(RecordingScreenEvent.OnSortOptionChange(it)) },
-        onSortOrderChange = { onScreenEvent(RecordingScreenEvent.OnSortOrderChange(it)) },
+        onSortTypeChange = { onEvent(RecordingScreenEvent.OnSortOptionChange(it)) },
+        onSortOrderChange = { onEvent(RecordingScreenEvent.OnSortOrderChange(it)) },
         onDismiss = { showSheet = false },
     )
 
@@ -105,14 +105,14 @@ internal fun RecordingsScreen(
     NavigationBackHandler(
         state = unSelectBackState,
         isBackEnabled = isAnySelected,
-        onBackCompleted = { onScreenEvent(RecordingScreenEvent.OnUnSelectAllRecordings) },
+        onBackCompleted = { onEvent(RecordingScreenEvent.OnUnSelectAllRecordings) },
     )
 
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocumentTree(),
     ) { folderUri ->
         if (folderUri == null) return@rememberLauncherForActivityResult
-        onScreenEvent(RecordingScreenEvent.SaveSelectedRecordingsToFolder(folderUri.toString()))
+        onEvent(RecordingScreenEvent.SaveSelectedRecordingsToFolder(folderUri.toString()))
     }
 
     Scaffold(
@@ -123,8 +123,8 @@ internal fun RecordingsScreen(
                 navigation = navigation,
                 onManageCategories = onNavigationToCategories,
                 onNavigateToSearch = onNavigateToSearch,
-                onUnSelectAll = { onScreenEvent(RecordingScreenEvent.OnUnSelectAllRecordings) },
-                onSelectAll = { onScreenEvent(RecordingScreenEvent.OnSelectAllRecordings) },
+                onUnSelectAll = { onEvent(RecordingScreenEvent.OnUnSelectAllRecordings) },
+                onSelectAll = { onEvent(RecordingScreenEvent.OnSelectAllRecordings) },
                 onSortItems = { showSheet = true },
                 onNavigateToBin = onNavigateToBin,
                 scrollBehavior = scrollBehavior,
@@ -155,7 +155,9 @@ internal fun RecordingsScreen(
     ) { scPadding ->
         Box(modifier = Modifier.padding(scPadding)) {
             MediaAccessPermissionWrapper(
-                onLoadRecordings = { onScreenEvent(RecordingScreenEvent.PopulateRecordings) },
+                onLoadRecordings = { onEvent(RecordingScreenEvent.PopulateRecordings) },
+                onMediaPermissionRequested = { onEvent(RecordingScreenEvent.OnMediaPermissionRequested) },
+                onMediaPermissionResult = { onEvent(RecordingScreenEvent.OnMediaPermissionResult(it)) },
             ) {
                 RecordingsInteractiveList(
                     isRecordingsLoaded = isRecordingsLoaded,
@@ -164,10 +166,10 @@ internal fun RecordingsScreen(
                     categories = categories,
                     onItemClick = onRecordingSelect,
                     onCategorySelect = { category ->
-                        onScreenEvent(RecordingScreenEvent.OnCategoryChanged(category))
+                        onEvent(RecordingScreenEvent.OnCategoryChanged(category))
                     },
                     onItemSelect = { record ->
-                        onScreenEvent(RecordingScreenEvent.OnRecordingSelectOrUnSelect(record))
+                        onEvent(RecordingScreenEvent.OnRecordingSelectOrUnSelect(record))
                     },
                     contentPadding = PaddingValues(horizontal = dimensionResource(id = R.dimen.sc_padding)),
                     modifier = Modifier.fillMaxSize(),
@@ -177,10 +179,10 @@ internal fun RecordingsScreen(
                 isVisible = isAnySelected,
                 showRename = selectedCount == 1,
                 isSelectedRecordingsIsFav = isAllSelectedFavourite,
-                onShareSelected = { onScreenEvent(RecordingScreenEvent.ShareSelectedRecordings) },
+                onShareSelected = { onEvent(RecordingScreenEvent.ShareSelectedRecordings) },
                 onSaveSelected = { launcher.launch(null) },
-                onItemDelete = { onScreenEvent(RecordingScreenEvent.OnSelectedItemTrashRequest) },
-                onStarItem = { onScreenEvent(RecordingScreenEvent.OnToggleFavourites) },
+                onItemDelete = { onEvent(RecordingScreenEvent.OnSelectedItemTrashRequest) },
+                onStarItem = { onEvent(RecordingScreenEvent.OnToggleFavourites) },
                 onRename = {
                     // no rename option if option is not available
                     if (selectedCount == 1) {
@@ -223,7 +225,7 @@ private fun RecordingScreenPreview(
         selectedCategory = RecordingCategoryModel.ALL_CATEGORY,
         categories = RecordingsPreviewFakes.FAKE_CATEGORIES_WITH_ALL_OPTION,
         sortInfo = UIRecordingSortInfo(),
-        onScreenEvent = {},
+        onEvent = {},
         onRecordingSelect = {},
         navigation = { BackArrowIconPlaceholder() },
     )

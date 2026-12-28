@@ -13,6 +13,7 @@ import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.session.MediaConstants
 import androidx.media3.session.MediaNotification
 import androidx.media3.session.MediaSession
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.datastore.domain.repository.RecorderAudioSettingsRepo
 import com.eva.player.R
 import com.eva.player.data.service.AudioPlayerMediaCallBacks
@@ -67,9 +68,10 @@ object PlayerServiceModule {
     fun providesServiceSessions(
         @ApplicationContext context: Context,
         @Named("SERVICE_PLAYER") player: Player,
+        analyticsManager: AnalyticsManager,
     ): MediaSession {
 
-        val callback = AudioPlayerMediaCallBacks(context)
+        val callback = AudioPlayerMediaCallBacks(context, analyticsManager)
 
         val extras = Bundle().apply {
             putBoolean(MediaConstants.EXTRAS_KEY_SLOT_RESERVATION_SEEK_TO_NEXT, true)

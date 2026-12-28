@@ -21,6 +21,8 @@ import androidx.core.content.PermissionChecker
 internal fun MicPermissionWrapper(
 	modifier: Modifier = Modifier,
 	onPermissionGranted: @Composable () -> Unit,
+    onPermissionRequested: () -> Unit = {},
+    onPermissionResult: (Boolean, Boolean?) -> Unit = { _, _ -> },
 ) {
 	val context = LocalContext.current
 
@@ -44,7 +46,9 @@ internal fun MicPermissionWrapper(
 			) {
 				NoRecordPermissionBox(
 					onPermissionChanged = { perms -> hasRecordPermission = perms },
-					modifier = Modifier.padding(12.dp)
+                    modifier = Modifier.padding(12.dp),
+                    onPermissionRequested = onPermissionRequested,
+                    onPermissionResult = onPermissionResult,
 				)
 			}
 		}

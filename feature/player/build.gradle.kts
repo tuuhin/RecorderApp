@@ -20,6 +20,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:analytics:common"))
 
     // coil
     implementation(libs.coil.compose)

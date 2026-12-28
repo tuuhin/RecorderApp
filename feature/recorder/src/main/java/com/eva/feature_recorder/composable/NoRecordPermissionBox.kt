@@ -26,6 +26,8 @@ import com.eva.feature_recorder.R
 internal fun NoRecordPermissionBox(
 	onPermissionChanged: (Boolean) -> Unit,
 	modifier: Modifier = Modifier,
+    onPermissionRequested: () -> Unit = {},
+    onPermissionResult: (Boolean, Boolean?) -> Unit = { _, _ -> },
 ) {
 	Column(
 		modifier = modifier,
@@ -50,6 +52,8 @@ internal fun NoRecordPermissionBox(
 		Spacer(modifier = Modifier.height(2.dp))
 		CheckPermissionButton(
 			onPermissionChanged = onPermissionChanged,
+            onPermissionRequested = onPermissionRequested,
+            onPermissionResult = onPermissionResult,
 		)
 	}
 }

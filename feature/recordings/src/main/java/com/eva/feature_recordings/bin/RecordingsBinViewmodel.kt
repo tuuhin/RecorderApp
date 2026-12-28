@@ -4,6 +4,9 @@ import android.app.RecoverableSecurityException
 import android.os.Build
 import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_recordings.bin.state.SelectableTrashRecordings
@@ -35,7 +38,15 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 internal class RecordingsBinViewmodel @Inject constructor(
     private val provider: TrashRecordingsProvider,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
+
+    private var pendingDeleteCount: Int = 0
+    private var isDeleteSuccess: Boolean = false
+
+    init {
+        analyticsManager.track(AnalyticsEvent.TrashOpened)
+    }
 
     private val _trashedRecordings = MutableStateFlow(emptyList<SelectableTrashRecordings>())
     val trashRecordings = _trashedRecordings
@@ -94,8 +105,15 @@ internal class RecordingsBinViewmodel @Inject constructor(
             TrashRecordingScreenEvent.OnToggleSelectAll -> _trashedRecordings.update { recordings -> recordings.toggleAllSelection() }
             TrashRecordingScreenEvent.OnSelectItemDeleteForeEver -> onPermanentDelete()
             TrashRecordingScreenEvent.OnSelectItemRestore -> onRecordingsRestore()
+            TrashRecordingScreenEvent.OnMediaPermissionRequested -> analyticsManager.track(AnalyticsEvent.MediaReadPermissionRequested)
+            is TrashRecordingScreenEvent.OnMediaPermissionResult -> analyticsManager.track(
+                event = if (event.isGranted) AnalyticsEvent.MediaReadPermissionGranted
+                else AnalyticsEvent.MediaReadPermissionDenied,
+            )
+
             is TrashRecordingScreenEvent.OnRecordingSelectOrUnSelect -> onToggleSelection(event.recording)
             is TrashRecordingScreenEvent.OnPostDeleteRequest -> viewModelScope.launch {
+                if (event.isSuccess) sendPermanentlyDeleteAnalytics(pendingDeleteCount)
                 uiEvent.emit(UIEvents.ShowToast(event.message))
             }
         }
@@ -108,13 +126,19 @@ internal class RecordingsBinViewmodel @Inject constructor(
     }
 
     private fun onRecordingsRestore() = viewModelScope.launch {
-        when (val result = provider.restoreRecordingsFromTrash(selectedRecordings)) {
+        val selected = selectedRecordings
+        val selectedCount = selected.size
+        when (val result = provider.restoreRecordingsFromTrash(selected)) {
             is Resource.Error -> {
                 val message = result.message ?: "Cannot restore items"
                 uiEvent.emit(UIEvents.ShowSnackBar(message))
             }
 
             is Resource.Success -> {
+                analyticsManager.track(
+                    event = AnalyticsEvent.RecordingRestored,
+                    properties = mapOf(AnalyticsProperty.Count to selectedCount),
+                )
                 val message = result.message ?: "Items restored"
                 uiEvent.emit(UIEvents.ShowToast(message))
             }
@@ -124,7 +148,11 @@ internal class RecordingsBinViewmodel @Inject constructor(
     }
 
     private fun onPermanentDelete() {
-        provider.permanentlyDeleteRecordingsInTrash(selectedRecordings)
+        val selected = selectedRecordings
+        val selectedCount = selected.size
+        pendingDeleteCount = selectedCount
+        isDeleteSuccess = false
+        provider.permanentlyDeleteRecordingsInTrash(selected)
             .catch { _ -> uiEvent.emit(UIEvents.ShowToast("Failed to delete recordings")) }
             .onEach { result ->
                 when (result) {
@@ -142,6 +170,7 @@ internal class RecordingsBinViewmodel @Inject constructor(
                     }
 
                     is Resource.Success -> {
+                        sendPermanentlyDeleteAnalytics(selectedCount)
                         val message = result.message ?: "Items deleted successfully"
                         uiEvent.emit(UIEvents.ShowToast(message))
                     }
@@ -150,6 +179,15 @@ internal class RecordingsBinViewmodel @Inject constructor(
                 }
             }.launchIn(viewModelScope)
 
+    }
+
+    private fun sendPermanentlyDeleteAnalytics(count: Int) {
+        if (isDeleteSuccess) return
+        isDeleteSuccess = true
+        analyticsManager.track(
+            event = AnalyticsEvent.RecordingPermanentlyDeleted,
+            properties = mapOf(AnalyticsProperty.Count to count),
+        )
     }
 
     private fun requestDeletePermission(error: SecurityException, recordings: List<TrashRecordingModel>) {

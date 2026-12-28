@@ -11,6 +11,8 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.DialogSceneStrategy
 import com.eva.designsystem.utils.UiEventsHandler
 import com.eva.feature_recordings.handlers.RenameItemRequestHandler
+import com.eva.feature_recordings.rename.viewmodels.RenameDialogViewModel
+import com.eva.feature_recordings.rename.viewmodels.RenameViewmodelFactory
 import com.eva.navigation.NavDialogs
 import com.eva.navigation.builder.NavDestinationBuilder
 import javax.inject.Inject
@@ -27,8 +29,8 @@ internal class RenameDialogNavEntry @Inject constructor() : NavDestinationBuilde
             ),
         ) { route ->
 
-            val viewModel = hiltViewModel<RenameDialogViewModel, RenameDialogViewModel.Factory>(
-                creationCallback = { factory -> factory.create(route) },
+            val viewModel = hiltViewModel<RenameDialogViewModel, RenameViewmodelFactory>(
+                creationCallback = { factory -> factory.create(route.recordingId) },
             )
             val renameState by viewModel.renameState.collectAsStateWithLifecycle()
 

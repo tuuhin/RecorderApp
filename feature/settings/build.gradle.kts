@@ -17,6 +17,7 @@ dependencies {
 	implementation(libs.bundles.navigation3)
 	implementation(libs.androidx.hilt.navigation.compose)
 
+    implementation(project(":core:analytics:common"))
 	implementation(project(":core:designsystem"))
 	implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))

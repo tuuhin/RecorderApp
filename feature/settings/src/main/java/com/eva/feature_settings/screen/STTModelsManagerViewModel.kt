@@ -1,16 +1,19 @@
 package com.eva.feature_settings.screen
 
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.feature_settings.utils.TranscriptionSettingsEvents
 import com.eva.foundation.result.Resource
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.models.STTModelState
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.worker.controller.STTModelDeleteController
 import com.eva.worker.controller.STTModelDownloadController
 import com.eva.worker.domain.WorkResource
@@ -41,6 +44,7 @@ internal class STTModelsManagerViewModel @Inject constructor(
     private val sttModelDownloader: STTModelDownloadController,
     private val sttModelDeleteController: STTModelDeleteController,
     private val settingsRepo: TranscriptionSettingsRepo,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     private val isObservingModels = AtomicBoolean(false)
@@ -95,9 +99,7 @@ internal class STTModelsManagerViewModel @Inject constructor(
             TranscriptionSettingsEvents.OnToggleTranscriptions -> toggleEnable()
             is TranscriptionSettingsEvents.OnSelectInvalidModel -> onSelectInvalidModel(event.model)
             TranscriptionSettingsEvents.OnRemoveAllLegacyModels -> onRemoveAllLegacyModels()
-            is TranscriptionSettingsEvents.OnDownloadAddon ->
-                observeDownloadWorker(sttModelDownloader.startWorker(event.model.modelId))
-
+            is TranscriptionSettingsEvents.OnDownloadAddon -> startDownloadWorker(event.model.modelId)
             is TranscriptionSettingsEvents.OnDeleteAddon -> onDeleteModels(listOf(event.model.modelId))
         }
     }
@@ -105,11 +107,34 @@ internal class STTModelsManagerViewModel @Inject constructor(
     private fun toggleEnable() = viewModelScope.launch {
         val isEnabled = transcriptionSettings.value.isEnabled
         settingsRepo.onEnableOrDisable(!isEnabled)
+        analyticsManager.track(
+            event = AnalyticsEvent.SettingsTranscriptionPreferencesChanged,
+            properties = mapOf(
+                AnalyticsProperty.Preference to "transcription_enabled",
+                AnalyticsProperty.Enabled to !isEnabled,
+            ),
+        )
     }
 
     private fun onSelectModel(model: STTModel?) = viewModelScope.launch {
-        if (model?.state == STTModelState.DOWNLOADED) settingsRepo.onUpdateModelId(model.modelId)
-        else settingsRepo.onUpdateModelId(null)
+        if (model?.state == STTModelState.DOWNLOADED) {
+            // update the selected model and set analytics events
+            settingsRepo.onUpdateModelId(model.modelId)
+            analyticsManager.track(
+                event = AnalyticsEvent.TranscriptionModelSelected,
+                properties = mapOf(
+                    AnalyticsProperty.ModelId to model.modelId,
+                    AnalyticsProperty.Engine to model.engine,
+                    AnalyticsProperty.Locale to model.locale,
+                ),
+            )
+            analyticsManager.track(
+                event = AnalyticsEvent.TranscriptionLanguageSelected,
+                properties = mapOf(AnalyticsProperty.Language to model.locale),
+            )
+        } else {
+            settingsRepo.onUpdateModelId(null)
+        }
     }
 
     private fun onSelectInvalidModel(model: STTModel) = viewModelScope.launch {
@@ -155,6 +180,10 @@ internal class STTModelsManagerViewModel @Inject constructor(
     }
 
     private fun startDownloadWorker(modelId: String) {
+        analyticsManager.track(
+            event = AnalyticsEvent.TranscriptionModelDownloadStarted,
+            properties = mapOf(AnalyticsProperty.ModelId to modelId),
+        )
         observeDownloadWorker(sttModelDownloader.startWorker(modelId))
     }
 

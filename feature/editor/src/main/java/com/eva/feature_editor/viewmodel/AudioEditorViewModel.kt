@@ -2,6 +2,9 @@ package com.eva.feature_editor.viewmodel
 
 import androidx.core.net.toUri
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.editor.domain.AudioConfigToAction
@@ -30,6 +33,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.getAndUpdate
@@ -43,248 +47,289 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = EditorViewmodelFactory::class)
 internal class AudioEditorViewModel @AssistedInject constructor(
-	@Assisted private val audioId: Long,
-	private val fileProvider: PlayerFileProvider,
-	private val transformer: AudioTransformer,
-	private val saver: EditedItemSaver,
+    @Assisted private val audioId: Long,
+    private val fileProvider: PlayerFileProvider,
+    private val transformer: AudioTransformer,
+    private val saver: EditedItemSaver,
     private val player: EditorAudioPlayer,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
-	private val _trackUIState = PlayerTrackUIState()
+    private val _trackUIState = PlayerTrackUIState()
 
-	private val _currentFile = MutableStateFlow<AudioFileModel?>(null)
-	private val _lastEditAction = MutableStateFlow(AudioEditAction.CROP)
-	private val _exportFileUri = MutableStateFlow<String?>(null)
+    private val _currentFile = MutableStateFlow<AudioFileModel?>(null)
+    private val _lastEditAction = MutableStateFlow(AudioEditAction.CROP)
+    private val _exportFileUri = MutableStateFlow<String?>(null)
 
-	private val _clipData = MutableStateFlow<AudioClipConfig?>(null)
-	val clipConfig = _clipData.asStateFlow()
+    private val _clipData = MutableStateFlow<AudioClipConfig?>(null)
+    val clipConfig = _clipData.asStateFlow()
 
-	private val _undoRedoManager = UndoRedoManager<AudioConfigToAction>(10)
-	val clipConfigs = _undoRedoManager.allActions
+    private val _undoRedoManager = UndoRedoManager<AudioConfigToAction>(10)
+    val clipConfigs = _undoRedoManager.allActions
 
-	val undoRedoState = _undoRedoManager.undoRedoState.stateIn(
-		scope = viewModelScope,
-		started = SharingStarted.Eagerly,
-		initialValue = UndoRedoState()
-	)
+    val undoRedoState = _undoRedoManager.undoRedoState.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000L),
+        initialValue = UndoRedoState(),
+    )
 
-	private val _exportBegin = Channel<Boolean>()
-	val exportBegun = _exportBegin.consumeAsFlow()
+    private val _exportBegin = Channel<Boolean>()
+    val exportBegun = _exportBegin.consumeAsFlow()
 
-	private var _exportJob: Job? = null
+    private var _exportJob: Job? = null
 
-	val transformationState = combine(
-		transformer.isTransformationRunning,
-		transformer.transformationProgress,
-		_exportFileUri
-	) { isRunning, progress, exportUri ->
-		TransformationState(
-			isTransforming = isRunning,
-			progress = { progress },
-			exportFileUri = exportUri
-		)
-	}.stateIn(
-		scope = viewModelScope,
-		started = SharingStarted.WhileSubscribed(2_000L),
-		initialValue = TransformationState()
-	)
-
-
-	val isPlayerPlaying = player.isPlaying
-		.onStart {
-			setPlayerItem()
-			hasMediaItemChanged()
-		}
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.Eagerly,
-			initialValue = false
-		)
-
-	val trackData = _trackUIState.controllablePlayerTrackData(player.trackInfoAsFlow)
-		.stateIn(
-			scope = viewModelScope,
-			started = SharingStarted.WhileSubscribed(1_000L),
-			initialValue = PlayerTrackData()
-		)
-
-	private val _uiEvents = MutableSharedFlow<UIEvents>()
-	override val uiEvent: SharedFlow<UIEvents>
-		get() = _uiEvents
+    val transformationState = combine(
+        transformer.isTransformationRunning,
+        transformer.transformationProgress,
+        _exportFileUri,
+    ) { isRunning, progress, exportUri ->
+        TransformationState(
+            isTransforming = isRunning,
+            progress = { progress },
+            exportFileUri = exportUri,
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(2_000L),
+        initialValue = TransformationState(),
+    )
 
 
-	fun onEvent(event: EditorScreenEvent) = when (event) {
-		EditorScreenEvent.PauseAudio -> viewModelScope.launch { player.pausePlayer() }
-		EditorScreenEvent.PlayAudio -> viewModelScope.launch { player.startOrResumePlayer() }
-		is EditorScreenEvent.OnClipConfigChange -> updateClipConfig(event.config)
-		is EditorScreenEvent.OnEditAction -> validateAndApplyEditViaAction(event.action)
-		EditorScreenEvent.BeginTransformation -> finalExport()
-		EditorScreenEvent.OnDismissExportSheet -> onCancelExport()
-		EditorScreenEvent.OnSaveExportFile -> onSaveExportFile()
-		EditorScreenEvent.OnRedoEdit -> onUndoOrRedoConfigs(false)
-		EditorScreenEvent.OnUndoEdit -> onUndoOrRedoConfigs(true)
-		EditorScreenEvent.OnCancelTransformation -> cancelFinalExport()
-		is EditorScreenEvent.OnSeekTrack -> viewModelScope.launch {
-			_trackUIState.onSliderValueChange(event.duration)
-		}
+    val isPlayerPlaying = player.isPlaying
+        .onStart {
+            setPlayerItem()
+            hasMediaItemChanged()
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(10_000L),
+            initialValue = false,
+        )
 
-		EditorScreenEvent.OnSeekTrackEnd -> viewModelScope.launch {
-			_trackUIState.onInteractionFinished { duration -> player.onSeekDuration(duration) }
-		}
-	}
+    val trackData = _trackUIState.controllablePlayerTrackData(player.trackInfoAsFlow)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(1_000L),
+            initialValue = PlayerTrackData(),
+        )
 
-	fun setPlayerItem() = viewModelScope.launch {
-		val result = fileProvider.getAudioFileFromId(audioId, false)
-		result.fold(
-			onSuccess = { fileModel ->
-				_currentFile.update { fileModel }
-				player.prepareAudioFile(fileModel)
-			},
-			onFailure = { err ->
-				_uiEvents.emit(UIEvents.ShowSnackBar(err.message ?: ""))
-			},
-		)
-	}
+    override val uiEvent: SharedFlow<UIEvents>
+        field = MutableSharedFlow<UIEvents>()
 
-	fun hasMediaItemChanged() {
-		player.isMediaItemChanged.onEach {
-			val oldConfig = _clipData.getAndUpdate { null } ?: return@onEach
-
-			// add the new pair to undo-redoManager
-			val configActionPair = oldConfig to _lastEditAction.value
-			_undoRedoManager.add(configActionPair)
-		}.launchIn(viewModelScope)
-	}
+    init {
+        analyticsManager.track(AnalyticsEvent.EditorOpened)
+    }
 
 
-	private fun validateAndApplyEditViaAction(action: AudioEditAction) {
-		viewModelScope.launch {
-			val clipData = _clipData.value ?: return@launch
-			val fileModel = _currentFile.value ?: return@launch
-			// use the fallback value from the file duration
-			val trackData = trackData.value.let { if (it.allPositiveAndFinite) it else null }
-				?: PlayerTrackData(Duration.ZERO, fileModel.duration)
+    fun onEvent(event: EditorScreenEvent) = when (event) {
+        EditorScreenEvent.PauseAudio -> viewModelScope.launch { player.pausePlayer() }
+        EditorScreenEvent.PlayAudio -> viewModelScope.launch { player.startOrResumePlayer() }
+        is EditorScreenEvent.OnClipConfigChange -> updateClipConfig(event.config)
+        is EditorScreenEvent.OnEditAction -> validateAndApplyEditViaAction(event.action)
+        EditorScreenEvent.BeginTransformation -> finalExport()
+        EditorScreenEvent.OnDismissExportSheet -> onCancelExport()
+        EditorScreenEvent.OnSaveExportFile -> onSaveExportFile()
+        EditorScreenEvent.OnRedoEdit -> onUndoOrRedoConfigs(false)
+        EditorScreenEvent.OnUndoEdit -> onUndoOrRedoConfigs(true)
+        EditorScreenEvent.OnCancelTransformation -> cancelFinalExport()
+        is EditorScreenEvent.OnSeekTrack -> viewModelScope.launch {
+            _trackUIState.onSliderValueChange(event.duration)
+        }
 
-			if (clipData.start == Duration.ZERO && clipData.end == trackData.total) {
-				val message = when (action) {
-					AudioEditAction.CROP -> "Crop section is same as original"
-					AudioEditAction.CUT -> "Cannot remove the whole media"
-				}
-				_uiEvents.emit(UIEvents.ShowSnackBar(message))
-				return@launch
-			}
+        EditorScreenEvent.OnSeekTrackEnd -> viewModelScope.launch {
+            _trackUIState.onInteractionFinished { duration -> player.onSeekDuration(duration) }
+        }
+    }
 
-			if (!clipData.hasMinimumDuration) {
-				val message = "Editor needs a ${AudioClipConfig.MIN_CLIP_DURATION} clip"
-				_uiEvents.emit(UIEvents.ShowSnackBar(message))
-				return@launch
-			}
+    fun setPlayerItem() = viewModelScope.launch {
+        val result = fileProvider.getAudioFileFromId(audioId, false)
+        result.fold(
+            onSuccess = { fileModel ->
+                _currentFile.update { fileModel }
+                player.prepareAudioFile(fileModel)
+            },
+            onFailure = { err ->
+                uiEvent.emit(UIEvents.ShowSnackBar(err.message ?: ""))
+            },
+        )
+    }
 
-			val lastAction = _lastEditAction.updateAndGet { action }
-			// new clipping config
-			val clippingData = _undoRedoManager.allActions.value + (clipData to lastAction)
+    fun hasMediaItemChanged() = player.isMediaItemChanged
+        .catch { uiEvent.tryEmit(UIEvents.ShowToast("Cannot read media item")) }
+        .onEach {
+            val oldConfig = _clipData.getAndUpdate { null } ?: return@onEach
 
-			val result = player.editMediaPortions(fileModel, clippingData)
-			result.fold(
-				onSuccess = {
-					val message = when (action) {
-						AudioEditAction.CROP -> "Crop Applied"
-						AudioEditAction.CUT -> "Cut Applied"
-					}
-					_uiEvents.emit(UIEvents.ShowToast(message))
-				},
-				onFailure = { _uiEvents.emit(UIEvents.ShowSnackBar(it.message ?: "Some error")) },
-			)
-		}
-	}
-
-	fun onUndoOrRedoConfigs(isUndo: Boolean) = viewModelScope.launch {
-		val fileModel = _currentFile.value ?: run {
-			_uiEvents.emit(UIEvents.ShowToast("No Audio model found"))
-			return@launch
-		}
-		// new clipping config
-		val clippingData = if (isUndo) _undoRedoManager.undo()
-		else _undoRedoManager.redo()
-
-		val filteredData = clippingData.filter { (config, _) -> config.hasMinimumDuration }
-
-		val result = player.editMediaPortions(fileModel, filteredData)
-		result.fold(
-			onSuccess = {},
-			onFailure = { _uiEvents.emit(UIEvents.ShowSnackBar(it.message ?: "Some error")) },
-		)
-	}
+            // add the new pair to undo-redoManager
+            val configActionPair = oldConfig to _lastEditAction.value
+            _undoRedoManager.add(configActionPair)
+        }
+        .launchIn(viewModelScope)
 
 
-	private fun updateClipConfig(clipConfig: AudioClipConfig) {
-		val fileModel = _currentFile.value ?: return
-		val clipData = _clipData.updateAndGet { clipConfig } ?: return
-		// again if track data is not
-		val trackData =
-			this@AudioEditorViewModel.trackData.value.let { if (it.allPositiveAndFinite) it else null }
-				?: PlayerTrackData(Duration.ZERO, fileModel.duration)
-		if (trackData.current in clipData.start..clipData.end) return
+    private fun validateAndApplyEditViaAction(action: AudioEditAction) = viewModelScope.launch {
+        val clipData = _clipData.value ?: return@launch
+        val fileModel = _currentFile.value ?: return@launch
+        // use the fallback value from the file duration
+        val trackData = trackData.value.let { if (it.allPositiveAndFinite) it else null }
+            ?: PlayerTrackData(Duration.ZERO, fileModel.duration)
 
-		if (!clipData.hasMinimumDuration) {
-			val message = "Editor needs a ${AudioClipConfig.MIN_CLIP_DURATION} clip"
-			viewModelScope.launch { _uiEvents.emit(UIEvents.ShowSnackBar(message)) }
-		}
+        if (clipData.start == Duration.ZERO && clipData.end == trackData.total) {
+            val message = when (action) {
+                AudioEditAction.CROP -> "Crop section is same as original"
+                AudioEditAction.CUT -> "Cannot remove the whole media"
+            }
+            uiEvent.emit(UIEvents.ShowSnackBar(message))
+            return@launch
+        }
 
-		val seekDuration = with(trackData) {
-			val distanceToStart =
-				abs(current.inWholeMilliseconds - clipData.start.inWholeMilliseconds)
-			val distanceToEnd = abs(current.inWholeMilliseconds - clipData.end.inWholeMilliseconds)
-			if (distanceToEnd < distanceToStart) clipData.end else clipData.start
-		}
+        if (!clipData.hasMinimumDuration) {
+            val message = "Editor needs a ${AudioClipConfig.MIN_CLIP_DURATION} clip"
+            uiEvent.emit(UIEvents.ShowSnackBar(message))
+            return@launch
+        }
 
-		player.onSeekDuration(seekDuration)
-	}
+        val lastAction = _lastEditAction.updateAndGet { action }
+        // new clipping config
+        val clippingData = _undoRedoManager.allActions.value + (clipData to lastAction)
+
+        analyticsManager.track(
+            when (action) {
+                AudioEditAction.CROP -> AnalyticsEvent.EditorTrimStarted
+                AudioEditAction.CUT -> AnalyticsEvent.EditorCutStarted
+            },
+        )
+
+        val result = player.editMediaPortions(fileModel, clippingData)
+        result.fold(
+            onSuccess = {
+                analyticsManager.track(
+                    when (action) {
+                        AudioEditAction.CROP -> AnalyticsEvent.EditorTrimApplied
+                        AudioEditAction.CUT -> AnalyticsEvent.EditorCutApplied
+                    },
+                )
+                val message = when (action) {
+                    AudioEditAction.CROP -> "Crop Applied"
+                    AudioEditAction.CUT -> "Cut Applied"
+                }
+                uiEvent.emit(UIEvents.ShowToast(message))
+            },
+            onFailure = {
+                analyticsManager.track(
+                    event = AnalyticsEvent.EditorFailed,
+                    properties = mapOf(
+                        AnalyticsProperty.Action to action.name.lowercase(),
+                        AnalyticsProperty.Reason to "edit_failed",
+                    ),
+                )
+                uiEvent.emit(UIEvents.ShowSnackBar(it.message ?: "Some error"))
+            },
+        )
+
+    }
+
+    fun onUndoOrRedoConfigs(isUndo: Boolean) = viewModelScope.launch {
+        val fileModel = _currentFile.value ?: run {
+            uiEvent.emit(UIEvents.ShowToast("No Audio model found"))
+            return@launch
+        }
+        // new clipping config
+        val clippingData = if (isUndo) _undoRedoManager.undo()
+        else _undoRedoManager.redo()
+
+        val filteredData = clippingData.filter { (config, _) -> config.hasMinimumDuration }
+
+        val result = player.editMediaPortions(fileModel, filteredData)
+        result.fold(
+            onSuccess = {
+                analyticsManager.track(
+                    if (isUndo) AnalyticsEvent.EditorUndoUsed
+                    else AnalyticsEvent.EditorRedoUsed,
+                )
+            },
+            onFailure = { uiEvent.emit(UIEvents.ShowSnackBar(it.message ?: "Some error")) },
+        )
+    }
 
 
-	private fun onSaveExportFile() {
-		val fileModel = _currentFile.value ?: return
-		val fileUri = _exportFileUri.value ?: return
-		// will trigger a navigation event to recordings screen
-		viewModelScope.launch {
-			saver.saveItem(fileModel, fileUri)
-			_exportBegin.send(true)
-		}
-	}
+    private fun updateClipConfig(clipConfig: AudioClipConfig) {
+        val fileModel = _currentFile.value ?: return
+        val clipData = _clipData.updateAndGet { clipConfig } ?: return
+        // again if track data is not
+        val trackData = trackData.value.let { if (it.allPositiveAndFinite) it else null }
+            ?: PlayerTrackData(Duration.ZERO, fileModel.duration)
+        if (trackData.current in clipData.start..clipData.end) return
 
-	private fun onCancelExport() = viewModelScope.launch {
-		val fileUri = _exportFileUri.getAndUpdate { null } ?: return@launch
-		transformer.removeTransformsFile(fileUri)
-	}
+        if (!clipData.hasMinimumDuration) {
+            val message = "Editor needs a ${AudioClipConfig.MIN_CLIP_DURATION} clip"
+            viewModelScope.launch { uiEvent.emit(UIEvents.ShowSnackBar(message)) }
+        }
 
-	private fun cancelFinalExport() {
-		_exportJob?.cancel()
-		_exportJob = null
-		viewModelScope.launch { _uiEvents.emit(UIEvents.ShowToast("Cancelled")) }
-	}
+        val seekDuration = with(trackData) {
+            val distanceToStart =
+                abs(current.inWholeMilliseconds - clipData.start.inWholeMilliseconds)
+            val distanceToEnd = abs(current.inWholeMilliseconds - clipData.end.inWholeMilliseconds)
+            if (distanceToEnd < distanceToStart) clipData.end else clipData.start
+        }
 
-	private fun finalExport() {
-		val fileModel = _currentFile.value ?: return
-		_exportJob?.cancel()
-		_exportJob = viewModelScope.launch {
-
-			val filterValidConfigs = _undoRedoManager.allActions.value
-				.filter { (config, _) -> config.hasMinimumDuration }
-
-			val result = transformer.transformAudio(fileModel, filterValidConfigs)
-			result.fold(
-				onSuccess = { data -> _exportFileUri.update { data.toUri().toString() } },
-				onFailure = { exp ->
-					val message = exp.message ?: "Some transformation error"
-					_uiEvents.emit(UIEvents.ShowToast(message))
-				},
-			)
-		}
-	}
+        player.onSeekDuration(seekDuration)
+    }
 
 
-	override fun onCleared() {
-		player.cleanUp()
-		_undoRedoManager.clearHistory()
-	}
+    private fun onSaveExportFile() {
+        val fileModel = _currentFile.value ?: return
+        val fileUri = _exportFileUri.value ?: return
+        // will trigger a navigation event to recordings screen
+        viewModelScope.launch {
+            saver.saveItem(fileModel, fileUri)
+            _exportBegin.send(true)
+        }
+    }
+
+    private fun onCancelExport() = viewModelScope.launch {
+        val fileUri = _exportFileUri.getAndUpdate { null } ?: return@launch
+        transformer.removeTransformsFile(fileUri)
+    }
+
+    private fun cancelFinalExport() {
+        _exportJob?.cancel()
+        _exportJob = null
+        analyticsManager.track(
+            event = AnalyticsEvent.EditorDiscarded,
+            properties = mapOf(AnalyticsProperty.Reason to "cancelled"),
+        )
+        viewModelScope.launch { uiEvent.emit(UIEvents.ShowToast("Cancelled")) }
+    }
+
+    private fun finalExport() {
+        val fileModel = _currentFile.value ?: return
+        _exportJob?.cancel()
+        _exportJob = viewModelScope.launch {
+
+            val filterValidConfigs = _undoRedoManager.allActions.value
+                .filter { (config, _) -> config.hasMinimumDuration }
+
+            val result = transformer.transformAudio(fileModel, filterValidConfigs)
+            result.fold(
+                onSuccess = { data ->
+                    analyticsManager.track(AnalyticsEvent.EditorExported)
+                    _exportFileUri.update { data.toUri().toString() }
+                },
+                onFailure = { exp ->
+                    analyticsManager.track(
+                        event = AnalyticsEvent.EditorFailed,
+                        properties = mapOf(AnalyticsProperty.Reason to "transform_failed"),
+                    )
+                    val message = exp.message ?: "Some transformation error"
+                    uiEvent.emit(UIEvents.ShowToast(message))
+                },
+            )
+        }
+    }
+
+
+    override fun onCleared() {
+        player.cleanUp()
+        _undoRedoManager.clearHistory()
+    }
 }

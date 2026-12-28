@@ -45,22 +45,19 @@ internal class AudioEditorNavEntry @Inject constructor() : NavDestinationBuilder
             // shared view models come from the store of the player which opened this screen
             val sharedOwner = LocalSharedViewModelStoreOwner.current
 
-            val visualsViewmodel =
-                hiltViewModel<PlayerVisualizerViewmodel, PlayerVisualizerViewmodelFactory>(
-                    viewModelStoreOwner = sharedOwner,
-                    creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
-                )
+            val visualsViewmodel = hiltViewModel<PlayerVisualizerViewmodel, PlayerVisualizerViewmodelFactory>(
+                viewModelStoreOwner = sharedOwner,
+                creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
+            )
 
-            val sharedViewmodel =
-                hiltViewModel<PlayerMetadataViewmodel, PlayerMetadataViewmodelFactory>(
-                    viewModelStoreOwner = sharedOwner,
-                    creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
-                )
+            val sharedViewmodel = hiltViewModel<PlayerMetadataViewmodel, PlayerMetadataViewmodelFactory>(
+                viewModelStoreOwner = sharedOwner,
+                creationCallback = { factory -> factory.create(route.audioId, route.mediaURI) },
+            )
 
-            val editorViewModel =
-                hiltViewModel<AudioEditorViewModel, EditorViewmodelFactory>(
-                    creationCallback = { factory -> factory.create(route.audioId) },
-                )
+            val editorViewModel = hiltViewModel<AudioEditorViewModel, EditorViewmodelFactory>(
+                creationCallback = { factory -> factory.create(route.audioId) },
+            )
 
             val loadState by sharedViewmodel.loadState.collectAsStateWithLifecycle()
             val compressedVisuals by visualsViewmodel.compressedVisuals.collectAsStateWithLifecycle()

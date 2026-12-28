@@ -1,16 +1,19 @@
 package com.eva.feature_settings.viewmodel
 
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.datastore.domain.models.SpeechEnhancementSettings
 import com.eva.datastore.domain.repository.SpeechEnhancementSettingsRepo
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_settings.utils.SpeechEnhancerDownloadState
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsEvents
 import com.eva.feature_settings.utils.SpeechEnhancerSettingsUIModel
 import com.eva.speech_enhancements.model_manager.SpeechModelManager
 import com.eva.speech_enhancements.model_manager.data.SpeechEnhancerModelMetadata
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.worker.controller.SpeechModelDownloadController
 import com.eva.worker.domain.WorkResource
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -37,7 +40,12 @@ internal class SpeechEnhancerSettingsViewModel @Inject constructor(
     private val modelManager: SpeechModelManager,
     private val enhancerSettingsRepo: SpeechEnhancementSettingsRepo,
     private val downloadController: SpeechModelDownloadController,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
+
+    init {
+        analyticsManager.track(AnalyticsEvent.SpeechEnhancementScreenOpened)
+    }
 
     override val uiEvent: SharedFlow<UIEvents>
         field = MutableSharedFlow<UIEvents>()
@@ -94,12 +102,18 @@ internal class SpeechEnhancerSettingsViewModel @Inject constructor(
             return@launch
         }
         enhancerSettingsRepo.onEnableOrDisable(nextEnabled)
+        analyticsManager.track(
+            event = if (nextEnabled) AnalyticsEvent.SpeechEnhancementStarted
+            else AnalyticsEvent.SpeechEnhancementDisabled,
+            properties = mapOf(AnalyticsProperty.Source to "settings"),
+        )
     }
 
     private fun onStartDownload() = viewModelScope.launch {
         if (_downloadState.value is WorkResource.Running || _downloadState.value is WorkResource.Enqueued) return@launch
 
         val workId = downloadController.startWorker()
+        analyticsManager.track(event = AnalyticsEvent.SpeechEnhancementModelDownloadStarted)
 
         // cancel the previous observer and call to the new one
         _downloadJob?.cancel()
@@ -133,6 +147,7 @@ internal class SpeechEnhancerSettingsViewModel @Inject constructor(
 
     private fun onCancelDownload() {
         val resource = _downloadState.value ?: return
+        analyticsManager.track(AnalyticsEvent.SpeechEnhancementModelDownloadCancelled)
         downloadController.cancelWorkAsync(resource.workId)
     }
 
@@ -150,6 +165,7 @@ internal class SpeechEnhancerSettingsViewModel @Inject constructor(
                 _downloadState.update { null }
                 _modelInfo.update { modelManager.modelInfo().getOrNull() }
                 _modelStatus.update { modelManager.status() }
+                analyticsManager.track(event = AnalyticsEvent.SpeechEnhancementModelDeleted)
                 uiEvent.emit(UIEvents.ShowToast("Speech enhancement model deleted"))
             },
             onFailure = {
@@ -194,6 +210,10 @@ internal class SpeechEnhancerSettingsViewModel @Inject constructor(
         if (!settings.isEnabled) return@launch
         if (modelManager.status() == SpeechModelInstalledState.VALID) return@launch
 
+        analyticsManager.track(
+            event = AnalyticsEvent.SpeechEnhancementFailed,
+            properties = mapOf(AnalyticsProperty.Reason to "model_corrupted"),
+        )
         uiEvent.emit(UIEvents.ShowSnackBar("Speech enhancer is active but model got corroded"))
     }
 

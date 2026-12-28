@@ -19,6 +19,7 @@ dependencies {
 	// core
 	implementation(project(":core:designsystem"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:analytics:common"))
 
 	implementation(project(":data:player"))
 	implementation(project(":data:editor"))

@@ -2,6 +2,9 @@ package com.eva.feature_appearance
 
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.datastore.domain.repository.AppearanceSettingsRepository
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
@@ -22,6 +25,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class AppearanceSettingsViewModel @Inject constructor(
     private val repository: AppearanceSettingsRepository,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     val settings = repository.settingsFlow
@@ -39,12 +43,41 @@ class AppearanceSettingsViewModel @Inject constructor(
         when (event) {
             is AppearanceSettingsEvent.OnSeedColorChange -> {
                 repository.onSeedColorChange(event.seedColor.toArgb().toLong() and 0xFFFFFFFFL)
+                analyticsManager.track(event = AnalyticsEvent.SettingsSeedColorChanged)
             }
 
-            is AppearanceSettingsEvent.OnThemeModeChange -> repository.onThemeModeChange(event.themeMode.toDomainTheme)
-            is AppearanceSettingsEvent.OnPaletteStyleChange -> repository.onPaletteStyleChange(event.style.toDomainStyle)
-            is AppearanceSettingsEvent.OnDynamicColorChange -> repository.onDynamicColorChange(event.isEnabled)
-            is AppearanceSettingsEvent.OnAmoledPaletteChange -> repository.onAmoledPaletteChange(event.isEnabled)
+            is AppearanceSettingsEvent.OnThemeModeChange -> {
+                repository.onThemeModeChange(event.themeMode.toDomainTheme)
+                analyticsManager.track(
+                    event = AnalyticsEvent.SettingsThemeModeChanged,
+                    properties = mapOf(AnalyticsProperty.ThemeMode to event.themeMode.name.lowercase()),
+                )
+            }
+
+            is AppearanceSettingsEvent.OnPaletteStyleChange -> {
+                repository.onPaletteStyleChange(event.style.toDomainStyle)
+                analyticsManager.track(
+                    event = AnalyticsEvent.SettingsPaletteStyleChanged,
+                    properties = mapOf(AnalyticsProperty.PaletteStyle to event.style.name.lowercase()),
+                )
+            }
+
+            is AppearanceSettingsEvent.OnDynamicColorChange -> {
+                repository.onDynamicColorChange(event.isEnabled)
+                analyticsManager.track(
+                    event = AnalyticsEvent.SettingsDynamicColorToggled,
+                    properties = mapOf(AnalyticsProperty.Enabled to event.isEnabled),
+                )
+            }
+
+            is AppearanceSettingsEvent.OnAmoledPaletteChange -> {
+                repository.onAmoledPaletteChange(event.isEnabled)
+                analyticsManager.track(
+                    event = AnalyticsEvent.SettingsAmoledPaletteToggled,
+                    properties = mapOf(AnalyticsProperty.Enabled to event.isEnabled),
+                )
+            }
+
             AppearanceSettingsEvent.OnImageDecodeError -> uiEvent.emit(UIEvents.ShowToast("Failed to read image"))
         }
     }

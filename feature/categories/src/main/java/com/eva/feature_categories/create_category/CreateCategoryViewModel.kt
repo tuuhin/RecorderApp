@@ -2,6 +2,8 @@ package com.eva.feature_categories.create_category
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
@@ -22,6 +24,7 @@ import kotlinx.coroutines.launch
 internal class CreateCategoryViewModel
 @AssistedInject constructor(
     private val categoryProvider: RecordingCategoryProvider,
+    private val analyticsManager: AnalyticsManager,
     @Assisted private val categoryId: Long?,
 ) : AppViewModel() {
 
@@ -104,6 +107,7 @@ internal class CreateCategoryViewModel
             }
 
             is Resource.Success -> {
+                analyticsManager.track(AnalyticsEvent.CategoryRenamed)
                 val message = result.message ?: "Updated $categoryName"
                 uiEvent.emit(UIEvents.PopScreen)
                 uiEvent.emit(UIEvents.ShowToast(message))
@@ -128,6 +132,7 @@ internal class CreateCategoryViewModel
                 result.message?.let { message -> _createState.update { it.copy(error = message) } }
 
             is Resource.Success -> {
+                analyticsManager.track(AnalyticsEvent.CategoryCreated)
                 uiEvent.emit(UIEvents.PopScreen)
                 result.message?.let { uiEvent.emit(UIEvents.ShowToast(it)) }
             }

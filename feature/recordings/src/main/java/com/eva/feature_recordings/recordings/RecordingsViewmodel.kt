@@ -4,6 +4,9 @@ import android.app.RecoverableSecurityException
 import android.os.Build
 import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.datastore.domain.repository.RecordingListPreferencesRepo
@@ -54,7 +57,15 @@ internal class RecordingsViewmodel @Inject constructor(
     private val shareUtils: ShareRecordingsUtil,
     private val folderSaver: RecordingFolderSaver,
     private val recordingListPreferences: RecordingListPreferencesRepo,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
+
+    private var pendingTrashCount: Int = 0
+    private var isTrashSuccess: Boolean = false
+
+    init {
+        analyticsManager.track(AnalyticsEvent.RecordingsScreenOpened)
+    }
 
     val sortInfo = recordingListPreferences.listPreferencesOrder
         .map {
@@ -165,22 +176,44 @@ internal class RecordingsViewmodel @Inject constructor(
             RecordingScreenEvent.OnSelectAllRecordings -> onSelectOrUnSelectAllRecordings(true)
             RecordingScreenEvent.OnUnSelectAllRecordings -> onSelectOrUnSelectAllRecordings(false)
             RecordingScreenEvent.OnSelectedItemTrashRequest -> onTrashSelectedRecordings()
+            RecordingScreenEvent.OnMediaPermissionRequested -> analyticsManager.track(AnalyticsEvent.MediaReadPermissionRequested)
+            is RecordingScreenEvent.OnMediaPermissionResult -> analyticsManager.track(
+                if (event.isGranted) AnalyticsEvent.MediaReadPermissionGranted
+                else AnalyticsEvent.MediaReadPermissionDenied,
+            )
 
             RecordingScreenEvent.ShareSelectedRecordings -> shareSelectedRecordings()
             is RecordingScreenEvent.SaveSelectedRecordingsToFolder -> onSaveSelectedRecordingsToFolder(event.folderUri)
             RecordingScreenEvent.PopulateRecordings -> populateRecordings()
-            is RecordingScreenEvent.OnCategoryChanged -> _selectedCategory.update { event.categoryModel }
+            is RecordingScreenEvent.OnCategoryChanged -> {
+                _selectedCategory.update { event.categoryModel }
+                val filter = if (event.categoryModel == RecordingCategoryModel.ALL_CATEGORY) "all" else "category"
+                analyticsManager.track(
+                    event = AnalyticsEvent.CategoryFilterApplied,
+                    properties = mapOf(AnalyticsProperty.Filter to filter),
+                )
+            }
+
             RecordingScreenEvent.OnToggleFavourites -> onToggleFavourites()
             is RecordingScreenEvent.OnPostTrashRequest -> viewModelScope.launch {
+                if (event.isSuccess) sendRecordingTrashSuccessEvent(pendingTrashCount)
                 uiEvent.emit(UIEvents.ShowToast(event.message))
             }
 
             is RecordingScreenEvent.OnSortOptionChange -> viewModelScope.launch {
                 recordingListPreferences.setSortOrder(event.sort.domainOrder)
+                analyticsManager.track(
+                    event = AnalyticsEvent.RecordingsSortChanged,
+                    properties = mapOf(AnalyticsProperty.SortBy to event.sort.domainOrder.name.lowercase()),
+                )
             }
 
             is RecordingScreenEvent.OnSortOrderChange -> viewModelScope.launch {
                 recordingListPreferences.setIsAscending(event.order.isAsc)
+                analyticsManager.track(
+                    event = AnalyticsEvent.RecordingsSortChanged,
+                    properties = mapOf(AnalyticsProperty.SortOrder to event.order.name.lowercase()),
+                )
             }
         }
     }
@@ -192,8 +225,12 @@ internal class RecordingsViewmodel @Inject constructor(
     }
 
     private fun onTrashSelectedRecordings() {
+        val selected = selectedRecordings
+        val selectedCount = selected.size
+        pendingTrashCount = selectedCount
+        isTrashSuccess = false
         // request for trash item
-        trashProvider.createTrashRecordings(selectedRecordings)
+        trashProvider.createTrashRecordings(selected)
             .catch { _ -> uiEvent.emit(UIEvents.ShowToast("Failed to trash recording")) }
             .onEach { result ->
                 when (result) {
@@ -214,6 +251,7 @@ internal class RecordingsViewmodel @Inject constructor(
                     }
 
                     is Resource.Success -> {
+                        sendRecordingTrashSuccessEvent(selectedCount)
                         val message = result.message ?: "Moved items to trash"
                         viewModelScope.launch {
                             uiEvent.emit(UIEvents.ShowToast(message))
@@ -227,16 +265,27 @@ internal class RecordingsViewmodel @Inject constructor(
             .launchIn(viewModelScope)
     }
 
+    private fun sendRecordingTrashSuccessEvent(count: Int) {
+        if (isTrashSuccess) return
+        isTrashSuccess = true
+        analyticsManager.track(
+            AnalyticsEvent.RecordingDeleted,
+            mapOf(AnalyticsProperty.Count to count),
+        )
+    }
+
 
     private fun onToggleFavourites() = viewModelScope.launch {
-        val isAllSelectedFavourite = selectedRecordings.all(RecordedVoiceModel::isFavorite)
+        val selected = selectedRecordings
+        val selectedCount = selected.size
+        val isAllSelectedFavourite = selected.all(RecordedVoiceModel::isFavorite)
 
         val result = if (isAllSelectedFavourite) {
-            val selection = selectedRecordings.map { record -> record.copy(isFavorite = false) }
+            val selection = selected.map { record -> record.copy(isFavorite = false) }
             // unset favourite
             secondaryDataProvider.favouriteRecordingsBulk(selection, false)
         } else {
-            val favouriteSelection = selectedRecordings.filterNot(RecordedVoiceModel::isFavorite)
+            val favouriteSelection = selected.filterNot(RecordedVoiceModel::isFavorite)
                 .map { record -> record.copy(isFavorite = true) }
             // set favourite
             secondaryDataProvider.favouriteRecordingsBulk(favouriteSelection, true)
@@ -249,6 +298,14 @@ internal class RecordingsViewmodel @Inject constructor(
             }
 
             is Resource.Success -> {
+                analyticsManager.track(
+                    event = AnalyticsEvent.RecordingFavouriteToggled,
+                    properties = mapOf(
+                        AnalyticsProperty.Enabled to !isAllSelectedFavourite,
+                        AnalyticsProperty.Source to "recordings_list",
+                        AnalyticsProperty.Count to selectedCount,
+                    ),
+                )
                 val message = result.message ?: "Added to Favourites"
                 uiEvent.emit(UIEvents.ShowSnackBar(message))
             }
@@ -258,50 +315,76 @@ internal class RecordingsViewmodel @Inject constructor(
     }
 
 
-    private fun requestTrashPermission(error: SecurityException, recordingsToTrash: List<RecordedVoiceModel>) {
-        if (recordingsToTrash.isEmpty()) return
+    private fun requestTrashPermission(
+        error: SecurityException,
+        recordingsToTrash: List<RecordedVoiceModel>,
+    ) = viewModelScope.launch {
+        if (recordingsToTrash.isEmpty()) return@launch
 
-        viewModelScope.launch {
-            val request = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                DeleteOrTrashRequestEvent.OnTrashRequest(recordingsToTrash)
-            } else {
-                // below R the request can only be raised from the recoverable exception
-                val exception = error as? RecoverableSecurityException ?: return@launch
-                val pendingIntent = exception.userAction.actionIntent
-                val senderRequest = IntentSenderRequest.Builder(pendingIntent).build()
-                DeleteOrTrashRequestEvent.OnTrashRequest(recordingsToTrash, intentSenderRequest = senderRequest)
-            }
-            trashRequestEvent.emit(request)
+        val request = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            DeleteOrTrashRequestEvent.OnTrashRequest(recordingsToTrash)
+        } else {
+            // below R the request can only be raised from the recoverable exception
+            val exception = error as? RecoverableSecurityException ?: return@launch
+            val pendingIntent = exception.userAction.actionIntent
+            val senderRequest = IntentSenderRequest.Builder(pendingIntent).build()
+            DeleteOrTrashRequestEvent.OnTrashRequest(recordingsToTrash, intentSenderRequest = senderRequest)
         }
+        trashRequestEvent.emit(request)
     }
 
+
     private fun toggleRecordingSelection(recording: RecordedVoiceModel) {
+        val hadSelection = _recordings.value.any(SelectableRecordings::isSelected)
         _recordings.update { recordings ->
             recordings.map { record ->
-                if (record.recording == recording)
-                    record.copy(isSelected = !record.isSelected)
+                if (record.recording == recording) record.copy(isSelected = !record.isSelected)
                 else record
+            }
+        }
+        if (!hadSelection) {
+            val selectionCount = _recordings.value.count(SelectableRecordings::isSelected)
+            if (selectionCount > 0) {
+                analyticsManager.track(AnalyticsEvent.RecordingsSelectionModeEntered)
             }
         }
     }
 
     private fun shareSelectedRecordings() = viewModelScope.launch {
-        when (val result = shareUtils.shareAudioFiles(selectedRecordings)) {
+        val selected = selectedRecordings
+        if (selected.isEmpty()) return@launch
+        when (val result = shareUtils.shareAudioFiles(selected)) {
             is Resource.Error -> {
                 val message = result.message ?: "SOME ERROR SHARING RECORDING"
                 uiEvent.emit(UIEvents.ShowToast(message))
             }
+
+            is Resource.Success -> analyticsManager.track(
+                event = AnalyticsEvent.RecordingShared,
+                properties = mapOf(
+                    AnalyticsProperty.Source to "recordings_list",
+                    AnalyticsProperty.Count to selected.size,
+                ),
+            )
 
             else -> {}
         }
     }
 
     private fun onSaveSelectedRecordingsToFolder(folderUri: String) = viewModelScope.launch {
-        if (selectedRecordings.isEmpty()) return@launch
+        val selected = selectedRecordings
+        if (selected.isEmpty()) return@launch
 
-        val result = folderSaver.saveAudioFilesToFolder(selectedRecordings, folderUri)
+        val result = folderSaver.saveAudioFilesToFolder(selected, folderUri)
         result.fold(
             onSuccess = {
+                analyticsManager.track(
+                    event = AnalyticsEvent.RecordingExported,
+                    properties = mapOf(
+                        AnalyticsProperty.Action to "save_to_folder",
+                        AnalyticsProperty.Count to selected.size,
+                    ),
+                )
                 val message = "Recordings saved"
                 uiEvent.emit(UIEvents.ShowSnackBar(message))
                 onSelectOrUnSelectAllRecordings(false)

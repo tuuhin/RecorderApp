@@ -111,6 +111,8 @@ internal fun RecordingsBinScreen(
             MediaAccessPermissionWrapper(
                 onLoadRecordings = { onEvent(TrashRecordingScreenEvent.PopulateTrashRecordings) },
                 modifier = Modifier.fillMaxSize(),
+                onMediaPermissionRequested = { onEvent(TrashRecordingScreenEvent.OnMediaPermissionRequested) },
+                onMediaPermissionResult = { onEvent(TrashRecordingScreenEvent.OnMediaPermissionResult(it)) },
             ) {
                 TrashRecordingsInteractiveList(
                     isRecordingsLoaded = isRecordingsLoaded,

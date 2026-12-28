@@ -16,6 +16,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     //local
     implementation(project(":core:foundation"))
+    implementation(project(":core:analytics:common"))
     implementation(project(":data:audio-tagger"))
     implementation(project(":data:database"))
     implementation(project(":data:datastore"))

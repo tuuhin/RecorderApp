@@ -3,6 +3,9 @@ package com.eva.feature_recordings.search
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.categories.domain.models.RecordingCategoryModel
 import com.eva.categories.domain.provider.RecordingCategoryProvider
 import com.eva.designsystem.viewmodel.AppViewModel
@@ -27,7 +30,6 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flatMapLatest
@@ -49,6 +51,7 @@ internal class SearchRecordingsViewmodel @Inject constructor(
     private val categoriesProvider: RecordingCategoryProvider,
     private val recordingsUseCase: RecordingsFromCategoriesUseCase,
     private val timeZoneContext: TimeZoneContext,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     private val _categories = MutableStateFlow(emptyList<RecordingCategoryModel>())
@@ -69,7 +72,7 @@ internal class SearchRecordingsViewmodel @Inject constructor(
         SearchRecordingScreenState(selectedCategory = category, timeFilter = time, searchQuery = _searchQuery)
     }.stateIn(
         scope = viewModelScope,
-        started = SharingStarted.Eagerly,
+        started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = SearchRecordingScreenState(),
     )
 
@@ -91,22 +94,38 @@ internal class SearchRecordingsViewmodel @Inject constructor(
             initialValue = persistentListOf(),
         )
 
-    private val _uiEvents = MutableSharedFlow<UIEvents>()
 
     override val uiEvent: SharedFlow<UIEvents>
-        get() = _uiEvents.asSharedFlow()
+        field = MutableSharedFlow<UIEvents>()
 
+    init {
+        analyticsManager.track(AnalyticsEvent.RecordingsSearchUsed)
+    }
 
     fun onEvent(event: SearchRecordingScreenEvent) {
         when (event) {
             is SearchRecordingScreenEvent.OnCategorySelected -> {
                 val category = if (event.category != _categoryFilter.value) event.category else null
                 _categoryFilter.update { category }
+                analyticsManager.track(
+                    event = AnalyticsEvent.RecordingsFilterApplied,
+                    properties = mapOf(
+                        AnalyticsProperty.Filter to "category",
+                        AnalyticsProperty.Value to if (category != null) "selected" else "all",
+                    ),
+                )
             }
 
             is SearchRecordingScreenEvent.OnSelectTimeFilter -> {
                 val timeRange = if (event.filter != _timeFilter.value) event.filter else null
                 _timeFilter.update { timeRange }
+                analyticsManager.track(
+                    event = AnalyticsEvent.RecordingsFilterApplied,
+                    properties = mapOf(
+                        AnalyticsProperty.Filter to "time",
+                        AnalyticsProperty.Value to (timeRange?.name?.lowercase() ?: "none"),
+                    ),
+                )
             }
 
             is SearchRecordingScreenEvent.OnVoiceSearchResults -> {
@@ -125,7 +144,7 @@ internal class SearchRecordingsViewmodel @Inject constructor(
             when (res) {
                 is Resource.Error -> {
                     val message = res.message ?: res.error.message ?: "SOME ERROR"
-                    _uiEvents.emit(UIEvents.ShowSnackBar(message = message))
+                    uiEvent.emit(UIEvents.ShowSnackBar(message = message))
                 }
 
                 is Resource.Success -> _categories.update { res.data }

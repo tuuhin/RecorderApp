@@ -26,6 +26,12 @@ enum class AnalyticsEvent(val eventName: String) {
     LocationPermissionRequested("location_permission_requested"),
     LocationPermissionGranted("location_permission_granted"),
     LocationPermissionDenied("location_permission_denied"),
+    MediaReadPermissionRequested("media_read_permission_requested"),
+    MediaReadPermissionGranted("media_read_permission_granted"),
+    MediaReadPermissionDenied("media_read_permission_denied"),
+    PhoneStatePermissionRequested("phone_state_permission_requested"),
+    PhoneStatePermissionGranted("phone_state_permission_granted"),
+    PhoneStatePermissionDenied("phone_state_permission_denied"),
 
     // Recording
     RecordingStarted("recording_started"),
@@ -50,6 +56,8 @@ enum class AnalyticsEvent(val eventName: String) {
     PlaybackCompleted("playback_completed"),
     PlaybackSeeked("playback_seeked"),
     PlaybackSpeedChanged("playback_speed_changed"),
+    PlaybackRepeatModeToggled("playback_repeat_mode_toggled"),
+    PlaybackMuteToggled("playback_mute_toggled"),
     PlaybackFailed("playback_failed"),
     PlaybackNotificationAction("playback_notification_action"),
 
@@ -65,7 +73,10 @@ enum class AnalyticsEvent(val eventName: String) {
     RecordingPermanentlyDeleted("recording_permanently_deleted"),
     RecordingShared("recording_shared"),
     RecordingExported("recording_exported"),
-    RecordingImported("recording_imported"),
+    ExternalAudioPlay("external_audio_play"),
+    RecordingFavouriteToggled("recording_favourite_toggled"),
+    RecordingArtworkUpdated("recording_artwork_updated"),
+    RecordingArtworkRemoved("recording_artwork_removed"),
 
     // Trash
     TrashOpened("trash_opened"),
@@ -109,10 +120,11 @@ enum class AnalyticsEvent(val eventName: String) {
     TranscriptionExported("transcription_exported"),
     TranscriptionCopied("transcription_copied"),
     TranscriptionLanguageSelected("transcription_language_selected"),
+    TranscriptionModelSelected("transcription_model_selected"),
     TranscriptionModelDownloadStarted("transcription_model_download_started"),
     TranscriptionModelDownloadCompleted("transcription_model_download_completed"),
     TranscriptionModelDownloadFailed("transcription_model_download_failed"),
-    TranscriptionModelInstalled("transcription_model_installed"),
+    TranscriptionModelDownloadCancelled("transcription_model_download_cancelled"),
     TranscriptionModelDeleted("transcription_model_deleted"),
 
     // Speech enhancement
@@ -121,9 +133,12 @@ enum class AnalyticsEvent(val eventName: String) {
     SpeechEnhancementCompleted("speech_enhancement_completed"),
     SpeechEnhancementFailed("speech_enhancement_failed"),
     SpeechEnhancementCancelled("speech_enhancement_cancelled"),
+    SpeechEnhancementDisabled("speech_enhancement_disabled"),
+    SpeechEnhancementSettingsChanged("speech_enhancement_settings_changed"),
     SpeechEnhancementModelDownloadStarted("speech_enhancement_model_download_started"),
     SpeechEnhancementModelDownloadCompleted("speech_enhancement_model_download_completed"),
     SpeechEnhancementModelDownloadFailed("speech_enhancement_model_download_failed"),
+    SpeechEnhancementModelDownloadCancelled("speech_enhancement_model_download_cancelled"),
     SpeechEnhancementModelDeleted("speech_enhancement_model_deleted"),
 
     // Compression
@@ -142,13 +157,13 @@ enum class AnalyticsEvent(val eventName: String) {
     // Location tagging
     LocationTaggingEnabled("location_tagging_enabled"),
     LocationTaggingDisabled("location_tagging_disabled"),
-    LocationTagAdded("location_tag_added"),
-    LocationCaptureFailed("location_capture_failed"),
 
     // Settings and appearance
     SettingsOpened("settings_opened"),
     SettingsThemeModeChanged("settings_theme_mode_changed"),
     SettingsSeedColorChanged("settings_seed_color_changed"),
+    SettingsPaletteStyleChanged("settings_palette_style_changed"),
+    SettingsAmoledPaletteToggled("settings_amoled_palette_toggled"),
     SettingsDynamicColorToggled("settings_dynamic_color_toggled"),
     SettingsLanguageChanged("settings_language_changed"),
     SettingsDefaultCategoryChanged("settings_default_category_changed"),
@@ -160,7 +175,6 @@ enum class AnalyticsEvent(val eventName: String) {
     // Widgets
     WidgetAdded("widget_added"),
     WidgetRemoved("widget_removed"),
-    WidgetResized("widget_resized"),
     WidgetRecordActionClicked("widget_record_action_clicked"),
     WidgetPlaybackActionClicked("widget_playback_action_clicked"),
     WidgetOpenActionClicked("widget_open_action_clicked"),

@@ -10,6 +10,9 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.notifications.domain.NotificationConstants
 import com.eva.speech_enhancements.model_manager.SpeechModelManager
 import dagger.assisted.Assisted
@@ -21,16 +24,21 @@ internal class SpeechModelDownloaderWorker @AssistedInject constructor(
     @Assisted context: Context,
     @Assisted params: WorkerParameters,
     private val modelManager: SpeechModelManager,
+    private val analyticsManager: AnalyticsManager,
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
 
-        val model = modelManager.modelInfo().getOrNull() ?: return Result.failure(
-            workDataOf(
-                WorkerParams.WORK_DATA_SPEECH_MODEL_WORK_FAILED to
-                    "Speech model manifest is missing cannot download",
-            ),
-        )
+        val model = modelManager.modelInfo().getOrNull()
+        if (model == null) {
+            analyticsManager.track(
+                event = AnalyticsEvent.SpeechEnhancementModelDownloadFailed,
+                properties = mapOf(AnalyticsProperty.Reason to "manifest_missing"),
+            )
+            return Result.failure(
+                workDataOf(WorkerParams.WORK_DATA_SPEECH_MODEL_WORK_FAILED to "Speech model manifest is missing cannot download"),
+            )
+        }
 
         val notificationMarker = Random.nextInt()
 
@@ -50,6 +58,10 @@ internal class SpeechModelDownloaderWorker @AssistedInject constructor(
         if (taskResult.isFailure) {
             val exception = taskResult.exceptionOrNull()
             val reason = exception?.message ?: "Some unwanted issue happened"
+            analyticsManager.track(
+                event = AnalyticsEvent.SpeechEnhancementModelDownloadFailed,
+                properties = mapOf(AnalyticsProperty.Reason to "download_failed"),
+            )
             return Result.failure(
                 workDataOf(
                     WorkerParams.WORK_DATA_SPEECH_MODEL_ID to model.id,
@@ -58,6 +70,7 @@ internal class SpeechModelDownloaderWorker @AssistedInject constructor(
             )
         }
 
+        analyticsManager.track(AnalyticsEvent.SpeechEnhancementModelDownloadCompleted)
         return Result.success(
             workDataOf(
                 WorkerParams.WORK_DATA_SPEECH_MODEL_ID to model.id,

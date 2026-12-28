@@ -1,7 +1,12 @@
 package com.eva.feature_transcriptions.viewmodel
 
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_transcriptions.state.TranscriptionContentState
 import com.eva.feature_transcriptions.state.TranscriptionGenerationState
 import com.eva.feature_transcriptions.state.TranscriptionsEvents
@@ -15,8 +20,6 @@ import com.eva.transcribe_models.domain.repository.STTModelsRepository
 import com.eva.transcribe_offline.domain.exports.TranscriptionExportRepository
 import com.eva.transcribe_offline.domain.models.TranscriptionExportFormat
 import com.eva.transcribe_offline.domain.provider.RecordingsTranscriptionProvider
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.worker.controller.TranscriptionGenerationController
 import com.eva.worker.domain.WorkResource
 import dagger.assisted.Assisted
@@ -51,6 +54,7 @@ internal class TranscriptionsViewModel @AssistedInject constructor(
     private val transcriptionExportRepository: TranscriptionExportRepository,
     private val shareRecordingsUtil: ShareRecordingsUtil,
     private val playerFileProvider: PlayerFileProvider,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     override val uiEvent: SharedFlow<UIEvents>
@@ -107,9 +111,13 @@ internal class TranscriptionsViewModel @AssistedInject constructor(
     fun onEvent(event: TranscriptionsEvents) {
         when (event) {
             TranscriptionsEvents.OnDeleteClicked -> deleteTranscription()
-            is TranscriptionsEvents.OnConfirmGeneration -> startGeneration(event.modelId)
-            TranscriptionsEvents.OnCancelGeneration -> generationController.cancelWork(audioId)
-            TranscriptionsEvents.OnRetryGeneration -> startGeneration(_selectedModelId.value)
+            is TranscriptionsEvents.OnConfirmGeneration -> startGeneration(event.modelId, "confirm")
+            TranscriptionsEvents.OnCancelGeneration -> {
+                generationController.cancelWork(audioId)
+                analyticsManager.track(event = AnalyticsEvent.TranscriptionCancelled)
+            }
+
+            TranscriptionsEvents.OnRetryGeneration -> startGeneration(_selectedModelId.value, "retry")
             is TranscriptionsEvents.OnExportConfirmed -> exportTranscription(event.format, event.fileName)
         }
     }
@@ -131,6 +139,12 @@ internal class TranscriptionsViewModel @AssistedInject constructor(
             return@launch
         }
         val result = shareRecordingsUtil.shareFile(uri, format.mimeType)
+        result.onSuccess {
+            analyticsManager.track(
+                event = AnalyticsEvent.TranscriptionExported,
+                properties = mapOf(AnalyticsProperty.Format to format.name.lowercase()),
+            )
+        }
         result.onFailure { err ->
             val message = err.message ?: "Unable to share transcription"
             uiEvent.emit(UIEvents.ShowSnackBar(message))
@@ -192,15 +206,25 @@ internal class TranscriptionsViewModel @AssistedInject constructor(
             }.launchIn(this)
     }
 
-    private fun startGeneration(modelId: String?) {
+    private fun startGeneration(modelId: String?, source: String) {
         if (modelId == null) return
+        analyticsManager.track(
+            event = AnalyticsEvent.TranscriptionStarted,
+            properties = mapOf(
+                AnalyticsProperty.ModelId to modelId,
+                AnalyticsProperty.Source to source,
+            ),
+        )
         _selectedModelId.value = modelId
         generationController.startWorker(audioId, modelId)
     }
 
     private fun deleteTranscription() = viewModelScope.launch {
         transcriptionsProvider.deleteTranscription(audioId).fold(
-            onSuccess = { uiEvent.emit(UIEvents.ShowSnackBar("Transcription deleted")) },
+            onSuccess = {
+                analyticsManager.track(event = AnalyticsEvent.TranscriptionDeleted)
+                uiEvent.emit(UIEvents.ShowSnackBar("Transcription deleted"))
+            },
             onFailure = { error ->
                 uiEvent.emit(UIEvents.ShowSnackBar(error.message ?: "Unable to delete transcription"))
             },

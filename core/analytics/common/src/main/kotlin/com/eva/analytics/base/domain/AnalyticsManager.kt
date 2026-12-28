@@ -1,6 +1,7 @@
 package com.eva.analytics.base.domain
 
 import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
 
 interface AnalyticsManager {
 
@@ -8,5 +9,5 @@ interface AnalyticsManager {
 
     fun setCollectionEnabled(enabled: Boolean)
 
-    fun track(event: AnalyticsEvent, properties: Map<String, Any> = emptyMap())
+    fun track(event: AnalyticsEvent, properties: Map<AnalyticsProperty, Any> = emptyMap())
 }

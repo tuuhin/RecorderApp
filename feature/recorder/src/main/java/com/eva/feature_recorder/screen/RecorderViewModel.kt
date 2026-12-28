@@ -1,8 +1,14 @@
 package com.eva.feature_recorder.screen
 
+import android.os.Build
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.datastore.domain.models.TranscriptionSettings
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.foundation.result.Resource
 import com.eva.recorder.domain.RecorderActionHandler
 import com.eva.recorder.domain.RecorderServiceBinder
@@ -11,8 +17,6 @@ import com.eva.recorder.domain.models.RecorderState
 import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.transcribe_models.domain.repository.STTModelsRepository
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.milliseconds
@@ -43,6 +47,7 @@ internal class RecorderViewModel @Inject constructor(
     private val recorderService: RecorderServiceBinder,
     transcriptionSettings: TranscriptionSettingsRepo,
     sttModelsRepository: STTModelsRepository,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     override val uiEvent: SharedFlow<UIEvents>
@@ -125,23 +130,72 @@ internal class RecorderViewModel @Inject constructor(
             initialValue = null,
         )
 
-    fun onAction(action: RecorderAction) {
-
-        when (val resource = handler.onRecorderAction(action)) {
-            is Resource.Error -> viewModelScope.launch {
-                val message = resource.error.message ?: resource.message ?: ""
-                uiEvent.emit(UIEvents.ShowToast(message))
-            }
-
-            else -> {}
-        }
-    }
-
-
     fun onEvent(event: RecorderScreenEvent) {
         when (event) {
             RecorderScreenEvent.BindRecorderService -> recorderService.bindToService()
             RecorderScreenEvent.UnBindRecorderService -> recorderService.unBindService()
+            RecorderScreenEvent.OnPermissionRequested -> onPermissionsRequested()
+            is RecorderScreenEvent.OnPermissionResults -> onPermissionResult(
+                event.isMicGranted,
+                event.isNotificationGranted,
+            )
+        }
+    }
+
+    fun onAction(action: RecorderAction) = when (val resource = handler.onRecorderAction(action)) {
+        is Resource.Success -> trackActionSuccess(action)
+
+        is Resource.Error -> {
+            val message = resource.message ?: resource.error.message ?: ""
+            trackFailedActionsAndShowMessage(message, action)
+        }
+
+        else -> {}
+    }
+
+    private fun trackFailedActionsAndShowMessage(message: String, action: RecorderAction) = viewModelScope.launch {
+        analyticsManager.track(
+            event = AnalyticsEvent.RecordingFailed,
+            properties = mapOf(
+                AnalyticsProperty.Action to action.action,
+                AnalyticsProperty.Reason to "action_failed",
+            ),
+        )
+        uiEvent.emit(UIEvents.ShowToast(message))
+    }
+
+    private fun trackActionSuccess(action: RecorderAction) {
+        when (action) {
+            RecorderAction.StartRecorderAction -> analyticsManager.track(AnalyticsEvent.RecordingStarted)
+            RecorderAction.PauseRecorderAction -> analyticsManager.track(AnalyticsEvent.RecordingPaused)
+            RecorderAction.ResumeRecorderAction -> analyticsManager.track(AnalyticsEvent.RecordingResumed)
+            RecorderAction.StopRecorderAction -> analyticsManager.track(AnalyticsEvent.RecordingStopped)
+            RecorderAction.CancelRecorderAction -> analyticsManager.track(AnalyticsEvent.RecordingCancelled)
+            RecorderAction.AddBookMarkAction -> analyticsManager.track(
+                AnalyticsEvent.BookmarkCreated,
+                mapOf(AnalyticsProperty.Source to "recorder"),
+            )
+        }
+    }
+
+
+    private fun onPermissionResult(isMicGranted: Boolean, isNotificationGranted: Boolean?) {
+        val micEvent = if (isMicGranted) AnalyticsEvent.MicrophonePermissionGranted
+        else AnalyticsEvent.MicrophonePermissionDenied
+        analyticsManager.track(micEvent)
+
+        if (isNotificationGranted != null) {
+            val notificationEvent = if (isNotificationGranted) AnalyticsEvent.NotificationPermissionGranted
+            else AnalyticsEvent.NotificationPermissionDenied
+            analyticsManager.track(notificationEvent)
+        }
+    }
+
+
+    private fun onPermissionsRequested() {
+        analyticsManager.track(AnalyticsEvent.MicrophonePermissionRequested)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            analyticsManager.track(AnalyticsEvent.NotificationPermissionRequested)
         }
     }
 

@@ -1,15 +1,18 @@
 package com.eva.feature_player.speech_enhancer
 
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.datastore.domain.models.SpeechEnhancementSettings
 import com.eva.datastore.domain.repository.SpeechEnhancementSettingsRepo
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerEvents
 import com.eva.feature_player.speech_enhancer.state.SpeechEnhancerUIState
 import com.eva.speech_enhancements.model_manager.SpeechModelManager
 import com.eva.speech_enhancements.model_manager.data.SpeechEnhancerModelMetadata
 import com.eva.speech_enhancements.model_manager.data.SpeechModelInstalledState
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -26,6 +29,7 @@ import kotlinx.coroutines.launch
 internal class SpeechEnhancementViewModel @Inject constructor(
     private val modelManager: SpeechModelManager,
     private val enhancerSettingsRepo: SpeechEnhancementSettingsRepo,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     override val uiEvent: SharedFlow<UIEvents>
@@ -61,14 +65,35 @@ internal class SpeechEnhancementViewModel @Inject constructor(
             SpeechEnhancerEvents.OnToggleEnhancement -> onToggleEnhancement()
             is SpeechEnhancerEvents.OnSelectPreset -> viewModelScope.launch {
                 enhancerSettingsRepo.onUpdatePresetId(event.preset.presetId)
+                analyticsManager.track(
+                    event = AnalyticsEvent.SpeechEnhancementSettingsChanged,
+                    properties = mapOf(
+                        AnalyticsProperty.Preference to "preset",
+                        AnalyticsProperty.Value to event.preset.presetId,
+                    ),
+                )
             }
 
             is SpeechEnhancerEvents.OnCustomStrengthChange -> viewModelScope.launch {
                 enhancerSettingsRepo.onUpdateCustomStrength(event.strength)
+                analyticsManager.track(
+                    event = AnalyticsEvent.SpeechEnhancementSettingsChanged,
+                    properties = mapOf(
+                        AnalyticsProperty.Preference to "custom_strength",
+                        AnalyticsProperty.Value to event.strength,
+                    ),
+                )
             }
 
             is SpeechEnhancerEvents.OnCustomAdaptiveChange -> viewModelScope.launch {
                 enhancerSettingsRepo.onUpdateCustomAdaptive(event.adaptive)
+                analyticsManager.track(
+                    event = AnalyticsEvent.SpeechEnhancementSettingsChanged,
+                    properties = mapOf(
+                        AnalyticsProperty.Preference to "custom_adaptive",
+                        AnalyticsProperty.Value to event.adaptive,
+                    ),
+                )
             }
         }
     }
@@ -81,6 +106,11 @@ internal class SpeechEnhancementViewModel @Inject constructor(
             return@launch
         }
         enhancerSettingsRepo.onEnableOrDisable(nextEnabled)
+        analyticsManager.track(
+            event = if (nextEnabled) AnalyticsEvent.SpeechEnhancementStarted
+            else AnalyticsEvent.SpeechEnhancementDisabled,
+            properties = mapOf(AnalyticsProperty.Source to "player"),
+        )
     }
 
     private fun refreshModelState() = viewModelScope.launch {

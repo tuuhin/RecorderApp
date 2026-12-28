@@ -21,6 +21,7 @@ dependencies {
     implementation(project(":data:notifications"))
     implementation(project(":data:recorder-native"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:analytics:common"))
     implementation(project(":data:use_case"))
     implementation(project(":data:location-core"))
     implementation(project(":data:datastore"))

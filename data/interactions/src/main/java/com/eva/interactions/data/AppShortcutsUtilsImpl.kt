@@ -31,6 +31,7 @@ internal class AppShortcutsUtilsImpl(private val context: Context) : AppShortcut
 					setClassName(context.applicationContext, IntentConstants.MAIN_ACTIVITY)
 					action = Intent.ACTION_VIEW
                     data = NavDeepLinks.recordingDestinationPattern(context.packageName).toUri()
+                    putExtra(IntentConstants.EXTRA_OPEN_APP_SOURCE, IntentConstants.EXTRA_SOURCE_SHORTCUT)
 				},
 			)
 			.build()
@@ -46,6 +47,7 @@ internal class AppShortcutsUtilsImpl(private val context: Context) : AppShortcut
 					setClassName(context.applicationContext, IntentConstants.MAIN_ACTIVITY)
 					action = Intent.ACTION_VIEW
                     data = NavDeepLinks.audioPlayerDestinationUri(context.packageName, audioId).toUri()
+                    putExtra(IntentConstants.EXTRA_OPEN_APP_SOURCE, IntentConstants.EXTRA_SOURCE_SHORTCUT)
 				},
 			)
 			.build()
