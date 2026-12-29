@@ -60,9 +60,11 @@ internal fun AppearanceSettingsContent(
 ) {
     val context = LocalContext.current
     val isDarkMode = settings.themeMode.isDark
+    val isDynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val isDynamicColorActive = isDynamicColorSupported && settings.useDynamicColor
 
-    val previewSeedColor = remember(settings.seedColor, settings.useDynamicColor, isDarkMode) {
-        if (settings.useDynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    val previewSeedColor = remember(settings.seedColor, isDynamicColorActive, isDarkMode) {
+        if (isDynamicColorActive) {
             val scheme = if (isDarkMode) dynamicDarkColorScheme(context)
             else dynamicLightColorScheme(context)
             scheme.primary
@@ -100,17 +102,17 @@ internal fun AppearanceSettingsContent(
             )
         }
 
-        item {
-            SwitchListItem(
-                title = stringResource(R.string.appearance_dynamic_color_title),
-                description = stringResource(R.string.appearance_dynamic_color_desc),
-                isChecked = settings.useDynamicColor,
-                onCheckedChange = {
-                    onEvent(AppearanceSettingsEvent.OnDynamicColorChange(it))
-                },
-                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                shapes = ListItemDefaults.shapes(),
-            )
+        if (isDynamicColorSupported || settings.useDynamicColor) {
+            item {
+                SwitchListItem(
+                    title = stringResource(R.string.appearance_dynamic_color_title),
+                    description = stringResource(R.string.appearance_dynamic_color_desc),
+                    isChecked = settings.useDynamicColor,
+                    onCheckedChange = { onEvent(AppearanceSettingsEvent.OnDynamicColorChange(it)) },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                    shapes = ListItemDefaults.shapes(),
+                )
+            }
         }
 
         stickyHeader { AppearanceSectionHeader(stringResource(R.string.appearance_section_palette)) }
@@ -142,7 +144,7 @@ internal fun AppearanceSettingsContent(
             )
         }
 
-        if (!settings.useDynamicColor) {
+        if (!isDynamicColorActive) {
             item {
                 Spacer(modifier = Modifier.height(4.dp))
                 SeedColorCard(
