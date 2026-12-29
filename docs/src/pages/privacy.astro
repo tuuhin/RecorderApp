@@ -46,7 +46,7 @@ const permissions = [
   },
   {
     name: 'Storage (Android 12 and older)',
-    android: ['READ_EXTERNAL_STORAGE', 'WRITE_EXTERNAL_STORAGE'],
+    android: ['READ_EXTERNAL_STORAGE'],
     why: 'the same purpose as audio files, on older Android versions.',
     when: 'on devices running Android 12 or older only.',
   },
@@ -106,12 +106,12 @@ const permissions = [
   </p>
   <ul>
     <li>
-      <strong>Usage analytics</strong> — app interaction and feature-usage events
-      such as recording started, playback started, and settings changed, together with app and
-      device metadata: app version and build, device model, OS version, architecture, language, time
-      zone, screen density, orientation, and installation source. Identifiers are random values
-      generated on-device rather than hardware or account IDs; the user identifier is SHA-256 hashed
-      before it is sent.
+      <strong>Usage analytics</strong> — app interaction and feature-usage events such as recording
+      started, playback started, and settings changed, together with app and device metadata: app
+      version and build, device model, OS version, architecture, language, time zone, screen
+      density, orientation, and installation source. Identifiers are random values generated
+      on-device rather than hardware or account IDs; the user identifier is SHA-256 hashed before it
+      is sent.
     </li>
     <li>
       <strong>Diagnostics and performance monitoring (Measure)</strong> — crash and ANR reports,
