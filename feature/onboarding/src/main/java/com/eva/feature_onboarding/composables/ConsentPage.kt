@@ -8,10 +8,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -69,9 +69,16 @@ internal fun ConsentPage(
                     val type = if (it) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff
                     haptics.performHapticFeedback(type)
                 },
-                leadingContent = { Checkbox(checked = checked, onCheckedChange = null) },
-                shapes = ListItemDefaults.shapes(),
-                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                leadingContent = { RadioButton(selected = checked, onClick = null) },
+                shapes = ListItemDefaults.shapes(
+                    shape = MaterialTheme.shapes.large,
+                    selectedShape = MaterialTheme.shapes.extraLarge,
+                    pressedShape = MaterialTheme.shapes.extraLarge,
+                ),
+                colors = ListItemDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                    selectedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                ),
             ) {
                 Text(
                     text = stringResource(R.string.onboarding_page_consent_checkbox),
