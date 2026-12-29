@@ -161,6 +161,11 @@ dependencies {
     implementation(project(":feature:app_metadata"))
     implementation(project(":feature:appearance"))
     implementation(project(":core:fontsprovider:common"))
+    // analytics
+    implementation(project(":core:analytics:common"))
+    add("playImplementation", project(":core:analytics:play"))
+    // monitoring
+    add("playImplementation", project(":core:monitoring"))
     // location
     add("baseImplementation", project(":data:location-plain"))
     add("playImplementation", project(":data:location-play"))
