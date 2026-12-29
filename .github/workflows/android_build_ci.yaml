@@ -32,14 +32,12 @@ jobs:
       - name: 🏗️ Build debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
-      - name: 🔍 Verify OSS variants are GMS-free
+      -   name: 🔍 Verify FOSS variant is GMS-free
         run: |
           set -euo pipefail
-          for flavor in base fdroid; do
-            ./gradlew :app:dependencies --configuration "${flavor}ReleaseRuntimeClasspath" > "deps-${flavor}.txt"
-            if grep -Eq 'com\.google\.android\.gms|play-services|com\.google\.firebase|crashlytics|androidx\.compose\.ui:ui-text-google-fonts' "deps-${flavor}.txt"; then
-              echo "Found forbidden dependency in the ${flavor} release runtime classpath"
-              grep -E 'com\.google\.android\.gms|play-services|com\.google\.firebase|crashlytics|androidx\.compose\.ui:ui-text-google-fonts' "deps-${flavor}.txt"
+            ./gradlew :app:dependencies --configuration "fossReleaseRuntimeClasspath" > "deps-foss.txt"
+            if grep -Eq 'com\.google\.android\.gms|play-services|com\.google\.firebase|crashlytics|androidx\.compose\.ui:ui-text-google-fonts' "deps-foss.txt"; then
+              echo "Found forbidden dependency in the foss release runtime classpath"
+              grep -E 'com\.google\.android\.gms|play-services|com\.google\.firebase|crashlytics|androidx\.compose\.ui:ui-text-google-fonts' "deps-foss.txt"
               exit 1
             fi
-          done

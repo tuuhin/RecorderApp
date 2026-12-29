@@ -35,16 +35,12 @@ android {
 
     flavorDimensions += "distribution"
     productFlavors {
-        create("base") {
+        create("foss") {
             dimension = "distribution"
         }
         create("play") {
             dimension = "distribution"
             applicationIdSuffix = ".play"
-        }
-        create("fdroid") {
-            dimension = "distribution"
-            applicationIdSuffix = ".fdroid"
         }
     }
 
@@ -163,22 +159,17 @@ dependencies {
     implementation(project(":core:fontsprovider:common"))
     // analytics
     implementation(project(":core:analytics:common"))
-    add("playImplementation", project(":core:analytics:telemetry-deck", ":core:analytics:telemetry-deck"))
-    // monitoring
-    add("playImplementation", project(":core:monitoring"))
-    // telemetry consent
     implementation(project(":core:telemetry:common"))
-    add("baseImplementation", project(":core:telemetry:plain"))
-    add("playImplementation", project(":core:telemetry:play"))
-    add("fdroidImplementation", project(":core:telemetry:plain"))
-    // location
-    add("baseImplementation", project(":data:location-plain"))
-    add("playImplementation", project(":data:location-play"))
-    add("fdroidImplementation", project(":data:location-plain"))
-    // fonts
-    add("baseImplementation", project(":core:fontsprovider:bundled"))
-    add("playImplementation", project(":core:fontsprovider:play"))
-    add("fdroidImplementation", project(":core:fontsprovider:bundled"))
+    // play implementaions
+    "playImplementation"(project(":core:analytics:telemetry-deck"))
+    "playImplementation"(project(":core:monitoring"))
+    "playImplementation"(project(":data:location-play"))
+    "playImplementation"(project(":core:fontsprovider:play"))
+    // foss implemenatations
+    "fossImplementation"(project(":core:telemetry:plain"))
+    "playImplementation"(project(":core:telemetry:play"))
+    "fossImplementation"(project(":data:location-plain"))
+    "fossImplementation"(project(":core:fontsprovider:bundled"))
     // android testing
     androidTestImplementation(libs.androidx.runner)
     androidTestImplementation(libs.androidx.junit)
