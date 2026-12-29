@@ -48,8 +48,9 @@ import LegalPage from '../layouts/LegalPage.astro';
     <li>
       <strong>Bundled third-party code and models.</strong> The app bundles open-source libraries
       (Jetpack, Media3, sherpa-onnx, ONNX Runtime, Oboe, Coil, Ktor and others) which remain under
-      their own licences. The downloadable ZipFormer and DeepFilterNet models are distributed by
-      their authors under Apache-2.0.
+      their own licences. The Play build also includes the optional TelemetryDeck and Measure
+      telemetry SDKs (off unless you opt in). The downloadable ZipFormer and DeepFilterNet models
+      are distributed by their authors under Apache-2.0.
     </li>
     <li>
       <strong>Branding.</strong> The name "RecorderApp", the launcher icon, and the app's visual
@@ -92,8 +93,12 @@ import LegalPage from '../layouts/LegalPage.astro';
       download a speech model.
     </li>
     <li>
-      <strong>Google Play services</strong>, used for optional location tagging and downloadable
-      fonts.
+      <strong>Google Play services</strong>, used in the Play build for optional location tagging
+      and downloadable fonts.
+    </li>
+    <li>
+      <strong>TelemetryDeck and Measure</strong>, used in the Play build only for optional, opt-in
+      anonymous usage analytics and crash/performance diagnostics.
     </li>
     <li>
       <strong>GitHub</strong>, which hosts the repository, the releases, and this site.

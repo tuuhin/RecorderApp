@@ -46,12 +46,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.feature_app_metadata.R
-import com.eva.feature_app_metadata.composables.MetadataIconTile
-import com.eva.feature_app_metadata.viewmodel.PrivacyUiState
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_app_metadata.R
+import com.eva.feature_app_metadata.composables.MetadataIconTile
+import com.eva.feature_app_metadata.viewmodel.PrivacyUiState
 import com.eva.designsystem.R as UiR
 
 @Composable
@@ -233,7 +233,6 @@ private fun TelemetryConsentItem(
                 )
             }
         },
-        supportingContent = { Text(text = stringResource(R.string.privacy_telemetry_desc)) },
         trailingContent = {
             Switch(
                 checked = enabled,

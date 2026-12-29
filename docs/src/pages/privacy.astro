@@ -53,8 +53,8 @@ const permissions = [
   {
     name: 'Internet',
     android: ['INTERNET'],
-    why: 'downloads speech models and the developer photo shown on the About screen.',
-    when: 'only when you tap "download" for a model, or open the About screen. Audio is never uploaded.',
+    why: 'downloads speech models, loads the developer photo shown on the About screen, and — in the Play build only, when you opt in — sends anonymous usage and performance data.',
+    when: 'when you tap "download" for a model, when you open the About screen, or in the Play build when you have enabled anonymous usage and performance data in Settings → Privacy. Audio is never uploaded.',
   },
   {
     name: 'Foreground services',
@@ -74,33 +74,61 @@ const permissions = [
   current="privacy"
   heading="Privacy Policy"
   title="Privacy Policy · RecorderApp"
-  description="Privacy policy for RecorderApp — everything you record, transcribe and edit stays on your device. No accounts, no analytics, no trackers."
+  description="Privacy policy for RecorderApp — everything you record, transcribe and edit stays on your device. No accounts, no ads, no trackers; optional, opt-in analytics and diagnostics on Play, none in the FOSS build."
   ogTitle="Privacy Policy · RecorderApp"
-  ogDescription="Everything stays on your device. No accounts, no analytics, no trackers."
+  ogDescription="Your recordings stay on your device. No accounts, no ads, no trackers; optional, opt-in analytics and diagnostics on Play, none in the FOSS build."
 >
   <div class="relative mt-9 mb-10 max-w-[38rem] rotate-[-0.7deg]">
     <span class="tape -top-3 left-10 w-16 -rotate-3" aria-hidden="true"></span>
     <div class="sticky-note" role="note">
       <p class="font-type text-[0.82rem] leading-[1.9]">
-        <strong>The short version:</strong> RecorderApp has no accounts, no analytics, no crash
-        reporting, no advertising, and no trackers. Your recordings, transcripts, and settings stay
-        on your device. The app never uploads your audio — the only network requests it ever makes
-        are downloads of speech models you explicitly choose to fetch, plus one profile picture on
-        the About screen.
+        <strong>The short version:</strong> RecorderApp has no accounts, no advertising, and no
+        trackers. Your recordings, transcripts, and settings stay on your device, and the app never
+        uploads your audio. The FOSS build contains no analytics or crash-reporting SDKs; its only
+        network requests are speech-model downloads you choose to start plus one profile picture on
+        the About screen. The Play build adds optional, off-by-default sharing of anonymous usage
+        and performance data with TelemetryDeck and Measure, which you can turn on or off at any
+        time in Settings → Privacy.
       </p>
     </div>
   </div>
 
-  <h2>What data RecorderApp collects</h2>
+  <h2 id="data-collected">What data RecorderApp collects</h2>
   <p>
-    <strong>None.</strong> RecorderApp does not collect, transmit, or share any personal data. There
-    is no account system, no identifier sent off-device, no analytics SDK, no crash reporter (no
-    Firebase, Crashlytics, Sentry or similar), no advertising SDK, and no fingerprinting of your
-    device.
+    <strong>Nothing by default.</strong> RecorderApp does not require an account and does not sell
+    or share personal data. The FOSS build includes no analytics or crash-reporting SDKs and sends
+    nothing except the requests described under <a href="#network-activity">Network activity</a>.
   </p>
   <p>
-    The only things that ever leave your device are the standard requests any browser or download
-    manager makes when fetching a file over HTTPS — described under{' '}
+    In the Play build you can <strong>opt in</strong> to sharing anonymous usage and performance
+    data. Nothing is sent unless you explicitly enable “Share anonymous usage and performance data”
+    during onboarding or in <em>Settings → Privacy</em>. While it is enabled, the Play build sends:
+  </p>
+  <ul>
+    <li>
+      <strong>Usage analytics</strong> — app interaction and feature-usage events
+      such as recording started, playback started, and settings changed, together with app and
+      device metadata: app version and build, device model, OS version, architecture, language, time
+      zone, screen density, orientation, and installation source. Identifiers are random values
+      generated on-device rather than hardware or account IDs; the user identifier is SHA-256 hashed
+      before it is sent.
+    </li>
+    <li>
+      <strong>Diagnostics and performance monitoring (Measure)</strong> — crash and ANR reports,
+      performance traces and launch timings, memory and CPU samples, battery/thermal and network
+      state, and app and device metadata such as model, OS, locale, screen metrics, and a random app
+      installation ID. Screenshots, session replay, layout snapshots, and log collection are
+      disabled in RecorderApp.
+    </li>
+  </ul>
+  <p>
+    Audio, recordings, transcripts, bookmarks, categories, location tags, and file names are never
+    included in either stream. When the option is off, no telemetry is sent; the FOSS build never
+    sends it.
+  </p>
+  <p>
+    Outside of that optional Play telemetry, the only things that leave your device are the standard
+    requests any browser or download manager makes when fetching a file over HTTPS — described under{' '}
     <a href="#network-activity">Network activity</a>. No recording, transcript, location, contact,
     or usage data is ever included in them.
   </p>
@@ -119,14 +147,19 @@ const permissions = [
     </li>
     <li>
       <strong>Your preferences</strong> (DataStore files in internal storage): codec and quality
-      choices, transcription and enhancement settings, and list options.
+      choices, transcription and enhancement settings, list options, and (in the Play build) your
+      telemetry choice.
     </li>
     <li>
       <strong>Speech models you download</strong>, stored in the app's internal storage for offline
       use.
     </li>
   </ul>
-  <p>All of this lives on your phone or tablet. The app itself never syncs or uploads any of it.</p>
+  <p>
+    All of this lives on your phone or tablet. Apart from the optional Play telemetry described
+    above, the app itself never syncs or uploads any of it. In the Play build, when telemetry is
+    enabled.
+  </p>
 
   <h3>Android's automatic backup</h3>
   <p>
@@ -139,8 +172,9 @@ const permissions = [
 
   <h2 id="permissions">Permissions in plain English</h2>
   <p>
-    Every permission RecorderApp requests exists to make a feature work. None of them send data
-    anywhere.
+    Every permission RecorderApp requests exists to make a feature work. Only Internet is used to
+    send data — for the optional Play telemetry you explicitly enable, or the downloads described
+    below.
   </p>
 
   <dl class="mt-8 space-y-5">
@@ -176,7 +210,9 @@ const permissions = [
 
   <h2 id="network-activity">Network activity</h2>
   <p>
-    RecorderApp works fully offline. A small number of optional interactions do use the internet:
+    Recording, playback, editing, transcription, and noise reduction all run entirely on your
+    device, and RecorderApp works fully offline. A small number of optional interactions use the
+    internet:
   </p>
   <ul>
     <li>
@@ -189,9 +225,27 @@ const permissions = [
       flows in the other direction.
     </li>
     <li>
-      <strong>Google Play services.</strong> Used for two optional features: obtaining the on-device
-      location fix when you enable location tagging, and fetching the app's fonts through Android's
-      downloadable-fonts provider. What Google's components do under the hood is governed by{' '}
+      <strong>Optional Play-build telemetry (opt-in).</strong> If you turn on “Share anonymous usage
+      and performance data” in the Play build, the app sends anonymous usage events to
+      <strong>TelemetryDeck</strong> and crash and performance diagnostics to{' '}
+      <strong>Measure</strong>, as described under{' '}
+      <a href="#data-collected">What data RecorderApp collects</a>. Like any HTTPS request, those
+      providers receive standard metadata such as your IP address and user agent; TelemetryDeck
+      states that it uses the IP address to derive a rough country and then discards it. See the{' '}
+      <a href="https://telemetrydeck.com/privacy" rel="noopener">
+        TelemetryDeck privacy policy
+      </a>{' '}
+      and the{' '}
+      <a href="https://measure.sh/privacy-policy" rel="noopener">
+        Measure privacy policy
+      </a>
+      . Nothing is sent while the option is off, and the FOSS build contains neither SDK.
+    </li>
+    <li>
+      <strong>Google Play services (Play build only).</strong> Used for two optional features:
+      obtaining the on-device location fix when you enable location tagging, and fetching the app's
+      fonts through Android's downloadable-fonts provider. What Google's components do under the
+      hood is governed by{' '}
       <a href="https://policies.google.com/privacy" rel="noopener">
         Google's Privacy Policy
       </a>
@@ -206,22 +260,20 @@ const permissions = [
       outside RecorderApp's control.
     </li>
   </ul>
-  <p>
-    Recording, playback, editing, transcription, and noise reduction all run entirely on your
-    device.
-  </p>
-
   <h2>Third-party software inside the app</h2>
   <p>
-    RecorderApp is built on open-source libraries. None of them collect, transmit, or share your
-    data within this app:
+    RecorderApp is built on open-source libraries. Most run entirely on-device and do not transmit
+    your data. The Play build also includes the optional telemetry SDKs listed at the end; the FOSS
+    build contains no analytics or crash-reporting SDKs.
   </p>
   <ul>
     <li>
-      <strong>Google Play services</strong> — location provider and downloadable fonts.
+      <strong>Google Play services</strong> — location provider and downloadable fonts (Play build
+      only).
     </li>
     <li>
-      <strong>Ktor &amp; OkHttp</strong> — the HTTP engine, used only for model downloads.
+      <strong>Ktor &amp; OkHttp</strong> — the HTTP engine, used for model downloads (and as the
+      transport for the Play telemetry SDKs when enabled).
     </li>
     <li>
       <strong>Coil</strong> — image loading (the About-screen avatar).
@@ -242,18 +294,41 @@ const permissions = [
       <strong>jaudiotagger, AboutLibraries, MaterialKolor</strong> — file metadata, the in-app
       licences screen, and theming.
     </li>
+    <li>
+      <strong>TelemetryDeck</strong> — optional usage analytics (Play build only, opt-in;{' '}
+      <a href="https://telemetrydeck.com/privacy" rel="noopener">
+        privacy policy
+      </a>
+      ).
+    </li>
+    <li>
+      <strong>Measure</strong> — optional crash and performance monitoring (Play build only, opt-in;{' '}
+      <a href="https://measure.sh/privacy-policy" rel="noopener">
+        privacy policy
+      </a>
+      ).
+    </li>
   </ul>
   <p>
-    There are{' '}
-    <strong>
-      no analytics SDKs, no crash-reporting SDKs, no advertising SDKs, and no social-networking SDKs
-    </strong>{' '}
-    in RecorderApp.
+    The FOSS build contains{' '}
+    <strong>no analytics, crash-reporting, advertising, or social-networking SDKs</strong>. The Play
+    build contains the optional TelemetryDeck and Measure SDKs described above; it also has no
+    advertising or social-networking SDKs.
   </p>
 
   <h2>Your rights and how to delete everything</h2>
-  <p>Because everything is local, you hold all the controls:</p>
+  <p>You hold all the controls:</p>
   <ul>
+    <li>
+      <strong>Turn telemetry on or off (Play build):</strong>{' '}
+      <em>Settings → Privacy → Share anonymous usage and performance data</em>. Turning it off stops
+      collection immediately. Data already sent is retained by TelemetryDeck and Measure according
+      to their privacy policies.
+    </li>
+    <li>
+      <strong>Delete locally buffered diagnostics (Play build):</strong> clear the app's data or
+      uninstall the app; this removes the local buffer and your privacy choice.
+    </li>
     <li>
       <strong>Delete a recording:</strong> delete it from the recordings list (it moves to trash),
       then empty the trash to remove it permanently.
@@ -287,8 +362,9 @@ const permissions = [
 
   <h2>Children</h2>
   <p>
-    RecorderApp is a general-purpose tool and is not directed at children. Since the app collects no
-    data from anyone, no data from children is collected either.
+    RecorderApp is a general-purpose tool and is not directed at children. It does not require an
+    account and does not knowingly collect personal data from children. The optional Play telemetry
+    is off by default and can be disabled at any time.
   </p>
 
   <h2>Changes to this policy</h2>
