@@ -5,7 +5,6 @@ import androidx.compose.ui.text.font.FontFamily
 
 @Immutable
 data class AppExternalFonts(
-    val plusCodeLatin: FontFamily,
     val splineSansMono: FontFamily,
     val lilex: FontFamily,
     val sora: FontFamily,
@@ -13,7 +12,6 @@ data class AppExternalFonts(
 ) {
     companion object {
         val Default = AppExternalFonts(
-            plusCodeLatin = FontFamily.Default,
             splineSansMono = FontFamily.Monospace,
             lilex = FontFamily.Monospace,
             sora = FontFamily.Default,
