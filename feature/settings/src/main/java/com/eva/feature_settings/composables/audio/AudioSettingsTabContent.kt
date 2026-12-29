@@ -31,11 +31,11 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import com.eva.datastore.domain.enums.RecordingEncoders
 import com.eva.datastore.domain.models.RecorderAudioSettings
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_settings.R
 import com.eva.feature_settings.composables.SettingsItemTitle
 import com.eva.feature_settings.composables.SettingsItemWithSwitch
 import com.eva.feature_settings.utils.AudioSettingsEvent
-import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.feature_settings.R
 
 @Composable
 internal fun AudioSettingsTabContent(
@@ -155,6 +155,8 @@ internal fun AudioSettingsTabContent(
                 isPauseRecordingOnIncomingCall = settings.pauseRecordingOnCall,
                 onActionEnabledChanged = { onEvent(AudioSettingsEvent.OnPauseRecorderOnCalls(it)) },
                 shapes = ListItemDefaults.segmentedShapes(2, 5),
+                onPermissionRequested = { onEvent(AudioSettingsEvent.OnPhoneStatePermissionRequested) },
+                onPermissionResult = { onEvent(AudioSettingsEvent.OnPhoneStatePermissionResult(it)) },
             )
         }
         item {
@@ -162,6 +164,8 @@ internal fun AudioSettingsTabContent(
                 isAddLocationInfoAllowed = settings.addLocationInfoInRecording,
                 onActionEnabledChanged = { onEvent(AudioSettingsEvent.OnAddLocationEnabled(it)) },
                 shapes = ListItemDefaults.segmentedShapes(3, 5),
+                onPermissionRequested = { onEvent(AudioSettingsEvent.OnLocationPermissionRequested) },
+                onPermissionResult = { onEvent(AudioSettingsEvent.OnLocationPermissionResult(it)) },
             )
         }
         item {

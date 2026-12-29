@@ -15,8 +15,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
-import com.eva.datastore.domain.models.RecorderAudioSettings
-import com.eva.datastore.domain.models.RecorderFileSettings
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.feature_settings.R
@@ -25,21 +23,18 @@ import com.eva.feature_settings.composables.audio.AudioSettingsTabContent
 import com.eva.feature_settings.composables.files.FileSettingsTabContent
 import com.eva.feature_settings.composables.others.MoreSettingsTabContent
 import com.eva.feature_settings.utils.AudioSettingsEvent
-import com.eva.feature_settings.utils.FileSettingsChangeEvent
+import com.eva.feature_settings.utils.AudioSettingsUiState
 import com.eva.feature_settings.utils.SettingsTabs
 import com.eva.inapp_language.AppLanguage
 import com.eva.navigation.composables.BackArrowIconPlaceholder
-import com.eva.recordings.domain.models.DeviceTotalStorageModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun AudioSettingsScreen(
-    audioSettings: RecorderAudioSettings,
-    fileSettings: RecorderFileSettings,
-    onFileSettingsChange: (FileSettingsChangeEvent) -> Unit,
-    onAudioSettingsChange: (AudioSettingsEvent) -> Unit,
+    uiState: AudioSettingsUiState,
+    onEvent: (AudioSettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
     onNavigateToTranscription: () -> Unit = {},
     onNavigateToSpeechEnhancement: () -> Unit = {},
@@ -50,7 +45,6 @@ internal fun AudioSettingsScreen(
     selectedLanguageTag: String? = null,
     onLanguageSelected: (String?) -> Unit = {},
     initialTab: SettingsTabs = SettingsTabs.AUDIO_SETTINGS,
-    storageModel: DeviceTotalStorageModel = DeviceTotalStorageModel(),
     navigation: @Composable () -> Unit = {},
 ) {
 
@@ -72,16 +66,16 @@ internal fun AudioSettingsScreen(
             initialTab = initialTab,
             audioSettings = {
                 AudioSettingsTabContent(
-                    settings = audioSettings,
-                    onEvent = onAudioSettingsChange,
+                    settings = uiState.audioSettings,
+                    onEvent = onEvent,
                     contentPadding = PaddingValues(all = dimensionResource(UiR.dimen.sc_padding)),
                 )
             },
             filesSettings = {
                 FileSettingsTabContent(
-                    settings = fileSettings,
-                    model = storageModel,
-                    onEvent = onFileSettingsChange,
+                    settings = uiState.fileSettings,
+                    model = uiState.storageModel,
+                    onEvent = onEvent,
                     contentPadding = PaddingValues(all = dimensionResource(UiR.dimen.sc_padding)),
                 )
             },
@@ -115,10 +109,8 @@ private fun AudioSettingsScreenPreview(
     initialTab: SettingsTabs,
 ) = RecorderAppTheme {
     AudioSettingsScreen(
-        audioSettings = RecorderAudioSettings(),
-        fileSettings = RecorderFileSettings(),
-        onAudioSettingsChange = {},
-        onFileSettingsChange = {},
+        uiState = AudioSettingsUiState(),
+        onEvent = {},
         onNavigateToTranscription = {},
         onNavigateToAbout = {},
         onNavigateToChangelog = {},

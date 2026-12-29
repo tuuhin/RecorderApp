@@ -29,9 +29,7 @@ internal class AudioSettingsNavEntry @Inject constructor() : NavDestinationBuild
             val sttModelsViewmodel = hiltViewModel<STTModelsManagerViewModel>()
             val appLanguageViewModel = hiltViewModel<AppLanguageViewModel>()
 
-            val audioSettings by settingsViewModel.audioSettings.collectAsStateWithLifecycle()
-            val fileSettings by settingsViewModel.fileSettings.collectAsStateWithLifecycle()
-            val storageData by settingsViewModel.storageData.collectAsStateWithLifecycle()
+            val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
             val selectedLanguageTag by appLanguageViewModel.selectedLanguageTag.collectAsStateWithLifecycle()
 
             UiEventsHandler(
@@ -40,11 +38,8 @@ internal class AudioSettingsNavEntry @Inject constructor() : NavDestinationBuild
 
             CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
                 AudioSettingsScreen(
-                    audioSettings = audioSettings,
-                    fileSettings = fileSettings,
-                    storageModel = storageData,
-                    onAudioSettingsChange = settingsViewModel::onAudioEvent,
-                    onFileSettingsChange = settingsViewModel::onFileEvent,
+                    uiState = uiState,
+                    onEvent = settingsViewModel::onEvent,
                     onNavigateToTranscription = { backStack.add(NavDestinations.TranscriptionSettings) },
                     onNavigateToSpeechEnhancement = { backStack.add(NavDestinations.SpeechEnhancementSettings) },
                     onNavigateToAbout = { backStack.add(AppMetadataNavDestinations.AboutRoute) },

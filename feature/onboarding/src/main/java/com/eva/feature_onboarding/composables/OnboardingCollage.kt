@@ -33,11 +33,25 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
+import com.eva.feature_onboarding.R
+import com.eva.feature_onboarding.state.OnboardingPage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.eva.designsystem.R as UiR
-import com.eva.feature_onboarding.R
 
+private val pageBlurStarts = mapOf(
+    OnboardingPage.WELCOME to 12.dp,
+    OnboardingPage.FEATURES to 20.dp,
+    OnboardingPage.SMART_FEATURES to 20.dp,
+    OnboardingPage.PERMISSIONS to 18.dp,
+)
+
+private val pageBlurEnds = mapOf(
+    OnboardingPage.WELCOME to 20.dp,
+    OnboardingPage.FEATURES to 20.dp,
+    OnboardingPage.SMART_FEATURES to 24.dp,
+    OnboardingPage.PERMISSIONS to 24.dp,
+)
 
 @Composable
 internal fun OnboardingCollage(
@@ -48,16 +62,13 @@ internal fun OnboardingCollage(
         modifier = modifier
             .fillMaxSize()
             .blur {
-                val pageBlurStarts = listOf(12.dp, 20.dp, 20.dp, 18.dp)
-                val pageBlurEnds = listOf(20.dp, 20.dp, 24.dp, 24.dp)
-
                 val pagePosition = (pagerState.currentPage + pagerState.currentPageOffsetFraction)
                     .coerceIn(0f, (pagerState.pageCount - 1).toFloat())
-                val pageIndex = pagePosition.toInt().coerceIn(0, pageBlurStarts.lastIndex - 1)
+                val page = OnboardingPage.fromIndex(pagePosition.toInt())
 
                 blurRadiusSpec = BlurRadiusSpec.verticalGradient(
-                    startRadius = pageBlurStarts[pageIndex],
-                    endRadius = pageBlurEnds[pageIndex],
+                    startRadius = pageBlurStarts.getValue(page),
+                    endRadius = pageBlurEnds.getValue(page),
                 )
                 edgeTreatment = BlurredEdgeTreatment.Unbounded
             },

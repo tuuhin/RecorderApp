@@ -52,6 +52,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_onboarding.R
+import com.eva.feature_onboarding.state.OnboardingPermission
 import com.eva.feature_onboarding.utils.canRequestPermissionAgain
 import com.eva.feature_onboarding.utils.evaluateMissingPermission
 import com.eva.feature_onboarding.utils.hasNotificationPermission
@@ -67,6 +68,8 @@ import com.eva.designsystem.R as UiR
 internal fun ImportantPermissionsPage(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp),
+    onPermissionRequested: (Set<OnboardingPermission>) -> Unit = {},
+    onPermissionResult: (OnboardingPermission, Boolean) -> Unit = { _, _ -> },
 ) {
     val context = LocalContext.current
 
@@ -88,15 +91,26 @@ internal fun ImportantPermissionsPage(
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
         onResult = { result ->
-            if (result.containsKey(Manifest.permission.RECORD_AUDIO))
-                hasMicPermission = result[Manifest.permission.RECORD_AUDIO] == true
+            if (result.containsKey(Manifest.permission.RECORD_AUDIO)) {
+                val isGranted = result[Manifest.permission.RECORD_AUDIO] == true
+                hasMicPermission = isGranted
+                onPermissionResult(OnboardingPermission.MICROPHONE, isGranted)
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (result.containsKey(Manifest.permission.POST_NOTIFICATIONS))
-                    hasNotificationPermission = result[Manifest.permission.POST_NOTIFICATIONS] == true
-                if (result.containsKey(Manifest.permission.READ_MEDIA_AUDIO))
-                    hasMediaReadPermission = result[Manifest.permission.READ_MEDIA_AUDIO] == true
+                if (result.containsKey(Manifest.permission.POST_NOTIFICATIONS)) {
+                    val isGranted = result[Manifest.permission.POST_NOTIFICATIONS] == true
+                    hasNotificationPermission = isGranted
+                    onPermissionResult(OnboardingPermission.NOTIFICATION, isGranted)
+                }
+                if (result.containsKey(Manifest.permission.READ_MEDIA_AUDIO)) {
+                    val isGranted = result[Manifest.permission.READ_MEDIA_AUDIO] == true
+                    hasMediaReadPermission = isGranted
+                    onPermissionResult(OnboardingPermission.MEDIA_READ, isGranted)
+                }
             } else if (result.containsKey(Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                hasMediaReadPermission = result[Manifest.permission.READ_EXTERNAL_STORAGE] == true
+                val isGranted = result[Manifest.permission.READ_EXTERNAL_STORAGE] == true
+                hasMediaReadPermission = isGranted
+                onPermissionResult(OnboardingPermission.MEDIA_READ, isGranted)
             }
             permissionDenied = result.values.any { granted -> !granted }
         },
@@ -164,7 +178,20 @@ internal fun ImportantPermissionsPage(
             RequestPermissionsCTA(
                 permissionsGranted = permissionsGranted,
                 permanentlyDenied = permanentlyDenied,
-                onRequestPermissions = { launcher.launch(context.evaluateMissingPermission) },
+                onRequestPermissions = {
+                    val missingPermissions = context.evaluateMissingPermission
+                    val requestedPermissions = buildSet {
+                        if (Manifest.permission.RECORD_AUDIO in missingPermissions)
+                            add(OnboardingPermission.MICROPHONE)
+                        if (Manifest.permission.POST_NOTIFICATIONS in missingPermissions)
+                            add(OnboardingPermission.NOTIFICATION)
+                        if (Manifest.permission.READ_MEDIA_AUDIO in missingPermissions ||
+                            Manifest.permission.READ_EXTERNAL_STORAGE in missingPermissions
+                        ) add(OnboardingPermission.MEDIA_READ)
+                    }
+                    onPermissionRequested(requestedPermissions)
+                    launcher.launch(missingPermissions)
+                },
                 onOpenSettings = { context.openAppSettings() },
             )
         }
@@ -284,7 +311,9 @@ internal fun PermissionsSelector(
     }
 }
 
-internal sealed class RequiredPermissions(open val isGranted: Boolean = false) {
+internal sealed class RequiredPermissions(
+    open val isGranted: Boolean = false,
+) {
     val title: String
         @Composable
         get() = when (this) {

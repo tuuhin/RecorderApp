@@ -10,17 +10,19 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.eva.designsystem.R
 import com.eva.designsystem.activity.animateOnExit
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.feature_onboarding.screen.OnBoardingState
 import com.eva.feature_onboarding.screen.OnBoardingViewmodel
 import com.eva.feature_onboarding.screen.OnboardingScreen
+import com.eva.feature_onboarding.state.OnboardingUiState
 import com.eva.fontsprovider.common.AppFontsProvider
 import com.eva.foundation.intent.IntentConstants
 import dagger.hilt.android.AndroidEntryPoint
@@ -48,9 +50,9 @@ class OnBoardingActivity : ComponentActivity() {
         setTransitions()
 
         splash.setKeepOnScreenCondition {
-            val boardingState = viewmodel.boardingState.value
-            boardingState == OnBoardingState.UNKNOWN ||
-                boardingState == OnBoardingState.SHOW_CONTENT
+            val uiState = viewmodel.uiState.value
+            uiState == OnboardingUiState.UNKNOWN ||
+                uiState == OnboardingUiState.SHOW_CONTENT
         }
 
         // on splash complete again enable edge to edge
@@ -58,18 +60,22 @@ class OnBoardingActivity : ComponentActivity() {
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewmodel.boardingState.collectLatest { state ->
-                    if (state == OnBoardingState.SHOW_CONTENT)
+                viewmodel.uiState.collectLatest { state ->
+                    if (state == OnboardingUiState.SHOW_CONTENT)
                         startMainActivityAndFinishCurrent()
                 }
             }
         }
 
         setContent {
+            val uiState by viewmodel.uiState.collectAsStateWithLifecycle()
             val fontFamilies = remember { fontProvider.readFonts() }
             RecorderAppTheme(fontFamilies = fontFamilies) {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    OnboardingScreen(onContinueToApp = viewmodel::onSetShowFalse)
+                    OnboardingScreen(
+                        uiState = uiState,
+                        onEvent = viewmodel::onEvent,
+                    )
                 }
             }
         }
