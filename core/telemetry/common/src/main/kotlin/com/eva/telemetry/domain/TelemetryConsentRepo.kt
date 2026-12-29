@@ -3,11 +3,11 @@ package com.eva.telemetry.domain
 import com.eva.telemetry.TelemetryConsent
 import kotlinx.coroutines.flow.Flow
 
-interface TelemetryConsentStorage {
+interface TelemetryConsentRepo {
 
     val consentFlow: Flow<TelemetryConsent>
 
-    suspend fun getConsent(): TelemetryConsent
+    suspend fun readConsent(): TelemetryConsent
 
     suspend fun setConsent(consent: TelemetryConsent)
 }

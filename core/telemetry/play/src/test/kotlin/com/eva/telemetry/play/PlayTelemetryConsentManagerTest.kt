@@ -1,23 +1,22 @@
 package com.eva.telemetry.play
 
-import com.eva.analytics.base.AnalyticsEvent
-import com.eva.analytics.base.AnalyticsProperty
-import com.eva.analytics.base.domain.AnalyticsManager
-import com.eva.monitoring.domain.MonitoringManager
+import app.cash.turbine.test
 import com.eva.telemetry.TelemetryConsent
-import com.eva.telemetry.domain.TelemetryConsentStorage
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.test.runTest
+import com.eva.telemetry.play.fakes.FakeAnalyticsManager
+import com.eva.telemetry.play.fakes.FakeMonitoringManager
+import com.eva.telemetry.play.fakes.FakeTelemetryRepoImpl
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class PlayTelemetryConsentManagerTest {
 
-    private val storage = FakeTelemetryConsentStorage()
+    private val storage = FakeTelemetryRepoImpl()
     private val analytics = FakeAnalyticsManager()
     private val monitoring = FakeMonitoringManager()
     private val manager = PlayTelemetryConsentManager(storage, analytics, monitoring)
@@ -30,13 +29,27 @@ class PlayTelemetryConsentManagerTest {
     @Test
     fun consent_flow_reflects_persisted_consent() = runTest {
         storage.setConsent(TelemetryConsent.ENABLED)
-        assertEquals(TelemetryConsent.ENABLED, manager.consentFlow.first())
+        advanceUntilIdle()
+
+        manager.consentFlow.test {
+            assertEquals(TelemetryConsent.ENABLED, awaitItem())
+            cancelAndIgnoreRemainingEvents()
+        }
     }
 
     @Test
     fun enabling_consent_persists_and_enables_collection() = runTest {
-        manager.setConsent(TelemetryConsent.ENABLED)
+        manager.consentFlow.test {
+            assertEquals(TelemetryConsent.UNSET, awaitItem())
 
+            manager.setConsent(TelemetryConsent.ENABLED)
+            advanceUntilIdle()
+
+            assertEquals(TelemetryConsent.ENABLED, awaitItem())
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        advanceUntilIdle()
         assertEquals(TelemetryConsent.ENABLED, storage.consent.value)
         assertTrue(analytics.isCollectionEnabled)
         assertTrue(monitoring.isCollectionEnabled)
@@ -44,10 +57,19 @@ class PlayTelemetryConsentManagerTest {
 
     @Test
     fun disabling_consent_persists_and_disables_collection() = runTest {
+        storage.setConsent(TelemetryConsent.ENABLED)
         analytics.setCollectionEnabled(true)
         monitoring.setCollectionEnabled(true)
 
-        manager.setConsent(TelemetryConsent.DISABLED)
+        manager.consentFlow.test {
+            assertEquals(TelemetryConsent.ENABLED, awaitItem())
+
+            manager.setConsent(TelemetryConsent.DISABLED)
+            advanceUntilIdle()
+
+            assertEquals(TelemetryConsent.DISABLED, awaitItem())
+            cancelAndIgnoreRemainingEvents()
+        }
 
         assertEquals(TelemetryConsent.DISABLED, storage.consent.value)
         assertFalse(analytics.isCollectionEnabled)
@@ -59,6 +81,7 @@ class PlayTelemetryConsentManagerTest {
         storage.setConsent(TelemetryConsent.ENABLED)
 
         manager.applySavedConsent()
+        advanceUntilIdle()
 
         assertTrue(analytics.isCollectionEnabled)
         assertTrue(monitoring.isCollectionEnabled)
@@ -67,7 +90,7 @@ class PlayTelemetryConsentManagerTest {
     @Test
     fun applying_unset_or_disabled_consent_keeps_collection_disabled() = runTest {
         manager.applySavedConsent()
-
+        advanceUntilIdle()
         assertFalse(analytics.isCollectionEnabled)
         assertFalse(monitoring.isCollectionEnabled)
 
@@ -79,40 +102,5 @@ class PlayTelemetryConsentManagerTest {
 
         assertFalse(analytics.isCollectionEnabled)
         assertFalse(monitoring.isCollectionEnabled)
-    }
-}
-
-private class FakeTelemetryConsentStorage : TelemetryConsentStorage {
-
-    val consent = MutableStateFlow(TelemetryConsent.UNSET)
-
-    override val consentFlow: Flow<TelemetryConsent> = consent
-
-    override suspend fun getConsent(): TelemetryConsent = consent.value
-
-    override suspend fun setConsent(consent: TelemetryConsent) {
-        this.consent.value = consent
-    }
-}
-
-private class FakeAnalyticsManager : AnalyticsManager {
-
-    override var isCollectionEnabled: Boolean = false
-        private set
-
-    override fun setCollectionEnabled(enabled: Boolean) {
-        isCollectionEnabled = enabled
-    }
-
-    override fun track(event: AnalyticsEvent, properties: Map<AnalyticsProperty, Any>) = Unit
-}
-
-private class FakeMonitoringManager : MonitoringManager {
-
-    override var isCollectionEnabled: Boolean = false
-        private set
-
-    override fun setCollectionEnabled(enabled: Boolean) {
-        isCollectionEnabled = enabled
     }
 }

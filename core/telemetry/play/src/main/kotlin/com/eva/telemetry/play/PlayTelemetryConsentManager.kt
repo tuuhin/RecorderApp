@@ -4,27 +4,28 @@ import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.monitoring.domain.MonitoringManager
 import com.eva.telemetry.TelemetryConsent
 import com.eva.telemetry.domain.TelemetryConsentManager
-import com.eva.telemetry.domain.TelemetryConsentStorage
-import kotlinx.coroutines.flow.Flow
+import com.eva.telemetry.domain.TelemetryConsentRepo
 import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
 
 internal class PlayTelemetryConsentManager @Inject constructor(
-    private val storage: TelemetryConsentStorage,
+    private val repository: TelemetryConsentRepo,
     private val analyticsManager: AnalyticsManager,
     private val monitoringManager: MonitoringManager,
 ) : TelemetryConsentManager {
 
     override val isTelemetryAvailable: Boolean = true
 
-    override val consentFlow: Flow<TelemetryConsent> = storage.consentFlow
+    override val consentFlow: Flow<TelemetryConsent> = repository.consentFlow
 
     override suspend fun setConsent(consent: TelemetryConsent) {
-        storage.setConsent(consent)
+        repository.setConsent(consent)
         applyConsent(consent)
     }
 
     override suspend fun applySavedConsent() {
-        applyConsent(storage.getConsent())
+        val consent = repository.readConsent()
+        applyConsent(consent)
     }
 
     private fun applyConsent(consent: TelemetryConsent) {

@@ -2,7 +2,7 @@ package com.eva.datastore.di
 
 import com.eva.datastore.data.repository.AppearanceSettingsRepoImpl
 import com.eva.datastore.data.repository.PreferencesSettingsRepoImpl
-import com.eva.datastore.data.repository.PreferencesTelemetryConsentStorage
+import com.eva.datastore.data.repository.PreferencesTelemetryConsentRepoImpl
 import com.eva.datastore.data.repository.RecorderAudioSettingsRepoImpl
 import com.eva.datastore.data.repository.RecorderFileSettingsRepoImpl
 import com.eva.datastore.data.repository.RecordingsListPreferencesRepoImpl
@@ -16,7 +16,7 @@ import com.eva.datastore.domain.repository.RecorderFileSettingsRepo
 import com.eva.datastore.domain.repository.RecordingListPreferencesRepo
 import com.eva.datastore.domain.repository.SpeechEnhancementSettingsRepo
 import com.eva.datastore.domain.repository.TranscriptionSettingsRepo
-import com.eva.telemetry.domain.TelemetryConsentStorage
+import com.eva.telemetry.domain.TelemetryConsentRepo
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -44,8 +44,8 @@ object RepositoryModule {
 
 	@Provides
 	@Singleton
-	fun providesTelemetryConsentStorage(preferences: PreferencesSettingsRepo): TelemetryConsentStorage =
-		PreferencesTelemetryConsentStorage(preferences)
+    fun providesTelemetryConsentStorage(preferences: PreferencesSettingsRepo): TelemetryConsentRepo =
+        PreferencesTelemetryConsentRepoImpl(preferences)
 
 	@Provides
 	@Singleton
