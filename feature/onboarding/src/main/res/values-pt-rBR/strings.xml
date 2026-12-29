@@ -21,8 +21,11 @@
     <string name="onboarding_smart_transcribe">Transcrição de voz privada</string>
     <string name="onboarding_smart_live">Transcrição ao vivo</string>
     <string name="onboarding_smart_enhance">Aprimoramento de voz</string>
-    <string name="onboarding_page_smart_desc">Transcreva, legende e limpe — nada sai do seu celular.</string>
+    <string name="onboarding_page_smart_desc">Transcreva, legende e limpe — seu áudio fica no seu dispositivo.</string>
     <string name="onboarding_page_permission_denied_text">Algumas permissões foram recusadas. Você pode ativá-las a qualquer momento nas configurações.</string>
+    <string name="onboarding_page_consent_title">Ajude a melhorar o RecorderApp</string>
+    <string name="onboarding_page_consent_desc">Opcional. Compartilhe dados anônimos de uso e desempenho para que possamos corrigir problemas e melhorar o app. Você pode alterar isso a qualquer momento nas configurações de privacidade.</string>
+    <string name="onboarding_page_consent_checkbox">Compartilhar dados anônimos de uso e desempenho</string>
     <string name="action_get_started">Começar</string>
     <string name="action_skip">Pular</string>
     <string name="action_previous">Anterior</string>

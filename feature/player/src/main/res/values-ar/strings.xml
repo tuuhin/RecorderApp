@@ -6,7 +6,6 @@
     <string name="menu_option_share">مشاركة</string>
     <string name="menu_more_rename">إعادة تسمية</string>
     <string name="meta_data_sheet_heading">التفاصيل</string>
-    <string name="player_action_add_bookmark">إشارة مرجعية</string>
     <string name="player_action_show_bookmarks">عرض القائمة</string>
     <string name="audio_metadata_sample_rate_title">معدل العيّنات</string>
     <string name="audio_metadata_path_title">المسار</string>

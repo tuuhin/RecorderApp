@@ -21,8 +21,11 @@
     <string name="onboarding_smart_transcribe">プライベートな音声テキスト化</string>
     <string name="onboarding_smart_live">リアルタイム文字起こし</string>
     <string name="onboarding_smart_enhance">音声エンハンス</string>
-    <string name="onboarding_page_smart_desc">文字起こし、字幕、ノイズ除去 — 何もスマートフォンの外に出ません。</string>
+    <string name="onboarding_page_smart_desc">文字起こし、字幕、ノイズ除去 — 音声はデバイス内に保持されます。</string>
     <string name="onboarding_page_permission_denied_text">一部の権限が拒否されました。設定からいつでも有効にできます。</string>
+    <string name="onboarding_page_consent_title">RecorderAppの改善にご協力ください</string>
+    <string name="onboarding_page_consent_desc">任意です。問題の修正とアプリの改善のため、匿名の使用状況とパフォーマンスデータを共有してください。プライバシー設定からいつでも変更できます。</string>
+    <string name="onboarding_page_consent_checkbox">匿名の使用状況とパフォーマンスデータを共有する</string>
     <string name="action_get_started">始める</string>
     <string name="action_skip">スキップ</string>
     <string name="action_previous">前へ</string>

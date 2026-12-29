@@ -6,7 +6,6 @@
     <string name="menu_option_share">Поделиться</string>
     <string name="menu_more_rename">Переименовать</string>
     <string name="meta_data_sheet_heading">Сведения</string>
-    <string name="player_action_add_bookmark">Добавить закладку</string>
     <string name="player_action_show_bookmarks">Показать список</string>
     <string name="audio_metadata_sample_rate_title">Частота дискретизации</string>
     <string name="audio_metadata_path_title">Путь</string>

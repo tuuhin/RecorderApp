@@ -6,7 +6,6 @@
     <string name="menu_option_share">Partilhar</string>
     <string name="menu_more_rename">Mudar o nome</string>
     <string name="meta_data_sheet_heading">Detalhes</string>
-    <string name="player_action_add_bookmark">Adicionar marcador</string>
     <string name="player_action_show_bookmarks">Mostrar lista</string>
     <string name="audio_metadata_sample_rate_title">Frequência de amostragem</string>
     <string name="audio_metadata_path_title">Caminho</string>

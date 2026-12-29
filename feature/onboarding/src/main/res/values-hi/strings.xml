@@ -21,8 +21,11 @@
     <string name="onboarding_smart_transcribe">निजी स्पीच-टू-टेक्स्ट</string>
     <string name="onboarding_smart_live">लाइव ट्रांसक्रिप्शन</string>
     <string name="onboarding_smart_enhance">स्पीच एन्हांसमेंट</string>
-    <string name="onboarding_page_smart_desc">ट्रांसक्राइब करें, कैप्शन दें और साफ़ करें — कुछ भी आपका फ़ोन नहीं छोड़ता।</string>
+    <string name="onboarding_page_smart_desc">ट्रांसक्राइब करें, कैप्शन दें और साफ़ करें — आपका ऑडियो आपके डिवाइस पर ही रहता है।</string>
     <string name="onboarding_page_permission_denied_text">कुछ अनुमतियाँ अस्वीकार कर दी गईं। आप इन्हें कभी भी सेटिंग्स में चालू कर सकते हैं।</string>
+    <string name="onboarding_page_consent_title">RecorderApp को बेहतर बनाने में मदद करें</string>
+    <string name="onboarding_page_consent_desc">वैकल्पिक। समस्याएँ ठीक करने और ऐप को बेहतर बनाने के लिए गुमनाम उपयोग और प्रदर्शन डेटा साझा करें। आप इसे कभी भी गोपनीयता सेटिंग्स में बदल सकते हैं।</string>
+    <string name="onboarding_page_consent_checkbox">गुमनाम उपयोग और प्रदर्शन डेटा साझा करें</string>
     <string name="action_get_started">शुरू करें</string>
     <string name="action_skip">छोड़ें</string>
     <string name="action_previous">पिछला</string>

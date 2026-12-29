@@ -6,7 +6,6 @@
     <string name="menu_option_share">共有</string>
     <string name="menu_more_rename">名前を変更</string>
     <string name="meta_data_sheet_heading">詳細</string>
-    <string name="player_action_add_bookmark">ブックマーク</string>
     <string name="player_action_show_bookmarks">一覧を表示</string>
     <string name="audio_metadata_sample_rate_title">サンプリングレート</string>
     <string name="audio_metadata_path_title">パス</string>

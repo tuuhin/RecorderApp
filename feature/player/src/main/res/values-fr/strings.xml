@@ -6,7 +6,6 @@
     <string name="menu_option_share">Partager</string>
     <string name="menu_more_rename">Renommer</string>
     <string name="meta_data_sheet_heading">Détails</string>
-    <string name="player_action_add_bookmark">Ajouter un signet</string>
     <string name="player_action_show_bookmarks">Afficher la liste</string>
     <string name="audio_metadata_sample_rate_title">Fréquence d’échantillonnage</string>
     <string name="audio_metadata_path_title">Chemin d’accès</string>

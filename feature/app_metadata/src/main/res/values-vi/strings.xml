@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_metadata_about_title">Giới thiệu</string>
-    <string name="app_metadata_tagline">Ghi âm, chuyển văn bản và hoàn thiện — mọi thứ đều nằm trên thiết bị của bạn.</string>
+    <string name="app_metadata_tagline">Ghi âm, chuyển văn bản và hoàn thiện — âm thanh của bạn luôn nằm trên thiết bị của bạn.</string>
     <string name="app_metadata_version_format">v%1$s</string>
     <string name="app_metadata_share_app">Chia sẻ ứng dụng</string>
     <string name="app_metadata_crafted_by">Được tạo bởi</string>
@@ -14,8 +14,9 @@
     <string name="help_report_a_problem">Báo cáo sự cố</string>
     <string name="help_when_you_ask">Khi bạn hỏi</string>
     <string name="help_include_device_info">Bao gồm thông tin thiết bị</string>
-    <string name="privacy_headline">Không gì rời khỏi thiết bị của bạn</string>
+    <string name="privacy_headline">Âm thanh của bạn luôn nằm trên thiết bị của bạn</string>
     <string name="privacy_subtitle">Các bản ghi âm, nội dung chuyển văn bản và chỉnh sửa đều nằm trên điện thoại của bạn — chúng chỉ rời đi khi bạn chia sẻ.</string>
+    <string name="privacy_telemetry_title">Chia sẻ dữ liệu sử dụng và hiệu suất ẩn danh</string>
     <string name="privacy_permissions_title">Quyền</string>
     <string name="privacy_permission_microphone_title">Micro</string>
     <string name="privacy_permission_microphone_desc">Ghi âm âm thanh. Chuyển văn bản trực tiếp chỉ nghe khi bạn đang ghi âm.</string>
@@ -28,7 +29,7 @@
     <string name="privacy_permission_audio_title">Tệp âm thanh</string>
     <string name="privacy_permission_audio_desc">Tìm các tệp âm thanh trên thiết bị của bạn để nhập và quản lý.</string>
     <string name="privacy_permission_internet_title">Internet</string>
-    <string name="privacy_permission_internet_desc">Chỉ dùng để tải xuống các mô hình chuyển văn bản. Âm thanh không bao giờ được tải lên.</string>
+    <string name="privacy_permission_internet_desc">Tải xuống các mô hình giọng nói và, ở bản Play khi bạn đồng ý, gửi dữ liệu sử dụng và chẩn đoán ẩn danh. Âm thanh không bao giờ được tải lên.</string>
     <string name="privacy_manage_permissions">Quản lý quyền</string>
     <string name="privacy_policy_link">Đọc chính sách quyền riêng tư</string>
     <string name="licenses_intro">RecorderApp được xây dựng dựa trên các phần mềm mã nguồn mở. Xin cảm ơn mọi người duy trì các dự án đó.</string>

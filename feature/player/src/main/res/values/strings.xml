@@ -6,7 +6,6 @@
     <string name="menu_option_share">Share</string>
     <string name="menu_more_rename">Rename</string>
     <string name="meta_data_sheet_heading">Details</string>
-    <string name="player_action_add_bookmark">BookMark</string>
     <string name="player_action_show_bookmarks">Show List</string>
     <string name="audio_metadata_bitrate" translatable="false">%.2f kbps</string>
     <string name="audio_metadata_sample_rate" translatable="false">%.2f khz</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_metadata_about_title">Sobre</string>
-    <string name="app_metadata_tagline">Grave, transcreva e aperfeiçoe — tudo fica no seu dispositivo.</string>
+    <string name="app_metadata_tagline">Grave, transcreva e aperfeiçoe — o seu áudio fica no seu dispositivo.</string>
     <string name="app_metadata_version_format">v%1$s</string>
     <string name="app_metadata_share_app">Partilhar a aplicação</string>
     <string name="app_metadata_crafted_by">Criado por</string>
@@ -14,8 +14,9 @@
     <string name="help_report_a_problem">Comunicar um problema</string>
     <string name="help_when_you_ask">Quando pedir ajuda</string>
     <string name="help_include_device_info">Incluir informações do dispositivo</string>
-    <string name="privacy_headline">Nada sai do seu dispositivo</string>
+    <string name="privacy_headline">O seu áudio fica no seu dispositivo</string>
     <string name="privacy_subtitle">As gravações, transcrições e edições ficam no seu telemóvel — só saem quando as partilha.</string>
+    <string name="privacy_telemetry_title">Partilhar dados anónimos de utilização e desempenho</string>
     <string name="privacy_permissions_title">Permissões</string>
     <string name="privacy_permission_microphone_title">Microfone</string>
     <string name="privacy_permission_microphone_desc">Grava áudio. A transcrição em direto só escuta enquanto grava.</string>
@@ -28,7 +29,7 @@
     <string name="privacy_permission_audio_title">Ficheiros de áudio</string>
     <string name="privacy_permission_audio_desc">Encontra ficheiros de áudio no seu dispositivo para que possa importá-los e geri-los.</string>
     <string name="privacy_permission_internet_title">Internet</string>
-    <string name="privacy_permission_internet_desc">Usada apenas para transferir modelos de voz. O áudio nunca é enviado.</string>
+    <string name="privacy_permission_internet_desc">Usada para transferir modelos de voz e, na versão Play, quando dá o seu consentimento, envia dados anónimos de utilização e diagnóstico. O áudio nunca é enviado.</string>
     <string name="privacy_manage_permissions">Gerir permissões</string>
     <string name="privacy_policy_link">Ler a política de privacidade</string>
     <string name="licenses_intro">O RecorderApp é construído sobre o trabalho de software open source. Obrigado a todos os maintainers que o tornam possível.</string>

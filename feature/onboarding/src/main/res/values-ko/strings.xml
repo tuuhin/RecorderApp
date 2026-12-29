@@ -21,8 +21,11 @@
     <string name="onboarding_smart_transcribe">비공개 음성-텍스트 변환</string>
     <string name="onboarding_smart_live">실시간 변환</string>
     <string name="onboarding_smart_enhance">음성 향상</string>
-    <string name="onboarding_page_smart_desc">변환하고 자막을 달고 정리하세요 — 아무것도 휴대전화를 벗어나지 않습니다.</string>
+    <string name="onboarding_page_smart_desc">변환하고 자막을 달고 정리하세요 — 오디오는 기기를 벗어나지 않습니다.</string>
     <string name="onboarding_page_permission_denied_text">일부 권한이 거부되었습니다. 설정에서 언제든지 활성화할 수 있습니다.</string>
+    <string name="onboarding_page_consent_title">RecorderApp 개선에 도움 주기</string>
+    <string name="onboarding_page_consent_desc">선택 사항입니다. 문제를 해결하고 앱을 개선하기 위해 익명 사용 및 성능 데이터를 공유해 주세요. 개인정보 보호 설정에서 언제든지 변경할 수 있습니다.</string>
+    <string name="onboarding_page_consent_checkbox">익명 사용 및 성능 데이터 공유</string>
     <string name="action_get_started">시작하기</string>
     <string name="action_skip">건너뛰기</string>
     <string name="action_previous">이전</string>

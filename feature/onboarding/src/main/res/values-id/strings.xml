@@ -21,8 +21,11 @@
     <string name="onboarding_smart_transcribe">Transkripsi ucapan privat</string>
     <string name="onboarding_smart_live">Transkripsi langsung</string>
     <string name="onboarding_smart_enhance">Peningkatan suara</string>
-    <string name="onboarding_page_smart_desc">Transkripsikan, beri teks, dan bersihkan — tidak ada yang meninggalkan ponsel Anda.</string>
+    <string name="onboarding_page_smart_desc">Transkripsikan, beri teks, dan bersihkan — audio Anda tetap di perangkat Anda.</string>
     <string name="onboarding_page_permission_denied_text">Beberapa izin ditolak. Anda dapat mengaktifkannya kapan saja di Pengaturan.</string>
+    <string name="onboarding_page_consent_title">Bantu tingkatkan RecorderApp</string>
+    <string name="onboarding_page_consent_desc">Opsional. Bagikan data penggunaan dan performa anonim agar kami dapat memperbaiki masalah dan meningkatkan aplikasi. Anda dapat mengubahnya kapan saja di Pengaturan Privasi.</string>
+    <string name="onboarding_page_consent_checkbox">Bagikan data penggunaan dan performa anonim</string>
     <string name="action_get_started">Mulai</string>
     <string name="action_skip">Lewati</string>
     <string name="action_previous">Sebelumnya</string>

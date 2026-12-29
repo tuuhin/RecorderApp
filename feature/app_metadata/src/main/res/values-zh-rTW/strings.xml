@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_metadata_about_title">關於</string>
-    <string name="app_metadata_tagline">錄音、轉錄與增強——一切都在您的裝置上完成。</string>
+    <string name="app_metadata_tagline">錄音、轉錄與增強——您的音訊始終留在裝置上。</string>
     <string name="app_metadata_share_app">分享應用程式</string>
     <string name="app_metadata_crafted_by">開發者</string>
     <string name="app_metadata_changelog_title">新功能</string>
@@ -13,8 +13,9 @@
     <string name="help_report_a_problem">回報問題</string>
     <string name="help_when_you_ask">當您提問時</string>
     <string name="help_include_device_info">包含裝置資訊</string>
-    <string name="privacy_headline">資料不會離開您的裝置</string>
+    <string name="privacy_headline">您的音訊始終留在裝置上</string>
     <string name="privacy_subtitle">錄音、轉錄內容與編輯成果都保存在您的手機上——只有在您主動分享時才會離開。</string>
+    <string name="privacy_telemetry_title">分享匿名使用情況與效能資料</string>
     <string name="privacy_permissions_title">權限</string>
     <string name="privacy_permission_microphone_title">麥克風</string>
     <string name="privacy_permission_microphone_desc">用於錄製音訊。即時轉錄僅在錄音時運作。</string>
@@ -27,7 +28,7 @@
     <string name="privacy_permission_audio_title">音訊檔案</string>
     <string name="privacy_permission_audio_desc">尋找裝置上的音訊檔案，方便您匯入與管理。</string>
     <string name="privacy_permission_internet_title">網際網路</string>
-    <string name="privacy_permission_internet_desc">僅用於下載語音模型。音訊絕不會上傳。</string>
+    <string name="privacy_permission_internet_desc">用於下載語音模型；在 Play 版中，當您選擇開啟時，還會傳送匿名使用情況與診斷資料。音訊絕不會上傳。</string>
     <string name="privacy_manage_permissions">管理權限</string>
     <string name="privacy_policy_link">閱讀隱私權政策</string>
     <string name="licenses_intro">RecorderApp 的誕生受益於眾多開放原始碼軟體。感謝每一位維護者的付出。</string>

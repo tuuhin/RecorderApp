@@ -21,8 +21,11 @@
     <string name="onboarding_smart_transcribe">私密的语音转文字</string>
     <string name="onboarding_smart_live">实时转写</string>
     <string name="onboarding_smart_enhance">语音增强</string>
-    <string name="onboarding_page_smart_desc">转写、字幕与降噪——一切都不会离开您的手机。</string>
+    <string name="onboarding_page_smart_desc">转写、字幕与降噪——您的音频始终留在设备上。</string>
     <string name="onboarding_page_permission_denied_text">部分权限已被拒绝。您可以随时在设置中启用它们。</string>
+    <string name="onboarding_page_consent_title">帮助改进 RecorderApp</string>
+    <string name="onboarding_page_consent_desc">可选。分享匿名使用情况和性能数据，帮助我们解决问题并改进应用。您可以随时在隐私设置中更改。</string>
+    <string name="onboarding_page_consent_checkbox">分享匿名使用情况和性能数据</string>
     <string name="action_get_started">开始使用</string>
     <string name="action_skip">跳过</string>
     <string name="action_previous">上一步</string>
