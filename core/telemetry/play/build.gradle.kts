@@ -8,8 +8,7 @@ android {
 }
 
 dependencies {
-    api(project(":core:telemetry"))
-    implementation(project(":data:datastore"))
+    api(project(":core:telemetry:common"))
     implementation(project(":core:analytics:common"))
     implementation(project(":core:monitoring"))
     implementation(libs.kotlinx.coroutines.core)

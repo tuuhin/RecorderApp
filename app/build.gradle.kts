@@ -167,10 +167,10 @@ dependencies {
     // monitoring
     add("playImplementation", project(":core:monitoring"))
     // telemetry consent
-    implementation(project(":core:telemetry"))
-    add("baseImplementation", project(":data:telemetry-plain"))
-    add("playImplementation", project(":data:telemetry-play"))
-    add("fdroidImplementation", project(":data:telemetry-plain"))
+    implementation(project(":core:telemetry:common"))
+    add("baseImplementation", project(":core:telemetry:plain"))
+    add("playImplementation", project(":core:telemetry:play"))
+    add("fdroidImplementation", project(":core:telemetry:plain"))
     // location
     add("baseImplementation", project(":data:location-plain"))
     add("playImplementation", project(":data:location-play"))

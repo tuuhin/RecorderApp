@@ -1,9 +1,9 @@
 package com.eva.telemetry.play.di
 
 import com.eva.analytics.base.domain.AnalyticsManager
-import com.eva.datastore.domain.repository.PreferencesSettingsRepo
 import com.eva.monitoring.domain.MonitoringManager
 import com.eva.telemetry.domain.TelemetryConsentManager
+import com.eva.telemetry.domain.TelemetryConsentStorage
 import com.eva.telemetry.play.PlayTelemetryConsentManager
 import dagger.Module
 import dagger.Provides
@@ -18,11 +18,11 @@ object TelemetryModule {
     @Provides
     @Singleton
     fun providesTelemetryConsentManager(
-        preferences: PreferencesSettingsRepo,
+        storage: TelemetryConsentStorage,
         analyticsManager: AnalyticsManager,
         monitoringManager: MonitoringManager,
     ): TelemetryConsentManager = PlayTelemetryConsentManager(
-        preferences = preferences,
+        storage = storage,
         analyticsManager = analyticsManager,
         monitoringManager = monitoringManager,
     )

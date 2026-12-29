@@ -1,13 +1,11 @@
 plugins {
     alias(libs.plugins.recorderapp.android.library)
-    alias(libs.plugins.recorderapp.hilt)
 }
 
 android {
-    namespace = "com.eva.telemetry.plain"
+    namespace = "com.eva.telemetry.common"
 }
 
 dependencies {
-    api(project(":core:telemetry"))
     implementation(libs.kotlinx.coroutines.core)
 }

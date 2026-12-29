@@ -25,5 +25,5 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
-    implementation(project(":core:telemetry"))
+    implementation(project(":core:telemetry:common"))
 }

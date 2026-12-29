@@ -18,7 +18,7 @@ dependencies {
     implementation(project(":core:analytics:common"))
 	implementation(project(":core:designsystem"))
     implementation(project(":core:foundation"))
-    implementation(project(":core:telemetry"))
+    implementation(project(":core:telemetry:common"))
     implementation(libs.androidx.lifecycle.runtime.compose)
 	// data
 	implementation(project(":data:datastore"))
