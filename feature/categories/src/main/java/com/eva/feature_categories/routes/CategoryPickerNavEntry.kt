@@ -16,7 +16,7 @@ import com.eva.feature_categories.category_picker.CategoryPickerViewModel
 import com.eva.feature_categories.category_picker.CategoryPickerViewmodelFactory
 import com.eva.navigation.NavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
-import com.eva.navigation.composales.BackArrow
+import com.eva.navigation.composables.BackArrow
 import javax.inject.Inject
 
 internal class CategoryPickerNavEntry @Inject constructor() : NavDestinationBuilder {

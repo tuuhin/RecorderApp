@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -50,6 +48,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.feature_transcriptions.composable.ExportTranscriptionSheet
 import com.eva.feature_transcriptions.composable.SelectTranscriptionModelSheet
 import com.eva.feature_transcriptions.composable.TranscriptionGenerationHeader
@@ -58,13 +58,11 @@ import com.eva.feature_transcriptions.composable.TranscriptionScreenTopAppBar
 import com.eva.feature_transcriptions.state.TranscriptionContentState
 import com.eva.feature_transcriptions.state.TranscriptionGenerationState
 import com.eva.feature_transcriptions.state.TranscriptionsEvents
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import com.eva.transcribe_models.domain.models.STTModel
-import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import com.eva.designsystem.R as UiR
-import com.eva.feature_transcriptions.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -279,11 +277,6 @@ private fun TranscriptionsScreenPreview(
 ) = RecorderAppTheme {
     TranscriptionsScreen(
         contentState = state,
-        navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(UiR.string.back_arrow),
-            )
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

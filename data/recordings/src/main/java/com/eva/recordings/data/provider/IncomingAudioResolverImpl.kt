@@ -10,6 +10,9 @@ import android.util.Log
 import androidx.core.database.getLongOrNull
 import androidx.core.database.getStringOrNull
 import androidx.core.net.toUri
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.recordings.domain.models.IncomingAudioFile
 import com.eva.recordings.domain.provider.IncomingAudioResolver
 import kotlinx.coroutines.CancellationException
@@ -19,6 +22,7 @@ import kotlinx.coroutines.withContext
 
 internal class IncomingAudioResolverImpl(
     private val context: Context,
+    private val analyticsManager: AnalyticsManager,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : MediaStoreAudioIdLookup(context, ioDispatcher), IncomingAudioResolver {
 
@@ -30,6 +34,12 @@ internal class IncomingAudioResolverImpl(
             audioId != null -> IncomingAudioFile.MediaStoreFile(audioId)
             isContentReadable(parsedUri) -> IncomingAudioFile.Unindexed(parsedUri.toString())
             else -> IncomingAudioFile.Unavailable
+        }
+        if (resolved !is IncomingAudioFile.Unavailable) {
+            analyticsManager.track(
+                AnalyticsEvent.ExternalAudioPlay,
+                mapOf(AnalyticsProperty.Source to "external_intent"),
+            )
         }
         Log.d(TAG, "RESOLVED $parsedUri TO $resolved")
         resolved

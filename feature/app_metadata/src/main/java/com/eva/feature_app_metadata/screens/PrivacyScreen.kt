@@ -27,6 +27,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.toShape
@@ -34,7 +36,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -42,17 +46,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.feature_app_metadata.R
-import com.eva.feature_app_metadata.composables.MetadataIconTile
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_app_metadata.R
+import com.eva.feature_app_metadata.composables.MetadataIconTile
+import com.eva.feature_app_metadata.viewmodel.PrivacyUiState
 import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun PrivacyScreen(
     onOpenAppSettings: () -> Unit,
     onOpenPrivacyPolicy: () -> Unit,
+    uiState: PrivacyUiState = PrivacyUiState(),
+    onTelemetryConsentChanged: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier,
     navigation: @Composable () -> Unit = {},
 ) {
@@ -87,6 +94,14 @@ internal fun PrivacyScreen(
         ) {
             item {
                 PrivacyHeader()
+            }
+            if (uiState.isTelemetryAvailable) {
+                item {
+                    TelemetryConsentItem(
+                        enabled = uiState.isTelemetryEnabled,
+                        onEnabledChange = onTelemetryConsentChanged,
+                    )
+                }
             }
             item {
                 Text(
@@ -202,6 +217,47 @@ private fun PrivacyHeader(modifier: Modifier = Modifier) {
 }
 
 @Composable
+private fun TelemetryConsentItem(
+    enabled: Boolean,
+    onEnabledChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val haptics = LocalHapticFeedback.current
+
+    ListItem(
+        leadingContent = {
+            MetadataIconTile {
+                Icon(
+                    painter = painterResource(R.drawable.ic_public),
+                    contentDescription = null,
+                )
+            }
+        },
+        trailingContent = {
+            Switch(
+                checked = enabled,
+                onCheckedChange = null,
+                colors = SwitchDefaults.colors(
+                    checkedTrackColor = MaterialTheme.colorScheme.secondary,
+                    checkedThumbColor = MaterialTheme.colorScheme.onSecondary,
+                ),
+            )
+        },
+        checked = enabled,
+        onCheckedChange = { isChecked ->
+            val feedback = if (isChecked) HapticFeedbackType.ToggleOn else HapticFeedbackType.ToggleOff
+            haptics.performHapticFeedback(feedback)
+            onEnabledChange(isChecked)
+        },
+        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shapes = ListItemDefaults.shapes(),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Text(text = stringResource(R.string.privacy_telemetry_title))
+    }
+}
+
+@Composable
 private fun PermissionsList(modifier: Modifier = Modifier) {
 
     val permissions = remember {
@@ -276,6 +332,10 @@ private fun PrivacyScreenPreview() = RecorderAppTheme {
         PrivacyScreen(
             onOpenAppSettings = {},
             onOpenPrivacyPolicy = {},
+            uiState = PrivacyUiState(
+                isTelemetryAvailable = true,
+                isTelemetryEnabled = false,
+            ),
         )
     }
 }

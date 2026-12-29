@@ -1,19 +1,24 @@
 package com.eva.feature_player.viewmodel
 
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_player.state.ControllerEvents
 import com.eva.feature_player.state.PlayerEvents
 import com.eva.player.domain.AudioFilePlayer
 import com.eva.player.domain.model.PlayerMetaData
+import com.eva.player.domain.model.PlayerPlayBackSpeed
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.state.PlayerTrackUIState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.provider.PlayerFileProvider
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlin.time.Duration
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,6 +40,7 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
     @Assisted private val mediaURI: String?,
     private val fileProvider: PlayerFileProvider,
     private val player: AudioFilePlayer,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     private val _trackController = PlayerTrackUIState()
@@ -89,6 +95,15 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
             }
 
             ControllerEvents.OnRemoveController -> {
+                val track = trackData.value
+                val isActiveOrProgressed = isPlayerPlaying.value ||
+                    (track.current > Duration.ZERO && track.current < track.total)
+                if (isActiveOrProgressed) {
+                    analyticsManager.track(
+                        event = AnalyticsEvent.PlaybackStopped,
+                        properties = mapOf(AnalyticsProperty.Source to "player"),
+                    )
+                }
                 _controllerSetUp?.cancel()
                 player.cleanUp()
             }
@@ -97,17 +112,65 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
 
     fun onPlayerEvents(event: PlayerEvents) {
         when (event) {
-            PlayerEvents.OnPausePlayer -> viewModelScope.launch { player.pausePlayer() }
-            PlayerEvents.OnStartPlayer -> viewModelScope.launch { player.startOrResumePlayer() }
-            is PlayerEvents.OnForwardByNDuration ->
+            PlayerEvents.OnPausePlayer -> viewModelScope.launch {
+                player.pausePlayer()
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackPaused,
+                    properties = mapOf(AnalyticsProperty.Source to "player"),
+                )
+            }
+
+            PlayerEvents.OnStartPlayer -> viewModelScope.launch {
+                val track = trackData.value
+                val isStarted = track.current <= Duration.ZERO || track.current >= track.total
+                player.startOrResumePlayer()
+                analyticsManager.track(
+                    event = if (isStarted) AnalyticsEvent.PlaybackStarted
+                    else AnalyticsEvent.PlaybackResumed,
+                    properties = mapOf(AnalyticsProperty.Source to "player"),
+                )
+            }
+
+            is PlayerEvents.OnForwardByNDuration -> {
                 player.seekPlayerByNDuration(duration = event.duration)
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackSeeked,
+                    properties = mapOf(AnalyticsProperty.Action to "forward"),
+                )
+            }
 
-            is PlayerEvents.OnRewindByNDuration ->
+            is PlayerEvents.OnRewindByNDuration -> {
                 player.seekPlayerByNDuration(duration = event.duration, rewind = true)
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackSeeked,
+                    properties = mapOf(AnalyticsProperty.Action to "rewind"),
+                )
+            }
 
-            is PlayerEvents.OnPlayerSpeedChange -> player.setPlayBackSpeed(event.speed)
-            is PlayerEvents.OnRepeatModeChange -> player.setPlayLooping(event.canRepeat)
-            PlayerEvents.OnMutePlayer -> player.onMuteDevice()
+            is PlayerEvents.OnPlayerSpeedChange -> {
+                player.setPlayBackSpeed(event.speed)
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackSpeedChanged,
+                    properties = mapOf(AnalyticsProperty.Speed to event.speed.analyticsName()),
+                )
+            }
+
+            is PlayerEvents.OnRepeatModeChange -> {
+                player.setPlayLooping(event.canRepeat)
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackRepeatModeToggled,
+                    properties = mapOf(AnalyticsProperty.Enabled to event.canRepeat),
+                )
+            }
+
+            PlayerEvents.OnMutePlayer -> {
+                val isEnabled = !playerMetaData.value.isMuted
+                player.onMuteDevice()
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackMuteToggled,
+                    properties = mapOf(AnalyticsProperty.Enabled to isEnabled),
+                )
+            }
 
             //seeking the player
             is PlayerEvents.OnSeekingPlayer -> viewModelScope.launch {
@@ -116,7 +179,13 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
 
             PlayerEvents.OnSeekEndPlayer -> viewModelScope.launch {
                 _trackController.onInteractionFinished(
-                    onSeekComplete = { player.onSeekDuration(it) },
+                    onSeekComplete = {
+                        player.onSeekDuration(it)
+                        analyticsManager.track(
+                            event = AnalyticsEvent.PlaybackSeeked,
+                            properties = mapOf(AnalyticsProperty.Action to "slider"),
+                        )
+                    },
                 )
             }
         }
@@ -133,6 +202,10 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
 
             val result = player.preparePlayer(fileModel)
             result.onFailure { error ->
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackFailed,
+                    properties = mapOf(AnalyticsProperty.Reason to "prepare_failed"),
+                )
                 val message = error.message ?: ""
                 uiEvent.emit(UIEvents.ShowSnackBar(message))
             }
@@ -149,6 +222,17 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
         val file = result.getOrNull() ?: return@launch
         // error is not captured here
         _currentFile.update { file }
+    }
+
+
+    private fun PlayerPlayBackSpeed.analyticsName(): String = when (this) {
+        PlayerPlayBackSpeed.VerySlow -> "very_slow"
+        PlayerPlayBackSpeed.Slow -> "slow"
+        PlayerPlayBackSpeed.Normal -> "normal"
+        PlayerPlayBackSpeed.Fast -> "fast"
+        PlayerPlayBackSpeed.VeryFast -> "very_fast"
+        PlayerPlayBackSpeed.VeryVeryFast -> "very_very_fast"
+        is PlayerPlayBackSpeed.CustomSpeed -> "custom"
     }
 
     override fun onCleared() {

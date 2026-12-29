@@ -57,10 +57,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
-import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_recordings.R
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.foundation.time.LocalTimeFormats
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import kotlinx.datetime.format
@@ -174,7 +174,7 @@ internal fun RecordingCard(
                     text = music.durationAsLocaltime.format(LocalTimeFormats.NOTIFICATION_TIMER_TIME_FORMAT),
                     style = MaterialTheme.typography.bodyMediumEmphasized,
                     color = MaterialTheme.colorScheme.onBackground,
-                    fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                    fontFamily = LocalAppExternalFonts.current.splineSansMono,
                 )
                 AnimatedVisibility(
                     visible = isSelectable && otherAppText != null,

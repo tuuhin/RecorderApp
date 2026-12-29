@@ -15,6 +15,8 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.notifications.domain.NotificationConstants
 import com.eva.recordings.domain.tasks.RemoveTrashRecordingTask
 import dagger.assisted.Assisted
@@ -26,6 +28,7 @@ class RemoveTrashRecordingWorker @AssistedInject constructor(
     @Assisted private val context: Context,
     @Assisted private val params: WorkerParameters,
     private val task: RemoveTrashRecordingTask,
+    private val analyticsManager: AnalyticsManager,
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
@@ -42,11 +45,10 @@ class RemoveTrashRecordingWorker @AssistedInject constructor(
             ),
         )
         val result = task.invoke()
-        return if (result.isSuccess)
-            Result.success(
-                workDataOf(WorkerParams.REMOVE_TRASH_RECORDING_SUCCESS_KEY to "EXECUTED SUCCESSFULLY"),
-            )
-        else {
+        return if (result.isSuccess) {
+            analyticsManager.track(event = AnalyticsEvent.TrashCleanupCompleted)
+            Result.success(workDataOf(WorkerParams.REMOVE_TRASH_RECORDING_SUCCESS_KEY to "EXECUTED SUCCESSFULLY"))
+        } else {
             val err = result.exceptionOrNull()
             val message = err?.message ?: "SOME ERROR OCCURRED"
             Result.failure(

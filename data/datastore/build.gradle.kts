@@ -14,4 +14,5 @@ dependencies {
 	implementation(libs.androidx.datastore.preferences)
 	//local
     implementation(project(":core:foundation"))
+    api(project(":core:telemetry:common"))
 }

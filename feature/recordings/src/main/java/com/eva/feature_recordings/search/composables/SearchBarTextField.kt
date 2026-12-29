@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MicNone
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,13 +31,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
-import com.eva.feature_recordings.search.contracts.RecognizeWithSpeechContract
 import com.eva.feature_recordings.R
+import com.eva.feature_recordings.search.contracts.RecognizeWithSpeechContract
+import com.eva.designsystem.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,7 +86,7 @@ internal fun SearchBarTextField(
                     enabled = hasPermission,
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.MicNone,
+                        painter = painterResource(UiR.drawable.ic_mic_none),
                         contentDescription = stringResource(R.string.voice_recognizer),
                     )
                 }

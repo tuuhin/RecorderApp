@@ -21,6 +21,7 @@ dependencies {
 	implementation(project(":core:designsystem"))
 	implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:analytics:common"))
 	implementation(project(":data:categories"))
 	implementation(project(":data:recordings"))
 }

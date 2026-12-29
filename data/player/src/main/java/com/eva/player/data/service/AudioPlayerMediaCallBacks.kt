@@ -11,6 +11,9 @@ import androidx.media3.session.CommandButton
 import androidx.media3.session.MediaSession
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionResult
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.player.data.MediaPlayerConstants
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
@@ -19,7 +22,10 @@ import com.google.common.util.concurrent.ListenableFuture
 private const val TAG = "PLAYER_MEDIA_CALLBACK"
 
 @OptIn(UnstableApi::class)
-internal class AudioPlayerMediaCallBacks(private val context: Context) : MediaSession.Callback {
+internal class AudioPlayerMediaCallBacks(
+    private val context: Context,
+    private val analyticsManager: AnalyticsManager,
+) : MediaSession.Callback {
 
     override fun onConnect(session: MediaSession, controller: MediaSession.ControllerInfo)
         : MediaSession.ConnectionResult {
@@ -74,6 +80,21 @@ internal class AudioPlayerMediaCallBacks(private val context: Context) : MediaSe
         }
     }
 
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+    override fun onPlayerCommandRequest(
+        session: MediaSession,
+        controller: MediaSession.ControllerInfo,
+        playerCommand: Int,
+    ): Int {
+        if (playerCommand == Player.COMMAND_PLAY_PAUSE && controller == session.mediaNotificationControllerInfo) {
+            analyticsManager.track(
+                event = AnalyticsEvent.PlaybackNotificationAction,
+                properties = mapOf(AnalyticsProperty.Action to "play_pause"),
+            )
+        }
+        return super.onPlayerCommandRequest(session, controller, playerCommand)
+    }
+
     override fun onCustomCommand(
         session: MediaSession,
         controller: MediaSession.ControllerInfo,
@@ -82,6 +103,10 @@ internal class AudioPlayerMediaCallBacks(private val context: Context) : MediaSe
     ): ListenableFuture<SessionResult> {
         when (customCommand.customAction) {
             PlayerSessionCommands.FORWARD_BY_1SEC -> {
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackNotificationAction,
+                    properties = mapOf(AnalyticsProperty.Action to "forward"),
+                )
                 val player = session.player
                 // ensuring we are in limits
                 val durationMs = player.duration.takeIf { it != C.TIME_UNSET && it > 0 }
@@ -91,6 +116,10 @@ internal class AudioPlayerMediaCallBacks(private val context: Context) : MediaSe
             }
 
             PlayerSessionCommands.REWIND_BY_1SEC -> {
+                analyticsManager.track(
+                    event = AnalyticsEvent.PlaybackNotificationAction,
+                    properties = mapOf(AnalyticsProperty.Action to "rewind"),
+                )
                 val newPos = session.player.currentPosition - 1000
                 val finalSeekPos = if (newPos >= 0L) newPos else 0L
                 session.player.seekTo(finalSeekPos)

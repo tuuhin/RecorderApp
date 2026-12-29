@@ -30,18 +30,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.eva.bookmarks.domain.AudioBookmarkModel
+import com.eva.feature_player.R
 import com.eva.feature_player.bookmarks.state.BookMarkEvents
 import com.eva.feature_player.bookmarks.state.CreateBookmarkState
 import com.eva.feature_player.state.PlayerEvents
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.composables.PlayerDurationText
 import com.eva.player_shared.util.PlayerGraphData
-import com.eva.designsystem.theme.DownloadableFonts
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import com.eva.designsystem.R as UiR
-import com.eva.feature_player.R
 
 @Composable
 internal fun AudioPlayerScreenContent(
@@ -71,7 +71,7 @@ internal fun AudioPlayerScreenContent(
     ) {
         PlayerDurationText(
             track = trackData,
-            fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+            fontFamily = LocalAppExternalFonts.current.splineSansMono,
             modifier = Modifier.align(Alignment.TopCenter),
         )
         Column(
@@ -90,7 +90,7 @@ internal fun AudioPlayerScreenContent(
                     isSwipeToScrollEnabled = true,
                     onSeek = { amount -> onPlayerEvents(PlayerEvents.OnSeekingPlayer(amount)) },
                     onSeekEnd = { onPlayerEvents(PlayerEvents.OnSeekEndPlayer) },
-                    timelineFontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                    timelineFontFamily = LocalAppExternalFonts.current.splineSansMono,
                     shape = MaterialTheme.shapes.large,
                     contentPadding = PaddingValues(
                         horizontal = dimensionResource(UiR.dimen.graph_card_horizontal),

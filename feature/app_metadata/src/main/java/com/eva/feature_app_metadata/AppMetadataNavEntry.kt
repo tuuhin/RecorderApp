@@ -4,6 +4,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.RawRes
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
@@ -19,9 +21,10 @@ import com.eva.feature_app_metadata.screens.PrivacyScreen
 import com.eva.feature_app_metadata.utils.AppIntentActions
 import com.eva.feature_app_metadata.utils.AppIntentLauncherContract
 import com.eva.feature_app_metadata.utils.AppIntentRequest
+import com.eva.feature_app_metadata.viewmodel.PrivacyViewModel
 import com.eva.navigation.AppMetadataNavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
-import com.eva.navigation.composales.BackArrow
+import com.eva.navigation.composables.BackArrow
 import com.mikepenz.aboutlibraries.ui.compose.android.produceLibraries
 
 class AppMetadataNavEntry(@RawRes private val licensesRawRes: Int) : NavDestinationBuilder {
@@ -94,6 +97,8 @@ class AppMetadataNavEntry(@RawRes private val licensesRawRes: Int) : NavDestinat
                 AppIntentLauncherContract(),
                 onResult = { },
             )
+            val viewModel: PrivacyViewModel = hiltViewModel()
+            val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
             CompositionLocalProvider(
                 LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
@@ -101,6 +106,8 @@ class AppMetadataNavEntry(@RawRes private val licensesRawRes: Int) : NavDestinat
                 PrivacyScreen(
                     onOpenAppSettings = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_APP_SETTINGS)) },
                     onOpenPrivacyPolicy = { launcher.launch(AppIntentRequest(AppIntentActions.OPEN_PRIVACY_POLICY)) },
+                    uiState = uiState,
+                    onTelemetryConsentChanged = viewModel::onTelemetryConsentChanged,
                     navigation = { BackArrow(backStack) },
                 )
             }

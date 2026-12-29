@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_metadata_about_title">Tentang</string>
-    <string name="app_metadata_tagline">Rekam, transkripsikan, dan tingkatkan — semuanya tetap di perangkat Anda.</string>
+    <string name="app_metadata_tagline">Rekam, transkripsikan, dan tingkatkan — audio Anda tetap di perangkat Anda.</string>
     <string name="app_metadata_version_format">v%1$s</string>
     <string name="app_metadata_share_app">Bagikan aplikasi</string>
     <string name="app_metadata_crafted_by">Dibuat oleh</string>
@@ -14,8 +14,9 @@
     <string name="help_report_a_problem">Laporkan masalah</string>
     <string name="help_when_you_ask">Saat Anda bertanya</string>
     <string name="help_include_device_info">Sertakan info perangkat</string>
-    <string name="privacy_headline">Tidak ada yang meninggalkan perangkat Anda</string>
+    <string name="privacy_headline">Audio Anda tetap di perangkat Anda</string>
     <string name="privacy_subtitle">Rekaman, transkripsi, dan hasil edit tetap di ponsel Anda — hanya terkirim saat Anda membagiknya.</string>
+    <string name="privacy_telemetry_title">Bagikan data penggunaan dan performa anonim</string>
     <string name="privacy_permissions_title">Izin</string>
     <string name="privacy_permission_microphone_title">Mikrofon</string>
     <string name="privacy_permission_microphone_desc">Merekam audio. Transkripsi langsung hanya mendengarkan saat Anda merekam.</string>
@@ -28,7 +29,7 @@
     <string name="privacy_permission_audio_title">File audio</string>
     <string name="privacy_permission_audio_desc">Menemukan file audio di perangkat Anda agar dapat diimpor dan dikelola.</string>
     <string name="privacy_permission_internet_title">Internet</string>
-    <string name="privacy_permission_internet_desc">Hanya digunakan untuk mengunduh model suara. Audio tidak pernah diunggah.</string>
+    <string name="privacy_permission_internet_desc">Mengunduh model suara dan, di versi Play saat Anda menyetujuinya, mengirim data penggunaan dan diagnostik anonim. Audio tidak pernah diunggah.</string>
     <string name="privacy_manage_permissions">Kelola izin</string>
     <string name="privacy_policy_link">Baca kebijakan privasi</string>
     <string name="licenses_intro">RecorderApp dibangun di atas bahu perangkat lunak sumber terbuka. Terima kasih kepada semua pengelola di luar sana.</string>

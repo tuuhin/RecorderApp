@@ -6,7 +6,6 @@
     <string name="menu_option_share">Teilen</string>
     <string name="menu_more_rename">Umbenennen</string>
     <string name="meta_data_sheet_heading">Details</string>
-    <string name="player_action_add_bookmark">Lesezeichen</string>
     <string name="player_action_show_bookmarks">Liste anzeigen</string>
     <string name="audio_metadata_sample_rate_title">Abtastrate</string>
     <string name="audio_metadata_path_title">Pfad</string>

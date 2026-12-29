@@ -6,7 +6,6 @@
     <string name="menu_option_share">공유</string>
     <string name="menu_more_rename">이름 변경</string>
     <string name="meta_data_sheet_heading">상세 정보</string>
-    <string name="player_action_add_bookmark">북마크</string>
     <string name="player_action_show_bookmarks">목록 보기</string>
     <string name="audio_metadata_sample_rate_title">샘플 레이트</string>
     <string name="audio_metadata_path_title">경로</string>

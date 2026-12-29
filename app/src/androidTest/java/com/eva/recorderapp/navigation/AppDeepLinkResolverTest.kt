@@ -8,6 +8,7 @@ import androidx.navigation3.runtime.deeplink.UriDeepLinkMatcher
 import androidx.navigation3.runtime.deeplink.actionFilter
 import androidx.navigation3.runtime.deeplink.withBackStack
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNotNull
@@ -22,22 +23,25 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class AppDeepLinkResolverTest {
 
+    private val packageName = InstrumentationRegistry.getInstrumentation().targetContext.packageName
+    private val baseUri = NavDeepLinks.baseUri(packageName)
+
     private val resolver = AppDeepLinkResolver(
         setOf(
             UriDeepLinkMatcher(
-                uriPattern = DeepLinkUri(NavDeepLinks.RECORDER_DESTINATION_PATTERN),
+                uriPattern = DeepLinkUri(NavDeepLinks.recorderDestinationPattern(packageName)),
                 serializer = serializer<NavDestinations.VoiceRecorder>(),
                 filters = listOf(DeepLinkMatcher.actionFilter(Intent.ACTION_VIEW)),
             ).withBackStack { matchResult -> listOf(matchResult.key) },
             UriDeepLinkMatcher(
-                uriPattern = DeepLinkUri(NavDeepLinks.RECORDING_DESTINATION_PATTERN),
+                uriPattern = DeepLinkUri(NavDeepLinks.recordingDestinationPattern(packageName)),
                 serializer = serializer<NavDestinations.VoiceRecordings>(),
                 filters = listOf(DeepLinkMatcher.actionFilter(Intent.ACTION_VIEW)),
             ).withBackStack { matchResult ->
                 listOf(NavDestinations.VoiceRecorder, matchResult.key)
             },
             UriDeepLinkMatcher(
-                uriPattern = DeepLinkUri(NavDeepLinks.PLAYER_DESTINATION_PATTERN),
+                uriPattern = DeepLinkUri(NavDeepLinks.playerDestinationPattern(packageName)),
                 serializer = serializer<PlayerNavDestinations.AudioPlayerRoute>(),
                 filters = listOf(DeepLinkMatcher.actionFilter(Intent.ACTION_VIEW)),
             ).withBackStack { matchResult ->
@@ -49,7 +53,7 @@ class AppDeepLinkResolverTest {
 
     @Test
     fun recorder_home_pattern_resolves_to_recorder_route() {
-        val match = resolver.match(viewIntent("app://com.eva.recorderapp"))
+        val match = resolver.match(viewIntent(baseUri))
 
         assertThat(match?.key).isNotNull().isEqualTo(NavDestinations.VoiceRecorder)
         assertThat(match?.backStack).isNotNull().isEqualTo(listOf(NavDestinations.VoiceRecorder))
@@ -57,7 +61,7 @@ class AppDeepLinkResolverTest {
 
     @Test
     fun recordings_pattern_resolves_to_recordings_route() {
-        val match = resolver.match(viewIntent("app://com.eva.recorderapp/recordings"))
+        val match = resolver.match(viewIntent("$baseUri/recordings"))
 
         assertThat(match?.key).isNotNull().isEqualTo(NavDestinations.VoiceRecordings)
         assertThat(match?.backStack).isNotNull()
@@ -67,7 +71,7 @@ class AppDeepLinkResolverTest {
     @Test
     fun player_pattern_decodes_arguments() {
         val player = PlayerNavDestinations.AudioPlayerRoute(audioId = 42, appActionsEnabled = true)
-        val match = resolver.match(viewIntent("app://com.eva.recorderapp/player/42?show_actions=true"))
+        val match = resolver.match(viewIntent(NavDeepLinks.audioPlayerDestinationUri(packageName, 42)))
         assertThat(match?.key).isNotNull().isEqualTo(player)
         assertThat(match?.backStack).isNotNull()
             .isEqualTo(listOf(NavDestinations.VoiceRecorder, player))
@@ -81,7 +85,7 @@ class AppDeepLinkResolverTest {
 
     @Test
     fun non_view_action_does_not_match() {
-        val result = resolver.match(Intent(Intent.ACTION_MAIN, Uri.parse("app://com.eva.recorderapp")))
+        val result = resolver.match(Intent(Intent.ACTION_MAIN, Uri.parse(baseUri)))
         assertThat(result).isNotNull()
     }
 

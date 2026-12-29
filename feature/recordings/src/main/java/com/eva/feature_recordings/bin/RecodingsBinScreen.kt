@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -44,6 +41,7 @@ import com.eva.feature_recordings.bin.state.SelectableTrashRecordings
 import com.eva.feature_recordings.bin.state.TrashRecordingScreenEvent
 import com.eva.feature_recordings.composable.MediaAccessPermissionWrapper
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import com.eva.recordings.domain.models.TrashRecordingModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -113,6 +111,8 @@ internal fun RecordingsBinScreen(
             MediaAccessPermissionWrapper(
                 onLoadRecordings = { onEvent(TrashRecordingScreenEvent.PopulateTrashRecordings) },
                 modifier = Modifier.fillMaxSize(),
+                onMediaPermissionRequested = { onEvent(TrashRecordingScreenEvent.OnMediaPermissionRequested) },
+                onMediaPermissionResult = { onEvent(TrashRecordingScreenEvent.OnMediaPermissionResult(it)) },
             ) {
                 TrashRecordingsInteractiveList(
                     isRecordingsLoaded = isRecordingsLoaded,
@@ -157,11 +157,6 @@ private fun RecordingsBinScreenPreview(
         isRecordingsLoaded = true,
         recordings = recordings,
         onEvent = {},
-        navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = "",
-            )
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

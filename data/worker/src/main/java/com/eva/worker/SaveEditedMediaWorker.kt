@@ -18,6 +18,9 @@ import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.notifications.domain.NotificationConstants
 import com.eva.recordings.domain.tasks.SaveEditMediaItemTask
 import dagger.assisted.Assisted
@@ -34,44 +37,69 @@ class SaveEditedMediaWorker @AssistedInject constructor(
     @Assisted private val context: Context,
     @Assisted private val params: WorkerParameters,
     private val task: SaveEditMediaItemTask,
+    private val analyticsManager: AnalyticsManager,
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
         val inputData = params.inputData
 
         val fileUri = inputData.getString(WorkerParams.WORK_DATA_FILE_URI)
-            ?: return Result.failure(
+        if (fileUri == null) {
+            analyticsManager.track(
+                event = AnalyticsEvent.EditorFailed,
+                properties = mapOf(AnalyticsProperty.Reason to "invalid_input"),
+            )
+            return Result.failure(
                 workDataOf(
                     WorkerParams.WORK_DATA_REQUIRED_ITEMS_NOT_FOUND to
                         WorkerParams.WORK_DATA_SAVE_EDITED_ITEM_FILE_URI_NOT_PROVIDED,
                 ),
             )
+        }
 
         val fileName = inputData.getString(WorkerParams.WORK_DATA_FILE_NAME)
-            ?: return Result.failure(
+        if (fileName == null) {
+            analyticsManager.track(
+                event = AnalyticsEvent.EditorFailed,
+                properties = mapOf(AnalyticsProperty.Reason to "invalid_input"),
+            )
+            return Result.failure(
                 workDataOf(
                     WorkerParams.WORK_DATA_REQUIRED_ITEMS_NOT_FOUND to
                         WorkerParams.WORK_DATA_SAVE_EDITED_ITEM_FILE_NAME_NOT_PROVIDED,
                 ),
             )
+        }
 
         val mimeType = inputData.getString(WorkerParams.WORK_DATA_FILE_MIME_TYPE)
-            ?: return Result.failure(
+        if (mimeType == null) {
+            analyticsManager.track(
+                event = AnalyticsEvent.EditorFailed,
+                properties = mapOf(AnalyticsProperty.Reason to "invalid_input"),
+            )
+            return Result.failure(
                 workDataOf(
                     WorkerParams.WORK_DATA_REQUIRED_ITEMS_NOT_FOUND to
                         WorkerParams.WORK_DATA_SAVE_EDITED_ITEM_FILE_NAME_NOT_PROVIDED,
                 ),
             )
+        }
 
         return try {
             val file = fileUri.toUri().toFile()
 
-            if (!file.exists()) return Result.failure(
-                workDataOf(
-                    WorkerParams.WORK_DATA_REQUIRED_ITEMS_NOT_FOUND to
-                        WorkerParams.WORK_DATA_SAVE_EDITED_ITEM_FILE_INVALID,
-                ),
-            )
+            if (!file.exists()) {
+                analyticsManager.track(
+                    event = AnalyticsEvent.EditorFailed,
+                    properties = mapOf(AnalyticsProperty.Reason to "invalid_input"),
+                )
+                return Result.failure(
+                    workDataOf(
+                        WorkerParams.WORK_DATA_REQUIRED_ITEMS_NOT_FOUND to
+                            WorkerParams.WORK_DATA_SAVE_EDITED_ITEM_FILE_INVALID,
+                    ),
+                )
+            }
 
             val result = task.invoke(fileName, mimeType) { contentUri ->
                 copyStreamData(
@@ -86,6 +114,7 @@ class SaveEditedMediaWorker @AssistedInject constructor(
             }
             result.fold(
                 onSuccess = {
+                    analyticsManager.track(AnalyticsEvent.EditorSaved)
                     val isSuccess = removeTransformsFile(file)
                     Log.d(TAG, "REMOVING FILE AFTER COPY :$isSuccess")
                     Result.success(
@@ -96,6 +125,10 @@ class SaveEditedMediaWorker @AssistedInject constructor(
                     )
                 },
                 onFailure = { exception ->
+                    analyticsManager.track(
+                        event = AnalyticsEvent.EditorFailed,
+                        properties = mapOf(AnalyticsProperty.Reason to "save_failed"),
+                    )
                     val message = exception.message ?: "Unknown"
                     Result.failure(
                         workDataOf(WorkerParams.WORK_SAVE_EDITED_ITEM_FAILED to message),
@@ -104,6 +137,10 @@ class SaveEditedMediaWorker @AssistedInject constructor(
             )
         } catch (e: Exception) {
             if (e is CancellationException) throw e
+            analyticsManager.track(
+                event = AnalyticsEvent.EditorFailed,
+                properties = mapOf(AnalyticsProperty.Reason to "save_failed"),
+            )
             val message = e.message ?: "Unknown"
             Result.failure(
                 workDataOf(WorkerParams.WORK_SAVE_EDITED_ITEM_FAILED to message),

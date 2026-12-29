@@ -1,6 +1,11 @@
 package com.eva.player_shared
 
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.foundation.result.Resource
 import com.eva.interactions.domain.AppShortcutFacade
 import com.eva.interactions.domain.ShareRecordingsUtil
@@ -8,8 +13,6 @@ import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
 import com.eva.player_shared.state.ContentLoadState
 import com.eva.recordings.domain.models.AudioFileModel
 import com.eva.recordings.domain.provider.RecordingsSecondaryDataProvider
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.use_case.usecases.PlayerFileProviderFromIdUseCase
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
@@ -37,6 +40,7 @@ class PlayerMetadataViewmodel @AssistedInject constructor(
     private val metadataProvider: RecordingsSecondaryDataProvider,
     private val shareRecording: ShareRecordingsUtil,
     private val shortcutFacade: AppShortcutFacade,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     private val _currentAudio = MutableStateFlow<AudioFileModel?>(null)
@@ -103,8 +107,17 @@ class PlayerMetadataViewmodel @AssistedInject constructor(
     }
 
     private fun shareCurrentAudioFile() = viewModelScope.launch {
-        _currentAudio.value?.let(shareRecording::shareAudioFile) ?: run {
+        val audio = _currentAudio.value
+        if (audio == null) {
             uiEvent.emit(UIEvents.ShowToast("Cannot share audio file"))
+            return@launch
+        }
+        val result = shareRecording.shareAudioFile(audio)
+        if (result is Resource.Success) {
+            analyticsManager.track(
+                AnalyticsEvent.RecordingShared,
+                mapOf(AnalyticsProperty.Source to "player"),
+            )
         }
     }
 

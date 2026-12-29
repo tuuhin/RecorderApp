@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -44,14 +42,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.RecordingCategoryModel
-import com.eva.feature_categories.CategoriesPreviewFakes
-import com.eva.feature_categories.mapper.colorResource
-import com.eva.feature_categories.mapper.painter
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
+import com.eva.feature_categories.CategoriesPreviewFakes
 import com.eva.feature_categories.R
+import com.eva.feature_categories.mapper.colorResource
+import com.eva.feature_categories.mapper.painter
+import com.eva.designsystem.R as UiR
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -139,7 +137,7 @@ internal fun ExtendedCategoryCard(
                     ),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.MoreVert,
+                        painter = painterResource(UiR.drawable.ic_more_vert),
                         contentDescription = stringResource(UiR.string.menu_more_option),
                     )
                 }

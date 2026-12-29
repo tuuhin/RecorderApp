@@ -11,10 +11,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerRounding
 import androidx.compose.foundation.shape.PolygonShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SheetValue
@@ -44,7 +41,6 @@ import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.animation.sharedTransitionSkipChildPosition
 import com.eva.designsystem.animation.sharedTransitionSkipChildSize
-import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.editor.domain.model.AudioClipConfig
@@ -57,6 +53,8 @@ import com.eva.feature_editor.composables.TransformBottomSheet
 import com.eva.feature_editor.event.EditorScreenEvent
 import com.eva.feature_editor.event.TransformationState
 import com.eva.feature_editor.undoredo.UndoRedoState
+import com.eva.fontsprovider.common.LocalAppExternalFonts
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.composables.AudioFileNotFoundBox
 import com.eva.player_shared.composables.ContentLoadStatePreviewParams
@@ -160,7 +158,7 @@ internal fun AudioEditorScreen(
                         if (track.allPositiveAndFinite) track
                         else PlayerTrackData(Duration.ZERO, model.duration)
                     },
-                    fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                    fontFamily = LocalAppExternalFonts.current.splineSansMono,
                     modifier = Modifier.align(Alignment.TopCenter),
                 )
                 Column(
@@ -240,10 +238,7 @@ private fun AudioEditorScreenPreview(
         clipConfig = AudioClipConfig(end = 10.seconds),
         onEvent = {},
         navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = "",
-            )
+            BackArrowIconPlaceholder()
         },
     )
 }

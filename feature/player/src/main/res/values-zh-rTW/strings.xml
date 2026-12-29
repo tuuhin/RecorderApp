@@ -6,7 +6,6 @@
     <string name="menu_option_share">分享</string>
     <string name="menu_more_rename">重新命名</string>
     <string name="meta_data_sheet_heading">詳細資料</string>
-    <string name="player_action_add_bookmark">新增書籤</string>
     <string name="player_action_show_bookmarks">顯示清單</string>
     <string name="audio_metadata_sample_rate_title">取樣率</string>
     <string name="audio_metadata_path_title">路徑</string>

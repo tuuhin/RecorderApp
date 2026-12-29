@@ -3,15 +3,18 @@ package com.eva.feature_player.bookmarks
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.ui.text.TextRange
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.bookmarks.domain.AudioBookmarkModel
 import com.eva.bookmarks.domain.provider.RecordingBookmarksProvider
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_player.bookmarks.state.BookMarkEvents
 import com.eva.feature_player.bookmarks.state.CreateBookmarkState
 import com.eva.foundation.result.Resource
 import com.eva.foundation.time.roundToClosestSeconds
 import com.eva.interactions.domain.ShareRecordingsUtil
-import com.eva.designsystem.viewmodel.AppViewModel
-import com.eva.designsystem.viewmodel.UIEvents
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -34,6 +37,7 @@ internal class BookMarksViewModel @AssistedInject constructor(
     @Assisted private val audioId: Long,
     private val bookmarksProvider: RecordingBookmarksProvider,
     private val sharingUtil: ShareRecordingsUtil,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     private val _createOrEditBookMarkState = MutableStateFlow(CreateBookmarkState())
@@ -119,7 +123,13 @@ internal class BookMarksViewModel @AssistedInject constructor(
                     uiEvent.emit(UIEvents.ShowToast(message))
                 }
 
-                is Resource.Success -> _createOrEditBookMarkState.update { CreateBookmarkState() }
+                is Resource.Success -> {
+                    analyticsManager.track(
+                        event = AnalyticsEvent.BookmarkCreated,
+                        properties = mapOf(AnalyticsProperty.Source to "player"),
+                    )
+                    _createOrEditBookMarkState.update { CreateBookmarkState() }
+                }
 
                 else -> {}
             }
@@ -136,7 +146,13 @@ internal class BookMarksViewModel @AssistedInject constructor(
                     uiEvent.emit(UIEvents.ShowToast(message))
                 }
 
-                is Resource.Success -> _createOrEditBookMarkState.update { CreateBookmarkState() }
+                is Resource.Success -> {
+                    analyticsManager.track(
+                        event = AnalyticsEvent.BookmarkRenamed,
+                        properties = mapOf(AnalyticsProperty.Source to "player"),
+                    )
+                    _createOrEditBookMarkState.update { CreateBookmarkState() }
+                }
 
                 else -> {}
             }
@@ -147,12 +163,20 @@ internal class BookMarksViewModel @AssistedInject constructor(
         viewModelScope.launch {
             // bookmarks should be lesser than recorderTime
             val bookMarkTime = listOf(bookmarkModel)
-            val result = bookmarksProvider.deleteBookMarks(bookMarkTime)
             //show save toast
-            if (result is Resource.Error) {
-                val err = result.error
-                val message = result.message ?: err.message ?: "Cannot add bookmark"
-                uiEvent.emit(UIEvents.ShowToast(message))
+            when (val result = bookmarksProvider.deleteBookMarks(bookMarkTime)) {
+                is Resource.Success -> analyticsManager.track(
+                    event = AnalyticsEvent.BookmarkDeleted,
+                    properties = mapOf(AnalyticsProperty.Source to "player"),
+                )
+
+                is Resource.Error -> {
+                    val err = result.error
+                    val message = result.message ?: err.message ?: "Cannot add bookmark"
+                    uiEvent.emit(UIEvents.ShowToast(message))
+                }
+
+                else -> {}
             }
         }
     }
@@ -163,11 +187,19 @@ internal class BookMarksViewModel @AssistedInject constructor(
             return@launch
         }
 
-        val result = sharingUtil.shareBookmarksCsv(bookMarks)
-        if (result is Resource.Error) {
-            val err = result.error
-            val message = result.message ?: err.message ?: "Cannot add bookmark"
-            uiEvent.emit(UIEvents.ShowToast(message))
+        when (val result = sharingUtil.shareBookmarksCsv(bookMarks)) {
+            is Resource.Success -> analyticsManager.track(
+                event = AnalyticsEvent.BookmarksExported,
+                properties = mapOf(AnalyticsProperty.Count to bookMarks.size),
+            )
+
+            is Resource.Error -> {
+                val err = result.error
+                val message = result.message ?: err.message ?: "Cannot add bookmark"
+                uiEvent.emit(UIEvents.ShowToast(message))
+            }
+
+            else -> {}
         }
     }
 }

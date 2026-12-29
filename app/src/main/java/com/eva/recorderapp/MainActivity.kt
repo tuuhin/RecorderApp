@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
@@ -26,9 +27,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import com.eva.designsystem.activity.animateOnExit
-import com.eva.feature_apperance.AppearanceSettingsViewModel
-import com.eva.feature_apperance.models.isDark
-import com.eva.feature_apperance.state.UIAppearanceSettingsModel
+import com.eva.feature_appearance.AppearanceSettingsViewModel
+import com.eva.feature_appearance.models.isDark
+import com.eva.feature_appearance.state.UIAppearanceSettingsModel
+import com.eva.fontsprovider.common.AppFontsProvider
 import com.eva.navigation.NavDestinations
 import com.eva.navigation.PlayerNavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
@@ -46,14 +48,18 @@ import com.eva.designsystem.R as UiR
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
     @Inject
     lateinit var incomingAudioResolver: IncomingAudioResolver
 
     @Inject
-    lateinit var navEntryBuilders: Set<@JvmSuppressWildcards NavDestinationBuilder>
+    lateinit var deepLinkResolver: AppDeepLinkResolver
 
     @Inject
-    lateinit var deepLinkResolver: AppDeepLinkResolver
+    lateinit var fontProvider: AppFontsProvider
+
+    @Inject
+    lateinit var navEntryBuilders: Set<@JvmSuppressWildcards NavDestinationBuilder>
 
     private var backStack: NavBackStack<NavKey>? = null
 
@@ -102,7 +108,9 @@ class MainActivity : ComponentActivity() {
                 )
             }
 
-            RecorderAppTheme(settings = appearance) {
+            val fontFamilies = remember { fontProvider.readFonts() }
+
+            RecorderAppTheme(settings = appearance, fonts = fontFamilies) {
                 Surface(
                     color = MaterialTheme.colorScheme.background,
                     modifier = Modifier.fillMaxSize(),

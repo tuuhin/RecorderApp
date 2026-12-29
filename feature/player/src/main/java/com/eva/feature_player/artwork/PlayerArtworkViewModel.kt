@@ -4,6 +4,8 @@ import android.app.RecoverableSecurityException
 import android.os.Build
 import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.viewModelScope
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_player.artwork.events.ArtworkEvents
@@ -26,6 +28,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 internal class PlayerArtworkViewModel @Inject constructor(
     private val artworkManager: ArtworkManager,
+    private val analyticsManager: AnalyticsManager,
 ) : AppViewModel() {
 
     val artworkState: StateFlow<ArtworkUIState>
@@ -104,6 +107,7 @@ internal class PlayerArtworkViewModel @Inject constructor(
                             errorMessage = null,
                         )
                     }
+                    analyticsManager.track(event = AnalyticsEvent.RecordingArtworkUpdated)
                     uiEvent.emit(UIEvents.ShowSnackBar("Artwork updated"))
                 },
                 onFailure = { error -> handleArtworkUpdateFailure(audio, error) },
@@ -126,6 +130,7 @@ internal class PlayerArtworkViewModel @Inject constructor(
             onSuccess = {
                 loadedForUri = audio.fileUri
                 artworkState.update { ArtworkUIState() }
+                analyticsManager.track(event = AnalyticsEvent.RecordingArtworkRemoved)
                 uiEvent.emit(UIEvents.ShowToast("Artwork removed"))
             },
             onFailure = { error -> handleArtworkUpdateFailure(audio, error) },

@@ -42,7 +42,7 @@ class StartupBaselineProfile {
     }
 
     companion object {
-        private const val PACKAGE_NAME = "com.eva.recorderapp"
+        private val PACKAGE_NAME = BuildConfig.TARGET_APP_PACKAGE
         private const val UI_TIMEOUT_MS = 5_000L
     }
 }

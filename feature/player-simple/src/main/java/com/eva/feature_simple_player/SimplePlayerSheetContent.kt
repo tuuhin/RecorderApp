@@ -20,8 +20,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.designsystem.R
-import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.player.domain.model.PlayerTrackData
 import com.eva.player_shared.composables.AnimatedPlayPauseButton
 import com.eva.player_shared.composables.PlayerDurationText
@@ -48,7 +48,7 @@ internal fun SimplePlayerSheetContent(
             PlayerDurationText(
                 track = trackData,
                 showMilliseconds = false,
-                fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                fontFamily = LocalAppExternalFonts.current.splineSansMono,
                 horizontalAlignment = Alignment.Start,
                 durationTextStyle = MaterialTheme.typography.displaySmallEmphasized.copy(fontWeight = FontWeight.SemiBold),
                 totalDurationTextStyle = MaterialTheme.typography.titleLargeEmphasized.copy(fontWeight = FontWeight.Medium),

@@ -30,14 +30,14 @@ internal class NotificationHelper(private val context: Context) {
 	private val recorderScreenIntent: Intent
 		get() = Intent().apply {
 			setClassName(context.applicationContext, IntentConstants.MAIN_ACTIVITY)
-			data = NavDeepLinks.RECORDER_DESTINATION_PATTERN.toUri()
+            data = NavDeepLinks.recorderDestinationPattern(context.packageName).toUri()
 			action = Intent.ACTION_VIEW
 		}
 
 	private val recordingsScreenIntent: Intent
 		get() = Intent().apply {
 			setClassName(context.applicationContext, IntentConstants.MAIN_ACTIVITY)
-			data = NavDeepLinks.RECORDING_DESTINATION_PATTERN.toUri()
+            data = NavDeepLinks.recordingDestinationPattern(context.packageName).toUri()
 			action = Intent.ACTION_VIEW
 		}
 
@@ -109,7 +109,7 @@ internal class NotificationHelper(private val context: Context) {
 	private fun buildPendingIntentToPlayer(recordingId: Long): PendingIntent {
 		val intent = Intent().apply {
 			setClassName(context.applicationContext, IntentConstants.MAIN_ACTIVITY)
-			data = NavDeepLinks.audioPlayerDestinationUri(recordingId).toUri()
+            data = NavDeepLinks.audioPlayerDestinationUri(context.packageName, recordingId).toUri()
 			action = Intent.ACTION_VIEW
 		}
 

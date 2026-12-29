@@ -21,8 +21,11 @@
     <string name="onboarding_smart_transcribe">تحويل خاص للكلام إلى نص</string>
     <string name="onboarding_smart_live">تحويل فوري</string>
     <string name="onboarding_smart_enhance">تحسين الصوت</string>
-    <string name="onboarding_page_smart_desc">حوّل إلى نص، واكتب التسميات التوضيحية، ونظّف الصوت — دون أن يغادر شيء هاتفك.</string>
+    <string name="onboarding_page_smart_desc">حوّل إلى نص، واكتب التسميات التوضيحية، ونظّف الصوت — يبقى صوتك على جهازك.</string>
     <string name="onboarding_page_permission_denied_text">تم رفض بعض الأذونات. يمكنك تفعيلها في أي وقت من الإعدادات.</string>
+    <string name="onboarding_page_consent_title">ساعد في تحسين RecorderApp</string>
+    <string name="onboarding_page_consent_desc">اختياري. شارك بيانات استخدام وأداء مجهولة الهوية لنتمكن من إصلاح المشكلات وتحسين التطبيق. يمكنك تغيير ذلك في أي وقت من إعدادات الخصوصية.</string>
+    <string name="onboarding_page_consent_checkbox">مشاركة بيانات الاستخدام والأداء المجهولة</string>
     <string name="action_get_started">لنبدأ</string>
     <string name="action_skip">تخطي</string>
     <string name="action_previous">السابق</string>

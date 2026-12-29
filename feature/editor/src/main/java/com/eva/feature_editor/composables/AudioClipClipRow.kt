@@ -4,9 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -19,17 +16,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.eva.designsystem.composables.DurationText
 import com.eva.designsystem.composables.ThreeSplitButtonDefaults
 import com.eva.designsystem.composables.ThreeSplitButtonLayout
-import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.editor.domain.model.AudioClipConfig
 import com.eva.feature_editor.R
 import com.eva.feature_editor.event.EditorScreenEvent
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
@@ -44,7 +42,7 @@ private fun AudioClipChip(
     onPlus: (Duration) -> Unit = {},
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
-    numberFontFamily: FontFamily? = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+    numberFontFamily: FontFamily? = LocalAppExternalFonts.current.splineSansMono,
 ) {
     val buttonColors = ButtonDefaults.buttonColors(
         containerColor = containerColor,
@@ -64,7 +62,7 @@ private fun AudioClipChip(
                 contentPadding = ThreeSplitButtonDefaults.MiddleButtonContentPadding,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Remove,
+                    painter = painterResource(R.drawable.ic_minus),
                     contentDescription = stringResource(R.string.editor_subtract_second_description),
                     modifier = Modifier.size(SplitButtonDefaults.LeadingIconSize),
                 )
@@ -95,7 +93,7 @@ private fun AudioClipChip(
                 contentPadding = ThreeSplitButtonDefaults.MiddleButtonContentPadding,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Add,
+                    painter = painterResource(R.drawable.ic_add),
                     contentDescription = stringResource(R.string.editor_add_second_description),
                     modifier = Modifier.size(SplitButtonDefaults.LeadingIconSize),
                 )

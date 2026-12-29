@@ -13,4 +13,5 @@ internal object DataStoreConstants {
 
 	// preferences
 	const val SHOW_ON_BOARDING_SCREEN = "show_on_boarding_screen"
+	const val TELEMETRY_CONSENT = "telemetry_consent"
 }

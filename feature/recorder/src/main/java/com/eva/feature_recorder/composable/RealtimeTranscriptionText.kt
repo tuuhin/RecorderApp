@@ -32,13 +32,13 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_recorder.R
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.transcribe_core.domain.models.TranscriptionError
 import com.eva.transcribe_core.domain.models.TranscriptionResult
 import com.eva.transcribe_core.domain.models.TranscriptionSegmentModel
-import com.eva.designsystem.theme.DownloadableFonts
-import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.R as UiR
-import com.eva.feature_recorder.R
 
 @Composable
 internal fun RealtimeTranscriptionText(
@@ -200,7 +200,7 @@ private fun RealtimeTranscriptionTextLongSuccessPreview(
     Surface {
         RealtimeTranscriptionText(
             state = state,
-            fontFamily = DownloadableFonts.LILEX_FONT_FAMILY,
+            fontFamily = LocalAppExternalFonts.current.lilex,
             modifier = Modifier
                 .padding(horizontal = 12.dp, vertical = 8.dp)
                 .width(360.dp),

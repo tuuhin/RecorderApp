@@ -21,6 +21,7 @@ dependencies {
     implementation(project(":data:notifications"))
     implementation(project(":data:speech-enhancements"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:analytics:common"))
     implementation(project(":data:recordings"))
     implementation(project(":data:datastore"))
 }

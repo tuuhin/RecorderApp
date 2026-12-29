@@ -29,8 +29,18 @@ rootProject.name = "RecorderApp"
 include(":app")
 // core layer
 include(":core:designsystem")
+include(":core:fontsprovider:common")
+include(":core:fontsprovider:bundled")
+include(":core:fontsprovider:play")
 include(":core:navigation")
 include(":core:foundation")
+include(":core:analytics:common")
+include(":core:analytics:telemetry-deck")
+include(":core:monitoring")
+include(":core:secrets")
+include(":core:telemetry:common")
+include(":core:telemetry:plain")
+include(":core:telemetry:play")
 // data layer
 include(":data:location-core")
 include(":data:location-plain")
@@ -72,7 +82,7 @@ include(":feature:player-shared")
 include(":feature:player-simple")
 include(":feature:onboarding")
 include(":feature:app_metadata")
-include(":feature:apperance")
+include(":feature:appearance")
 // testing commons
 include(":testing:runtime")
 // benchmarking commons

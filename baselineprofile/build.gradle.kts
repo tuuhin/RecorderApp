@@ -19,6 +19,18 @@ android {
         testInstrumentationRunner = "androidx.benchmark.junit4.AndroidBenchmarkRunner"
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("foss") {
+            dimension = "distribution"
+            buildConfigField("String", "TARGET_APP_PACKAGE", "\"com.eva.recorderapp\"")
+        }
+        create("play") {
+            dimension = "distribution"
+            buildConfigField("String", "TARGET_APP_PACKAGE", "\"com.eva.recorderapp.play\"")
+        }
+    }
+
     testOptions {
         managedDevices {
             localDevices {
@@ -30,6 +42,10 @@ android {
                 }
             }
         }
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 }
 

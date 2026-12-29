@@ -16,13 +16,13 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.eva.designsystem.utils.LocalSnackBarProvider
+import com.eva.feature_recordings.R
 import com.eva.feature_recordings.recordings.state.RecordingScreenEvent
 import com.eva.feature_recordings.util.DeleteOrTrashRequestEvent
 import com.eva.recordings.data.wrapper.RecordingsMediaRequester
-import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.filterIsInstance
-import com.eva.feature_recordings.R
 
 @Composable
 internal fun TrashItemRequestHandler(
@@ -39,11 +39,13 @@ internal fun TrashItemRequestHandler(
         contract = ActivityResultContracts.StartIntentSenderForResult(),
         onResult = { result ->
 
-            val message =
-                if (result.resultCode == Activity.RESULT_OK) resources.getString(R.string.recording_delete_request_success)
-                else resources.getString(R.string.recording_delete_request_failed)
+            val isSuccess = result.resultCode == Activity.RESULT_OK
 
-            val event = RecordingScreenEvent.OnPostTrashRequest(message)
+            val message = if (isSuccess)
+                resources.getString(R.string.recording_delete_request_success)
+            else resources.getString(R.string.recording_delete_request_failed)
+
+            val event = RecordingScreenEvent.OnPostTrashRequest(message = message, isSuccess)
             currentOnResults(event)
         },
     )

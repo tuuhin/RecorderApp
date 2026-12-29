@@ -11,6 +11,9 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.notifications.domain.NotificationConstants
 import com.eva.transcribe_models.domain.ModelDownloadManager
 import com.eva.transcribe_models.domain.models.ModelDownloadState
@@ -23,15 +26,20 @@ internal class STTModelDownloaderWorker @AssistedInject constructor(
     @Assisted private val context: Context,
     @Assisted private val params: WorkerParameters,
     private val task: ModelDownloadManager,
+    private val analyticsManager: AnalyticsManager,
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
         val modelId = params.inputData.getString(WorkerParams.WORK_DATA_STT_MODEL_ID)
-            ?: return Result.failure(
-                workDataOf(
-                    WorkerParams.WORK_DATA_SST_MODEL_WORK_FAILED to WorkerParams.WORK_DATA_SST_MODEL_ID_MISSING,
-                ),
+        if (modelId == null) {
+            analyticsManager.track(
+                event = AnalyticsEvent.TranscriptionModelDownloadFailed,
+                properties = mapOf(AnalyticsProperty.Reason to "missing_model_id"),
             )
+            return Result.failure(
+                workDataOf(WorkerParams.WORK_DATA_SST_MODEL_WORK_FAILED to WorkerParams.WORK_DATA_SST_MODEL_ID_MISSING),
+            )
+        }
 
         val notificationMarker = Random.nextInt()
         var lastProgress = 0
@@ -54,6 +62,13 @@ internal class STTModelDownloaderWorker @AssistedInject constructor(
         if (taskResult.isFailure) {
             val exception = taskResult.exceptionOrNull()
             Log.e(TAG, "MODEL DOWNLOAD FAILED: $modelId", exception)
+            analyticsManager.track(
+                event = AnalyticsEvent.TranscriptionModelDownloadFailed,
+                properties = mapOf(
+                    AnalyticsProperty.ModelId to modelId,
+                    AnalyticsProperty.Reason to "download_failed",
+                ),
+            )
             return Result.failure(
                 workDataOf(
                     WorkerParams.WORK_DATA_STT_MODEL_ID to modelId,
@@ -62,6 +77,10 @@ internal class STTModelDownloaderWorker @AssistedInject constructor(
             )
         }
 
+        analyticsManager.track(
+            event = AnalyticsEvent.TranscriptionModelDownloadCompleted,
+            properties = mapOf(AnalyticsProperty.ModelId to modelId),
+        )
         return Result.success(
             workDataOf(
                 WorkerParams.WORK_DATA_STT_MODEL_ID to modelId,

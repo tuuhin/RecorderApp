@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,14 +37,15 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.feature_categories.composable.CategoryColorPicker
-import com.eva.feature_categories.composable.CategoryTypePicker
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.utils.LocalSnackBarProvider
-import com.eva.designsystem.R as UiR
 import com.eva.feature_categories.R
+import com.eva.feature_categories.composable.CategoryColorPicker
+import com.eva.feature_categories.composable.CategoryTypePicker
+import com.eva.navigation.composables.BackArrowIconPlaceholder
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun CreateCategoryScreen(
@@ -100,7 +99,9 @@ internal fun CreateCategoryScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    start = dimensionResource(id = UiR.dimen.sc_padding) + scPadding.calculateStartPadding(layoutDirection),
+                    start = dimensionResource(id = UiR.dimen.sc_padding) + scPadding.calculateStartPadding(
+                        layoutDirection
+                    ),
                     end = dimensionResource(id = UiR.dimen.sc_padding) + scPadding.calculateEndPadding(layoutDirection),
                     top = dimensionResource(id = UiR.dimen.sc_padding_secondary) + scPadding.calculateTopPadding(),
                     bottom = dimensionResource(id = UiR.dimen.sc_padding_secondary) + scPadding.calculateBottomPadding(),
@@ -168,11 +169,6 @@ private fun CreateCategoryDialogContentPreview() = RecorderAppTheme {
         categoryId = -1,
         state = CreateCategoryState(),
         onEvent = {},
-        navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = stringResource(UiR.string.back_arrow),
-            )
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

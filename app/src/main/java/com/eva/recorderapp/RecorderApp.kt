@@ -15,13 +15,20 @@ import coil3.util.DebugLogger
 import com.eva.feature_widget.data.WidgetPreviewManager
 import com.eva.interactions.domain.AppShortcutFacade
 import com.eva.notifications.domain.NotificationChannelFactory
+import com.eva.telemetry.domain.TelemetryConsentManager
 import com.eva.worker.RemoveTrashRecordingWorker
 import com.eva.worker.UpdateRecordingPathWorker
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 @HiltAndroidApp
 class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.Factory {
+
+    private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     @Inject
     lateinit var workerFactory: HiltWorkerFactory
@@ -34,6 +41,9 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
 
     @Inject
     lateinit var widgetPreviewManager: WidgetPreviewManager
+
+    @Inject
+    lateinit var telemetryConsentManager: TelemetryConsentManager
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
@@ -72,6 +82,15 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
         UpdateRecordingPathWorker.startWorker(applicationContext)
         // publish widget previews for launchers that support generated previews
         widgetPreviewManager.publish()
+
+        syncTelemetryConsent()
+    }
+
+    private fun syncTelemetryConsent() {
+        if (!telemetryConsentManager.isTelemetryAvailable) return
+        applicationScope.launch {
+            telemetryConsentManager.applySavedConsent()
+        }
     }
 
     private fun enableComposeStackTrace() {

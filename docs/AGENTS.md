@@ -76,7 +76,7 @@ CI uses Node 24. `dist/`, `.astro/` and `node_modules/` are gitignored; do not c
 - The project source is licensed under **GPL-3.0-or-later**; releases through **v1.6.0** remain **MIT-licensed**, and
   bundled third-party libraries/models keep their own licences. Describe the
   transition accurately rather than relabelling old releases.
-- The effective date is displayed by `LegalPage.astro` (currently December 8, 2026). Update it when
+- The effective date is displayed by `LegalPage.astro` (currently December 30, 2026). Update it when
   legal terms change materially.
 
 ## Build checks

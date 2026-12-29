@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_metadata_about_title">About</string>
-    <string name="app_metadata_tagline">Record, transcribe and enhance — everything stays on your device.</string>
+    <string name="app_metadata_tagline">Record, transcribe and enhance — your audio stays on your device.</string>
     <string name="app_metadata_version_format">v%1$s</string>
     <string name="app_metadata_share_app">Share the app</string>
     <string name="app_metadata_share_app_via" translatable="false">Share RecorderApp via</string>
@@ -23,8 +23,9 @@
     <string name="help_email_subject" translatable="false">RecorderApp feedback</string>
     <string name="help_email_body_device_info" translatable="false">\n\nDevice info:\nModel: %1$s\nManufacturer: %2$s\nAndroid: %3$s\nApp: %4$s</string>
     <string name="help_issue_body_device_info" translatable="false">### Device info\n\n- Model: %1$s\n- Manufacturer: %2$s\n- Android: %3$s\n- App: %4$s</string>
-    <string name="privacy_headline">Nothing leaves your device</string>
+    <string name="privacy_headline">Your audio stays on your device</string>
     <string name="privacy_subtitle">Recordings, transcripts and edits stay on your phone — they only leave when you share them.</string>
+    <string name="privacy_telemetry_title">Share anonymous usage and performance data</string>
     <string name="privacy_permissions_title">Permissions</string>
     <string name="privacy_permission_microphone_title">Microphone</string>
     <string name="privacy_permission_microphone_desc">Records audio. Live transcription only listens while you are recording.</string>
@@ -37,7 +38,7 @@
     <string name="privacy_permission_audio_title">Audio files</string>
     <string name="privacy_permission_audio_desc">Finds audio files on your device so you can import and manage them.</string>
     <string name="privacy_permission_internet_title">Internet</string>
-    <string name="privacy_permission_internet_desc">Only used to download speech models. Audio is never uploaded.</string>
+    <string name="privacy_permission_internet_desc">Downloads speech models and, in the Play build when you opt in, sends anonymous usage and diagnostics. Audio is never uploaded.</string>
     <string name="privacy_manage_permissions">Manage permissions</string>
     <string name="privacy_policy_link">Read the privacy policy</string>
     <string name="licenses_intro">RecorderApp is built on the shoulders of open source software. Thanks to every maintainer out there.</string>

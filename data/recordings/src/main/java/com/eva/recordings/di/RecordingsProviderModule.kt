@@ -2,6 +2,7 @@ package com.eva.recordings.di
 
 import android.content.Context
 import android.os.Build
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.audio_tagger.domain.provider.AudioTagWriter
 import com.eva.database.dao.RecordingsMetadataDao
 import com.eva.database.dao.TrashFileDao
@@ -99,7 +100,8 @@ object RecordingsProviderModule {
     @Singleton
     fun providesIncomingAudioResolver(
         @ApplicationContext context: Context,
-    ): IncomingAudioResolver = IncomingAudioResolverImpl(context)
+        analyticsManager: AnalyticsManager,
+    ): IncomingAudioResolver = IncomingAudioResolverImpl(context, analyticsManager)
 
 
     @Provides

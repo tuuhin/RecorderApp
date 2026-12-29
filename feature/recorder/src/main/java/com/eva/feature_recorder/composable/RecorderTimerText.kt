@@ -13,18 +13,18 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.foundation.time.LocalTimeFormats
-import com.eva.designsystem.theme.DownloadableFonts
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.format
 
 @Composable
 internal fun RecorderTimerText(
-	time: () -> LocalTime,
-	modifier: Modifier = Modifier,
+    time: () -> LocalTime,
+    modifier: Modifier = Modifier,
     style: TextStyle = MaterialTheme.typography.displayMediumEmphasized,
-	color: Color = MaterialTheme.colorScheme.primary,
-    fontFamily: FontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+    color: Color = MaterialTheme.colorScheme.primary,
+    fontFamily: FontFamily = LocalAppExternalFonts.current.splineSansMono,
 ) {
 	val timeText by remember {
 		derivedStateOf {

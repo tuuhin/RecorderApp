@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_metadata_about_title">حول</string>
-    <string name="app_metadata_tagline">سجّل، انسخ وحسّن الصوت — كل شيء يبقى على جهازك.</string>
+    <string name="app_metadata_tagline">سجّل، انسخ وحسّن — يبقى صوتك على جهازك.</string>
     <string name="app_metadata_version_format">الإصدار %1$s</string>
     <string name="app_metadata_share_app">مشاركة التطبيق</string>
     <string name="app_metadata_crafted_by">من صنع</string>
@@ -14,8 +14,9 @@
     <string name="help_report_a_problem">الإبلاغ عن مشكلة</string>
     <string name="help_when_you_ask">عندما تسأل</string>
     <string name="help_include_device_info">تضمين معلومات الجهاز</string>
-    <string name="privacy_headline">لا شيء يخرج من جهازك</string>
+    <string name="privacy_headline">يبقى صوتك على جهازك</string>
     <string name="privacy_subtitle">تبقى التسجيلات والنسخ المكتوبة والتعديلات على هاتفك — ولا تخرج منه إلا عندما تشاركها.</string>
+    <string name="privacy_telemetry_title">مشاركة بيانات الاستخدام والأداء المجهولة</string>
     <string name="privacy_permissions_title">الأذونات</string>
     <string name="privacy_permission_microphone_title">الميكروفون</string>
     <string name="privacy_permission_microphone_desc">لتسجيل الصوت. النسخ المباشر يستمع فقط أثناء التسجيل.</string>
@@ -28,7 +29,7 @@
     <string name="privacy_permission_audio_title">الملفات الصوتية</string>
     <string name="privacy_permission_audio_desc">للعثور على الملفات الصوتية على جهازك واستيرادها وإدارتها.</string>
     <string name="privacy_permission_internet_title">الإنترنت</string>
-    <string name="privacy_permission_internet_desc">يُستخدم فقط لتنزيل نماذج الكلام. لا يُرفع الصوت أبداً.</string>
+    <string name="privacy_permission_internet_desc">يُستخدم لتنزيل نماذج الكلام، وفي إصدار Play عند موافقتك يرسل بيانات استخدام وتشخيص مجهولة الهوية. لا يُرفع الصوت أبداً.</string>
     <string name="privacy_manage_permissions">إدارة الأذونات</string>
     <string name="privacy_policy_link">قراءة سياسة الخصوصية</string>
     <string name="licenses_intro">يقف RecorderApp على أكتاف البرمجيات مفتوحة المصدر. شكراً لكل من يحافظ عليها من المطوّرين.</string>

@@ -21,10 +21,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.eva.recordings.domain.models.DeviceTotalStorageModel
-import com.eva.designsystem.theme.DownloadableFonts
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_settings.R
+import com.eva.fontsprovider.common.LocalAppExternalFonts
+import com.eva.recordings.domain.models.DeviceTotalStorageModel
 
 @Composable
 internal fun StorageStatistics(
@@ -82,7 +82,7 @@ internal fun StorageStatistics(
                         text = usedSpaceReadable,
                         style = MaterialTheme.typography.labelMediumEmphasized,
                         color = MaterialTheme.colorScheme.secondary,
-                        fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                        fontFamily = LocalAppExternalFonts.current.splineSansMono,
                     )
                 }
                 Column(
@@ -97,7 +97,7 @@ internal fun StorageStatistics(
                         text = totalSpaceReadable,
                         style = MaterialTheme.typography.labelMediumEmphasized,
                         color = MaterialTheme.colorScheme.secondary,
-                        fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                        fontFamily = LocalAppExternalFonts.current.splineSansMono,
                     )
                 }
             }

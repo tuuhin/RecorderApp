@@ -24,13 +24,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
-import com.eva.designsystem.R as UiR
 import com.eva.feature_recorder.R
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun CheckPermissionButton(
     onPermissionChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    onPermissionRequested: () -> Unit = {},
+    onPermissionResult: (Boolean, Boolean?) -> Unit = { _, _ -> },
 ) {
     val context = LocalContext.current
 
@@ -45,12 +47,15 @@ internal fun CheckPermissionButton(
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) { perms ->
-        hasRecordAudioPermission = perms.getOrDefault(Manifest.permission.RECORD_AUDIO, false)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            hasNotificationPermission =
-                perms.getOrDefault(Manifest.permission.POST_NOTIFICATIONS, false)
-        }
-        onPermissionChanged(hasRecordAudioPermission)
+        val isMicGranted = perms.getOrDefault(Manifest.permission.RECORD_AUDIO, false)
+        hasRecordAudioPermission = isMicGranted
+        val isNotificationGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            perms.getOrDefault(Manifest.permission.POST_NOTIFICATIONS, false).also {
+                hasNotificationPermission = it
+            }
+        } else null
+        onPermissionChanged(isMicGranted)
+        onPermissionResult(isMicGranted, isNotificationGranted)
     }
 
     Button(
@@ -68,6 +73,7 @@ internal fun CheckPermissionButton(
                     add(Manifest.permission.POST_NOTIFICATIONS)
             }.toTypedArray()
 
+            onPermissionRequested()
             launcher.launch(perms)
         },
     ) {
@@ -88,7 +94,6 @@ private val Context.hasRecordAudioPermission: Boolean
         PermissionChecker.PERMISSION_GRANTED
 
 private val Context.hasNotificationPermission: Boolean
-    get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    get() = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
-            PermissionChecker.PERMISSION_GRANTED
-    } else true
+        PermissionChecker.PERMISSION_GRANTED

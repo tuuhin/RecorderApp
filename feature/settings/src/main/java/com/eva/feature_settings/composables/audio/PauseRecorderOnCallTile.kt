@@ -17,8 +17,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.core.content.PermissionChecker
-import com.eva.feature_settings.composables.SettingsItemWithSwitch
 import com.eva.feature_settings.R
+import com.eva.feature_settings.composables.SettingsItemWithSwitch
 
 @Composable
 internal fun PauseRecorderOnCallTile(
@@ -26,6 +26,8 @@ internal fun PauseRecorderOnCallTile(
     onActionEnabledChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     shapes: ListItemShapes = ListItemDefaults.shapes(),
+    onPermissionRequested: () -> Unit = {},
+    onPermissionResult: (Boolean) -> Unit = {},
 ) {
 	val context = LocalContext.current
 	var showDialog by remember { mutableStateOf(false) }
@@ -41,11 +43,15 @@ internal fun PauseRecorderOnCallTile(
 		contract = ActivityResultContracts.RequestPermission()
 	) { isGranted ->
 		hasPermission = isGranted
+        onPermissionResult(isGranted)
 	}
 
 	PauseCallInfoDialog(
 		showDialog = showDialog && !hasPermission,
-		onConfirm = { launcher.launch(Manifest.permission.READ_PHONE_STATE) },
+        onConfirm = {
+            onPermissionRequested()
+            launcher.launch(Manifest.permission.READ_PHONE_STATE)
+        },
 		onDismiss = { showDialog = false },
 	)
 

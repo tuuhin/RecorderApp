@@ -11,15 +11,15 @@ Everything merged from `dev` since `1.6.0`.
 
 - Added a compact bottom-sheet player for previewing trashed recordings before restoring or
   permanently deleting them, including direct support for content and file URIs.
+- Added Select All / Deselect All to the recordings bin.
 - Integrated subtle haptic feedback across recorder, player, bin selection and settings controls.
 - Made the app name translatable so it follows the system language.
+- Improved share-sheet compatibility: sharing one recording now uses `ACTION_SEND`, while multiple
+  recordings use `ACTION_SEND_MULTIPLE` with the appropriate MIME type and URI permissions.
 
 ### Bugfixes
 
 - Fixed player duration text composition issues.
-- Added a Select All / Deselect All toggle to the recordings bin.
-- Sharing from the recordings list always used ACTION_SEND_MULTIPLE, now with one recording it uses ACTION_SEND, Apps
-  that only accept ACTION_SEND, were therefore missing from the share sheet.
 
 ### Additional
 

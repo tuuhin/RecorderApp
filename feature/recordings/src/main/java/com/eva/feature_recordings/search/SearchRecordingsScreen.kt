@@ -7,10 +7,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.TopAppBarDefaults
@@ -27,6 +24,9 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.categories.domain.models.RecordingCategoryModel
+import com.eva.designsystem.R
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.feature_recordings.search.composables.SearchBarTextField
 import com.eva.feature_recordings.search.composables.SearchFilterTimeOptionsSheet
 import com.eva.feature_recordings.search.composables.SearchRecordingsTopAppbar
@@ -34,10 +34,8 @@ import com.eva.feature_recordings.search.composables.SearchResultsContent
 import com.eva.feature_recordings.search.state.SearchRecordingScreenEvent
 import com.eva.feature_recordings.search.state.SearchRecordingScreenState
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
+import com.eva.navigation.composables.BackArrowIconPlaceholder
 import com.eva.recordings.domain.models.RecordedVoiceModel
-import com.eva.designsystem.R
-import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.utils.LocalSnackBarProvider
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
@@ -116,11 +114,6 @@ private fun SearchRecordingsScreenPreview() = RecorderAppTheme {
             .toImmutableList(),
         onEvent = {},
         onSelectRecording = {},
-        navigation = {
-            Icon(
-                imageVector = Icons.AutoMirrored.Default.ArrowBack,
-                contentDescription = "",
-            )
-        },
+        navigation = { BackArrowIconPlaceholder() },
     )
 }

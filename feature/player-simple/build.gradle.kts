@@ -20,6 +20,7 @@ dependencies {
     // core
     implementation(project(":core:designsystem"))
     implementation(project(":core:navigation"))
+    implementation(project(":core:analytics:common"))
 
     implementation(project(":data:player"))
     implementation(project(":data:player-simple"))

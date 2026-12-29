@@ -17,7 +17,7 @@ import com.eva.feature_settings.viewmodel.AppLanguageViewModel
 import com.eva.navigation.AppMetadataNavDestinations
 import com.eva.navigation.NavDestinations
 import com.eva.navigation.builder.NavDestinationBuilder
-import com.eva.navigation.composales.BackArrow
+import com.eva.navigation.composables.BackArrow
 import javax.inject.Inject
 import kotlinx.coroutines.flow.merge
 
@@ -29,9 +29,7 @@ internal class AudioSettingsNavEntry @Inject constructor() : NavDestinationBuild
             val sttModelsViewmodel = hiltViewModel<STTModelsManagerViewModel>()
             val appLanguageViewModel = hiltViewModel<AppLanguageViewModel>()
 
-            val audioSettings by settingsViewModel.audioSettings.collectAsStateWithLifecycle()
-            val fileSettings by settingsViewModel.fileSettings.collectAsStateWithLifecycle()
-            val storageData by settingsViewModel.storageData.collectAsStateWithLifecycle()
+            val uiState by settingsViewModel.uiState.collectAsStateWithLifecycle()
             val selectedLanguageTag by appLanguageViewModel.selectedLanguageTag.collectAsStateWithLifecycle()
 
             UiEventsHandler(
@@ -40,11 +38,8 @@ internal class AudioSettingsNavEntry @Inject constructor() : NavDestinationBuild
 
             CompositionLocalProvider(LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current) {
                 AudioSettingsScreen(
-                    audioSettings = audioSettings,
-                    fileSettings = fileSettings,
-                    storageModel = storageData,
-                    onAudioSettingsChange = settingsViewModel::onAudioEvent,
-                    onFileSettingsChange = settingsViewModel::onFileEvent,
+                    uiState = uiState,
+                    onEvent = settingsViewModel::onEvent,
                     onNavigateToTranscription = { backStack.add(NavDestinations.TranscriptionSettings) },
                     onNavigateToSpeechEnhancement = { backStack.add(NavDestinations.SpeechEnhancementSettings) },
                     onNavigateToAbout = { backStack.add(AppMetadataNavDestinations.AboutRoute) },

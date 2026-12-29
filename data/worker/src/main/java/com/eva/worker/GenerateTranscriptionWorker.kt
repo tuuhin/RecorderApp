@@ -11,6 +11,9 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
+import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.notifications.domain.NotificationConstants
 import com.eva.transcribe_offline.domain.manager.OfflineTranscriptionManager
 import dagger.assisted.Assisted
@@ -23,16 +26,25 @@ internal class GenerateTranscriptionWorker @AssistedInject constructor(
     @Assisted private val context: Context,
     @Assisted private val params: WorkerParameters,
     private val transcriptionManager: OfflineTranscriptionManager,
+    private val analyticsManager: AnalyticsManager,
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
         val recordingId = inputData.getLong(WorkerParams.WORK_DATA_TRANSCRIPTION_RECORDING_ID, -1L)
         val modelId = params.inputData.getString(WorkerParams.WORK_DATA_TRANSCRIPTION_MODEL_ID)
 
-        if (recordingId < 0L || modelId.isNullOrBlank())
-            return Result.failure(
-                workDataOf(WorkerParams.WORK_DATA_TRANSCRIPTION_FAILED to applicationContext.getString(R.string.transcription_worker_invalid_input_text)),
+        if (recordingId < 0L || modelId.isNullOrBlank()) {
+            analyticsManager.track(
+                AnalyticsEvent.TranscriptionFailed,
+                mapOf(AnalyticsProperty.Reason to "invalid_input"),
             )
+            return Result.failure(
+                workDataOf(
+                    WorkerParams.WORK_DATA_TRANSCRIPTION_FAILED to
+                        applicationContext.getString(R.string.transcription_worker_invalid_input_text),
+                ),
+            )
+        }
 
         val notificationMarker = Random.nextInt(0, 1000)
         var lastProgress: Int? = null
@@ -55,6 +67,10 @@ internal class GenerateTranscriptionWorker @AssistedInject constructor(
 
             return result.fold(
                 onSuccess = {
+                    analyticsManager.track(
+                        event = AnalyticsEvent.TranscriptionCompleted,
+                        properties = mapOf(AnalyticsProperty.ModelId to modelId),
+                    )
                     Result.success(
                         workDataOf(
                             WorkerParams.WORK_DATA_TRANSCRIPTION_RECORDING_ID to recordingId,
@@ -67,6 +83,10 @@ internal class GenerateTranscriptionWorker @AssistedInject constructor(
                 },
                 onFailure = { error ->
                     Log.e(TAG, "TRANSCRIPTION FAILED: $recordingId", error)
+                    analyticsManager.track(
+                        event = AnalyticsEvent.TranscriptionFailed,
+                        properties = mapOf(AnalyticsProperty.Reason to "generation_failed"),
+                    )
                     Result.failure(
                         transcriptionFailure(
                             modelId = modelId,
@@ -79,6 +99,10 @@ internal class GenerateTranscriptionWorker @AssistedInject constructor(
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             Log.e(TAG, "TRANSCRIPTION FAILED: $recordingId", e)
+            analyticsManager.track(
+                event = AnalyticsEvent.TranscriptionFailed,
+                properties = mapOf(AnalyticsProperty.Reason to "generation_failed"),
+            )
             return Result.failure(
                 transcriptionFailure(
                     modelId = modelId,

@@ -15,12 +15,28 @@ android {
         testInstrumentationRunner = "androidx.benchmark.junit4.AndroidBenchmarkRunner"
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("foss") {
+            dimension = "distribution"
+            buildConfigField("String", "TARGET_APP_PACKAGE", "\"com.eva.recorderapp.benchmark\"")
+        }
+        create("play") {
+            dimension = "distribution"
+            buildConfigField("String", "TARGET_APP_PACKAGE", "\"com.eva.recorderapp.play.benchmark\"")
+        }
+    }
+
     buildTypes {
         create("benchmark") {
             isDebuggable = true
             signingConfig = getByName("debug").signingConfig
             matchingFallbacks += listOf("release")
         }
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     targetProjectPath = ":app"

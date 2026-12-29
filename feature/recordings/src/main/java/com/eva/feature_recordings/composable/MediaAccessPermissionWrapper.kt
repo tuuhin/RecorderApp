@@ -23,6 +23,8 @@ import androidx.core.content.PermissionChecker
 internal fun MediaAccessPermissionWrapper(
 	onLoadRecordings: () -> Unit,
 	modifier: Modifier = Modifier,
+    onMediaPermissionRequested: () -> Unit = {},
+    onMediaPermissionResult: (Boolean) -> Unit = {},
 	onGranted: @Composable () -> Unit,
 ) {
 
@@ -55,7 +57,9 @@ internal fun MediaAccessPermissionWrapper(
 		) {
 			NoReadMusicPermissionBox(
 				onPermissionChanged = { perms -> hasStoragePermission = perms },
-				modifier = Modifier.padding(12.dp)
+                modifier = Modifier.padding(12.dp),
+                onPermissionRequested = onMediaPermissionRequested,
+                onPermissionResult = onMediaPermissionResult,
 			)
 		}
 	}

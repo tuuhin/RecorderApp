@@ -21,8 +21,11 @@
     <string name="onboarding_smart_transcribe">Приватное распознавание речи</string>
     <string name="onboarding_smart_live">Распознавание в реальном времени</string>
     <string name="onboarding_smart_enhance">Улучшение речи</string>
-    <string name="onboarding_page_smart_desc">Расшифровывайте, добавляйте субтитры и очищайте — ничего не покидает телефон.</string>
+    <string name="onboarding_page_smart_desc">Расшифровывайте, добавляйте субтитры и очищайте — ваше аудио остаётся на вашем устройстве.</string>
     <string name="onboarding_page_permission_denied_text">Некоторые разрешения отклонены. Вы можете включить их в любой момент в настройках.</string>
+    <string name="onboarding_page_consent_title">Помогите улучшить RecorderApp</string>
+    <string name="onboarding_page_consent_desc">Необязательно. Делитесь анонимными данными об использовании и производительности, чтобы мы могли исправлять проблемы и улучшать приложение. Вы можете изменить это в любой момент в настройках конфиденциальности.</string>
+    <string name="onboarding_page_consent_checkbox">Делиться анонимными данными об использовании и производительности</string>
     <string name="action_get_started">Начать</string>
     <string name="action_skip">Пропустить</string>
     <string name="action_previous">Назад</string>

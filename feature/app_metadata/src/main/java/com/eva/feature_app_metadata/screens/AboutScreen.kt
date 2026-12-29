@@ -1,5 +1,6 @@
 package com.eva.feature_app_metadata.screens
 
+import android.os.Build
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,8 +32,6 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
@@ -42,14 +41,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.animation.SharedElementTransitionKeys
+import com.eva.designsystem.animation.sharedBoundsWrapper
+import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_app_metadata.R
 import com.eva.feature_app_metadata.composables.DeveloperCard
 import com.eva.feature_app_metadata.composables.MetadataListItem
 import com.eva.feature_app_metadata.composables.WaveformBackdrop
-import com.eva.designsystem.animation.SharedElementTransitionKeys
-import com.eva.designsystem.animation.sharedBoundsWrapper
-import com.eva.designsystem.theme.DownloadableFonts
-import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.designsystem.R as UiR
 
 @Composable
@@ -87,13 +86,13 @@ internal fun AboutScreen(
             ),
     ) { scPadding ->
         Box(modifier = Modifier.fillMaxSize()) {
-            WaveformBackdrop(
-                color = MaterialTheme.colorScheme.secondary,
-                barGap = 20.dp,
-                modifier = Modifier
-                    .matchParentSize()
-                    .blur(20.dp, BlurredEdgeTreatment.Unbounded),
-            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                WaveformBackdrop(
+                    color = MaterialTheme.colorScheme.secondary,
+                    barGap = 20.dp,
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
             AboutScreenContent(
                 versionName = versionName,
                 onShareApp = onShareApp,
@@ -277,7 +276,7 @@ private fun AboutHeader(
             Text(
                 text = stringResource(R.string.app_metadata_version_format, versionName),
                 style = MaterialTheme.typography.labelLarge,
-                fontFamily = DownloadableFonts.SPLINE_SANS_MONO_FONT_FAMILY,
+                fontFamily = LocalAppExternalFonts.current.splineSansMono,
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
             )
         }

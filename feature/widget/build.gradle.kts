@@ -40,6 +40,7 @@ dependencies {
 	//core
     implementation(project(":core:foundation"))
 	implementation(project(":core:designsystem"))
+    implementation(project(":core:analytics:common"))
 	//data
 	implementation(project(":data:recorder"))
 	implementation(project(":data:recordings"))

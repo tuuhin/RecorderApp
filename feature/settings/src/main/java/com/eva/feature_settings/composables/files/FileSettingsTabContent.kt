@@ -20,17 +20,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.datastore.domain.models.RecorderFileSettings
-import com.eva.feature_settings.composables.SettingsItemTitle
-import com.eva.feature_settings.composables.SettingsItemWithSwitch
-import com.eva.feature_settings.utils.FileSettingsChangeEvent
-import com.eva.recordings.domain.models.DeviceTotalStorageModel
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_settings.R
+import com.eva.feature_settings.composables.SettingsItemTitle
+import com.eva.feature_settings.composables.SettingsItemWithSwitch
+import com.eva.feature_settings.utils.AudioSettingsEvent
+import com.eva.recordings.domain.models.DeviceTotalStorageModel
 
 @Composable
 internal fun FileSettingsTabContent(
     settings: RecorderFileSettings,
-    onEvent: (FileSettingsChangeEvent) -> Unit,
+    onEvent: (AudioSettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
     model: DeviceTotalStorageModel = DeviceTotalStorageModel(),
     contentPadding: PaddingValues = PaddingValues(0.dp),
@@ -60,7 +60,7 @@ internal fun FileSettingsTabContent(
             FileNamingFormat(
                 prefix = settings.name,
                 format = settings.format,
-                onFormatChange = { onEvent(FileSettingsChangeEvent.OnFormatChange(it)) },
+                onFormatChange = { onEvent(AudioSettingsEvent.OnFormatChange(it)) },
                 modifier = Modifier.padding(vertical = 6.dp),
             )
         }
@@ -79,7 +79,7 @@ internal fun FileSettingsTabContent(
         item {
             FilePrefixSelector(
                 prefix = settings.name,
-                onPrefixChange = { onEvent(FileSettingsChangeEvent.OnRecordingPrefixChange(it)) },
+                onPrefixChange = { onEvent(AudioSettingsEvent.OnRecordingPrefixChange(it)) },
                 shapes = ListItemDefaults.segmentedShapes(0, totalNumber),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -89,7 +89,7 @@ internal fun FileSettingsTabContent(
         item {
             ArtistNameSelector(
                 artistName = settings.artistName ?: stringResource(R.string.option_none),
-                onNameChanged = { onEvent(FileSettingsChangeEvent.OnSetArtistName(it)) },
+                onNameChanged = { onEvent(AudioSettingsEvent.OnSetArtistName(it)) },
                 shapes = ListItemDefaults.segmentedShapes(1, totalNumber),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -103,7 +103,7 @@ internal fun FileSettingsTabContent(
                     title = stringResource(id = R.string.recording_settings_file_allow_external_read),
                     text = stringResource(id = R.string.recording_settings_file_allow_external_read_text),
                     onSelect = { isEnabled ->
-                        onEvent(FileSettingsChangeEvent.OnAllowExternalFiles(isEnabled))
+                        onEvent(AudioSettingsEvent.OnAllowExternalFiles(isEnabled))
                     },
                     shapes = ListItemDefaults.segmentedShapes(2, totalNumber),
                     modifier = Modifier
@@ -123,7 +123,7 @@ internal fun FileSettingsTabContent(
             Spacer(modifier = Modifier.height(6.dp))
             ExportItemPrefixSelector(
                 currentPrefix = settings.exportItemPrefix,
-                onPrefixChange = { onEvent(FileSettingsChangeEvent.OnExportItemPrefixChange(it)) },
+                onPrefixChange = { onEvent(AudioSettingsEvent.OnExportItemPrefixChange(it)) },
                 shapes = ListItemDefaults.segmentedShapes(0, 1),
             )
         }
