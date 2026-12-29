@@ -7,9 +7,12 @@ import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.datastore.domain.repository.PreferencesSettingsRepo
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
+import com.eva.feature_onboarding.state.OnboardingConsentUiState
 import com.eva.feature_onboarding.state.OnboardingEvent
 import com.eva.feature_onboarding.state.OnboardingPermission
 import com.eva.feature_onboarding.state.OnboardingUiState
+import com.eva.telemetry.TelemetryConsent
+import com.eva.telemetry.domain.TelemetryConsentManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -18,6 +21,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -28,6 +32,7 @@ import kotlinx.coroutines.launch
 internal class OnBoardingViewmodel @Inject constructor(
     private val repository: PreferencesSettingsRepo,
     private val analyticsManager: AnalyticsManager,
+    private val telemetryConsentManager: TelemetryConsentManager,
 ) : AppViewModel() {
 
     private var hasTrackedOnboardingStarted = false
@@ -39,6 +44,22 @@ internal class OnBoardingViewmodel @Inject constructor(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(10_000L),
             initialValue = OnboardingUiState.UNKNOWN,
+        )
+
+    val telemetryState = telemetryConsentManager.consentFlow
+        .map { consent ->
+            OnboardingConsentUiState(
+                isTelemetryAvailable = telemetryConsentManager.isTelemetryAvailable,
+                isConsentEnabled = consent == TelemetryConsent.ENABLED,
+            )
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = OnboardingConsentUiState(
+                isTelemetryAvailable = telemetryConsentManager.isTelemetryAvailable,
+                isConsentEnabled = false,
+            ),
         )
 
     override val uiEvent: SharedFlow<UIEvents>
@@ -103,6 +124,12 @@ internal class OnBoardingViewmodel @Inject constructor(
                     else AnalyticsEvent.MediaReadPermissionDenied
             }
             analyticsManager.track(analyticsEvent)
+        }
+
+        is OnboardingEvent.OnConsentChanged -> viewModelScope.launch {
+            if (!telemetryConsentManager.isTelemetryAvailable) return@launch
+            val consent = if (event.accepted) TelemetryConsent.ENABLED else TelemetryConsent.DISABLED
+            telemetryConsentManager.setConsent(consent)
         }
     }
 

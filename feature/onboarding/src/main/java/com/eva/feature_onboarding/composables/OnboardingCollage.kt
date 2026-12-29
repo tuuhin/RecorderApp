@@ -44,6 +44,7 @@ private val pageBlurStarts = mapOf(
     OnboardingPage.FEATURES to 20.dp,
     OnboardingPage.SMART_FEATURES to 20.dp,
     OnboardingPage.PERMISSIONS to 18.dp,
+    OnboardingPage.CONSENT to 18.dp,
 )
 
 private val pageBlurEnds = mapOf(
@@ -51,6 +52,7 @@ private val pageBlurEnds = mapOf(
     OnboardingPage.FEATURES to 20.dp,
     OnboardingPage.SMART_FEATURES to 24.dp,
     OnboardingPage.PERMISSIONS to 24.dp,
+    OnboardingPage.CONSENT to 24.dp,
 )
 
 @Composable

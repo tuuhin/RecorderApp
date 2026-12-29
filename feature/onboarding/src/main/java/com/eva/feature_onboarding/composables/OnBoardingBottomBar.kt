@@ -39,12 +39,14 @@ import com.eva.feature_onboarding.state.OnboardingPage
 internal fun OnBoardingBottomBar(
     currentPage: OnboardingPage,
     modifier: Modifier = Modifier,
+    pages: List<OnboardingPage> = OnboardingPage.entries,
     onContinue: () -> Unit = {},
     windowInsets: WindowInsets = BottomAppBarDefaults.windowInsets,
     contentPadding: PaddingValues = BottomAppBarDefaults.ContentPadding,
 ) {
     val motionScheme = MaterialTheme.motionScheme
-    val isLastPage = currentPage == OnboardingPage.entries.last()
+    val isLastPage = currentPage == pages.last()
+    val currentIndex = pages.indexOf(currentPage).coerceAtLeast(0)
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -56,8 +58,9 @@ internal fun OnBoardingBottomBar(
     ) {
         PagerDots(
             currentPage = currentPage,
+            pages = pages,
             modifier = Modifier.semantics {
-                stateDescription = "${currentPage.index + 1} / ${OnboardingPage.count}"
+                stateDescription = "${currentIndex + 1} / ${pages.size}"
             },
         )
         Spacer(modifier = Modifier.height(16.dp))
@@ -85,12 +88,12 @@ internal fun OnBoardingBottomBar(
             }
         }
     }
-
 }
 
 @Composable
 private fun PagerDots(
     currentPage: OnboardingPage,
+    pages: List<OnboardingPage>,
     modifier: Modifier = Modifier,
 ) {
     val motionScheme = MaterialTheme.motionScheme
@@ -100,7 +103,7 @@ private fun PagerDots(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier,
     ) {
-        OnboardingPage.entries.forEach { page ->
+        pages.forEach { page ->
             val selected = page == currentPage
             val colorState = animateColorAsState(
                 targetValue = if (selected) selectedColor else unselectedColor,

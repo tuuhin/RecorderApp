@@ -23,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.computedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -34,38 +33,42 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_onboarding.R
+import com.eva.feature_onboarding.composables.ConsentPage
 import com.eva.feature_onboarding.composables.FeaturesPage
 import com.eva.feature_onboarding.composables.ImportantPermissionsPage
 import com.eva.feature_onboarding.composables.OnBoardingBottomBar
 import com.eva.feature_onboarding.composables.OnboardingCollage
 import com.eva.feature_onboarding.composables.SmartFeaturesPage
 import com.eva.feature_onboarding.composables.WelcomePage
+import com.eva.feature_onboarding.state.OnboardingConsentUiState
 import com.eva.feature_onboarding.state.OnboardingEvent
 import com.eva.feature_onboarding.state.OnboardingPage
 import com.eva.feature_onboarding.state.OnboardingUiState
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
 
-
 @Composable
 internal fun OnboardingScreen(
     uiState: OnboardingUiState,
     onEvent: (OnboardingEvent) -> Unit,
     modifier: Modifier = Modifier,
+    telemetryState: OnboardingConsentUiState = OnboardingConsentUiState(),
 ) {
     if (uiState != OnboardingUiState.SHOW_ONBOARDING) return
 
-    val pagerState = rememberPagerState(pageCount = { OnboardingPage.count })
+    val pages = remember(telemetryState.isTelemetryAvailable) {
+        if (telemetryState.isTelemetryAvailable) OnboardingPage.entries
+        else OnboardingPage.entries.filter { it != OnboardingPage.CONSENT }
+    }
+    val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
-    val currentPage = OnboardingPage.fromIndex(pagerState.currentPage)
+    val currentPage = pages[pagerState.currentPage]
 
     LaunchedEffect(currentPage) {
         onEvent(OnboardingEvent.OnStepViewed(currentPage))
     }
 
-    val isLastPage by remember(currentPage) {
-        computedStateOf { currentPage == OnboardingPage.entries.last() }
-    }
+    val isLastPage = currentPage == pages.last()
     val isNotFirstPage = currentPage != OnboardingPage.WELCOME
 
     Scaffold(
@@ -73,10 +76,15 @@ internal fun OnboardingScreen(
         bottomBar = {
             OnBoardingBottomBar(
                 currentPage = currentPage,
+                pages = pages,
                 onContinue = {
-                    if (isLastPage) onEvent(OnboardingEvent.OnCompleted)
-                    else currentPage.next()?.let { nextPage ->
-                        scope.launch { pagerState.animateScrollToPage(nextPage.index) }
+                    if (isLastPage) {
+                        onEvent(OnboardingEvent.OnCompleted)
+                    } else {
+                        val nextIndex = pagerState.currentPage + 1
+                        if (nextIndex <= pages.lastIndex) {
+                            scope.launch { pagerState.animateScrollToPage(nextIndex) }
+                        }
                     }
                 },
                 contentPadding = PaddingValues(horizontal = dimensionResource(UiR.dimen.sc_padding)),
@@ -100,7 +108,7 @@ internal fun OnboardingScreen(
                 pageSpacing = dimensionResource(id = UiR.dimen.sc_padding_secondary),
                 modifier = Modifier.fillMaxSize(),
             ) { index ->
-                when (OnboardingPage.fromIndex(index)) {
+                when (pages[index]) {
                     OnboardingPage.WELCOME -> WelcomePage()
                     OnboardingPage.FEATURES -> FeaturesPage()
                     OnboardingPage.SMART_FEATURES -> SmartFeaturesPage()
@@ -109,6 +117,11 @@ internal fun OnboardingScreen(
                         onPermissionResult = { perms, granted ->
                             onEvent(OnboardingEvent.OnPermissionResult(perms, granted))
                         },
+                    )
+
+                    OnboardingPage.CONSENT -> ConsentPage(
+                        checked = telemetryState.isConsentEnabled,
+                        onCheckedChange = { onEvent(OnboardingEvent.OnConsentChanged(it)) },
                     )
                 }
             }
@@ -128,8 +141,9 @@ internal fun OnboardingScreen(
                 ) {
                     TextButton(
                         onClick = {
-                            currentPage.previous()?.let { previousPage ->
-                                scope.launch { pagerState.animateScrollToPage(previousPage.index) }
+                            val previousIndex = pagerState.currentPage - 1
+                            if (previousIndex >= 0) {
+                                scope.launch { pagerState.animateScrollToPage(previousIndex) }
                             }
                         },
                     ) {

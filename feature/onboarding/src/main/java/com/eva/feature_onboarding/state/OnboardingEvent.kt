@@ -6,4 +6,5 @@ internal sealed interface OnboardingEvent {
     data object OnSkipped : OnboardingEvent
     data class OnPermissionRequested(val permissions: Set<OnboardingPermission>) : OnboardingEvent
     data class OnPermissionResult(val permission: OnboardingPermission, val isGranted: Boolean) : OnboardingEvent
+    data class OnConsentChanged(val accepted: Boolean) : OnboardingEvent
 }
