@@ -9,6 +9,7 @@ import com.eva.datastore.domain.enums.RecordingEncoders
 import com.eva.datastore.domain.repository.PreferencesSettingsRepo
 import com.eva.datastore.domain.repository.RecorderAudioSettingsRepo
 import com.eva.datastore.domain.repository.RecorderFileSettingsRepo
+import com.eva.telemetry.TelemetryConsent
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.runBlocking
@@ -138,6 +139,30 @@ internal class RepositoryTests {
 
 			preferencesRepo.updateCanShowOnBoarding(true)
 			assertEquals(expected = true, actual = awaitItem(), "Should be true")
+
+			cancelAndIgnoreRemainingEvents()
+		}
+	}
+
+	@Test
+	fun check_if_telemetry_consent_preferences_working() = runTest {
+		preferencesRepo.telemetryConsentFlow.test(timeout = 5.seconds) {
+
+			assertEquals(expected = TelemetryConsent.UNSET, actual = awaitItem())
+
+			preferencesRepo.updateTelemetryConsent(TelemetryConsent.ENABLED)
+			assertEquals(
+				expected = TelemetryConsent.ENABLED,
+				actual = awaitItem(),
+				message = "Should be enabled",
+			)
+
+			preferencesRepo.updateTelemetryConsent(TelemetryConsent.DISABLED)
+			assertEquals(
+				expected = TelemetryConsent.DISABLED,
+				actual = awaitItem(),
+				message = "Should be disabled",
+			)
 
 			cancelAndIgnoreRemainingEvents()
 		}
