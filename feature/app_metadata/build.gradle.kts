@@ -15,6 +15,7 @@ dependencies {
     //navigation
     implementation(libs.bundles.navigation3)
     implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     // coil for GitHub image
     implementation(libs.coil.network.ktor3)
     implementation(libs.coil.compose)
@@ -24,4 +25,5 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:telemetry"))
 }

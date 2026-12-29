@@ -25,6 +25,8 @@
     <string name="help_issue_body_device_info" translatable="false">### Device info\n\n- Model: %1$s\n- Manufacturer: %2$s\n- Android: %3$s\n- App: %4$s</string>
     <string name="privacy_headline">Nothing leaves your device</string>
     <string name="privacy_subtitle">Recordings, transcripts and edits stay on your phone — they only leave when you share them.</string>
+    <string name="privacy_telemetry_title">Share anonymous usage and performance data</string>
+    <string name="privacy_telemetry_desc">Optional and off unless you turn it on. Sends anonymous usage events and crash and performance reports to help improve the app. You can change this at any time.</string>
     <string name="privacy_permissions_title">Permissions</string>
     <string name="privacy_permission_microphone_title">Microphone</string>
     <string name="privacy_permission_microphone_desc">Records audio. Live transcription only listens while you are recording.</string>
