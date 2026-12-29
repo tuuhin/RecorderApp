@@ -37,7 +37,7 @@ internal class OnBoardingViewmodel @Inject constructor(
 
     private var hasTrackedOnboardingStarted = false
 
-    private val _uiState = MutableStateFlow<OnboardingUiState>(OnboardingUiState.UNKNOWN)
+    private val _uiState = MutableStateFlow(OnboardingUiState.UNKNOWN)
     val uiState = _uiState
         .onStart { observeOnboardingState() }
         .stateIn(

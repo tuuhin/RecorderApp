@@ -31,7 +31,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,8 +78,15 @@ internal fun ImportantPermissionsPage(
     var permissionDenied by rememberSaveable { mutableStateOf(false) }
 
     val permissionsGranted = hasMicPermission && hasNotificationPermission && hasMediaReadPermission
-    val permanentlyDenied = permissionDenied &&
-        context.evaluateMissingPermission.none { context.canRequestPermissionAgain(it) }
+    val permanentlyDenied = remember(
+        permissionDenied,
+        hasMicPermission,
+        hasNotificationPermission,
+        hasMediaReadPermission,
+    ) {
+        permissionDenied &&
+            context.evaluateMissingPermission.none { context.canRequestPermissionAgain(it) }
+    }
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         hasMicPermission = context.hasRecordAudioPermission
@@ -116,14 +122,16 @@ internal fun ImportantPermissionsPage(
         },
     )
 
-    val permissionsList by remember(hasMicPermission, hasNotificationPermission, hasMediaReadPermission) {
-        derivedStateOf {
-            persistentListOf(
-                RequiredPermissions.Microphone(hasMicPermission),
-                RequiredPermissions.MediaMusic(hasMediaReadPermission),
-                RequiredPermissions.Notification(hasNotificationPermission),
-            )
-        }
+    val permissionsList = remember(
+        hasMicPermission,
+        hasNotificationPermission,
+        hasMediaReadPermission,
+    ) {
+        persistentListOf(
+            RequiredPermissions.Microphone(hasMicPermission),
+            RequiredPermissions.MediaMusic(hasMediaReadPermission),
+            RequiredPermissions.Notification(hasNotificationPermission),
+        )
     }
 
     Box(

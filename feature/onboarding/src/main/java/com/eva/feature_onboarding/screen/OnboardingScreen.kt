@@ -1,6 +1,7 @@
 package com.eva.feature_onboarding.screen
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
@@ -22,8 +23,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -62,14 +62,19 @@ internal fun OnboardingScreen(
     }
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
+
     val currentPage = pages[pagerState.currentPage]
 
-    LaunchedEffect(currentPage) {
+    SideEffect(currentPage) {
         onEvent(OnboardingEvent.OnStepViewed(currentPage))
     }
 
     val isLastPage = currentPage == pages.last()
     val isNotFirstPage = currentPage != OnboardingPage.WELCOME
+    val motionScheme = MaterialTheme.motionScheme
+    val defaultEffectsSpec: FiniteAnimationSpec<Float> = motionScheme.defaultEffectsSpec()
+    val fastEffectsSpec: FiniteAnimationSpec<Float> = motionScheme.fastEffectsSpec()
+    val spatialSpec: FiniteAnimationSpec<Float> = motionScheme.defaultSpatialSpec()
 
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -102,7 +107,7 @@ internal fun OnboardingScreen(
                 flingBehavior = PagerDefaults.flingBehavior(
                     state = pagerState,
                     snapPositionalThreshold = .4f,
-                    snapAnimationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+                    snapAnimationSpec = spatialSpec,
                 ),
                 contentPadding = PaddingValues(bottom = scPadding.calculateBottomPadding()),
                 pageSpacing = dimensionResource(id = UiR.dimen.sc_padding_secondary),
@@ -136,8 +141,8 @@ internal fun OnboardingScreen(
             ) {
                 AnimatedVisibility(
                     visible = isNotFirstPage,
-                    enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
-                    exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+                    enter = fadeIn(defaultEffectsSpec),
+                    exit = fadeOut(fastEffectsSpec),
                 ) {
                     TextButton(
                         onClick = {
@@ -156,8 +161,8 @@ internal fun OnboardingScreen(
 
                 AnimatedVisibility(
                     visible = !isLastPage,
-                    enter = fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
-                    exit = fadeOut(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()),
+                    enter = fadeIn(animationSpec = defaultEffectsSpec),
+                    exit = fadeOut(animationSpec = defaultEffectsSpec),
                 ) {
                     Button(
                         onClick = { onEvent(OnboardingEvent.OnSkipped) },

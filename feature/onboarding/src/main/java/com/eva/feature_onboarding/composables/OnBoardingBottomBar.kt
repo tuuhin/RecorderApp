@@ -3,6 +3,7 @@ package com.eva.feature_onboarding.composables
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
@@ -28,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -97,6 +99,7 @@ private fun PagerDots(
     modifier: Modifier = Modifier,
 ) {
     val motionScheme = MaterialTheme.motionScheme
+    val effectsSpec: FiniteAnimationSpec<Color> = motionScheme.defaultEffectsSpec()
     val selectedColor = MaterialTheme.colorScheme.primary
     val unselectedColor = MaterialTheme.colorScheme.secondaryContainer
     Row(
@@ -107,7 +110,7 @@ private fun PagerDots(
             val selected = page == currentPage
             val colorState = animateColorAsState(
                 targetValue = if (selected) selectedColor else unselectedColor,
-                animationSpec = motionScheme.defaultEffectsSpec(),
+                animationSpec = effectsSpec,
                 label = "DotColor",
             )
             Spacer(

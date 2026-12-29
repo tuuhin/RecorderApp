@@ -1,5 +1,6 @@
 package com.eva.feature_app_metadata.screens
 
+import android.os.Build
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,8 +32,6 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
@@ -87,13 +86,13 @@ internal fun AboutScreen(
             ),
     ) { scPadding ->
         Box(modifier = Modifier.fillMaxSize()) {
-            WaveformBackdrop(
-                color = MaterialTheme.colorScheme.secondary,
-                barGap = 20.dp,
-                modifier = Modifier
-                    .matchParentSize()
-                    .blur(20.dp, BlurredEdgeTreatment.Unbounded),
-            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                WaveformBackdrop(
+                    color = MaterialTheme.colorScheme.secondary,
+                    barGap = 20.dp,
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
             AboutScreenContent(
                 versionName = versionName,
                 onShareApp = onShareApp,

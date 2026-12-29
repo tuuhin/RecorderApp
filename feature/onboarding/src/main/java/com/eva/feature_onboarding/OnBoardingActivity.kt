@@ -70,7 +70,9 @@ class OnBoardingActivity : ComponentActivity() {
         setContent {
             val uiState by viewmodel.uiState.collectAsStateWithLifecycle()
             val telemetryState by viewmodel.telemetryState.collectAsStateWithLifecycle()
+
             val fontFamilies = remember { fontProvider.readFonts() }
+
             RecorderAppTheme(fontFamilies = fontFamilies) {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     OnboardingScreen(
