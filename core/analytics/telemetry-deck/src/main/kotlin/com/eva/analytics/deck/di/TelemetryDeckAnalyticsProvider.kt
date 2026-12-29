@@ -1,10 +1,10 @@
-package com.eva.analytics.play.di
+package com.eva.analytics.deck.di
 
 import android.content.Context
 import com.eva.analytics.base.domain.AnalyticsInitManager
 import com.eva.analytics.base.domain.AnalyticsProvider
-import com.eva.analytics.play.PostHogAnalyticsInitManager
-import com.eva.analytics.play.PostHogAnalyticsProvider
+import com.eva.analytics.deck.TelemetryDeckAnalyticsInitManager
+import com.eva.analytics.deck.TelemetryDeckAnalyticsProvider
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -15,16 +15,16 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object PlayAnalyticsProvider {
+object TelemetryDeckAnalyticsProvider {
 
     @IntoSet
     @Provides
     @Singleton
-    fun providesPostHogAnalytics(): AnalyticsProvider = PostHogAnalyticsProvider()
+    fun providesTelemetryDeckAnalytics(): AnalyticsProvider = TelemetryDeckAnalyticsProvider()
 
     @IntoSet
     @Provides
     @Singleton
     fun providesInitManager(@ApplicationContext context: Context): AnalyticsInitManager =
-        PostHogAnalyticsInitManager(context)
+        TelemetryDeckAnalyticsInitManager(context)
 }

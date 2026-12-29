@@ -42,7 +42,7 @@ moduleGrapher = "0.16.0"
 mockk = "1.14.13"
 coroutines = "1.11.0"
 turbine_version = "1.2.1"
-okio = "3.18.2"
+okio = "3.19.0"
 uiautomator = "2.4.1"
 benchmarkJunit4 = "1.5.0"
 baselineprofile = "1.5.0"
@@ -54,7 +54,7 @@ palette = "1.1.0"
 navigation3 = "1.2.2"
 navigationeventCompose = "1.2.0"
 savedstateCompose = "1.5.0"
-posthog = "4.7.0"
+telemetryDeck = "7.4.1"
 measure = "0.24.1"
 
 [libraries]
@@ -176,7 +176,7 @@ coil-core = { module = "io.coil-kt.coil3:coil", version.ref = "coil" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.ref = "coil" }
 #analytics
-posthog-android = { module = "com.posthog:posthog-android", version.ref = "posthog" }
+telemetrydeck-kotlin-sdk = { module = "com.telemetrydeck:kotlin-sdk", version.ref = "telemetryDeck" }
 #monitoring
 measure-android = { module = "sh.measure:measure-android", version.ref = "measure" }
 

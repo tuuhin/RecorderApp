@@ -163,7 +163,7 @@ dependencies {
     implementation(project(":core:fontsprovider:common"))
     // analytics
     implementation(project(":core:analytics:common"))
-    add("playImplementation", project(":core:analytics:play"))
+    add("playImplementation", project(":core:analytics:telemetry-deck", ":core:analytics:telemetry-deck"))
     // monitoring
     add("playImplementation", project(":core:monitoring"))
     // telemetry consent
