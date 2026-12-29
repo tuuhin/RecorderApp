@@ -5,6 +5,8 @@ import android.content.pm.ApplicationInfo
 import android.util.Log
 import com.eva.analytics.base.domain.AnalyticsInitManager
 import com.telemetrydeck.sdk.TelemetryDeck
+import com.telemetrydeck.sdk.providers.EnvironmentParameterProvider
+import com.telemetrydeck.sdk.providers.PlatformContextProvider
 import kotlin.uuid.Uuid
 import com.eva.secrets.BuildConfig as SecretsBuildConfig
 
@@ -56,6 +58,13 @@ internal class TelemetryDeckAnalyticsInitManager(
     internal fun createBuilder(): TelemetryDeck.Builder = TelemetryDeck.Builder()
         .appID(SecretsBuildConfig.TELEMETRYDECK_APP_ID)
         .namespace(SecretsBuildConfig.TELEMETRYDECK_NAMESPACE)
+        .providers(
+            listOf(
+                EnvironmentParameterProvider(),
+                PlatformContextProvider(),
+            ),
+        )
+        .inMemoryOnly(true)
         .sendNewSessionBeganSignal(false)
         .showDebugLogs(isDebuggable())
 
