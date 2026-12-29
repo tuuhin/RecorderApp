@@ -8,6 +8,7 @@ import assertk.assertions.isFalse
 import assertk.assertions.isTrue
 import com.eva.analytics.base.AnalyticsEvent
 import com.eva.analytics.base.AnalyticsParam
+import com.eva.analytics.base.AnalyticsProperty
 import com.eva.analytics.base.domain.AnalyticsProvider
 import com.eva.analytics.base.fakes.FakeAnalyticsInitManager
 import com.eva.analytics.base.fakes.FakeAnalyticsProvider
@@ -36,7 +37,7 @@ class DefaultAnalyticsManagerTest {
 
         manager.setCollectionEnabled(true)
         manager.setCollectionEnabled(true)
-        manager.track(AnalyticsEvent.RecordingStarted, mapOf("codec" to "aac"))
+        manager.track(AnalyticsEvent.RecordingStarted, mapOf(AnalyticsProperty.Codec to "aac"))
 
         assertThat(manager.isCollectionEnabled).isTrue()
         assertThat(initManager.setupCalls).isEqualTo(1)

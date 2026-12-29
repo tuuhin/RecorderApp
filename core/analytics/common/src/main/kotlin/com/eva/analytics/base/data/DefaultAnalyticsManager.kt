@@ -2,6 +2,7 @@ package com.eva.analytics.base.data
 
 import android.util.Log
 import com.eva.analytics.base.AnalyticsEvent
+import com.eva.analytics.base.AnalyticsProperty
 import com.eva.analytics.base.domain.AnalyticsInitManager
 import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.analytics.base.domain.AnalyticsProvider
@@ -20,14 +21,15 @@ internal class DefaultAnalyticsManager(
     override var isCollectionEnabled: Boolean = false
         private set
 
-    override fun track(event: AnalyticsEvent, properties: Map<String, Any>) {
+    override fun track(event: AnalyticsEvent, properties: Map<AnalyticsProperty, Any>) {
         if (!isCollectionEnabled) {
             Log.w(TAG, "COLLECTION IS DISABLED")
             return
         }
+        val stringProperties = properties.mapKeys { (property, _) -> property.propertyName }
         for (provider in providers) {
             try {
-                provider.trackEvent(event, properties)
+                provider.trackEvent(event, stringProperties)
             } catch (e: Exception) {
                 Log.e(TAG, "FAILED TO TRACK ANALYTICS EVENT", e)
             }
