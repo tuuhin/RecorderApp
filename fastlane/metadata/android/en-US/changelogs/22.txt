@@ -1,0 +1,1 @@
+Separate FOSS and Play builds, with no telemetry or proprietary services in the FOSS build. Bundled fonts work offline, appearance settings check dynamic color support, onboarding and privacy screens are refreshed, and the unused storage permission was removed.

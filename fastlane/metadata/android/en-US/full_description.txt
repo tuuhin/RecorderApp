@@ -1,0 +1,28 @@
+RecorderApp is a fully-featured, open-source audio recorder for Android that keeps your recordings on your device.
+
+RECORD
+- Choose per recording between AAC, AMR and OPUS, or lossless FLAC and WAV.
+- Background recording keeps running when you switch apps or lock the screen, with controls in the notification.
+- Pause automatically for incoming calls.
+- Watch real-time amplitude levels while recording and playing.
+
+ORGANISE AND EDIT
+- Built-in player and trim/cut editor.
+- Categories, search and sorting, timestamped bookmarks exported as CSV, and a trash bin with preview before deleting.
+- Rename, share or export recordings, manage cover artwork and inspect file metadata.
+- Home-screen widgets and app shortcuts.
+
+TRANSCRIBE AND ENHANCE
+- On-device ZipFormer speech-to-text with voice-activity detection and punctuation, plus SRT, VTT and LRC export. Models are downloaded for offline use.
+- Optional DeepFilterNet speech enhancer to reduce background noise.
+
+PRIVATE AND OPEN SOURCE
+- The FOSS build contains no analytics, trackers or proprietary Google Play services.
+- Your audio and transcripts stay on your device.
+- Licensed under GPL-3.0-or-later. Source code: https://github.com/tuuhin/RecorderApp
+
+PERMISSIONS
+- Microphone: record audio.
+- Notifications: foreground recording and playback controls.
+- Optional phone state: pause recording during calls.
+- Optional location: embed location metadata in supported codecs.
