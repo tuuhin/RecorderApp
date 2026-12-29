@@ -11,6 +11,7 @@ playing back audio — entirely on-device.
 ![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 
 [<img alt="Get it on GitHub" src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" width="240">](https://github.com/tuuhin/RecorderApp/releases)
+[<img alt="Get it on Zapstore" src="https://zapstore.dev/public/get-it-on-zapstore.png" width="240">](https://zapstore.dev/apps/com.eva.recorderapp)
 
 ## 💁 Why This App?
 
