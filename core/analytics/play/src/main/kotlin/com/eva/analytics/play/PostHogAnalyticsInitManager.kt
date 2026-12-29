@@ -16,8 +16,8 @@ internal class PostHogAnalyticsInitManager(
     private var initialized = false
 
     override fun setup(): Boolean {
-        if (BuildConfig.POST_HOG_API_KEY.isBlank()) {
-            Log.w(TAG, "FAILED TO READ POST HOG API KEY")
+        if (BuildConfig.POSTHOG_API_KEY.isBlank()) {
+            Log.w(TAG, "FAILED TO READ POSTHOG API KEY")
             return false
         }
         if (initialized) {
@@ -39,8 +39,8 @@ internal class PostHogAnalyticsInitManager(
     }
 
     internal fun createPostHogConfig(): PostHogAndroidConfig = PostHogAndroidConfig(
-        projectToken = BuildConfig.POST_HOG_API_KEY,
-        host = BuildConfig.POST_HOG_API_HOST,
+        projectToken = BuildConfig.POSTHOG_API_KEY,
+        host = BuildConfig.POSTHOG_API_HOST,
         captureApplicationLifecycleEvents = false,
         captureDeepLinks = false,
         captureScreenViews = false,

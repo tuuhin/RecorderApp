@@ -13,10 +13,10 @@ android {
         file.inputStream().use(::load)
     }
 
-    val postHogApiKey = System.getenv("POST_HOG_API_KEY")
-        ?: secrets.getProperty("POST_HOG_API_KEY") ?: ""
-    val postHogApiHost = System.getenv("POST_HOG_API_HOST")
-        ?: secrets.getProperty("POST_HOG_API_HOST") ?: ""
+    val postHogApiKey = System.getenv("POSTHOG_API_KEY")
+        ?: secrets.getProperty("POSTHOG_API_KEY") ?: ""
+    val postHogApiHost = System.getenv("POSTHOG_API_HOST")
+        ?: secrets.getProperty("POSTHOG_API_HOST") ?: ""
     val measureApiKey = System.getenv("MEASURE_API_KEY")
         ?: secrets.getProperty("MEASURE_API_KEY") ?: ""
     val measureApiUrl = System.getenv("MEASURE_API_URL")
@@ -24,8 +24,8 @@ android {
         ?: ""
 
     defaultConfig {
-        buildConfigField("String", "POST_HOG_API_KEY", postHogApiKey.toBuildConfigString())
-        buildConfigField("String", "POST_HOG_API_HOST", postHogApiHost.toBuildConfigString())
+        buildConfigField("String", "POSTHOG_API_KEY", postHogApiKey.toBuildConfigString())
+        buildConfigField("String", "POSTHOG_API_HOST", postHogApiHost.toBuildConfigString())
         buildConfigField("String", "MEASURE_API_KEY", measureApiKey.toBuildConfigString())
         buildConfigField("String", "MEASURE_API_URL", measureApiUrl.toBuildConfigString())
         manifestPlaceholders["MEASURE_API_KEY"] = measureApiKey
