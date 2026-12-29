@@ -15,6 +15,24 @@ internal data class ChangelogUIModel(
 
 internal object ChangelogInfo {
 
+    private val v162: ImmutableList<ChangelogEntry> = persistentListOf(
+        ChangelogEntry(
+            id = "1_6_2_onboarding",
+            title = "A Smoother Welcome",
+            text = "Onboarding and the About screen are made smoother, with refreshed visuals and safer effects on older Android versions.",
+        ),
+        ChangelogEntry(
+            id = "1_6_2_privacy_permissions",
+            title = "Clearer Privacy and Permissions",
+            text = "The unnecessary write-storage permission is gone, and the About and Privacy screens use clearer wording about what stays on your device.",
+        ),
+        ChangelogEntry(
+            id = "1_6_2_icons",
+            title = "Refreshed Icons",
+            text = "Icon artwork has been updated across the recorder, player, editor, settings and onboarding screens for a more consistent look.",
+        ),
+    )
+
     private val v161: ImmutableList<ChangelogEntry> = persistentListOf(
         ChangelogEntry(
             id = "1_6_1_preview_bin",
@@ -62,7 +80,7 @@ internal object ChangelogInfo {
     )
 
     val currentData = ChangelogUIModel(
-        new = v161,
-        previous = v160,
+        new = v162,
+        previous = v161,
     )
 }

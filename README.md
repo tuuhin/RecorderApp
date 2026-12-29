@@ -46,6 +46,19 @@ RecorderApp treats recording as a complete workflow instead of a single button:
 
 For more [screenshots](./screenshots).
 
+## 🧩 Build Variants
+
+RecorderApp ships in two distribution flavors:
+
+- **FOSS**: no analytics or crash-reporting SDKs, bundled app fonts, and no Google Play services
+  dependency.
+- **Play**: prepared for a future Play Store release, with optional, opt-in anonymous usage analytics (TelemetryDeck)
+  and crash/performance diagnostics (Measure), plus downloadable Google Fonts. It
+  installs with the `.play` application ID suffix.
+
+Both builds keep recordings, transcripts and edits on your device. In the future Play build,
+telemetry is off unless you opt in during onboarding or in **Settings → Privacy**.
+
 ## 🏗️ Features
 
 - 🎹 **Simple Recording**: Start recording instantly with a single tap of a button.
@@ -75,6 +88,9 @@ For more [screenshots](./screenshots).
   style, or design your own seed color — even from an image.
 - 🎼 **Lossless Recording**: Capture in `FLAC` and `WAV` when compressed formats are not enough.
 - 📍 **Location Tagging**: Optional geotagging for codecs that support location metadata.
+- 🔒 **Optional Play Telemetry (Future Play Build)**: The future Play Store flavor will let you opt
+  in to anonymous usage and performance sharing, with controls during onboarding and in **Settings → Privacy**. The
+  current FOSS build contains no telemetry SDKs.
 
 ## 🔐 Permissions
 
@@ -84,6 +100,9 @@ and sound. Here is the list of permissions required by this app:
 - 🎤 **Record Audio**: Used to record voices and other sounds.
 - 🎵 **Music and Audio Access**: Used to save and read the recordings.
 - 🔔 **Notifications**: Yes, you can control the recorder from the notification.
+- 🌐 **Internet**: Used to download speech and speech-enhancement models, load the About-screen
+  avatar, and — in the future Play build only, with your opt-in — send anonymous usage analytics and
+  performance diagnostics. Audio is never uploaded.
 
 There are also some optional permissions, but they are not necessary for the core audio recording
 and playback experience:
@@ -93,6 +112,10 @@ and playback experience:
   You can view this location data on other devices that can read metadata.
 
 ## 🆕 What's New
+
+**v1.6.2** adds a dedicated FOSS build and prepares a Play flavor for a future Play Store release.
+It also brings bundled fonts for FOSS, refreshed onboarding and privacy screens, and a cleaner
+permission set.
 
 RecorderApp is under active development. See [CHANGELOG.md](CHANGELOG.md) for the changes in every
 release, and the [releases page](https://github.com/tuuhin/RecorderApp/releases) for downloadable
@@ -123,7 +146,8 @@ Then open the project root in Android Studio and let Gradle sync. We are done!!
 
 ### Build & Run
 
-From Android Studio, select the `app` configuration and press **Run ▶**.
+From Android Studio, select the `app` configuration, choose the `fossDebug` or `playDebug` build
+variant and press **Run ▶**.
 
 > [!NOTE]
 > On **x86_64** emulators or devices, live transcription is unavailable: `:data:transcribe-native`
@@ -134,13 +158,15 @@ From Android Studio, select the `app` configuration and press **Run ▶**.
 Or use the Gradle wrapper directly:
 
 ```bash
-./gradlew assembleDebug                  # Build the debug APK
-./gradlew test                           # Run JVM unit tests
-./gradlew connectedDebugAndroidTest      # Run instrumented tests (needs a device/emulator)
+./gradlew :app:assembleFossDebug       # Build the FOSS debug APK (no telemetry SDKs)
+./gradlew :app:assemblePlayDebug       # Build the Play debug APK (future Play Store flavor)
+./gradlew test                         # Run JVM unit tests
+./gradlew connectedDebugAndroidTest    # Run instrumented tests (needs a device/emulator)
 ./gradlew :data:datastore:connectedDebugAndroidTest   # Run a single module's instrumented tests
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/`.
+The debug APKs are written to `app/build/outputs/apk/foss/debug/` and
+`app/build/outputs/apk/play/debug/`.
 
 ## 👩‍🍳 Contributing
 
@@ -165,9 +191,6 @@ An app is never perfect — there may be issues here and there that were not cau
 any issues, have suggestions for new features, or just want to share your thoughts, please do not
 hesitate to reach out by creating a new [Issue](https://github.com/tuuhin/RecorderApp/issues) on
 GitHub. Your feedback is invaluable!
-
-Lossless recording with `FLAC` and `WAV` is relatively new — please try it out and report any
-performance issues or crashes by [opening an issue](https://github.com/tuuhin/RecorderApp/issues).
 
 ## 📄 License
 

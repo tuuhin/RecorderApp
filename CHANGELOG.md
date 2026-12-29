@@ -3,6 +3,45 @@
 All notable changes to RecorderApp will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.2] - 2026-12-29
+
+Everything merged from `dev` since `1.6.1`.
+
+### New Features
+
+- Added separate FOSS and Play distribution flavors. The FOSS build contains no analytics or
+  crash-reporting SDKs and bundles its own fonts; the Play flavor, prepared for a future Play Store
+  release, adds optional, opt-in telemetry and uses Google Fonts.
+- Added an optional telemetry consent page to onboarding and a telemetry toggle in
+  Settings → Privacy for the future Play build. Consent is persisted and applied on startup;
+  collection stays disabled until you enable it.
+- Refreshed onboarding and privacy UI with updated illustrations, layout, icons and copy,
+  including a clearer explanation of optional Play telemetry.
+- Bundled the app's custom fonts in the FOSS build so typography does not depend on Google Play
+  services.
+
+### Bugfixes
+
+- Appearance settings now hide dynamic color on unsupported Android versions and hide seed-color
+  controls while dynamic color is active.
+- Added Android 11-compatible fallbacks for blur effects and improved onboarding and About screen
+  performance.
+- Made widget, shortcut and playback-notification deep links use the installed application ID,
+  fixing navigation in the separately packaged Play build.
+
+### Additional
+
+- Removed the unnecessary `WRITE_EXTERNAL_STORAGE` permission while keeping audio read access on
+  older Android versions.
+- Added modular font providers for common, bundled and Play font implementations.
+- Refactored analytics and monitoring into common, TelemetryDeck and Measure modules with
+  strongly typed event and property APIs and consent-aware collection.
+- Replaced Material Icons Extended usages with bundled vector drawables and removed the
+  `material-icons-extended` dependency.
+- Added FOSS CI verification of runtime classpaths, merged manifests and APK contents for
+  proprietary SDKs, telemetry SDKs and credentials.
+- Updated privacy policy, terms, site copy, localized strings, documentation and tests.
+
 ## [1.6.1] - 2026-12-25
 
 Everything merged from `dev` since `1.6.0`.
