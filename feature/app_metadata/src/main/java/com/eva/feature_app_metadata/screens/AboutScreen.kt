@@ -32,6 +32,9 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
@@ -86,13 +89,18 @@ internal fun AboutScreen(
             ),
     ) { scPadding ->
         Box(modifier = Modifier.fillMaxSize()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                WaveformBackdrop(
-                    color = MaterialTheme.colorScheme.secondary,
-                    barGap = 20.dp,
-                    modifier = Modifier.matchParentSize(),
-                )
-            }
+            WaveformBackdrop(
+                color = MaterialTheme.colorScheme.tertiaryContainer,
+                barWidth = 10.dp,
+                barGap = 10.dp,
+                modifier = Modifier
+                    .matchParentSize()
+                    .then(
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+                            Modifier.blur(18.dp, BlurredEdgeTreatment.Unbounded)
+                        else Modifier.alpha(.35f),
+                    ),
+            )
             AboutScreenContent(
                 versionName = versionName,
                 onShareApp = onShareApp,
