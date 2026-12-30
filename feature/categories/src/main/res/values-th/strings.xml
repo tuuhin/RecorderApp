@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_option_delete">ลบ</string>
+    <string name="manage_categories_top_bar_title">จัดการหมวดหมู่</string>
+    <string name="no_categories_found">ยังไม่มีหมวดหมู่</string>
+    <string name="create_category_title">สร้างหมวดหมู่</string>
+    <string name="create_new_category_text">จัดกลุ่มไฟล์อัดเสียงของคุณด้วยหมวดหมู่ที่กำหนดเอง</string>
+    <string name="delete_category_dialog_title">ลบหมวดหมู่</string>
+    <string name="delete_category_dialog_text">การลบหมวดหมู่จะไม่ลบไฟล์เสียง จะลบเพียงการอ้างอิงเท่านั้น</string>
+    <string name="edit_category_title">แก้ไขหมวดหมู่</string>
+    <string name="set_recording_category_action">กำหนดหมวดหมู่</string>
+    <string name="create_category_action">สร้าง</string>
+    <string name="edit_category_action">แก้ไข</string>
+    <string name="add_new_category">หมวดหมู่ใหม่</string>
+    <string name="category_icon_picker_title">เลือกไอคอน</string>
+    <string name="category_color_title">เลือกสี</string>
+    <string name="category_type_label">ป้ายกำกับ</string>
+    <string name="category_type_important">สำคัญ</string>
+    <string name="category_type_work">งาน</string>
+    <string name="category_type_music">ดนตรี</string>
+    <string name="category_type_group">กลุ่ม</string>
+    <string name="category_type_song">เพลง</string>
+    <string name="category_type_study">การเรียน</string>
+    <string name="category_type_message">ข้อความ</string>
+    <string name="category_type_unknown">ไม่ทราบ</string>
+    <string name="menu_option_edit">แก้ไข</string>
+    <string name="select_category_screen">เลือกหมวดหมู่</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">Modifica</string>
+    <string name="action_save">Salva</string>
+    <string name="action_export">Esporta</string>
+    <string name="action_cut">Taglia</string>
+    <string name="tooltip_text_editor_cut">Rimuovi la regione selezionata</string>
+    <string name="action_crop">Ritaglia</string>
+    <string name="tooltip_text_editor_crop">Rimuovi la regione non selezionata</string>
+    <string name="export_bottom_sheet_text">Trasformazione completata, esporta il file per salvarlo nella memoria</string>
+    <string name="transform_bottom_sheet_text">Pronto per trasformare il contenuto</string>
+    <string name="transforming_media_bottom_sheet_text">Trasformazione del supporto in corso</string>
+    <string name="action_transform">Trasforma</string>
+    <string name="action_transforming">Trasformazione in corso</string>
+    <string name="action_undo">Annulla</string>
+    <string name="action_redo">Ripeti</string>
+    <string name="action_exit">Esci</string>
+    <string name="editor_screen_exiting_warning_dialog_title">Annulla modifica</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">Uscendo dall\'editor annullerai le modifiche in corso</string>
+    <string name="editor_action_cut_description">Azione taglia</string>
+    <string name="editor_action_crop_description">Azione ritaglia</string>
+    <string name="editor_subtract_second_description">Sottrai un secondo</string>
+    <string name="editor_add_second_description">Aggiungi un secondo</string>
+    <string name="editor_undo_description">Annulla azione</string>
+    <string name="editor_redo_description">Ripeti azione</string>
+    <string name="editor_transformation_description">Trasformazione</string>
+    <string name="editor_success_description">Completato</string>
+    <string name="transform_sheet_subtitle">Trasforma ed esporta le modifiche</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_refresh">Aggiorna</string>
+    <string name="widget_error_text">Impossibile caricare il widget per un errore</string>
+    <string name="widget_error_title">Caricamento del widget non riuscito</string>
+    <string name="recordings_not_found">Nessuna registrazione da mostrare</string>
+    <string name="widget_recordings_description">Un\'anteprima delle tue registrazioni a colpo d\'occhio</string>
+    <string name="widget_recordings_no_recordings">Nessuna registrazione</string>
+    <string name="recordings_load_failed">Impossibile caricare le registrazioni</string>
+    <string name="widget_recorder_description">Avvia una registrazione con un tocco</string>
+    <string name="recorder_state_recording">Registrazione in corso</string>
+    <string name="recorder_state_paused">In pausa</string>
+    <string name="widget_recorder_widget">Widget registratore</string>
+    <string name="widget_recordings_title">Registrazioni</string>
+    <string name="widget_no_recordings">Nessuna registrazione</string>
+</resources>

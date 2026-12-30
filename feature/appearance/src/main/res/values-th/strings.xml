@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appearance_section_theme">ธีม</string>
+    <string name="appearance_theme_mode_title">ธีมของแอป</string>
+    <string name="appearance_theme_mode_system">ตามระบบ</string>
+    <string name="appearance_theme_mode_light">สว่าง</string>
+    <string name="appearance_theme_mode_dark">มืด</string>
+    <string name="appearance_dynamic_color_title">ธีม Material</string>
+    <string name="appearance_dynamic_color_desc">ธีมตามภาพพื้นหลังของคุณ</string>
+    <string name="appearance_section_palette">ชุดสี</string>
+    <string name="appearance_seed_color_title">สีหลัก</string>
+    <string name="appearance_seed_color_desc">สีที่ใช้สร้างชุดสี</string>
+    <string name="appearance_seed_color_from_image">จากภาพ</string>
+    <string name="appearance_picker_title">สีหลัก</string>
+    <string name="appearance_picker_desc">เลือกสีหลักสำหรับแอป</string>
+    <string name="appearance_picker_hue">โทนสี</string>
+    <string name="appearance_picker_chroma">ความอิ่มตัว</string>
+    <string name="appearance_picker_tone">โทน</string>
+    <string name="appearance_picker_hue_range">0 – 360</string>
+    <string name="appearance_picker_chroma_range">0 – 120</string>
+    <string name="appearance_picker_tone_range">0 – 100</string>
+    <string name="appearance_picker_tones">ช่วงโทน</string>
+    <string name="appearance_picker_tone_stop">โทน %1$d</string>
+    <string name="appearance_picker_tones_chroma">ที่ความอิ่มตัว %1$d</string>
+    <string name="appearance_picker_tone_top">โทน %1$d</string>
+    <string name="appearance_picker_chroma_span">ความอิ่มตัวถึง %1$d</string>
+    <string name="appearance_picker_cancel">ยกเลิก</string>
+    <string name="appearance_picker_done">เสร็จสิ้น</string>
+    <string name="appearance_palette_style_title">สไตล์ชุดสี</string>
+    <string name="appearance_palette_style_desc">เลือกสีที่คุณชอบ</string>
+    <string name="appearance_palette_style_picker_title">สไตล์ชุดสี</string>
+    <string name="appearance_palette_style_tonal_spot">โทนกลมกลืน</string>
+    <string name="appearance_palette_style_vibrant">สดใส</string>
+    <string name="appearance_palette_style_expressive">โดดเด่น</string>
+    <string name="appearance_palette_style_fidelity">สีต้นฉบับ</string>
+    <string name="appearance_palette_style_content">ตามเนื้อหา</string>
+    <string name="appearance_palette_style_rainbow">สายรุ้ง</string>
+    <string name="appearance_palette_style_fruit_salad">สลัดผลไม้</string>
+    <string name="appearance_palette_style_monochrome">ขาวดำ</string>
+    <string name="appearance_amoled_title">ชุดสี AMOLED</string>
+    <string name="appearance_amoled_desc">พื้นหลังสีดำสนิทในโหมดมืด</string>
+    <string name="appearance_seed_color_pick">เลือก</string>
+</resources>

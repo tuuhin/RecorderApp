@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">หยุดชั่วคราว</string>
+    <string name="recorder_permission_not_found">ยังไม่มีสิทธิ์สำหรับการอัดเสียง</string>
+    <string name="recorder_permission_not_found_desc">นี่คือแอปอัดเสียง คุณต้องอนุญาตให้บันทึกเสียงเพื่อให้ทำงานได้</string>
+    <string name="menu_option_settings">การตั้งค่า</string>
+    <string name="recorder_top_bar_title">เครื่องอัดเสียง</string>
+    <string name="recorder_action_start">อัดเสียง</string>
+    <string name="recorder_state_preparing">กำลังเริ่มต้น</string>
+    <string name="show_recordings_list">รายการ</string>
+    <string name="dialog_action_discard">ทิ้ง</string>
+    <string name="cancel_recording_dialog_title">ยกเลิกการอัดเสียง</string>
+    <string name="cancel_recording_dialog_text">คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการอัดเสียงนี้? เมื่อยกเลิกแล้วจะกู้คืนไม่ได้</string>
+    <string name="dialog_action_done">เสร็จสิ้น</string>
+    <string name="save_recording_dialog_title">บันทึกไฟล์อัดเสียง</string>
+    <string name="save_recording_dialog_text">อัดเสียงเสร็จเรียบร้อยแล้วหรือยัง?</string>
+    <string name="add_recording_bookmark">เพิ่มบุ๊กมาร์ก</string>
+    <string name="recorder_transcriptions_about_dialog_title">ถอดเสียงสด</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">ยังไม่ได้เปิดใช้งานการถอดเสียงสด กรุณาเปิดในการตั้งค่าเพื่อรับการถอดเสียงขณะอัดเสียง</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">เปิดใช้งานการถอดเสียงสดแล้ว แต่ยังไม่ได้เลือกโมเดล กรุณาเลือกโมเดลในการตั้งค่าเพื่อเริ่มถอดเสียง</string>
+    <string name="recorder_transcriptions_status_enabled">เปิดใช้งานการถอดเสียงสดแล้ว และจะเริ่มโดยอัตโนมัติเมื่อเริ่มอัดเสียง</string>
+    <string name="recorder_transcriptions_status_off">ปิดใช้งานการถอดเสียงสดแล้ว</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">โมเดลนี้ไม่ได้รับการรองรับอีกต่อไปและจะไม่ถอดเสียง กรุณาเลือกโมเดลอื่นในการตั้งค่า</string>
+    <string name="recorder_transcription_listening">กำลังฟัง</string>
+    <string name="recorder_transcription_failed">ถอดเสียงไม่สำเร็จ</string>
+    <string name="action_play">เล่น</string>
+</resources>

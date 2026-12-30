@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_updated">Registrazioni spostate nella categoria %s.</string>
+    <string name="select_category_screen">Seleziona categoria</string>
+    <string name="categories_deleted">Categorie eliminate</string>
+    <string name="categories_create_success">Categoria creata correttamente</string>
+</resources>

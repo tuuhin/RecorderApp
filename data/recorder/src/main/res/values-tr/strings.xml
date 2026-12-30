@@ -13,4 +13,5 @@
     <string name="recorder_action_resume">Devam et</string>
     <string name="recorder_action_stop">Durdur</string>
     <string name="recorder_action_cancel">İptal</string>
+    <string name="recorder_foreground_start_failed">Kayıt bildirimi gösterilemedi, kayıt başlatılmadı</string>
 </resources>

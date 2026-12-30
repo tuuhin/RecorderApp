@@ -12,4 +12,5 @@
     <string name="toast_incoming_call">Cuộc gọi đến</string>
     <string name="bookmarks_saved">Đã thêm dấu mốc</string>
     <string name="bookmarks_too_fast_warning">Các dấu mốc phải cách nhau 1 giây</string>
+    <string name="recorder_foreground_start_failed">Không thể hiển thị thông báo ghi âm nên không bắt đầu ghi âm</string>
 </resources>

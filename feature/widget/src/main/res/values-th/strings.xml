@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_refresh">รีเฟรช</string>
+    <string name="widget_error_text">ไม่สามารถโหลดวิดเจ็ตได้เนื่องจากเกิดข้อผิดพลาด</string>
+    <string name="widget_error_title">โหลดวิดเจ็ตไม่สำเร็จ</string>
+    <string name="recordings_not_found">ไม่พบไฟล์อัดเสียงที่จะแสดง</string>
+    <string name="widget_recordings_description">ดูไฟล์อัดเสียงของคุณได้ในพริบตา</string>
+    <string name="widget_recordings_no_recordings">ไม่มีไฟล์อัดเสียง</string>
+    <string name="recordings_load_failed">โหลดไฟล์อัดเสียงไม่สำเร็จ</string>
+    <string name="widget_recorder_description">เริ่มอัดเสียงด้วยการแตะปุ่มเดียว</string>
+    <string name="recorder_state_recording">กำลังอัดเสียง</string>
+    <string name="recorder_state_paused">หยุดชั่วคราว</string>
+    <string name="widget_recorder_widget">วิดเจ็ตเครื่องอัดเสียง</string>
+    <string name="widget_recordings_title">การอัดเสียง</string>
+    <string name="widget_no_recordings">ไม่มีไฟล์อัดเสียง</string>
+</resources>

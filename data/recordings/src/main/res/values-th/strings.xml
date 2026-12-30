@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recordings_add_to_favourite_success">เพิ่มในรายการโปรดแล้ว</string>
+    <string name="recordings_remove_favourite_failed">ลบออกจากรายการโปรดแล้ว</string>
+    <string name="recording_delete_request_success">ลบไฟล์อัดเสียงสำเร็จ</string>
+    <string name="recording_delete_request_failed">ลบไม่สำเร็จ</string>
+    <string name="rename_recording_success">เปลี่ยนชื่อไฟล์อัดเสียงสำเร็จ</string>
+    <string name="restore_recordings_success">กู้คืนไฟล์อัดเสียงที่เลือกแล้ว</string>
+    <string name="recording_restore_request_failed">กู้คืนไม่สำเร็จ</string>
+    <string name="recording_trash_request_success">ย้ายไฟล์อัดเสียงไปถังขยะแล้ว</string>
+    <string name="recording_trash_request_failed">ไม่สามารถย้ายไฟล์อัดเสียงไปถังขยะได้</string>
+    <string name="metadata_modify_permission_denied">ไม่มีสิทธิ์แก้ไขข้อมูลเมตาของไฟล์</string>
+    <string name="categories_create_success">สร้างหมวดหมู่สำเร็จ</string>
+    <string name="categories_updated">ย้ายไฟล์อัดเสียงไปหมวดหมู่ %s แล้ว</string>
+    <string name="categories_deleted">ลบหมวดหมู่แล้ว</string>
+</resources>

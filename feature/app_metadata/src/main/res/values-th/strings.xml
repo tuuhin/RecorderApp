@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_metadata_about_title">เกี่ยวกับ</string>
+    <string name="app_metadata_tagline">อัดเสียง ถอดเสียง และปรับปรุงเสียง โดยไฟล์เสียงของคุณอยู่บนอุปกรณ์เท่านั้น</string>
+    <string name="app_metadata_version_format">v%1$s</string>
+    <string name="app_metadata_share_app">แชร์แอป</string>
+    <string name="app_metadata_crafted_by">พัฒนาโดย</string>
+    <string name="app_metadata_changelog_title">มีอะไรใหม่</string>
+    <string name="app_metadata_help_feedback">ช่วยเหลือและข้อเสนอแนะ</string>
+    <string name="app_metadata_privacy">ความเป็นส่วนตัว</string>
+    <string name="app_metadata_licenses_credits">ใบอนุญาตและเครดิต</string>
+    <string name="help_subtitle">สอบถาม แจ้งปัญหา หรือทักทายเราได้เลย</string>
+    <string name="help_email">อีเมล</string>
+    <string name="help_report_a_problem">แจ้งปัญหา</string>
+    <string name="help_when_you_ask">เมื่อคุณสอบถาม</string>
+    <string name="help_include_device_info">รวมข้อมูลอุปกรณ์</string>
+    <string name="privacy_headline">ไฟล์เสียงของคุณอยู่บนอุปกรณ์เท่านั้น</string>
+    <string name="privacy_subtitle">ไฟล์อัดเสียง บทถอดเสียง และการแก้ไขอยู่บนโทรศัพท์คุณ จะออกจากอุปกรณ์ก็ต่อเมื่อคุณแชร์เองเท่านั้น</string>
+    <string name="privacy_telemetry_title">แชร์ข้อมูลการใช้งานและประสิทธิภาพแบบไม่ระบุตัวตน</string>
+    <string name="privacy_permissions_title">สิทธิ์</string>
+    <string name="privacy_permission_microphone_title">ไมโครโฟน</string>
+    <string name="privacy_permission_microphone_desc">ใช้บันทึกเสียง การถอดเสียงสดจะฟังเฉพาะขณะที่คุณกำลังอัดเสียงเท่านั้น</string>
+    <string name="privacy_permission_notifications_title">การแจ้งเตือน</string>
+    <string name="privacy_permission_notifications_desc">แสดงปุ่มควบคุมการอัดเสียงและการเล่น รวมถึงคงการแจ้งเตือนการอัดเสียงเบื้องหลัง</string>
+    <string name="privacy_permission_phone_state_title">สถานะโทรศัพท์</string>
+    <string name="privacy_permission_phone_state_desc">หยุดอัดเสียงชั่วคราวขณะคุณอยู่ในสายเรียกเข้า</string>
+    <string name="privacy_permission_location_title">ตำแหน่ง</string>
+    <string name="privacy_permission_location_desc">ไม่บังคับ จะเพิ่มตำแหน่งที่อัดเสียงให้เมื่อคุณเปิดใช้งาน</string>
+    <string name="privacy_permission_audio_title">ไฟล์เสียง</string>
+    <string name="privacy_permission_audio_desc">ค้นหาไฟล์เสียงบนอุปกรณ์เพื่อให้คุณนำเข้าและจัดการได้</string>
+    <string name="privacy_permission_internet_title">อินเทอร์เน็ต</string>
+    <string name="privacy_permission_internet_desc">ใช้ดาวน์โหลดโมเดลเสียง และในเวอร์ชัน Play เมื่อคุณเลือกเข้าร่วม จะส่งข้อมูลการใช้งานและการวินิจฉัยแบบไม่ระบุตัวตน โดยไม่มีการอัปโหลดไฟล์เสียงใดๆ</string>
+    <string name="privacy_manage_permissions">จัดการสิทธิ์</string>
+    <string name="privacy_policy_link">อ่านนโยบายความเป็นส่วนตัว</string>
+    <string name="licenses_intro">RecorderApp สร้างขึ้นบนซอฟต์แวร์โอเพนซอร์ส ขอบคุณผู้ดูแลรักษาทุกท่าน</string>
+    <string name="licenses_credits_title">เครดิต</string>
+    <string name="licenses_credits_speech_models">โมเดลเสียง</string>
+    <string name="licenses_credits_speech_models_desc">โมเดลถอดเสียง ZipFormer จัดให้โดย k2-fsa</string>
+    <string name="licenses_credits_inference">รันไทม์สำหรับการประมวลผล</string>
+    <string name="licenses_credits_inference_desc">sherpa-onnx และ ONNX Runtime สำหรับการถอดเสียงและปรับปรุงเสียงบนอุปกรณ์</string>
+    <string name="licenses_open_source_title">ไลบรารีโอเพนซอร์ส</string>
+    <string name="app_metadata_sponsors">สนับสนุนโปรเจกต์</string>
+</resources>

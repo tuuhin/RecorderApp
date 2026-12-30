@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">File audio non trovato</string>
+    <string name="music_file_not_found_desc">Verifica che il file esista nella memoria</string>
+    <string name="audio_content_preparing">Preparazione audio</string>
+    <string name="move_back_to_list">Torna all\'elenco</string>
+</resources>

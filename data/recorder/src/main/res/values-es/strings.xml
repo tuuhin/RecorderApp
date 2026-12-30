@@ -12,4 +12,5 @@
     <string name="recorder_action_resume">Reanudar</string>
     <string name="recorder_action_stop">Detener</string>
     <string name="recorder_action_cancel">Cancelar</string>
+    <string name="recorder_foreground_start_failed">No se pudo mostrar la notificación de grabación, no se inició la grabación</string>
 </resources>

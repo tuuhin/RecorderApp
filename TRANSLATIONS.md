@@ -26,6 +26,8 @@ model. A blank "Verified by" cell means no human verification is recorded.
 | Arabic (`ar`)                    | tencent/hy-4 flash |                                                 |
 | Arabic (Saudi) (`ar-rSA`)        | tencent/hy-4 flash |                                                 |
 | Arabic (Egypt) (`ar-rEG`)        | tencent/hy-4 flash |                                                 |
+| Italian (`it`)                   | tencent/hy-4 flash |                                                 |
+| Thai (`th`)                      | tencent/hy-4 flash |                                                 |
 
 Arabic is an RTL experiment: the app already declares `android:supportsRtl="true"`.
 Arabic also has masculine/feminine variants for a few user-addressed dialogs.

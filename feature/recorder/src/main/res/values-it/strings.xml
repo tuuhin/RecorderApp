@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_paused">Pausa</string>
+    <string name="recorder_permission_not_found">Autorizzazione per la registrazione non concessa</string>
+    <string name="recorder_permission_not_found_desc">È un\'app di registrazione: devi consentire la registrazione audio per farla funzionare</string>
+    <string name="menu_option_settings">Impostazioni</string>
+    <string name="recorder_top_bar_title">Registratore vocale</string>
+    <string name="recorder_action_start">Registra</string>
+    <string name="recorder_state_preparing">Inizializzazione</string>
+    <string name="show_recordings_list">Elenco</string>
+    <string name="dialog_action_discard">Scarta</string>
+    <string name="cancel_recording_dialog_title">Annulla registrazione</string>
+    <string name="cancel_recording_dialog_text">Vuoi davvero annullare questa registrazione? Una volta annullata non potrà essere recuperata</string>
+    <string name="dialog_action_done">Fatto</string>
+    <string name="save_recording_dialog_title">Salva registrazione</string>
+    <string name="save_recording_dialog_text">Hai terminato la registrazione?</string>
+    <string name="add_recording_bookmark">Segnalibro</string>
+    <string name="recorder_transcriptions_about_dialog_title">Trascrizioni dal vivo</string>
+    <string name="recorder_transcriptions_about_dialog_text_not_enabled">Le trascrizioni dal vivo non sono attive. Attivale nelle impostazioni per ricevere la trascrizione mentre registri</string>
+    <string name="recorder_transcriptions_about_dialog_text_no_model_selected">Le trascrizioni dal vivo sono attive, ma non è selezionato alcun modello. Scegli un modello nelle impostazioni per iniziare a trascrivere</string>
+    <string name="recorder_transcriptions_status_enabled">La trascrizione dal vivo è attiva e si avvierà automaticamente all\'inizio della registrazione</string>
+    <string name="recorder_transcriptions_status_off">Le trascrizioni dal vivo sono disattivate.</string>
+    <string name="recorder_transcriptions_legacy_model_unsupported">Questo modello non è più supportato e non trascriverà. Scegli un altro modello nelle impostazioni.</string>
+    <string name="recorder_transcription_listening">In ascolto.</string>
+    <string name="recorder_transcription_failed">Trascrizione non riuscita</string>
+    <string name="action_play">Riproduci</string>
+</resources>

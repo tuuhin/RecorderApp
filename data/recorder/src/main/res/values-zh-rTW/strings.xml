@@ -13,4 +13,5 @@
     <string name="recorder_action_resume">繼續</string>
     <string name="recorder_action_stop">停止</string>
     <string name="recorder_action_cancel">取消</string>
+    <string name="recorder_foreground_start_failed">無法顯示錄音通知，錄音未啟動</string>
 </resources>

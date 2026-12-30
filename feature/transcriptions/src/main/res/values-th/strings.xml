@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="transcriptions_screen_title">การถอดเสียง</string>
+    <string name="transcriptions_more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="transcriptions_generate">สร้างบทถอดเสียง</string>
+    <string name="transcriptions_generate_action">สร้าง</string>
+    <string name="transcriptions_regenerate">สร้างใหม่</string>
+    <string name="transcriptions_no_transcription_title">ยังไม่มีบทถอดเสียง</string>
+    <string name="transcriptions_no_transcription_desc">สร้างบทถอดเสียงบนอุปกรณ์เพื่ออ่านไฟล์อัดเสียงนี้เป็นข้อความ</string>
+    <string name="transcriptions_delete">ลบ</string>
+    <string name="transcriptions_delete_dialog_title">ลบบทถอดเสียง?</string>
+    <string name="transcriptions_delete_dialog_text">จะลบบทถอดเสียงของไฟล์อัดเสียงนี้ คุณสามารถสร้างใหม่ได้ในภายหลัง</string>
+    <string name="transcriptions_delete_confirm">ลบ</string>
+    <string name="transcriptions_cancel">ยกเลิก</string>
+    <string name="transcriptions_generation_running">กำลังถอดเสียง…</string>
+    <string name="transcriptions_generation_enqueued">รอเริ่มต้น…</string>
+    <string name="transcriptions_generation_blocked">รองานอื่นให้เสร็จ…</string>
+    <string name="transcriptions_generation_failed">ถอดเสียงไม่สำเร็จ</string>
+    <string name="transcriptions_generation_canceled">ยกเลิกการถอดเสียงแล้ว</string>
+    <string name="transcriptions_cancel_generation">ยกเลิก</string>
+    <string name="transcriptions_retry_generation">ลองใหม่</string>
+    <string name="transcriptions_model_sheet_title">เลือกโมเดล</string>
+    <string name="transcriptions_model_sheet_desc">เลือกโมเดลที่ติดตั้งไว้บนอุปกรณ์เพื่อถอดเสียงไฟล์นี้</string>
+    <string name="transcriptions_no_models_title">ยังไม่ได้ติดตั้งโมเดลถอดเสียง</string>
+    <string name="transcriptions_no_models_desc">ดาวน์โหลดโมเดลในการตั้งค่าการถอดเสียงเพื่อเริ่มต้นใช้งาน</string>
+    <string name="transcriptions_open_settings">เปิดการตั้งค่าการถอดเสียง</string>
+    <string name="transcriptions_model_locale">ภาษา: %1$s</string>
+    <string name="transcriptions_export">ส่งออก</string>
+    <string name="transcriptions_export_sheet_title">ส่งออกบทถอดเสียง</string>
+    <string name="transcriptions_export_sheet_desc">เลือกรูปแบบไฟล์สำหรับส่งออกบทถอดเสียงนี้</string>
+    <string name="transcriptions_export_action">ส่งออก</string>
+    <string name="transcriptions_export_format_srt_title">SRT (.srt)</string>
+    <string name="transcriptions_export_format_srt_desc">คำบรรยายสำหรับเครื่องเล่นวิดีโอ</string>
+    <string name="transcriptions_export_format_vtt_title">WebVTT (.vtt)</string>
+    <string name="transcriptions_export_format_vtt_desc">คำบรรยายสำหรับเบราว์เซอร์</string>
+    <string name="transcriptions_export_format_lrc_title">LRC (.lrc)</string>
+    <string name="transcriptions_export_format_lrc_desc">เนื้อเพลงแบบซิงก์สำหรับเครื่องเล่นเสียง</string>
+    <string name="transcriptions_export_name_dialog_title">ตั้งชื่อไฟล์</string>
+    <string name="transcriptions_export_name_label">ชื่อไฟล์</string>
+</resources>
