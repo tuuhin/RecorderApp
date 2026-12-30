@@ -1,0 +1,9 @@
+<resources>
+    <string name="share_audio_extra_subject">การแชร์ไฟล์เสียงที่บันทึกไว้</string>
+    <string name="share_intent_choose_title">เลือกแอปพลิเคชันเพื่อแชร์ไฟล์</string>
+    <string name="sharing_bookmarks">กำลังแชร์บุ๊กมาร์ก</string>
+    <string name="app_shortcuts_recordings">ไฟล์อัดเสียง</string>
+    <string name="app_shortcuts_recordings_text">แสดงไฟล์อัดเสียงทั้งหมดของแอป</string>
+    <string name="app_shortcuts_open_last_played">รายการที่เล่นล่าสุด</string>
+    <string name="app_shortcuts_open_last_played_text">เปิดไฟล์เสียงที่เล่นล่าสุด</string>
+</resources>

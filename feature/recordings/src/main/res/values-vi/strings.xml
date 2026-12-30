@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">%d đã chọn</string>
+    <plurals name="selected_recording_count">
+        <item quantity="other">%d đã chọn</item>
+    </plurals>
     <string name="cancel_selection">Đóng thao tác</string>
     <string name="select_all_action">Chọn tất cả</string>
     <string name="deselect_recordings_action">Bỏ chọn tất cả</string>

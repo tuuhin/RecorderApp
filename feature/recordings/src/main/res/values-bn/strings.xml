@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">%d নির্বাচিত</string>
+    <plurals name="selected_recording_count">
+        <item quantity="one">%dটি নির্বাচিত</item>
+        <item quantity="other">%dটি নির্বাচিত</item>
+    </plurals>
     <string name="cancel_selection">নির্বাচন বাতিল করুন</string>
     <string name="select_all_action">সব নির্বাচন করুন</string>
     <string name="deselect_recordings_action">সব নির্বাচন বাতিল করুন</string>

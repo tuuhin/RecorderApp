@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">Awalan</string>
     <string name="recordings_settings_transcriptions_title">Transkripsi langsung</string>
     <string name="recordings_settings_transcriptions_desc">Kelola transkripsi waktu nyata</string>
-    <string name="delete_stt_model_dialog_text">Apakah Anda yakin ingin menghapus file terjemahan? Penghapusan ini akan mencegah transkripsi waktu nyata</string>
+    <string name="delete_stt_model_dialog_text">Apakah Anda yakin ingin menghapus model transkripsi? Penghapusan ini akan mencegah transkripsi waktu nyata</string>
     <string name="recording_settings_features_title">Fitur</string>
     <string name="recording_settings_features_text">Daftar fitur tambahan untuk rekaman Anda</string>
     <string name="app_settings_extra_option_about">Tentang</string>

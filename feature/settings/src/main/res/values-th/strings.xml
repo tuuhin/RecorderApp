@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">คำนำหน้า</string>
     <string name="recordings_settings_transcriptions_title">ถอดเสียงสด</string>
     <string name="recordings_settings_transcriptions_desc">จัดการการถอดเสียงแบบเรียลไทม์</string>
-    <string name="delete_stt_model_dialog_text">คุณแน่ใจหรือไม่ว่าต้องการลบไฟล์แปลเสียง? การลบจะทำให้ไม่สามารถถอดเสียงแบบเรียลไทม์ได้</string>
+    <string name="delete_stt_model_dialog_text">คุณแน่ใจหรือไม่ว่าต้องการลบโมเดลถอดเสียง? การลบจะทำให้ไม่สามารถถอดเสียงแบบเรียลไทม์ได้</string>
     <string name="recording_settings_features_title">ฟีเจอร์</string>
     <string name="recording_settings_features_text">รายการฟีเจอร์เพิ่มเติมสำหรับไฟล์อัดเสียงของคุณ</string>
     <string name="app_settings_extra_option_about">เกี่ยวกับ</string>

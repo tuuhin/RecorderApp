@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">เลือกแล้ว %d รายการ</string>
+    <plurals name="selected_recording_count">
+        <item quantity="other">เลือกแล้ว %d รายการ</item>
+    </plurals>
     <string name="cancel_selection">ปิดการเลือก</string>
     <string name="select_all_action">เลือกทั้งหมด</string>
     <string name="deselect_recordings_action">ยกเลิกการเลือกทั้งหมด</string>

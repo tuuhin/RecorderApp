@@ -36,8 +36,8 @@ Regional overrides are also available for Spanish (`es-rES`), Bengali (`bn-rIN`)
 French (`fr-rCA`), German (`de-rCH`) and Arabic (`ar-rSA`, `ar-rEG`). They contain only strings whose regional
 phrasing or spelling differs from the base locale; everything else falls back to
 the base translation. The overrides are AI-generated and await native-speaker
-review. `bn-rBD` has no override file because the base Bengali already uses
-Bangladesh vocabulary.
+review. Bengali (Bangladesh) has no separate override and uses the base Bengali
+translation, which already uses Bangladesh vocabulary.
 
 AI-generated translations may contain inaccuracies. Native speakers are encouraged
 to review them and submit corrections through GitHub Pull Requests.

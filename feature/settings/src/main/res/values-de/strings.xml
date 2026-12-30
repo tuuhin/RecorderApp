@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">Präfix</string>
     <string name="recordings_settings_transcriptions_title">Live-Transkriptionen</string>
     <string name="recordings_settings_transcriptions_desc">Echtzeit-Transkriptionen verwalten</string>
-    <string name="delete_stt_model_dialog_text">Möchtest du die Übersetzungsdatei wirklich löschen? Dadurch werden Echtzeit-Transkriptionen verhindert</string>
+    <string name="delete_stt_model_dialog_text">Möchtest du das Transkriptionsmodell wirklich löschen? Dadurch werden Echtzeit-Transkriptionen verhindert</string>
     <string name="recording_settings_features_title">Funktionen</string>
     <string name="recording_settings_features_text">Liste zusätzlicher Funktionen für deine Aufnahmen</string>
     <string name="stt_models_list_title">Transkriptionsmodelle</string>

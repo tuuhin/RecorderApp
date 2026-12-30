@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">البادئة</string>
     <string name="recordings_settings_transcriptions_title">النسخ المباشر</string>
     <string name="recordings_settings_transcriptions_desc">إدارة النسخ في الوقت الفعلي</string>
-    <string name="delete_stt_model_dialog_text">هل أنت متأكد من حذف ملف الترجمة؟ سيمنع الحذف النسخ في الوقت الفعلي</string>
+    <string name="delete_stt_model_dialog_text">هل أنت متأكد من حذف نموذج النسخ؟ سيمنع الحذف النسخ في الوقت الفعلي</string>
     <string name="recording_settings_features_title">الميزات</string>
     <string name="recording_settings_features_text">قائمة الميزات الإضافية لتسجيلاتك</string>
     <string name="app_settings_extra_option_about">حول</string>

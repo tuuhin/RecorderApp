@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">Выбрано: %d</string>
+    <plurals name="selected_recording_count">
+        <item quantity="one">Выбрана %d запись</item>
+        <item quantity="few">Выбрано: %d записи</item>
+        <item quantity="many">Выбрано: %d записей</item>
+        <item quantity="other">Выбрано: %d записи</item>
+    </plurals>
     <string name="cancel_selection">Закрыть действия</string>
     <string name="select_all_action">Выбрать все</string>
     <string name="deselect_recordings_action">Снять выделение со всех</string>

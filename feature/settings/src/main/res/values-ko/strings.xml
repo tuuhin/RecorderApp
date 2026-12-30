@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">접두사</string>
     <string name="recordings_settings_transcriptions_title">실시간 전사</string>
     <string name="recordings_settings_transcriptions_desc">실시간 전사를 관리합니다</string>
-    <string name="delete_stt_model_dialog_text">번역 파일을 삭제하시겠습니까? 삭제하면 실시간 전사를 사용할 수 없습니다</string>
+    <string name="delete_stt_model_dialog_text">전사 모델을 삭제하시겠습니까? 삭제하면 실시간 전사를 사용할 수 없습니다</string>
     <string name="recording_settings_features_title">기능</string>
     <string name="recording_settings_features_text">녹음을 위한 추가 기능 목록입니다</string>
     <string name="app_settings_extra_option_about">정보</string>

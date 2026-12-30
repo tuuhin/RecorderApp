@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">接頭辞</string>
     <string name="recordings_settings_transcriptions_title">ライブ文字起こし</string>
     <string name="recordings_settings_transcriptions_desc">リアルタイム文字起こしを管理します</string>
-    <string name="delete_stt_model_dialog_text">翻訳ファイルを削除しますか？削除するとリアルタイム文字起こしができなくなります</string>
+    <string name="delete_stt_model_dialog_text">文字起こしモデルを削除しますか？削除するとリアルタイム文字起こしができなくなります</string>
     <string name="recording_settings_features_title">機能</string>
     <string name="recording_settings_features_text">録音の追加機能一覧です</string>
     <string name="app_settings_extra_option_about">情報</string>

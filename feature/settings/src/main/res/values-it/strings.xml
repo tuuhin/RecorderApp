@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">Prefisso</string>
     <string name="recordings_settings_transcriptions_title">Trascrizioni dal vivo</string>
     <string name="recordings_settings_transcriptions_desc">Gestisci le trascrizioni in tempo reale</string>
-    <string name="delete_stt_model_dialog_text">Vuoi davvero eliminare il file di traduzione? Eliminandolo non potrai più usare le trascrizioni in tempo reale</string>
+    <string name="delete_stt_model_dialog_text">Vuoi davvero eliminare il modello di trascrizione? Eliminandolo non potrai più usare le trascrizioni in tempo reale</string>
     <string name="recording_settings_features_title">Funzioni</string>
     <string name="recording_settings_features_text">Elenco di funzioni aggiuntive per le tue registrazioni</string>
     <string name="app_settings_extra_option_about">Informazioni</string>

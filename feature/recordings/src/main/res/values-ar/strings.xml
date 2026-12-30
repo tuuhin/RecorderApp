@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">تم تحديد %d</string>
+    <plurals name="selected_recording_count">
+        <item quantity="zero">تم تحديد %d تسجيل</item>
+        <item quantity="one">تم تحديد %d تسجيل</item>
+        <item quantity="two">تم تحديد %d تسجيلين</item>
+        <item quantity="few">تم تحديد %d تسجيلات</item>
+        <item quantity="many">تم تحديد %d تسجيلاً</item>
+        <item quantity="other">تم تحديد %d تسجيل</item>
+    </plurals>
     <string name="cancel_selection">إغلاق الإجراء</string>
     <string name="select_all_action">تحديد الكل</string>
     <string name="deselect_recordings_action">إلغاء تحديد الكل</string>

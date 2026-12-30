@@ -1,0 +1,24 @@
+<resources>
+    <string name="stt_model_download_notification_text">Preparazione delle funzioni vocali offline</string>
+    <string name="stt_model_download_requested_text">Download richiesto</string>
+    <string name="stt_model_downloading_text">Download in corso</string>
+    <string name="stt_model_verifying_text">Verifica in corso</string>
+    <string name="stt_model_ready_text">Pronto per il salvataggio</string>
+    <string name="stt_model_saved_text">Salvato</string>
+    <string name="stt_model_cleanup_text">Pulizia in corso</string>
+    <string name="stt_model_downloaded_text">Modello scaricato correttamente</string>
+    <string name="stt_model_download_failed_text">Qualcosa è andato storto, impossibile eseguire l\'operazione</string>
+    <string name="speech_model_download_notification_text">Download del modello di chiarezza vocale in corso</string>
+    <string name="speech_model_downloading_text">Download in corso</string>
+    <string name="speech_model_download_cancel_action">Annulla</string>
+    <string name="trash_cleanup_notification_title">Svuotamento del cestino</string>
+    <string name="trash_cleanup_notification_text">Rimozione delle registrazioni scadute</string>
+    <string name="transcription_worker_notification_title">Generazione della trascrizione</string>
+    <string name="transcription_worker_notification_text">Trascrizione della registrazione in corso</string>
+    <string name="transcription_worker_cancel_action">Annulla</string>
+    <string name="transcription_worker_completed_text">Trascrizione generata correttamente</string>
+    <string name="transcription_worker_failed_text">Impossibile generare la trascrizione</string>
+    <string name="transcription_worker_invalid_input_text">ID della registrazione o ID del modello mancante</string>
+    <string name="save_edit_item_work_title">Salvataggio contenuti multimediali</string>
+    <string name="save_edit_item_work_text">Salvataggio dei contenuti multimediali modificati nella memoria di archiviazione</string>
+</resources>
