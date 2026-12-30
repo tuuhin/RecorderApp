@@ -12,6 +12,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -37,7 +39,8 @@ internal fun STTModelCardControllerButton(
     progressIndicatorColor: Color = MaterialTheme.colorScheme.tertiary,
 ) {
     val fonts = LocalAppExternalFonts.current
-    val isDownloaded = uiModel.model.state == STTModelState.DOWNLOADED && !uiModel.isDownloading
+    val currentUiModel by rememberUpdatedState(uiModel)
+    val isDownloaded = currentUiModel.model.state == STTModelState.DOWNLOADED && !currentUiModel.isDownloading
 
     Crossfade(
         targetState = uiModel.isDownloading,
@@ -51,13 +54,13 @@ internal fun STTModelCardControllerButton(
                 contentAlignment = Alignment.Center,
             ) {
                 CircularWavyProgressIndicator(
-                    progress = uiModel.progress,
+                    progress = currentUiModel.progress,
                     color = progressIndicatorColor,
                     trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                     modifier = Modifier.matchParentSize(),
                 )
                 Text(
-                    text = "${(uiModel.progress() * 100).roundToInt()}",
+                    text = "${(currentUiModel.progress() * 100).roundToInt()}",
                     fontFamily = fonts.splineSansMono,
                     style = MaterialTheme.typography.labelSmallEmphasized,
                     color = progressIndicatorColor,

@@ -19,16 +19,24 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.eva.fontsprovider.common.LocalAppExternalFonts
 import kotlin.math.abs
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 @Composable
@@ -40,18 +48,22 @@ internal fun AnimatedNumberCounter(
 ) {
     require(range.endInclusive < 1_000) { "Number too large" }
 
+    val fonts = LocalAppExternalFonts.current
     val lifecycle = LocalLifecycleOwner.current
+    val layoutDirection = LocalLayoutDirection.current
+    val isRtl = layoutDirection == LayoutDirection.Rtl
 
     val textMeasurer = rememberTextMeasurer(cacheSize = 100)
     val currentNumberLambda by rememberUpdatedState(number)
+    val currentValue = currentNumberLambda().coerceIn(range)
 
     val percentageStyle = MaterialTheme.typography.titleMedium
     val percentageColor = MaterialTheme.colorScheme.secondary
 
-    val numberStyle = MaterialTheme.typography.headlineLarge
+    val numberStyle = MaterialTheme.typography.headlineLarge.copy(fontFamily = fonts.splineSansMono)
     val numberColor = MaterialTheme.colorScheme.onSurface
 
-    val hundredStyle = MaterialTheme.typography.displayLarge
+    val hundredStyle = MaterialTheme.typography.displayLarge.copy(fontFamily = fonts.splineSansMono)
     val hundredColor = MaterialTheme.colorScheme.primary
 
     val hundredsAnim = remember { Animatable(0f) }
@@ -61,7 +73,8 @@ internal fun AnimatedNumberCounter(
     LaunchedEffect(lifecycle) {
         lifecycle.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             snapshotFlow { currentNumberLambda().coerceIn(range) }
-                .collect { value ->
+                .distinctUntilChanged()
+                .collectLatest { value ->
 
                     val hundreds = value / 100
                     val tens = (value % 100) / 10
@@ -79,12 +92,19 @@ internal fun AnimatedNumberCounter(
     Spacer(
         modifier = modifier
             .defaultMinSize(minWidth = 120.dp, minHeight = 80.dp)
+            .semantics {
+                progressBarRangeInfo = ProgressBarRangeInfo(
+                    current = currentValue.toFloat(),
+                    range = range.start.toFloat()..range.endInclusive.toFloat(),
+                )
+            }
             .drawWithCache {
 
                 val hundredDigitLayouts = (0..9).map {
                     textMeasurer.measure(
                         text = "$it",
                         style = hundredStyle.copy(color = hundredColor),
+                        layoutDirection = layoutDirection,
                     )
                 }
 
@@ -92,12 +112,14 @@ internal fun AnimatedNumberCounter(
                     textMeasurer.measure(
                         text = "$it",
                         style = numberStyle.copy(color = numberColor, fontStyle = FontStyle.Italic),
+                        layoutDirection = layoutDirection,
                     )
                 }
 
                 val percentLayout = textMeasurer.measure(
                     text = "%",
                     style = percentageStyle.copy(color = percentageColor),
+                    layoutDirection = layoutDirection,
                 )
 
 
@@ -137,35 +159,39 @@ internal fun AnimatedNumberCounter(
 
                     translate(left = offXStart, top = 0f) {
 
-                        drawFadingScalingDigitColumn(
-                            value = valHundreds,
-                            digitWidth = hundredDigitWidth,
-                            baseline = baseline,
-                            xOffset = 0f,
-                            digitLayouts = hundredDigitLayouts,
-                        )
+                        val digitsStartX = if (isRtl) percentLayout.size.width + space else 0f
+                        val percentX = if (isRtl) 0f
+                        else hundredDigitWidth + hundredsGap + (2f * numberDigitWidth) + space
 
-                        drawFadingScalingDigitColumn(
-                            value = valTens,
-                            digitWidth = numberDigitWidth,
-                            baseline = baseline,
-                            xOffset = hundredDigitWidth + hundredsGap,
-                            digitLayouts = numberDigitLayouts,
-                        )
+                        translate(left = digitsStartX, top = 0f) {
 
-                        drawFadingScalingDigitColumn(
-                            value = valOnes,
-                            digitWidth = numberDigitWidth,
-                            baseline = baseline,
-                            xOffset =
-                                hundredDigitWidth +
-                                    hundredsGap +
-                                    numberDigitWidth,
-                            digitLayouts = numberDigitLayouts,
-                        )
+                            drawFadingScalingDigitColumn(
+                                value = valHundreds,
+                                digitWidth = hundredDigitWidth,
+                                baseline = baseline,
+                                xOffset = 0f,
+                                digitLayouts = hundredDigitLayouts,
+                            )
 
-                        val percentX = hundredDigitWidth + hundredsGap +
-                            (2f * numberDigitWidth) + space
+                            drawFadingScalingDigitColumn(
+                                value = valTens,
+                                digitWidth = numberDigitWidth,
+                                baseline = baseline,
+                                xOffset = hundredDigitWidth + hundredsGap,
+                                digitLayouts = numberDigitLayouts,
+                            )
+
+                            drawFadingScalingDigitColumn(
+                                value = valOnes,
+                                digitWidth = numberDigitWidth,
+                                baseline = baseline,
+                                xOffset =
+                                    hundredDigitWidth +
+                                        hundredsGap +
+                                        numberDigitWidth,
+                                digitLayouts = numberDigitLayouts,
+                            )
+                        }
 
                         val percentY = baseline - percentLayout.firstBaseline
 
