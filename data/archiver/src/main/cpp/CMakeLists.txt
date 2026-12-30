@@ -56,7 +56,7 @@ set(ENABLE_XATTR OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
         libarchive
         GIT_REPOSITORY https://github.com/libarchive/libarchive.git
-        GIT_TAG v3.8.9
+        GIT_TAG v3.8.12
         GIT_SHALLOW TRUE
 )
 

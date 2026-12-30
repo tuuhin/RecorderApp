@@ -31,7 +31,7 @@ if (NOT TARGET oboe)
     FetchContent_Declare(
             oboe
             GIT_REPOSITORY https://github.com/google/oboe.git
-            GIT_TAG 1.11.0
+            GIT_TAG 1.11.2
             GIT_SHALLOW TRUE
             PATCH_COMMAND
             ${CMAKE_COMMAND} -DOB0E_SOURCE_DIR=<SOURCE_DIR> -P

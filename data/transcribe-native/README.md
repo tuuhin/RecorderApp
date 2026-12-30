@@ -1,6 +1,6 @@
 # transcribe-native
 
-On-device speech transcription for RecorderApp, built on **sherpa-onnx 2.0.3**. The module exposes
+On-device speech transcription for RecorderApp, built on **sherpa-onnx 2.0.4**. The module exposes
 three Kotlin classes — one per capability — and everything below them is C++ reached over JNI:
 
 - `NativeVAD` — Silero voice-activity detection and speech segmentation.
@@ -16,7 +16,7 @@ ONNX weights).
 ```
 src/main/cpp/
 ├── CMakeLists.txt                 # entry point; per-target setup, IPO link-option fix, warnings
-├── cmake/OnnxConfig.cmake         # FetchContent: sherpa-onnx 2.0.3 android package (SHA256 pinned)
+├── cmake/OnnxConfig.cmake         # FetchContent: sherpa-onnx 2.0.4 android package (SHA256 pinned)
 ├── native_vad/
 │   ├── include/sherpa_vad.h           # thin wrapper over SherpaOnnxVoiceActivityDetector
 │   ├── include/sherpa_vad_manager.h   # the instance registry
@@ -135,11 +135,11 @@ English model expects lowercase.
 
 ## Build and dependencies
 
-- **sherpa-onnx 2.0.3** prebuilt Android package is fetched by `FetchContent` and **pinned by
-  SHA256** (`sherpa-onnx-v2.0.3-android.tar.bz2`). `c-api.h` / `cxx-api.h` are downloaded from the
+- **sherpa-onnx 2.0.4** prebuilt Android package is fetched by `FetchContent` and **pinned by
+  SHA256** (`sherpa-onnx-v2.0.4-android.tar.bz2`). `c-api.h` / `cxx-api.h` are downloaded from the
   same release tag, so headers and binaries cannot drift. The imported targets
   `sherpa-onnx-c-api` and `onnxruntime` are packaged into the AAR automatically.
-- **CMake 3.22.1 + NDK 30**: `CMAKE_C_LINK_OPTIONS_IPO` / `CMAKE_CXX_LINK_OPTIONS_IPO` must be
+- **CMake 4.4.5 + NDK 30**: `CMAKE_C_LINK_OPTIONS_IPO` / `CMAKE_CXX_LINK_OPTIONS_IPO` must be
   `-flto=thin`. CMake's Clang module otherwise sets `-fuse-ld=gold`, which the NDK removed in r22;
   `check_ipo_supported()` cannot be used at all because its internal `try_compile` re-runs the
   Clang module and always links with gold. ThinLTO is therefore enabled per target for
@@ -229,7 +229,7 @@ when it runs against another. Before this was fixed, sherpa-onnx 2.0.3 bundled O
 
 ### What we do
 
-- `:data:speech-enhancements` fetches the **same ORT artifact** sherpa-onnx v2.0.3 uses:
+- `:data:speech-enhancements` fetches the **same ORT artifact** sherpa-onnx v2.0.4 uses:
   `onnxruntime-android-1.28.2.zip` from `csukuangfj/onnxruntime-libs`, SHA256-pinned with the same
   URL and hash as sherpa's `cmake/onnxruntime-android-aarch64.cmake`. (Maven Central publishes
   ORT 1.28.0 but not the 1.28.2 patch, so the Maven AAR is no longer used for this pin.) The two
@@ -249,7 +249,7 @@ when it runs against another. Before this was fixed, sherpa-onnx 2.0.3 bundled O
   opset-compatible with 1.28.2).
 
 Keep the two pins in sync when either side moves. Upstream sherpa-onnx pins ORT per release in
-`cmake/onnxruntime-*.cmake` (v2.0.3 → 1.28.2); there is no runtime switch. Note that the
+`cmake/onnxruntime-*.cmake` (v2.0.4 → 1.28.2); there is no runtime switch. Note that the
 `:data:speech-enhancements` CMake variable is forced, so a version bump is not silently ignored by
 a stale native cache.
 
