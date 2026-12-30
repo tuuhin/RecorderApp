@@ -77,6 +77,7 @@ internal fun AppLanguageSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .selectableGroup(),
+                verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
             ) {
                 item(key = "system_default") {
                     AppLanguageItem(
