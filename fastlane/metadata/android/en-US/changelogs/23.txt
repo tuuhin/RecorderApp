@@ -1,0 +1,1 @@
+Redesigned speech-to-text model manager with model details and cancelable downloads, a new image color picker with multiple swatches, Italian and Thai translations, and locale-aware dates and times throughout the app.

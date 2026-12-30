@@ -15,6 +15,29 @@ internal data class ChangelogUIModel(
 
 internal object ChangelogInfo {
 
+    private val v163: ImmutableList<ChangelogEntry> = persistentListOf(
+        ChangelogEntry(
+            id = "1_6_3_stt_model_manager",
+            title = "Model Details at a Glance",
+            text = "Open any transcription model to see its size, language and checksum, download or delete it, and cancel a download in progress.",
+        ),
+        ChangelogEntry(
+            id = "1_6_3_seed_color_picker",
+            title = "Pick Colors From Images",
+            text = "Choose your theme color from several swatches extracted from any image you pick, instead of just the dominant one.",
+        ),
+        ChangelogEntry(
+            id = "1_6_3_new_languages",
+            title = "Italian and Thai",
+            text = "The app is now translated into Italiano and ไทย, and you can select both from the in-app language settings.",
+        ),
+        ChangelogEntry(
+            id = "1_6_3_locale_dates",
+            title = "Dates in Your Language",
+            text = "Recording dates, trash expiry times and file details now follow your locale's format, so they read naturally in your language.",
+        ),
+    )
+
     private val v162: ImmutableList<ChangelogEntry> = persistentListOf(
         ChangelogEntry(
             id = "1_6_2_onboarding",
@@ -80,7 +103,7 @@ internal object ChangelogInfo {
     )
 
     val currentData = ChangelogUIModel(
-        new = v162,
-        previous = v161,
+        new = v163,
+        previous = v162,
     )
 }

@@ -3,6 +3,36 @@
 All notable changes to RecorderApp will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.6.3] - 2026-12-31
+
+Everything merged from `dev` since `1.6.2`.
+
+### New Features
+
+- Redesigned speech-to-text model management: open a model to see its name, size, language and
+  checksum in a bottom sheet, with download, update, delete and cancel-download actions and an
+  animated live progress counter.
+- Reworked the image seed-color picker into a bottom sheet that extracts several candidate colors
+  from a picture you choose, so you can pick any swatch instead of only the dominant one.
+- Added Italian and Thai translations across the app, including both languages in the in-app
+  language picker.
+- Dates and times in the recordings list, bin and file details now follow your locale, with compact
+  and full styles.
+
+### Bugfixes
+
+- The palette style sheet now stays open when selecting a style and closes only when you dismiss it.
+- Corrected the transcription-model deletion dialog text to accurately reference transcription models.
+- Added the missing localized foreground-service start failure strings for the recorder.
+
+### Additional
+
+- Localized previously hardcoded content descriptions across screens, improving screen-reader support
+  in every language, and added plural string resources.
+- Refreshed the About screen waveform backdrop with dynamic bar calculations and conditional blur.
+- Added unit tests for the new locale-aware date-time formatting utilities and updated translation
+  documentation.
+
 ## [1.6.2] - 2026-12-29
 
 Everything merged from `dev` since `1.6.1`.

@@ -24,8 +24,8 @@ android {
         applicationId = "com.eva.recorderapp"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.compileSdk.major.get().toInt()
-        versionCode = 22
-        versionName = "1.6.2"
+        versionCode = 23
+        versionName = "1.6.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

@@ -114,9 +114,9 @@ and playback experience:
 
 ## 🆕 What's New
 
-**v1.6.2** adds a dedicated FOSS build and prepares a Play flavor for a future Play Store release.
-It also brings bundled fonts for FOSS, refreshed onboarding and privacy screens, and a cleaner
-permission set.
+**v1.6.3** redesigns speech-to-text model management with a model details sheet and cancelable
+downloads, adds an image color picker with multiple swatches, brings Italian and Thai translations,
+and makes dates and times follow your locale.
 
 RecorderApp is under active development. See [CHANGELOG.md](CHANGELOG.md) for the changes in every
 release, and the [releases page](https://github.com/tuuhin/RecorderApp/releases) for downloadable
