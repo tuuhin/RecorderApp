@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">لوحة ألوان AMOLED</string>
     <string name="appearance_amoled_desc">خلفية سوداء بالكامل في الوضع الداكن</string>
     <string name="appearance_seed_color_pick">اختر</string>
+    <string name="appearance_image_picker_title">ألوان من صورة</string>
+    <string name="appearance_image_picker_desc">اختر صورة لاستخراج الألوان منها</string>
+    <string name="appearance_image_picker_select">اختر صورة</string>
+    <string name="appearance_image_picker_preview">الصورة المحددة</string>
+    <string name="appearance_image_picker_extracting">جارٍ استخراج الألوان</string>
 </resources>

@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_appearance.R
-import com.eva.feature_appearance.composables.image.rememberSeedColorImagePicker
+import com.eva.feature_appearance.composables.image.SeedColorImageSheet
 import com.eva.feature_appearance.composables.picker.SeedColorPickerSheet
 import com.eva.feature_appearance.models.AppSeedColors
 import com.eva.designsystem.R as UiR
@@ -45,12 +45,8 @@ internal fun SeedColorCard(
     onImagePickError: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val pickImage = rememberSeedColorImagePicker(
-        onColorExtracted = onSeedColorChange,
-        onError = onImagePickError,
-    )
-
-    var showPicker by rememberSaveable() { mutableStateOf(false) }
+    var showPicker by rememberSaveable { mutableStateOf(false) }
+    var showImageSheet by rememberSaveable { mutableStateOf(false) }
 
     SeedColorPickerSheet(
         showSheet = showPicker,
@@ -60,6 +56,14 @@ internal fun SeedColorCard(
             showPicker = false
             onSeedColorChange(color)
         },
+    )
+
+    SeedColorImageSheet(
+        showSheet = showImageSheet,
+        selectedColor = seedColor,
+        onDismissRequest = { showImageSheet = false },
+        onColorPicked = onSeedColorChange,
+        onImagePickError = onImagePickError,
     )
 
     Surface(
@@ -125,7 +129,7 @@ internal fun SeedColorCard(
                     )
                 }
                 OutlinedButton(
-                    onClick = pickImage,
+                    onClick = { showImageSheet = true },
                     contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, true),
                     shapes = ButtonDefaults.shapes(
                         pressedShape = ButtonDefaults.mediumPressedShape,

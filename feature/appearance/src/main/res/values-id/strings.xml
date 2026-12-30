@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">Palet AMOLED</string>
     <string name="appearance_amoled_desc">Latar belakang hitam pekat dalam mode gelap</string>
     <string name="appearance_seed_color_pick">Pilih</string>
+    <string name="appearance_image_picker_title">Warna dari gambar</string>
+    <string name="appearance_image_picker_desc">Pilih gambar untuk mengambil warna</string>
+    <string name="appearance_image_picker_select">Pilih gambar</string>
+    <string name="appearance_image_picker_preview">Gambar terpilih</string>
+    <string name="appearance_image_picker_extracting">Mengekstrak warna</string>
 </resources>
