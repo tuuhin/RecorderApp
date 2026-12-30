@@ -17,6 +17,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.palette)
+    implementation(libs.coil.compose)
 
     implementation(project(":core:analytics:common"))
     implementation(project(":core:designsystem"))

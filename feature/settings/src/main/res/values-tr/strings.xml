@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">Model seçildi</string>
     <string name="stt_model_downloadable_description">Model indirilebilir</string>
     <string name="stt_model_already_present_description">Model zaten mevcut</string>
+    <string name="stt_model_download_action">İndir</string>
+    <string name="stt_model_update_action">Modeli güncelle</string>
+    <string name="stt_model_delete_action">Modeli sil</string>
+    <string name="stt_model_cancel_download_action">İndirmeyi iptal et</string>
+    <string name="stt_model_detail_name">Ad</string>
+    <string name="stt_model_detail_size">Boyut</string>
+    <string name="stt_model_detail_locale">Dil</string>
+    <string name="stt_model_detail_checksum">Sağlama toplamı</string>
 </resources>

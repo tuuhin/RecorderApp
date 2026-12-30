@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">AMOLED প্যালেট</string>
     <string name="appearance_amoled_desc">ডার্ক মোডে সম্পূর্ণ কালো পটভূমি</string>
     <string name="appearance_seed_color_pick">বাছুন</string>
+    <string name="appearance_image_picker_title">ছবি থেকে রং</string>
+    <string name="appearance_image_picker_desc">রং বের করার জন্য একটি ছবি বেছে নিন</string>
+    <string name="appearance_image_picker_select">একটি ছবি বাছুন</string>
+    <string name="appearance_image_picker_preview">নির্বাচিত ছবি</string>
+    <string name="appearance_image_picker_extracting">রং বের করা হচ্ছে</string>
 </resources>

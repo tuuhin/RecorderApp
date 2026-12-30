@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">Модель вибрано</string>
     <string name="stt_model_downloadable_description">Модель доступна для завантаження</string>
     <string name="stt_model_already_present_description">Модель уже присутня</string>
+    <string name="stt_model_download_action">Завантажити</string>
+    <string name="stt_model_update_action">Оновити модель</string>
+    <string name="stt_model_delete_action">Видалити модель</string>
+    <string name="stt_model_cancel_download_action">Скасувати завантаження</string>
+    <string name="stt_model_detail_name">Назва</string>
+    <string name="stt_model_detail_size">Розмір</string>
+    <string name="stt_model_detail_locale">Мова</string>
+    <string name="stt_model_detail_checksum">Контрольна сума</string>
 </resources>

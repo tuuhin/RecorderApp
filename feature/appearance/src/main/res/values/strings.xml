@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">AMOLED palette</string>
     <string name="appearance_amoled_desc">Pure black background in dark mode</string>
     <string name="appearance_seed_color_pick">Pick</string>
+    <string name="appearance_image_picker_title">Colors from image</string>
+    <string name="appearance_image_picker_desc">Choose an image to extract colors from</string>
+    <string name="appearance_image_picker_select">Select an image</string>
+    <string name="appearance_image_picker_preview">Selected image</string>
+    <string name="appearance_image_picker_extracting">Extracting colors</string>
 </resources>

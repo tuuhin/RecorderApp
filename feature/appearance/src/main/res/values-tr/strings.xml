@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">AMOLED paleti</string>
     <string name="appearance_amoled_desc">Koyu modda saf siyah arka plan</string>
     <string name="appearance_seed_color_pick">Seç</string>
+    <string name="appearance_image_picker_title">Görselden renkler</string>
+    <string name="appearance_image_picker_desc">Renk çıkarmak için bir görsel seçin</string>
+    <string name="appearance_image_picker_select">Bir görsel seçin</string>
+    <string name="appearance_image_picker_preview">Seçilen görsel</string>
+    <string name="appearance_image_picker_extracting">Renkler çıkarılıyor</string>
 </resources>

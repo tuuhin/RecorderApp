@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">모델 선택됨</string>
     <string name="stt_model_downloadable_description">다운로드 가능한 모델</string>
     <string name="stt_model_already_present_description">모델이 이미 있음</string>
+    <string name="stt_model_download_action">다운로드</string>
+    <string name="stt_model_update_action">모델 업데이트</string>
+    <string name="stt_model_delete_action">모델 삭제</string>
+    <string name="stt_model_cancel_download_action">다운로드 취소</string>
+    <string name="stt_model_detail_name">이름</string>
+    <string name="stt_model_detail_size">크기</string>
+    <string name="stt_model_detail_locale">로캘</string>
+    <string name="stt_model_detail_checksum">체크섬</string>
 </resources>

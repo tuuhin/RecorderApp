@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">মডেল নির্বাচন করা হয়েছে</string>
     <string name="stt_model_downloadable_description">মডেল ডাউনলোডযোগ্য</string>
     <string name="stt_model_already_present_description">মডেল ইতিমধ্যে উপস্থিত আছে</string>
+    <string name="stt_model_download_action">ডাউনলোড</string>
+    <string name="stt_model_update_action">মডেল আপডেট করুন</string>
+    <string name="stt_model_delete_action">মডেল মুছুন</string>
+    <string name="stt_model_cancel_download_action">ডাউনলোড বাতিল করুন</string>
+    <string name="stt_model_detail_name">নাম</string>
+    <string name="stt_model_detail_size">আকার</string>
+    <string name="stt_model_detail_locale">লোকেল</string>
+    <string name="stt_model_detail_checksum">চেকসাম</string>
 </resources>

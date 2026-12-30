@@ -78,10 +78,7 @@ internal fun AppearanceSettingsContent(
         selectedStyle = settings.paletteStyle,
         seedColor = previewSeedColor,
         isDark = isDarkMode,
-        onStyleSelected = { style ->
-            showPaletteSheet = false
-            onEvent(AppearanceSettingsEvent.OnPaletteStyleChange(style))
-        },
+        onStyleSelected = { style -> onEvent(AppearanceSettingsEvent.OnPaletteStyleChange(style)) },
         onDismissRequest = { showPaletteSheet = false },
     )
 

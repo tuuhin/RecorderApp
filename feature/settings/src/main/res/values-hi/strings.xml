@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">मॉडल चयनित</string>
     <string name="stt_model_downloadable_description">मॉडल डाउनलोड योग्य</string>
     <string name="stt_model_already_present_description">मॉडल पहले से मौजूद है</string>
+    <string name="stt_model_download_action">डाउनलोड करें</string>
+    <string name="stt_model_update_action">मॉडल अपडेट करें</string>
+    <string name="stt_model_delete_action">मॉडल हटाएँ</string>
+    <string name="stt_model_cancel_download_action">डाउनलोड रद्द करें</string>
+    <string name="stt_model_detail_name">नाम</string>
+    <string name="stt_model_detail_size">आकार</string>
+    <string name="stt_model_detail_locale">भाषा</string>
+    <string name="stt_model_detail_checksum">चेकसम</string>
 </resources>

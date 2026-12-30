@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">已选择模型</string>
     <string name="stt_model_downloadable_description">模型可下载</string>
     <string name="stt_model_already_present_description">模型已存在</string>
+    <string name="stt_model_download_action">下载</string>
+    <string name="stt_model_update_action">更新模型</string>
+    <string name="stt_model_delete_action">删除模型</string>
+    <string name="stt_model_cancel_download_action">取消下载</string>
+    <string name="stt_model_detail_name">名称</string>
+    <string name="stt_model_detail_size">大小</string>
+    <string name="stt_model_detail_locale">语言区域</string>
+    <string name="stt_model_detail_checksum">校验和</string>
 </resources>

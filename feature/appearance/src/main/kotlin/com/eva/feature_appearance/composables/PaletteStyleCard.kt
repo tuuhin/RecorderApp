@@ -115,10 +115,7 @@ internal fun PaletteStyleSheet(
                 itemsIndexed(items = UIPaletteStyle.entries) { idx, style ->
                     ListItem(
                         checked = style == selectedStyle,
-                        onCheckedChange = {
-                            scope.launch { sheetState.hide() }
-                                .invokeOnCompletion { if (!sheetState.isVisible) onStyleSelected(style) }
-                        },
+                        onCheckedChange = { onStyleSelected(style) },
                         leadingContent = {
                             AnimatedVisibility(
                                 visible = style == selectedStyle,

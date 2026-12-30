@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">Палітра AMOLED</string>
     <string name="appearance_amoled_desc">Чистий чорний фон у темному режимі</string>
     <string name="appearance_seed_color_pick">Вибрати</string>
+    <string name="appearance_image_picker_title">Кольори із зображення</string>
+    <string name="appearance_image_picker_desc">Виберіть зображення, щоб витягти кольори</string>
+    <string name="appearance_image_picker_select">Вибрати зображення</string>
+    <string name="appearance_image_picker_preview">Вибране зображення</string>
+    <string name="appearance_image_picker_extracting">Витягнення кольорів</string>
 </resources>

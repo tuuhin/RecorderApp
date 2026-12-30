@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">تم اختيار النموذج</string>
     <string name="stt_model_downloadable_description">النموذج قابل للتنزيل</string>
     <string name="stt_model_already_present_description">النموذج موجود بالفعل</string>
+    <string name="stt_model_download_action">تنزيل</string>
+    <string name="stt_model_update_action">تحديث النموذج</string>
+    <string name="stt_model_delete_action">حذف النموذج</string>
+    <string name="stt_model_cancel_download_action">إلغاء التنزيل</string>
+    <string name="stt_model_detail_name">الاسم</string>
+    <string name="stt_model_detail_size">الحجم</string>
+    <string name="stt_model_detail_locale">اللغة</string>
+    <string name="stt_model_detail_checksum">المجموع الاختباري</string>
 </resources>

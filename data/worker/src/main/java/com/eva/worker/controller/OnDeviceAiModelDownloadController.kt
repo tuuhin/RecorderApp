@@ -64,6 +64,7 @@ abstract class OnDeviceAiModelDownloadController(
             WorkInfo.State.CANCELLED -> {
                 val reason = when (info.stopReason) {
                     WorkInfo.STOP_REASON_TIMEOUT -> "Timeout"
+                    WorkInfo.STOP_REASON_CANCELLED_BY_APP -> "Download cancelled"
                     else -> "Worker cancelled for some reason"
                 }
                 WorkResource.Canceled(workId, reason = reason, modelId = observedModelId)

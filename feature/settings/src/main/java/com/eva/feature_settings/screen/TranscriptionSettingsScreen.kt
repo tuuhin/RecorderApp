@@ -78,8 +78,10 @@ internal fun TranscriptionSettingsScreen(
             onSelectSTTModel = { model -> onEvent(TranscriptionSettingsEvents.OnSelectModel(model)) },
             onUnSelectSTTModel = { onEvent(TranscriptionSettingsEvents.OnSelectModel()) },
             onDownloadSTTModel = { model -> onEvent(TranscriptionSettingsEvents.OnStartModelDownload(model)) },
+            onCancelModelDownload = { downloadId ->
+                onEvent(TranscriptionSettingsEvents.OnCancelModelDownload(downloadId))
+            },
             onDeleteSTTModel = { model -> onEvent(TranscriptionSettingsEvents.OnDeleteDownloadedModel(model)) },
-            onSelectInvalidModel = { model -> onEvent(TranscriptionSettingsEvents.OnSelectInvalidModel(model)) },
             onRemoveAllLegacyModels = { onEvent(TranscriptionSettingsEvents.OnRemoveAllLegacyModels) },
             onDownloadAddon = { addon -> onEvent(TranscriptionSettingsEvents.OnDownloadAddon(addon)) },
             onDeleteAddon = { addon -> onEvent(TranscriptionSettingsEvents.OnDeleteAddon(addon)) },

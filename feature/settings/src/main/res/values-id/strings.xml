@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">Model dipilih</string>
     <string name="stt_model_downloadable_description">Model dapat diunduh</string>
     <string name="stt_model_already_present_description">Model sudah ada</string>
+    <string name="stt_model_download_action">Unduh</string>
+    <string name="stt_model_update_action">Perbarui model</string>
+    <string name="stt_model_delete_action">Hapus model</string>
+    <string name="stt_model_cancel_download_action">Batalkan unduhan</string>
+    <string name="stt_model_detail_name">Nama</string>
+    <string name="stt_model_detail_size">Ukuran</string>
+    <string name="stt_model_detail_locale">Lokal</string>
+    <string name="stt_model_detail_checksum">Checksum</string>
 </resources>

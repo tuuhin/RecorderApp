@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">Модель выбрана</string>
     <string name="stt_model_downloadable_description">Модель доступна для загрузки</string>
     <string name="stt_model_already_present_description">Модель уже присутствует</string>
+    <string name="stt_model_download_action">Загрузить</string>
+    <string name="stt_model_update_action">Обновить модель</string>
+    <string name="stt_model_delete_action">Удалить модель</string>
+    <string name="stt_model_cancel_download_action">Отменить загрузку</string>
+    <string name="stt_model_detail_name">Название</string>
+    <string name="stt_model_detail_size">Размер</string>
+    <string name="stt_model_detail_locale">Язык</string>
+    <string name="stt_model_detail_checksum">Контрольная сумма</string>
 </resources>

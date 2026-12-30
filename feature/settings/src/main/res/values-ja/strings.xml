@@ -99,4 +99,12 @@
     <string name="stt_model_selected_description">モデルが選択済み</string>
     <string name="stt_model_downloadable_description">ダウンロード可能なモデル</string>
     <string name="stt_model_already_present_description">モデルはすでにあります</string>
+    <string name="stt_model_download_action">ダウンロード</string>
+    <string name="stt_model_update_action">モデルを更新</string>
+    <string name="stt_model_delete_action">モデルを削除</string>
+    <string name="stt_model_cancel_download_action">ダウンロードをキャンセル</string>
+    <string name="stt_model_detail_name">名前</string>
+    <string name="stt_model_detail_size">サイズ</string>
+    <string name="stt_model_detail_locale">ロケール</string>
+    <string name="stt_model_detail_checksum">チェックサム</string>
 </resources>

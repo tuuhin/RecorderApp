@@ -108,4 +108,12 @@
     <string name="stt_model_selected_description">Model selected</string>
     <string name="stt_model_downloadable_description">Model downloadable</string>
     <string name="stt_model_already_present_description">Model already present</string>
+    <string name="stt_model_download_action">Download</string>
+    <string name="stt_model_update_action">Update model</string>
+    <string name="stt_model_delete_action">Delete model</string>
+    <string name="stt_model_cancel_download_action">Cancel download</string>
+    <string name="stt_model_detail_name">Name</string>
+    <string name="stt_model_detail_size">Size</string>
+    <string name="stt_model_detail_locale">Locale</string>
+    <string name="stt_model_detail_checksum">Checksum</string>
 </resources>
