@@ -25,7 +25,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_settings.R
+import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.composables.SettingsItemTitle
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe_models.domain.models.STTModel

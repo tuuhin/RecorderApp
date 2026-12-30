@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">ชุดสี AMOLED</string>
     <string name="appearance_amoled_desc">พื้นหลังสีดำสนิทในโหมดมืด</string>
     <string name="appearance_seed_color_pick">เลือก</string>
+    <string name="appearance_image_picker_title">สีจากภาพ</string>
+    <string name="appearance_image_picker_desc">เลือกภาพเพื่อดึงสี</string>
+    <string name="appearance_image_picker_select">เลือกภาพ</string>
+    <string name="appearance_image_picker_preview">ภาพที่เลือก</string>
+    <string name="appearance_image_picker_extracting">กำลังดึงสี</string>
 </resources>
