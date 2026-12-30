@@ -48,10 +48,11 @@ jobs:
                     sudo udevadm control --reload-rules
                     sudo udevadm trigger --name-match=kvm
 
-            # Uses the `pixel6Api37` Gradle Managed Device declared by :baselineprofile.
+            # Uses the `pixel7Api37` x86_64 Gradle Managed Device declared by :baselineprofile.
+            # includeX86_64 adds the emulator ABI to the native modules for this CI run only.
             # mergeIntoMain writes the merged profile to app/src/main/generated/baselineProfiles.
             -   name: Generate baseline profile
-                run: ./gradlew :app:generateBaselineProfile --stacktrace
+                run: ./gradlew :app:generateBaselineProfile -Precorderapp.includeX86_64=true --stacktrace
 
             -   name: Verify the committed profile is present
                 run: |
@@ -74,3 +75,13 @@ jobs:
                     name: baseline-profile
                     path: app/src/main/generated/baselineProfiles
                     if-no-files-found: warn
+
+            -   name: Upload test reports
+                if: failure()
+                uses: actions/upload-artifact@v4
+                with:
+                    name: baseline-profile-test-reports
+                    path: |
+                        baselineprofile/build/reports/androidTests/
+                        baselineprofile/build/outputs/androidTest-results/
+                    if-no-files-found: ignore
