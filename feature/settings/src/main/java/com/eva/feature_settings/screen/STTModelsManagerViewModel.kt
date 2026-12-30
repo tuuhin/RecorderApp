@@ -95,9 +95,9 @@ internal class STTModelsManagerViewModel @Inject constructor(
         when (event) {
             is TranscriptionSettingsEvents.OnDeleteDownloadedModel -> onDeleteModel(event.model.modelId)
             is TranscriptionSettingsEvents.OnStartModelDownload -> startDownloadWorker(event.model.modelId)
+            is TranscriptionSettingsEvents.OnCancelModelDownload -> sttModelDownloader.cancelWorkAsync(event.downloadId)
             is TranscriptionSettingsEvents.OnSelectModel -> onSelectModel(event.model)
             TranscriptionSettingsEvents.OnToggleTranscriptions -> toggleEnable()
-            is TranscriptionSettingsEvents.OnSelectInvalidModel -> onSelectInvalidModel(event.model)
             TranscriptionSettingsEvents.OnRemoveAllLegacyModels -> onRemoveAllLegacyModels()
             is TranscriptionSettingsEvents.OnDownloadAddon -> startDownloadWorker(event.model.modelId)
             is TranscriptionSettingsEvents.OnDeleteAddon -> onDeleteModels(listOf(event.model.modelId))
@@ -135,19 +135,6 @@ internal class STTModelsManagerViewModel @Inject constructor(
         } else {
             settingsRepo.onUpdateModelId(null)
         }
-    }
-
-    private fun onSelectInvalidModel(model: STTModel) = viewModelScope.launch {
-        val event = when (model.state) {
-            STTModelState.UN_AVAILABLE -> UIEvents.ShowSnackBarWithActions(
-                message = "Download required", action = { startDownloadWorker(model.modelId) },
-                actionText = "Download",
-            )
-
-            STTModelState.DOWNLOADING -> UIEvents.ShowToast("Downloading model")
-            else -> return@launch
-        }
-        uiEvent.emit(event)
     }
 
     private fun onDeleteModel(modelId: String) = onDeleteModels(listOf(modelId))

@@ -92,4 +92,12 @@
     <string name="stt_model_locale_label">"Dil: "</string>
     <string name="stt_model_size_label">"Boyut: "</string>
     <string name="app_language_sheet_text">Uygulama için varsayılan dili seçer</string>
+    <string name="stt_model_download_action">İndir</string>
+    <string name="stt_model_update_action">Modeli güncelle</string>
+    <string name="stt_model_delete_action">Modeli sil</string>
+    <string name="stt_model_cancel_download_action">İndirmeyi iptal et</string>
+    <string name="stt_model_detail_name">Ad</string>
+    <string name="stt_model_detail_size">Boyut</string>
+    <string name="stt_model_detail_locale">Dil</string>
+    <string name="stt_model_detail_checksum">Sağlama toplamı</string>
 </resources>

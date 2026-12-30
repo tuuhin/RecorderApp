@@ -92,4 +92,12 @@
     <string name="stt_model_locale_label">"Lokal: "</string>
     <string name="stt_model_size_label">"Ukuran: "</string>
     <string name="app_language_sheet_text">Memilih bahasa default untuk aplikasi</string>
+    <string name="stt_model_download_action">Unduh</string>
+    <string name="stt_model_update_action">Perbarui model</string>
+    <string name="stt_model_delete_action">Hapus model</string>
+    <string name="stt_model_cancel_download_action">Batalkan unduhan</string>
+    <string name="stt_model_detail_name">Nama</string>
+    <string name="stt_model_detail_size">Ukuran</string>
+    <string name="stt_model_detail_locale">Lokal</string>
+    <string name="stt_model_detail_checksum">Checksum</string>
 </resources>

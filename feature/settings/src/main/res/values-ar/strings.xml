@@ -92,4 +92,12 @@
     <string name="stt_model_locale_label">"اللغة: "</string>
     <string name="stt_model_size_label">"الحجم: "</string>
     <string name="app_language_sheet_text">يحدد اللغة الافتراضية للتطبيق</string>
+    <string name="stt_model_download_action">تنزيل</string>
+    <string name="stt_model_update_action">تحديث النموذج</string>
+    <string name="stt_model_delete_action">حذف النموذج</string>
+    <string name="stt_model_cancel_download_action">إلغاء التنزيل</string>
+    <string name="stt_model_detail_name">الاسم</string>
+    <string name="stt_model_detail_size">الحجم</string>
+    <string name="stt_model_detail_locale">اللغة</string>
+    <string name="stt_model_detail_checksum">المجموع الاختباري</string>
 </resources>

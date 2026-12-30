@@ -92,4 +92,12 @@
     <string name="stt_model_locale_label">"語言區域: "</string>
     <string name="stt_model_size_label">"大小: "</string>
     <string name="app_language_sheet_text">選擇應用程式的預設語言</string>
+    <string name="stt_model_download_action">下載</string>
+    <string name="stt_model_update_action">更新模型</string>
+    <string name="stt_model_delete_action">刪除模型</string>
+    <string name="stt_model_cancel_download_action">取消下載</string>
+    <string name="stt_model_detail_name">名稱</string>
+    <string name="stt_model_detail_size">大小</string>
+    <string name="stt_model_detail_locale">語言區域</string>
+    <string name="stt_model_detail_checksum">總和檢查碼</string>
 </resources>
