@@ -31,6 +31,8 @@ internal class AppLanguageReaderImpl(private val context: Context) : AppLanguage
             AppLanguage(tag = "pt-PT", nativeName = "Português (Portugal)"),
             AppLanguage(tag = "zh-CN", nativeName = "简体中文"),
             AppLanguage(tag = "zh-TW", nativeName = "繁體中文"),
+            AppLanguage(tag = "it", nativeName = "Italiano"),
+            AppLanguage(tag = "th", nativeName = "ไทย"),
         )
 
     override val appLocale: String?

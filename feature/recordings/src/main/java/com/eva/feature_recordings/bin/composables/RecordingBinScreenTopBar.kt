@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.eva.feature_recordings.R
 import com.eva.feature_recordings.recordings.composables.animateTopBar
@@ -48,7 +49,13 @@ internal fun RecordingBinScreenTopBar(
         if (isSelected) {
             MediumTopAppBar(
                 title = {
-                    Text(text = stringResource(R.string.selected_recording_count, selectedCount))
+                    Text(
+                        text = pluralStringResource(
+                            R.plurals.selected_recording_count,
+                            selectedCount,
+                            selectedCount,
+                        ),
+                    )
                 },
                 navigationIcon = {
                     TooltipBox(

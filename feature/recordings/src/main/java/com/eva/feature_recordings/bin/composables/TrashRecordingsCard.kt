@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -40,9 +41,8 @@ import androidx.compose.ui.unit.dp
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_recordings.R
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
-import com.eva.foundation.time.LocalTimeFormats
+import com.eva.foundation.time.LocalizedDateTimeFormats
 import com.eva.recordings.domain.models.TrashRecordingModel
-import kotlinx.datetime.format
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -64,9 +64,11 @@ internal fun TrashRecordingsCard(
     val haptics = LocalHapticFeedback.current
     val isInspectionMode = LocalInspectionMode.current
     val motionScheme = MaterialTheme.motionScheme
+    val locale = LocalConfiguration.current.locales[0]
 
-    val expiryDateText = remember(trashRecording.expiresAt) {
-        val readableText = trashRecording.expiresAt.format(LocalTimeFormats.RECORDING_RECORD_TIME_FORMAT)
+
+    val expiryDateText = remember(trashRecording.expiresAt, locale) {
+        val readableText = LocalizedDateTimeFormats.formatCompactDateTime(trashRecording.expiresAt, locale)
         resources.getString(R.string.recording_info_expires_at, readableText)
     }
 

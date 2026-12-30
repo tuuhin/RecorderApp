@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -29,9 +30,12 @@ fun DurationText(
 	fontWeight: FontWeight? = null,
     fontStyle: FontStyle? = null,
 ) {
-	val locale = remember(formatToLocale) { if (formatToLocale) Locale.getDefault() else Locale.US }
+    val configuration = LocalConfiguration.current
+    val locale = remember(configuration, formatToLocale) {
+        if (formatToLocale) configuration.locales[0] else Locale.US
+    }
 
-	val formattedDuration = remember(duration) {
+    val formattedDuration = remember(duration, locale) {
 		val pattern = when {
 			duration.inWholeHours > 0 -> "HH:mm:ss"
 			else -> "mm:ss"
