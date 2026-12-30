@@ -12,6 +12,7 @@ bash "${SCRIPT_DIR}/wait-for-emulator.sh" || exit 1
     :data:speech-enhancements:connectedDebugAndroidTest \
     :data:compression:connectedDebugAndroidTest \
     :data:archiver:connectedDebugAndroidTest \
+    -Precorderapp.includeX86_64=true \
     --continue --stacktrace
 tests_status=$?
 

@@ -53,16 +53,6 @@ jobs:
             -   name: Enable KVM
                 run: bash .github/scripts/enable-kvm.sh
 
-            -   name: Install dependencies for test assets
-                run: |
-                    sudo apt-get update
-                    sudo apt-get install -y ffmpeg jq
-
-            -   name: Build test assets
-                run: |
-                    chmod +x data/visualizer/test_assets_builder.sh
-                    OUTPUT_DIR="data/visualizer/src/androidTest/assets" ./data/visualizer/test_assets_builder.sh
-
             -   name: AVD cache
                 uses: actions/cache@v4
                 id: avd-cache
@@ -80,6 +70,7 @@ jobs:
                     target: ${{ matrix.target }}
                     arch: ${{ matrix.arch }}
                     force-avd-creation: false
+                    emulator-boot-timeout: 900
                     emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
                     disable-animations: false
                     script: echo "Generated AVD snapshot for caching."
@@ -91,6 +82,7 @@ jobs:
                     target: ${{ matrix.target }}
                     arch: ${{ matrix.arch }}
                     force-avd-creation: false
+                    emulator-boot-timeout: 900
                     emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
                     disable-animations: true
                     # The emulator runner executes every script line in its own `sh -c`, so all

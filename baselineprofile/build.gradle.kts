@@ -38,6 +38,7 @@ android {
                     device = "Pixel 6"
                     apiLevel = 37
                     systemImageSource = "google_apis"
+                    testedAbi = "x86_64"
                     pageAlignment = FORCE_16KB_PAGES
                 }
             }

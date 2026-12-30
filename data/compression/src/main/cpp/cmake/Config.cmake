@@ -44,7 +44,7 @@ if (NOT TARGET lz4_static)
     FetchContent_Declare(
             lz4
             GIT_REPOSITORY https://github.com/lz4/lz4.git
-            GIT_TAG v1.10.0
+            GIT_TAG v1.12.0
             GIT_SHALLOW TRUE
             SOURCE_SUBDIR build/cmake
     )
@@ -115,7 +115,7 @@ if (NOT TARGET archive_static)
     FetchContent_Declare(
             libarchive
             GIT_REPOSITORY https://github.com/libarchive/libarchive.git
-            GIT_TAG v3.8.9
+            GIT_TAG v3.8.12
             GIT_SHALLOW TRUE
     )
     FetchContent_MakeAvailable(libarchive)

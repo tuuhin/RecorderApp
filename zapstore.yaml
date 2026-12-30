@@ -1,0 +1,7 @@
+repository: https://github.com/tuuhin/RecorderApp
+match: 'foss.*\.apk$'
+release_notes: CHANGELOG.md
+license: GPL-3.0-or-later
+metadata_sources:
+  - fastlane
+  - github

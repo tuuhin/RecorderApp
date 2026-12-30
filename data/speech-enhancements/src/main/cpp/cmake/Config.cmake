@@ -41,7 +41,7 @@ set(PFFFT_BUILD_EXAMPLES OFF CACHE BOOL "Disable PFFFT examples" FORCE)
 set(PFFFT_USE_TYPE_FLOAT ON CACHE BOOL "Build PFFFT single precision" FORCE)
 set(PFFFT_USE_TYPE_DOUBLE OFF CACHE BOOL "Disable PFFFT double precision" FORCE)
 set(INSTALL_PFFFT OFF CACHE BOOL "Disable PFFFT installation rules" FORCE)
-set(PFFFT_VERSION "1.3.1" CACHE STRING "PFFFT version to fetch")
+set(PFFFT_VERSION "1.3.2" CACHE STRING "PFFFT version to fetch")
 
 if (NOT TARGET PFFFT::PFFFT)
     FetchContent_Declare(

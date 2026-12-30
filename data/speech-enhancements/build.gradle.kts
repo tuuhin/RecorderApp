@@ -10,7 +10,9 @@ android {
 
     defaultConfig {
         ndk {
-            abiFilters.addAll(setOf("armeabi-v7a", "arm64-v8a"))
+            abiFilters += setOf("armeabi-v7a", "arm64-v8a")
+            if (providers.gradleProperty("recorderapp.includeX86_64").orNull == "true")
+                abiFilters += setOf("x86_64")
         }
 
         consumerProguardFiles("consumer-rules.keep")
@@ -26,7 +28,7 @@ android {
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
+            version = "4.4.5"
         }
     }
 

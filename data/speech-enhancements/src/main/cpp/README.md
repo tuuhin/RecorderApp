@@ -189,7 +189,7 @@ script can also emit the 48 kHz input for the native manager tests:
 ./gradlew :data:speech-enhancements:externalNativeBuildRelease
 ```
 
-PFFFT v1.3.1 is fetched with `FetchContent` and uses NEON on ARM ABIs and SSE on x86 (selected per ABI by PFFFT's own
+PFFFT v1.3.2 is fetched with `FetchContent` and uses NEON on ARM ABIs and SSE on x86 (selected per ABI by PFFFT's own
 probe; nothing is forced). ONNX Runtime 1.28.2 is fetched
 as the official `onnxruntime-android` AAR from Maven Central, checksum-verified, and
 imported per ABI; the AAR ships `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`.

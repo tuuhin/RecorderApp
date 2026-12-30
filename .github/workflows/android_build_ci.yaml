@@ -1,69 +1,69 @@
 name: Android Build CI
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    push:
+        branches: [ main ]
+    pull_request:
+        branches: [ main ]
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            -   name: Checkout code
+                uses: actions/checkout@v4
 
-      # Optional, but good security practice
-      - name: 📝 Validate Gradle wrapper
-        uses: gradle/wrapper-validation-action@v3
+            # Optional, but good security practice
+            -   name: 📝 Validate Gradle wrapper
+                uses: gradle/wrapper-validation-action@v3
 
-      - name: Set up JDK
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+            -   name: Set up JDK
+                uses: actions/setup-java@v4
+                with:
+                    distribution: 'temurin'
+                    java-version: '17'
 
-      - name: 🛡️ Grant execute permission for gradlew
-        run: chmod +x gradlew
+            -   name: 🛡️ Grant execute permission for gradlew
+                run: chmod +x gradlew
 
-      - name: 🔧 Setup Gradle (Caching & Optimization)
-        uses: gradle/actions/setup-gradle@v4
+            -   name: 🔧 Setup Gradle (Caching & Optimization)
+                uses: gradle/actions/setup-gradle@v4
 
-      - name: 🏗️ Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+            -   name: 🏗️ Build debug APK
+                run: ./gradlew :app:assembleDebug --stacktrace
 
-      -   name: 🔍 Verify FOSS variant is free of proprietary and telemetry SDKs
-        run: |
-          set -euo pipefail
-            FORBIDDEN_DEPS='com\.google\.android\.gms|play-services|com\.google\.firebase|crashlytics|androidx\.compose\.ui:ui-text-google-fonts|com\.telemetrydeck|sh\.measure|com\.posthog'
-            for config in fossDebugRuntimeClasspath fossReleaseRuntimeClasspath; do
-              ./gradlew :app:dependencies --configuration "$config" --console=plain > "deps-${config}.txt"
-              if grep -Eq "$FORBIDDEN_DEPS" "deps-${config}.txt"; then
-                echo "Found forbidden dependency in ${config}"
-                grep -E "$FORBIDDEN_DEPS" "deps-${config}.txt"
-                exit 1
-              fi
-            done
+            -   name: 🔍 Verify FOSS variant is free of proprietary and telemetry SDKs
+                run: |
+                    set -euo pipefail
+                    FORBIDDEN_DEPS='com\.google\.android\.gms|play-services|com\.google\.firebase|crashlytics|androidx\.compose\.ui:ui-text-google-fonts|com\.telemetrydeck|sh\.measure|com\.posthog'
+                    for config in fossDebugRuntimeClasspath fossReleaseRuntimeClasspath; do
+                      ./gradlew :app:dependencies --configuration "$config" --console=plain > "deps-${config}.txt"
+                      if grep -Eq "$FORBIDDEN_DEPS" "deps-${config}.txt"; then
+                        echo "Found forbidden dependency in ${config}"
+                        grep -E "$FORBIDDEN_DEPS" "deps-${config}.txt"
+                        exit 1
+                      fi
+                    done
 
-            ./gradlew :app:processFossDebugMainManifest :app:processFossReleaseMainManifest --console=plain
-            FORBIDDEN_MANIFEST='sh\.measure|MsrBugReportActivity|MeasureInitProvider|com\.telemetrydeck|TelemetryDeckInitProvider|com\.posthog|sh\.measure\.android'
-            while IFS= read -r manifest; do
-              if grep -Eq "$FORBIDDEN_MANIFEST" "$manifest"; then
-                echo "Found forbidden component in ${manifest}"
-                grep -En "$FORBIDDEN_MANIFEST" "$manifest"
-                exit 1
-              fi
-            done < <(find app/build/intermediates/merged_manifest -path '*foss*' -name AndroidManifest.xml)
+                    ./gradlew :app:processFossDebugMainManifest :app:processFossReleaseMainManifest --console=plain
+                    FORBIDDEN_MANIFEST='sh\.measure|MsrBugReportActivity|MeasureInitProvider|com\.telemetrydeck|TelemetryDeckInitProvider|com\.posthog|sh\.measure\.android'
+                    while IFS= read -r manifest; do
+                      if grep -Eq "$FORBIDDEN_MANIFEST" "$manifest"; then
+                        echo "Found forbidden component in ${manifest}"
+                        grep -En "$FORBIDDEN_MANIFEST" "$manifest"
+                        exit 1
+                      fi
+                    done < <(find app/build/intermediates/merged_manifest -path '*foss*' -name AndroidManifest.xml)
 
-            APK=$(find app/build/outputs/apk/foss/debug -name '*.apk' | head -n 1)
-            if [ -z "$APK" ]; then
-              echo "FOSS debug APK not found"
-              exit 1
-            fi
-            UNZIPPED=$(mktemp -d)
-            unzip -q "$APK" -d "$UNZIPPED"
-            FORBIDDEN_APK='com[./]telemetrydeck|sh[./]measure|com[./]posthog|MsrBugReportActivity|MeasureInitProvider|TelemetryDeckInitProvider|sh\.measure\.android|com[./]eva[./]secrets|TELEMETRYDECK_APP_ID|TELEMETRYDECK_NAMESPACE|MEASURE_API_KEY|MEASURE_API_URL'
-            if grep -rlaE "$FORBIDDEN_APK" "$UNZIPPED"; then
-              echo "Found forbidden SDK or credential reference in FOSS APK"
-              exit 1
-            fi
+                    APK=$(find app/build/outputs/apk/foss/debug -name '*.apk' | head -n 1)
+                    if [ -z "$APK" ]; then
+                      echo "FOSS debug APK not found"
+                      exit 1
+                    fi
+                    UNZIPPED=$(mktemp -d)
+                    unzip -q "$APK" -d "$UNZIPPED"
+                    FORBIDDEN_APK='com[./]telemetrydeck|sh[./]measure|com[./]posthog|MsrBugReportActivity|MeasureInitProvider|TelemetryDeckInitProvider|sh\.measure\.android|com[./]eva[./]secrets|TELEMETRYDECK_APP_ID|TELEMETRYDECK_NAMESPACE|MEASURE_API_KEY|MEASURE_API_URL'
+                    if grep -rlaE "$FORBIDDEN_APK" "$UNZIPPED"; then
+                      echo "Found forbidden SDK or credential reference in FOSS APK"
+                      exit 1
+                    fi

@@ -3,7 +3,16 @@
 set -uo pipefail
 
 echo "Waiting for ${ANDROID_SERIAL:-emulator} to become available over adb..."
-if ! timeout 300 adb wait-for-device; then
+device_ready=""
+for _ in $(seq 1 60); do
+    if adb devices | awk 'NR > 1 && $2 == "device" { found = 1 } END { exit !found }'; then
+        device_ready="1"
+        break
+    fi
+    sleep 5
+done
+
+if [ -z "$device_ready" ]; then
     echo "::error::adb could not see the emulator within 5 minutes; it is offline or the adb server is unreachable."
     adb devices || true
     exit 1

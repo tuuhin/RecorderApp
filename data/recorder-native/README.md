@@ -12,7 +12,7 @@ SPSC ring buffer, a worker thread, and a per-format file writer. `oboe` and
 ```
 src/main/cpp/
 ├── CMakeLists.txt            # entry point; restores CMAKE_SYSTEM_VERSION for NDK r30 + armeabi-v7a
-├── cmake/Config.cmake        # FetchContent: oboe 1.11.0, libFLAC 1.5.0 (source, git-tag pinned)
+├── cmake/Config.cmake        # FetchContent: oboe 1.11.2, libFLAC 1.5.0 (source, git-tag pinned)
 ├── recorder_common/          # INTERFACE library (header only)
 │   └── include/
 │       ├── audio_recorder.h  # audio_recorder<Writer> template: the whole lifecycle
@@ -154,7 +154,7 @@ container.
 ## Build and dependencies
 
 - Both native dependencies are pulled by CMake `FetchContent` from their git tags and compiled from
-  source: **oboe 1.11.0** (audio) and **libFLAC 1.5.0**
+  source: **oboe 1.11.2** (audio) and **libFLAC 1.5.0**
   (FLAC, built static with programs, examples, testing, docs, OGG and C++ bindings disabled). No
   `.a`/`.so` is ever checked in.
 - `cmake/patches/remove_playback_parameters_stream_format.cmake` applies a guarded patch to
@@ -169,7 +169,7 @@ container.
 - ABIs: `arm64-v8a`, `armeabi-v7a`. Note if one want to test these on emulators running on `x86`, and `x86_64` add those
   targets too.
 - The root `CMakeLists.txt` restores `CMAKE_SYSTEM_VERSION` after `project()`:
-  NDK r30's legacy toolchain resets it to 1 with the pinned CMake 3.22.1, which made libFLAC's
+  NDK r30's legacy toolchain can reset it to 1 (observed with CMake 3.22.1), which made libFLAC's
   `fseeko` probe fail on `armeabi-v7a`.
 - Release builds minify, and JNI binding is name-based: the keep rules live in
   `src/main/keepRules/rules.keep`. Dropping them surfaces as

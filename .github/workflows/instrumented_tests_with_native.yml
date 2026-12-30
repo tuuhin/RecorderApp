@@ -16,15 +16,15 @@ concurrency:
 
 jobs:
     instrumented-tests-native:
-        runs-on: ubuntu-24.04-arm
+        runs-on: ubuntu-latest
         timeout-minutes: 90
 
         strategy:
             fail-fast: false
             matrix:
-                api-level: [ 37 ]
+                api-level: [ "37.0" ]
                 target: [ google_apis ]
-                arch: [ arm64-v8a ]
+                arch: [ x86_64 ]
 
         steps:
             -   name: Checkout code
@@ -86,7 +86,6 @@ jobs:
                     target: ${{ matrix.target }}
                     arch: ${{ matrix.arch }}
                     force-avd-creation: false
-                    disable-linux-hw-accel: auto
                     emulator-boot-timeout: 1200
                     emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
                     disable-animations: false
@@ -99,7 +98,6 @@ jobs:
                     target: ${{ matrix.target }}
                     arch: ${{ matrix.arch }}
                     force-avd-creation: false
-                    disable-linux-hw-accel: auto
                     emulator-boot-timeout: 1200
                     emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
                     disable-animations: true

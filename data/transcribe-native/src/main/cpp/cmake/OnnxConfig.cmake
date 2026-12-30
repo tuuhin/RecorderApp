@@ -8,10 +8,10 @@ endif ()
 
 # Package variant: "shared" (separate libonnxruntime.so) or "static" (ORT linked into sherpa)
 set(SHERPA_VARIANT "shared" CACHE STRING "sherpa-onnx package variant: static or shared")
-set(SHERPA_VERSION "2.0.3")
+set(SHERPA_VERSION "2.0.4")
 
 # Pinned checksum for the default (shared) android package
-set(SHERPA_SHARED_SHA256 "2a30b222abae6d5cf544df4a1c27944279449c25dbb9c755097189cb45db1df0")
+set(SHERPA_SHARED_SHA256 "f173fd0253aba5a2258816a72dc2789e34f9a7ac27d29994e347adb9bdfe7305")
 
 if (SHERPA_VARIANT STREQUAL "static")
     set(SHERPA_PKG "sherpa-onnx-v${SHERPA_VERSION}-android-static-link-onnxruntime")
@@ -53,9 +53,9 @@ file(MAKE_DIRECTORY "${_hdr_dir}")
 foreach (_hdr c-api.h cxx-api.h)
     if (NOT EXISTS "${_hdr_dir}/${_hdr}")
         if (_hdr STREQUAL "c-api.h")
-            set(_hdr_sha256 "1f738de63a206328253ff471edda96b011fa1bd6f2a028f82967a7761abc2edd")
+            set(_hdr_sha256 "584fab7e0a2e5efc2655fcf181f5949bf2fb506fbec0994c042cdf57b3ed277b")
         else ()
-            set(_hdr_sha256 "6fb6afc866784836a08832c611c867153f185b0a65fa418f743fcc3323d7dd7f")
+            set(_hdr_sha256 "2eb0ac8a50dc008fa352fb3c428c35d8e3459222aa9cbc5bdb1235add0d83e99")
         endif ()
         file(DOWNLOAD
                 "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v${SHERPA_VERSION}/sherpa-onnx/c-api/${_hdr}"
