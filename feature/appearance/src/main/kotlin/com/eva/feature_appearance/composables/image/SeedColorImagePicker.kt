@@ -4,73 +4,77 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.palette.graphics.Palette
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import android.graphics.Color as AndroidColor
 
-@Composable
-internal fun rememberSeedColorImagePicker(
-    onColorExtracted: (Color) -> Unit,
-    onError: () -> Unit,
-): () -> Unit {
+private const val MAX_SEED_COLORS = 4
+private const val SIMILAR_COLOR_DISTANCE = 60
 
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
-        onResult = { uri ->
-            if (uri != null) {
-                scope.launch {
-                    val color = extractDominantColor(context, uri)
-                    if (color == null) onError() else onColorExtracted(color)
-                }
-            }
-        },
-    )
-
-    return remember(launcher) {
-        {
-            launcher.launch(
-                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-            )
-        }
-    }
-}
-
-private suspend fun extractDominantColor(context: Context, uri: Uri): Color? = withContext(Dispatchers.IO) {
+internal suspend fun extractSeedColors(context: Context, uri: Uri): List<Color> = withContext(Dispatchers.Default) {
     runCatching {
-        val options = BitmapFactory.Options().apply {
-            // reducing the sample size to save memory
-            inSampleSize = calculateSampleSize(context, uri)
-        }
-        val bitmap = context.contentResolver.openInputStream(uri)
-            ?.use { BitmapFactory.decodeStream(it, null, options) }
-            ?: return@runCatching null
+        val bitmap = decodeSampledBitmap(context, uri) ?: return@runCatching emptyList()
 
-        val rgb = try {
-            // generate palette
+        try {
             val palette = Palette.from(bitmap)
                 .maximumColorCount(8)
                 .generate()
-            // if no dominant swatch then avg of the whole bitmap
-            palette.dominantSwatch?.rgb ?: bitmap.averageRgb()
+
+            val candidates = buildList {
+                palette.dominantSwatch?.let(::add)
+                palette.vibrantSwatch?.let(::add)
+                palette.darkVibrantSwatch?.let(::add)
+                palette.lightVibrantSwatch?.let(::add)
+                palette.mutedSwatch?.let(::add)
+            }
+
+            val picked = mutableListOf<Int>()
+            for (swatch in candidates) {
+                currentCoroutineContext().ensureActive()
+                if (picked.size >= MAX_SEED_COLORS) break
+                if (picked.none { isSimilar(it, swatch.rgb) }) picked += swatch.rgb
+            }
+
+            if (picked.size < MAX_SEED_COLORS) {
+                val byPopulation = palette.swatches.sortedByDescending { it.population }
+                for (swatch in byPopulation) {
+                    currentCoroutineContext().ensureActive()
+                    if (picked.size >= MAX_SEED_COLORS) break
+                    if (picked.none { isSimilar(it, swatch.rgb) }) picked += swatch.rgb
+                }
+            }
+
+            if (picked.isEmpty()) picked += bitmap.averageRgb()
+
+            picked.map { Color(it).copy(alpha = 1f) }
         } finally {
             bitmap.recycle()
         }
+    }.getOrElse { error ->
+        if (error is CancellationException) throw error
+        emptyList()
+    }
+}
 
-        Color(rgb).copy(alpha = 1f)
-    }.getOrNull()
+private suspend fun decodeSampledBitmap(context: Context, uri: Uri): Bitmap? {
+    val options = BitmapFactory.Options().apply {
+        // reducing the sample size to save memory
+        inSampleSize = calculateSampleSize(context, uri)
+    }
+    return context.contentResolver.openInputStream(uri)
+        ?.use { BitmapFactory.decodeStream(it, null, options) }
+}
+
+private fun isSimilar(first: Int, second: Int): Boolean {
+    val red = AndroidColor.red(first) - AndroidColor.red(second)
+    val green = AndroidColor.green(first) - AndroidColor.green(second)
+    val blue = AndroidColor.blue(first) - AndroidColor.blue(second)
+    return red * red + green * green + blue * blue <= SIMILAR_COLOR_DISTANCE * SIMILAR_COLOR_DISTANCE
 }
 
 private suspend fun calculateSampleSize(context: Context, uri: Uri): Int = withContext(Dispatchers.IO) {
@@ -83,6 +87,7 @@ private suspend fun calculateSampleSize(context: Context, uri: Uri): Int = withC
     var width = bounds.outWidth
     var height = bounds.outHeight
     while (width / 2 >= 128 && height / 2 >= 128) {
+        currentCoroutineContext().ensureActive()
         width /= 2
         height /= 2
         sampleSize *= 2
@@ -101,6 +106,7 @@ private suspend fun Bitmap.averageRgb() = withContext(Dispatchers.Default) {
     var blue = 0L
     var count = 0L
     for (pixel in pixels) {
+        currentCoroutineContext().ensureActive()
         if (AndroidColor.alpha(pixel) < 128) continue
         red += AndroidColor.red(pixel)
         green += AndroidColor.green(pixel)
