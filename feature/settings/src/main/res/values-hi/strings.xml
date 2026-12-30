@@ -92,4 +92,12 @@
     <string name="stt_model_locale_label">"भाषा: "</string>
     <string name="stt_model_size_label">"आकार: "</string>
     <string name="app_language_sheet_text">ऐप के लिए डिफ़ॉल्ट भाषा चुनें</string>
+    <string name="stt_model_download_action">डाउनलोड करें</string>
+    <string name="stt_model_update_action">मॉडल अपडेट करें</string>
+    <string name="stt_model_delete_action">मॉडल हटाएँ</string>
+    <string name="stt_model_cancel_download_action">डाउनलोड रद्द करें</string>
+    <string name="stt_model_detail_name">नाम</string>
+    <string name="stt_model_detail_size">आकार</string>
+    <string name="stt_model_detail_locale">भाषा</string>
+    <string name="stt_model_detail_checksum">चेकसम</string>
 </resources>

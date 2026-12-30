@@ -92,4 +92,12 @@
     <string name="stt_model_locale_label">"Langue : "</string>
     <string name="stt_model_size_label">"Taille : "</string>
     <string name="app_language_sheet_text">Sélectionne la langue par défaut de l’application</string>
+    <string name="stt_model_download_action">Télécharger</string>
+    <string name="stt_model_update_action">Mettre à jour le modèle</string>
+    <string name="stt_model_delete_action">Supprimer le modèle</string>
+    <string name="stt_model_cancel_download_action">Annuler le téléchargement</string>
+    <string name="stt_model_detail_name">Nom</string>
+    <string name="stt_model_detail_size">Taille</string>
+    <string name="stt_model_detail_locale">Langue</string>
+    <string name="stt_model_detail_checksum">Somme de contrôle</string>
 </resources>
