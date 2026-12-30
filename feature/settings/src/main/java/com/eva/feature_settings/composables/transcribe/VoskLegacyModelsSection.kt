@@ -20,12 +20,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.eva.feature_settings.R
 import com.eva.feature_settings.composables.SettingsItemTitle
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe_models.domain.models.STTModel
 import kotlinx.collections.immutable.ImmutableList
 import com.eva.designsystem.R as UiR
-import com.eva.feature_settings.R
 
 @Composable
 internal fun VoskLegacyModelsSection(
@@ -66,7 +66,7 @@ internal fun VoskLegacyModelsSection(
                     IconButton(onClick = { onDelete(legacyModel.model) }) {
                         Icon(
                             painter = painterResource(UiR.drawable.ic_delete),
-                            contentDescription = "Delete model",
+                            contentDescription = stringResource(R.string.speech_enhancement_delete_model),
                         )
                     }
                 },

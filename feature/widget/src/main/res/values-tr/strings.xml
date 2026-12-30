@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">Kayıtçı widget’ı</string>
     <string name="widget_recordings_title">Kayıtlar</string>
     <string name="widget_no_recordings">Kayıt yok</string>
+    <string name="widget_recordings_favourite_description">Favori</string>
 </resources>

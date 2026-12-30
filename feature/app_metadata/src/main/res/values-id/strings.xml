@@ -41,4 +41,5 @@
     <string name="licenses_open_source_title">Pustaka sumber terbuka</string>
     <string name="app_metadata_sponsors">Sponsori proyek</string>
 
+    <string name="app_metadata_github_profile_image">Gambar profil GitHub</string>
 </resources>

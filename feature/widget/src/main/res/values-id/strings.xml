@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">Widget Perekam</string>
     <string name="widget_recordings_title">Rekaman</string>
     <string name="widget_no_recordings">Tidak Ada Rekaman</string>
+    <string name="widget_recordings_favourite_description">Favorit</string>
 </resources>

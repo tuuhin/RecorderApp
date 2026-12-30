@@ -38,4 +38,5 @@
     <string name="recordings_add_to_favourite_success">เพิ่มในรายการโปรดแล้ว</string>
     <string name="recordings_remove_favourite_failed">ลบออกจากรายการโปรดแล้ว</string>
     <string name="sharing_bookmarks">แชร์บุ๊กมาร์ก</string>
+    <string name="sheet_close_action">ปิด</string>
 </resources>

@@ -15,4 +15,5 @@
     <string name="widget_recorder_widget">Recorder Widget</string>
     <string name="widget_recordings_title">Recordings</string>
     <string name="widget_no_recordings">No Recordings</string>
+    <string name="widget_recordings_favourite_description">Favourite</string>
 </resources>

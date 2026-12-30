@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">Kapağı kırp</string>
     <string name="audio_artwork_crop_hint">Kare alanı seçmek için sürükleyin ve sıkıştırın</string>
     <string name="audio_artwork_crop_apply">Kullan</string>
+    <string name="bookmark_action_export_description">Yer işaretlerini dışa aktar</string>
+    <string name="player_action_reduce_speed">Hızı azalt</string>
+    <string name="player_action_increase_speed">Hızı artır</string>
 </resources>

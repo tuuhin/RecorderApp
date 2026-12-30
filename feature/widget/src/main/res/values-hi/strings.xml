@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">रिकॉर्डर विजेट</string>
     <string name="widget_recordings_title">रिकॉर्डिंग</string>
     <string name="widget_no_recordings">कोई रिकॉर्डिंग नहीं</string>
+    <string name="widget_recordings_favourite_description">पसंदीदा</string>
 </resources>

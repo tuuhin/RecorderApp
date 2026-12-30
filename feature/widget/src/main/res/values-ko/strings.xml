@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">녹음기 위젯</string>
     <string name="widget_recordings_title">녹음</string>
     <string name="widget_no_recordings">녹음 없음</string>
+    <string name="widget_recordings_favourite_description">즐겨찾기</string>
 </resources>

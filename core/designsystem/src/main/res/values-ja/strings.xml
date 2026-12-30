@@ -39,4 +39,5 @@
     <string name="recordings_remove_favourite_failed">お気に入りから削除しました</string>
     <string name="sharing_bookmarks">ブックマークを共有中</string>
     <string name="appearance_screen_title">外観</string>
+    <string name="sheet_close_action">閉じる</string>
 </resources>

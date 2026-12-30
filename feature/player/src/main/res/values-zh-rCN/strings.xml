@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">裁剪封面</string>
     <string name="audio_artwork_crop_hint">拖动并捏合以选择方形区域</string>
     <string name="audio_artwork_crop_apply">使用</string>
+    <string name="bookmark_action_export_description">导出书签</string>
+    <string name="player_action_reduce_speed">降低速度</string>
+    <string name="player_action_increase_speed">提高速度</string>
 </resources>

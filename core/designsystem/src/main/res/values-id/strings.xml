@@ -39,4 +39,5 @@
     <string name="recordings_remove_favourite_failed">Favorit dihapus</string>
     <string name="sharing_bookmarks">Berbagi bookmark</string>
     <string name="appearance_screen_title">Tampilan</string>
+    <string name="sheet_close_action">Tutup</string>
 </resources>

@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">วิดเจ็ตเครื่องอัดเสียง</string>
     <string name="widget_recordings_title">การอัดเสียง</string>
     <string name="widget_no_recordings">ไม่มีไฟล์อัดเสียง</string>
+    <string name="widget_recordings_favourite_description">เพิ่มในรายการโปรด</string>
 </resources>

@@ -12,4 +12,5 @@
     <string name="widget_recorder_widget">Tiện ích máy ghi âm</string>
     <string name="widget_recordings_title">Bản ghi âm</string>
     <string name="widget_no_recordings">Không có bản ghi</string>
+    <string name="widget_recordings_favourite_description">Yêu thích</string>
 </resources>

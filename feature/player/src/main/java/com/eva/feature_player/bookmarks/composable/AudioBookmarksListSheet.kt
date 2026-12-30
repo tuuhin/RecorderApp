@@ -234,7 +234,7 @@ internal fun ExportRecordingsButton(
             ) {
                 Icon(
                     painter = painterResource(UiR.drawable.ic_export),
-                    contentDescription = "Export bookmarks",
+                    contentDescription = stringResource(R.string.bookmark_action_export_description),
                     modifier = Modifier.size(ButtonDefaults.IconSize),
                 )
                 Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))

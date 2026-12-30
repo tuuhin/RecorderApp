@@ -56,13 +56,13 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.eva.designsystem.theme.RecorderAppTheme
+import com.eva.feature_settings.R
 import com.eva.feature_settings.SettingsPreviewFakes
 import com.eva.feature_settings.utils.SpeechToTextUIModel
 import com.eva.transcribe_models.domain.models.STTModelState
-import com.eva.designsystem.theme.RecorderAppTheme
 import kotlin.math.roundToInt
 import com.eva.designsystem.R as UiR
-import com.eva.feature_settings.R
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -124,7 +124,7 @@ internal fun STTModelOptionCard(
             ) {
                 Icon(
                     painter = painterResource(UiR.drawable.ic_check_plain),
-                    contentDescription = "Model selected",
+                    contentDescription = stringResource(R.string.stt_model_selected_description),
                     modifier = Modifier.padding(8.dp),
                     tint = contentColorFor(if (enabled) cardContainerColor else disabledContainerColor),
                 )
@@ -202,12 +202,12 @@ internal fun STTModelOptionCard(
                             when (sttModel.model.state) {
                                 STTModelState.UN_AVAILABLE, STTModelState.DOWNLOADING, STTModelState.UPDATE_AVAILABLE -> Icon(
                                     painter = painterResource(R.drawable.ic_download_rounded),
-                                    contentDescription = "Model downloadable",
+                                    contentDescription = stringResource(R.string.stt_model_downloadable_description),
                                 )
 
                                 STTModelState.DOWNLOADED -> Icon(
                                     painter = painterResource(R.drawable.ic_checked_batch),
-                                    contentDescription = "Model already present",
+                                    contentDescription = stringResource(R.string.stt_model_already_present_description),
                                 )
                             }
                         }

@@ -38,4 +38,5 @@
     <string name="recordings_remove_favourite_failed">Favoritos eliminados</string>
     <string name="sharing_bookmarks">Compartir marcadores</string>
     <string name="appearance_screen_title">Apariencia</string>
+    <string name="sheet_close_action">Cerrar</string>
 </resources>

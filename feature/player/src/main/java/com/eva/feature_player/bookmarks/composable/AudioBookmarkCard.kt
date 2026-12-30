@@ -95,7 +95,7 @@ internal fun AudioBookMarkCard(
             ) {
                 Icon(
                     painter = painterResource(UiR.drawable.ic_bookmark),
-                    contentDescription = "Bookmarks",
+                    contentDescription = stringResource(R.string.bookmarks_list_title),
                     modifier = Modifier.padding(8.dp),
                 )
             }

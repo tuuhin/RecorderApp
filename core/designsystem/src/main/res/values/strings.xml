@@ -40,4 +40,5 @@
     <string name="recordings_add_to_favourite_success">Favourites marked</string>
     <string name="recordings_remove_favourite_failed">Favourites removed</string>
     <string name="sharing_bookmarks">Sharing bookmarks</string>
+    <string name="sheet_close_action">Close</string>
 </resources>

@@ -42,8 +42,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
 import com.eva.feature_settings.R
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun ArtistNameSelector(
@@ -73,7 +73,7 @@ internal fun ArtistNameSelector(
         leadingContent = {
             Icon(
                 painter = painterResource(R.drawable.ic_music_artist),
-                contentDescription = "Update artist name",
+                contentDescription = stringResource(R.string.artist_name_icon_description),
             )
         },
         supportingContent = { Text(text = artistName) },

@@ -39,4 +39,5 @@
     <string name="recordings_remove_favourite_failed">প্রিয় সরানো হয়েছে</string>
     <string name="sharing_bookmarks">বুকমার্ক শেয়ার করা হচ্ছে</string>
     <string name="appearance_screen_title">চেহারা</string>
+    <string name="sheet_close_action">বন্ধ করুন</string>
 </resources>

@@ -80,7 +80,7 @@ internal fun DeveloperCard(
                             .data(ApplicationInfo.GITHUB_MY_PROFILE_IMAGE_RAW)
                             .crossfade(true)
                             .build(),
-                        contentDescription = "GitHub profile image",
+                        contentDescription = stringResource(R.string.app_metadata_github_profile_image),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
                     )

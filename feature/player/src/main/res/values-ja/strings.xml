@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">アートワークを切り抜き</string>
     <string name="audio_artwork_crop_hint">ドラッグとピンチで正方形の領域を選択してください</string>
     <string name="audio_artwork_crop_apply">使用する</string>
+    <string name="bookmark_action_export_description">ブックマークをエクスポート</string>
+    <string name="player_action_reduce_speed">速度を下げる</string>
+    <string name="player_action_increase_speed">速度を上げる</string>
 </resources>

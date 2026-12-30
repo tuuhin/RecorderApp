@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">아트웍 자르기</string>
     <string name="audio_artwork_crop_hint">드래그하고 핀치하여 사각형 영역을 선택하세요</string>
     <string name="audio_artwork_crop_apply">사용</string>
+    <string name="bookmark_action_export_description">북마크 내보내기</string>
+    <string name="player_action_reduce_speed">속도 줄이기</string>
+    <string name="player_action_increase_speed">속도 높이기</string>
 </resources>

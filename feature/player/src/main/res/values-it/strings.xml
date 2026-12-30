@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">Ritaglia copertina</string>
     <string name="audio_artwork_crop_hint">Trascina e pizzica per scegliere l\'area quadrata</string>
     <string name="audio_artwork_crop_apply">Usa</string>
+    <string name="bookmark_action_export_description">Esporta segnalibri</string>
+    <string name="player_action_reduce_speed">Riduci velocità</string>
+    <string name="player_action_increase_speed">Aumenta velocità</string>
 </resources>

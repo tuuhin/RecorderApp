@@ -92,4 +92,11 @@
     <string name="stt_model_locale_label">"اللغة: "</string>
     <string name="stt_model_size_label">"الحجم: "</string>
     <string name="app_language_sheet_text">يحدد اللغة الافتراضية للتطبيق</string>
+    <string name="export_item_prefix_icon_description">تعيين بادئة العنصر المحرّر</string>
+    <string name="artist_name_icon_description">تحديث اسم الفنان</string>
+    <string name="stt_addon_downloadable_description">إضافة قابلة للتنزيل</string>
+    <string name="stt_addon_delete_description">حذف الإضافة</string>
+    <string name="stt_model_selected_description">تم اختيار النموذج</string>
+    <string name="stt_model_downloadable_description">النموذج قابل للتنزيل</string>
+    <string name="stt_model_already_present_description">النموذج موجود بالفعل</string>
 </resources>

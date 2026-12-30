@@ -58,13 +58,13 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.eva.editor.domain.TransformationProgress
-import com.eva.feature_editor.event.TransformationState
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
+import com.eva.editor.domain.TransformationProgress
 import com.eva.feature_editor.R
+import com.eva.feature_editor.event.TransformationState
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun TransformsSheetContent(
@@ -216,8 +216,10 @@ private fun TransformsSheetContentActions(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
                 ) {
-                    Icon(painter = painterResource(UiR.drawable.ic_close), contentDescription = "cancel")
-
+                    Icon(
+                        painter = painterResource(UiR.drawable.ic_close),
+                        contentDescription = stringResource(UiR.string.action_cancel),
+                    )
                 }
             }
         }

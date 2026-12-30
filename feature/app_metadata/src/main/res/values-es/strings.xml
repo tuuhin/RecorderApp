@@ -40,4 +40,5 @@
     <string name="licenses_credits_inference_desc">sherpa-onnx y ONNX Runtime para transcribir y mejorar en el dispositivo</string>
     <string name="licenses_open_source_title">Bibliotecas de código abierto</string>
     <string name="app_metadata_sponsors">Patrocinar el proyecto</string>
+    <string name="app_metadata_github_profile_image">Imagen de perfil de GitHub</string>
 </resources>

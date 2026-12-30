@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">Widget do gravador</string>
     <string name="widget_recordings_title">Gravações</string>
     <string name="widget_no_recordings">Sem gravações</string>
+    <string name="widget_recordings_favourite_description">Favorito</string>
 </resources>

@@ -92,4 +92,11 @@
     <string name="stt_model_locale_label">"Idioma: "</string>
     <string name="stt_model_size_label">"Tamaño: "</string>
     <string name="app_language_sheet_text">Selecciona el idioma predeterminado de la aplicación</string>
+    <string name="export_item_prefix_icon_description">Establecer prefijo del elemento editado</string>
+    <string name="artist_name_icon_description">Actualizar nombre del artista</string>
+    <string name="stt_addon_downloadable_description">Complemento descargable</string>
+    <string name="stt_addon_delete_description">Eliminar complemento</string>
+    <string name="stt_model_selected_description">Modelo seleccionado</string>
+    <string name="stt_model_downloadable_description">Modelo descargable</string>
+    <string name="stt_model_already_present_description">Modelo ya presente</string>
 </resources>

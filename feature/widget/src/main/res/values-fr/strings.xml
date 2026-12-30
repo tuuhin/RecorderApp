@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">Widget du magnétophone</string>
     <string name="widget_recordings_title">Enregistrements</string>
     <string name="widget_no_recordings">Aucun enregistrement</string>
+    <string name="widget_recordings_favourite_description">Favori</string>
 </resources>

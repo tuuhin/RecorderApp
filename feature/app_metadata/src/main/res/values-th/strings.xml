@@ -40,4 +40,5 @@
     <string name="licenses_credits_inference_desc">sherpa-onnx และ ONNX Runtime สำหรับการถอดเสียงและปรับปรุงเสียงบนอุปกรณ์</string>
     <string name="licenses_open_source_title">ไลบรารีโอเพนซอร์ส</string>
     <string name="app_metadata_sponsors">สนับสนุนโปรเจกต์</string>
+    <string name="app_metadata_github_profile_image">รูปโปรไฟล์ GitHub</string>
 </resources>

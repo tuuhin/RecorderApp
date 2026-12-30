@@ -92,4 +92,11 @@
     <string name="stt_model_locale_label">"লোকেল: "</string>
     <string name="stt_model_size_label">"আকার: "</string>
     <string name="app_language_sheet_text">অ্যাপের জন্য ডিফল্ট ভাষা নির্বাচন করে</string>
+    <string name="export_item_prefix_icon_description">সম্পাদিত আইটেমের উপসর্গ সেট করুন</string>
+    <string name="artist_name_icon_description">শিল্পীর নাম আপডেট করুন</string>
+    <string name="stt_addon_downloadable_description">অ্যাড-অন ডাউনলোডযোগ্য</string>
+    <string name="stt_addon_delete_description">অ্যাড-অন মুছুন</string>
+    <string name="stt_model_selected_description">মডেল নির্বাচন করা হয়েছে</string>
+    <string name="stt_model_downloadable_description">মডেল ডাউনলোডযোগ্য</string>
+    <string name="stt_model_already_present_description">মডেল ইতিমধ্যে উপস্থিত আছে</string>
 </resources>

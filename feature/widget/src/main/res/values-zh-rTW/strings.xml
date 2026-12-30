@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">錄音機小工具</string>
     <string name="widget_recordings_title">錄音</string>
     <string name="widget_no_recordings">沒有錄音</string>
+    <string name="widget_recordings_favourite_description">最愛</string>
 </resources>

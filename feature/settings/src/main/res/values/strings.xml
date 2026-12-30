@@ -101,4 +101,11 @@
     <string name="stt_model_locale_label">"Locale: "</string>
     <string name="stt_model_size_label">"Size: "</string>
     <string name="app_language_sheet_text">Selects default language for the app</string>
+    <string name="export_item_prefix_icon_description">Set edit item prefix</string>
+    <string name="artist_name_icon_description">Update artist name</string>
+    <string name="stt_addon_downloadable_description">Add-on downloadable</string>
+    <string name="stt_addon_delete_description">Delete add-on</string>
+    <string name="stt_model_selected_description">Model selected</string>
+    <string name="stt_model_downloadable_description">Model downloadable</string>
+    <string name="stt_model_already_present_description">Model already present</string>
 </resources>

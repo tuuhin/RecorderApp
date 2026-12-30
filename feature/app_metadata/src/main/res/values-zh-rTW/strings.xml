@@ -41,4 +41,5 @@
     <string name="licenses_open_source_title">開放原始碼程式庫</string>
     <string name="app_metadata_sponsors">贊助專案</string>
 
+    <string name="app_metadata_github_profile_image">GitHub 個人檔案圖片</string>
 </resources>

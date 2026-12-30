@@ -92,4 +92,11 @@
     <string name="stt_model_locale_label">"ภาษา: "</string>
     <string name="stt_model_size_label">"ขนาด: "</string>
     <string name="app_language_sheet_text">เลือกภาษาเริ่มต้นสำหรับแอป</string>
+    <string name="export_item_prefix_icon_description">กำหนดคำนำหน้าไฟล์ที่แก้ไข</string>
+    <string name="artist_name_icon_description">อัปเดตชื่อศิลปิน</string>
+    <string name="stt_addon_downloadable_description">ส่วนเสริมดาวน์โหลดได้</string>
+    <string name="stt_addon_delete_description">ลบส่วนเสริม</string>
+    <string name="stt_model_selected_description">เลือกโมเดลแล้ว</string>
+    <string name="stt_model_downloadable_description">โมเดลดาวน์โหลดได้</string>
+    <string name="stt_model_already_present_description">มีโมเดลนี้อยู่แล้ว</string>
 </resources>

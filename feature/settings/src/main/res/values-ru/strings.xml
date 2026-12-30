@@ -92,4 +92,11 @@
     <string name="stt_model_locale_label">"Язык: "</string>
     <string name="stt_model_size_label">"Размер: "</string>
     <string name="app_language_sheet_text">Задаёт язык приложения по умолчанию</string>
+    <string name="export_item_prefix_icon_description">Установить префикс изменённого файла</string>
+    <string name="artist_name_icon_description">Обновить имя исполнителя</string>
+    <string name="stt_addon_downloadable_description">Дополнение доступно для загрузки</string>
+    <string name="stt_addon_delete_description">Удалить дополнение</string>
+    <string name="stt_model_selected_description">Модель выбрана</string>
+    <string name="stt_model_downloadable_description">Модель доступна для загрузки</string>
+    <string name="stt_model_already_present_description">Модель уже присутствует</string>
 </resources>

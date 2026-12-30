@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">Potong sampul</string>
     <string name="audio_artwork_crop_hint">Geser dan cubit untuk memilih area persegi</string>
     <string name="audio_artwork_crop_apply">Gunakan</string>
+    <string name="bookmark_action_export_description">Ekspor Bookmark</string>
+    <string name="player_action_reduce_speed">Kurangi kecepatan</string>
+    <string name="player_action_increase_speed">Tingkatkan kecepatan</string>
 </resources>

@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">Titelbild zuschneiden</string>
     <string name="audio_artwork_crop_hint">Ziehen und kneifen, um den quadratischen Bereich auszuwählen</string>
     <string name="audio_artwork_crop_apply">Verwenden</string>
+    <string name="bookmark_action_export_description">Lesezeichen exportieren</string>
+    <string name="player_action_reduce_speed">Geschwindigkeit verringern</string>
+    <string name="player_action_increase_speed">Geschwindigkeit erhöhen</string>
 </resources>

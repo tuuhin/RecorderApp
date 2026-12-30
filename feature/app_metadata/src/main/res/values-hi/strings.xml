@@ -40,4 +40,5 @@
     <string name="licenses_credits_inference_desc">डिवाइस पर ट्रांसक्रिप्शन और संवर्धन के लिए sherpa-onnx और ONNX Runtime</string>
     <string name="licenses_open_source_title">ओपन सोर्स लाइब्रेरी</string>
     <string name="app_metadata_sponsors">प्रोजेक्ट को स्पॉन्सर करें</string>
+    <string name="app_metadata_github_profile_image">GitHub प्रोफ़ाइल छवि</string>
 </resources>

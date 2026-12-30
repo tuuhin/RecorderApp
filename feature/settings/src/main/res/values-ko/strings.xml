@@ -92,4 +92,11 @@
     <string name="stt_model_locale_label">"로캘: "</string>
     <string name="stt_model_size_label">"크기: "</string>
     <string name="app_language_sheet_text">앱의 기본 언어를 선택합니다</string>
+    <string name="export_item_prefix_icon_description">편집 항목 접두사 설정</string>
+    <string name="artist_name_icon_description">아티스트 이름 업데이트</string>
+    <string name="stt_addon_downloadable_description">다운로드 가능한 추가 기능</string>
+    <string name="stt_addon_delete_description">추가 기능 삭제</string>
+    <string name="stt_model_selected_description">모델 선택됨</string>
+    <string name="stt_model_downloadable_description">다운로드 가능한 모델</string>
+    <string name="stt_model_already_present_description">모델이 이미 있음</string>
 </resources>
