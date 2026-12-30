@@ -9,8 +9,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -47,8 +45,8 @@ internal fun TranscriptionSettingsScreen(
     val snackBarProvider = LocalSnackBarProvider.current
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
-    val selectedSTTModel by remember(transcriptionSettings.modelId) {
-        derivedStateOf { sttModels.find { it.model.modelId == transcriptionSettings.modelId } }
+    val selectedSTTModel = remember(sttModels, transcriptionSettings.modelId) {
+        sttModels.find { it.model.modelId == transcriptionSettings.modelId }
     }
 
     Scaffold(
