@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">AMOLED-Palette</string>
     <string name="appearance_amoled_desc">Rein schwarzer Hintergrund im dunklen Modus</string>
     <string name="appearance_seed_color_pick">Auswählen</string>
+    <string name="appearance_image_picker_title">Farben aus Bild</string>
+    <string name="appearance_image_picker_desc">Wähle ein Bild aus, aus dem Farben extrahiert werden</string>
+    <string name="appearance_image_picker_select">Bild auswählen</string>
+    <string name="appearance_image_picker_preview">Ausgewähltes Bild</string>
+    <string name="appearance_image_picker_extracting">Farben werden extrahiert</string>
 </resources>

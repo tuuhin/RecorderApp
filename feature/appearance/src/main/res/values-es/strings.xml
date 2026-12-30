@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">Paleta AMOLED</string>
     <string name="appearance_amoled_desc">Fondo negro puro en modo oscuro</string>
     <string name="appearance_seed_color_pick">Elegir</string>
+    <string name="appearance_image_picker_title">Colores de una imagen</string>
+    <string name="appearance_image_picker_desc">Elige una imagen para extraer colores</string>
+    <string name="appearance_image_picker_select">Seleccionar una imagen</string>
+    <string name="appearance_image_picker_preview">Imagen seleccionada</string>
+    <string name="appearance_image_picker_extracting">Extrayendo colores</string>
 </resources>

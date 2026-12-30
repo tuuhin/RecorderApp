@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">AMOLED पैलेट</string>
     <string name="appearance_amoled_desc">डार्क मोड में शुद्ध काला बैकग्राउंड</string>
     <string name="appearance_seed_color_pick">चुनें</string>
+    <string name="appearance_image_picker_title">छवि से रंग</string>
+    <string name="appearance_image_picker_desc">रंग निकालने के लिए एक छवि चुनें</string>
+    <string name="appearance_image_picker_select">एक छवि चुनें</string>
+    <string name="appearance_image_picker_preview">चयनित छवि</string>
+    <string name="appearance_image_picker_extracting">रंग निकाले जा रहे हैं</string>
 </resources>

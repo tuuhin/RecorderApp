@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">Bảng màu AMOLED</string>
     <string name="appearance_amoled_desc">Nền đen thuần ở chế độ tối</string>
     <string name="appearance_seed_color_pick">Chọn</string>
+    <string name="appearance_image_picker_title">Màu từ hình ảnh</string>
+    <string name="appearance_image_picker_desc">Chọn hình ảnh để trích xuất màu</string>
+    <string name="appearance_image_picker_select">Chọn hình ảnh</string>
+    <string name="appearance_image_picker_preview">Hình ảnh đã chọn</string>
+    <string name="appearance_image_picker_extracting">Đang trích xuất màu</string>
 </resources>

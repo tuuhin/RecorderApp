@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">AMOLED 팔레트</string>
     <string name="appearance_amoled_desc">다크 모드에서 순수 검정 배경</string>
     <string name="appearance_seed_color_pick">선택</string>
+    <string name="appearance_image_picker_title">이미지에서 추출한 색상</string>
+    <string name="appearance_image_picker_desc">색상을 추출할 이미지를 선택하세요</string>
+    <string name="appearance_image_picker_select">이미지 선택</string>
+    <string name="appearance_image_picker_preview">선택한 이미지</string>
+    <string name="appearance_image_picker_extracting">색상 추출 중</string>
 </resources>

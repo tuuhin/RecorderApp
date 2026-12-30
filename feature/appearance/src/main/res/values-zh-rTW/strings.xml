@@ -40,4 +40,9 @@
     <string name="appearance_amoled_title">AMOLED 調色盤</string>
     <string name="appearance_amoled_desc">深色模式下的純黑背景</string>
     <string name="appearance_seed_color_pick">選擇</string>
+    <string name="appearance_image_picker_title">從圖片擷取顏色</string>
+    <string name="appearance_image_picker_desc">選擇一張圖片以擷取顏色</string>
+    <string name="appearance_image_picker_select">選擇圖片</string>
+    <string name="appearance_image_picker_preview">已選圖片</string>
+    <string name="appearance_image_picker_extracting">正在擷取顏色</string>
 </resources>

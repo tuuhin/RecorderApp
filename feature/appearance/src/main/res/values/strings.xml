@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
+<resources>
     <string name="appearance_section_theme">Theme</string>
     <string name="appearance_theme_mode_title">App theme</string>
     <string name="appearance_theme_mode_system">System</string>
@@ -40,9 +40,9 @@
     <string name="appearance_amoled_title">AMOLED palette</string>
     <string name="appearance_amoled_desc">Pure black background in dark mode</string>
     <string name="appearance_seed_color_pick">Pick</string>
-    <string name="appearance_image_picker_title" tools:ignore="MissingTranslation">Colors from image</string>
-    <string name="appearance_image_picker_desc" tools:ignore="MissingTranslation">Choose an image to extract colors from</string>
-    <string name="appearance_image_picker_select" tools:ignore="MissingTranslation">Select an image</string>
-    <string name="appearance_image_picker_preview" tools:ignore="MissingTranslation">Selected image</string>
-    <string name="appearance_image_picker_extracting" tools:ignore="MissingTranslation">Extracting colors</string>
+    <string name="appearance_image_picker_title">Colors from image</string>
+    <string name="appearance_image_picker_desc">Choose an image to extract colors from</string>
+    <string name="appearance_image_picker_select">Select an image</string>
+    <string name="appearance_image_picker_preview">Selected image</string>
+    <string name="appearance_image_picker_extracting">Extracting colors</string>
 </resources>
