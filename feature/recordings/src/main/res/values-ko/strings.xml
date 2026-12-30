@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">%d개 선택됨</string>
+    <plurals name="selected_recording_count">
+        <item quantity="other">%d개 선택됨</item>
+    </plurals>
     <string name="cancel_selection">작업 닫기</string>
     <string name="select_all_action">전체 선택</string>
     <string name="deselect_recordings_action">전체 선택 해제</string>

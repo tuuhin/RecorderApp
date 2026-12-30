@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recorder_action_pause">Pausa</string>
+    <string name="recorder_action_resume">Riprendi</string>
+    <string name="recorder_action_stop">Stop</string>
+    <string name="recorder_action_cancel">Annulla</string>
+    <string name="recorder_notification_text_running">Registrazione in corso</string>
+    <string name="recorder_notification_text_paused">Registrazione in pausa</string>
+    <string name="recorder_recording_completed">Registrazione completata</string>
+    <string name="recorder_recording_completed_text">Salvata nella memoria esterna</string>
+    <string name="recorder_recording_completed_text_2">Tocca per riprodurre</string>
+    <string name="toast_recording_bluetooth">Uso del microfono Bluetooth</string>
+    <string name="toast_incoming_call">Chiamata in arrivo</string>
+    <string name="bookmarks_saved">Segnalibri aggiunti</string>
+    <string name="bookmarks_too_fast_warning">I segnalibri devono distare almeno 1 secondo</string>
+    <string name="recorder_foreground_start_failed">Impossibile mostrare la notifica di registrazione, la registrazione non è stata avviata</string>
+</resources>

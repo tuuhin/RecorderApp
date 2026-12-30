@@ -49,5 +49,6 @@
     <string name="licenses_credits_inference_desc">sherpa-onnx and ONNX Runtime for on-device transcription and enhancement</string>
     <string name="licenses_open_source_title">Open source libraries</string>
     <string name="app_metadata_sponsors">Sponsor project</string>
+    <string name="app_metadata_github_profile_image">GitHub profile image</string>
 
 </resources>

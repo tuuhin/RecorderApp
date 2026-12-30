@@ -12,4 +12,5 @@
     <string name="widget_recorder_widget">ويدجت المسجّل</string>
     <string name="widget_recordings_title">التسجيلات</string>
     <string name="widget_no_recordings">لا توجد تسجيلات</string>
+    <string name="widget_recordings_favourite_description">المفضلة</string>
 </resources>

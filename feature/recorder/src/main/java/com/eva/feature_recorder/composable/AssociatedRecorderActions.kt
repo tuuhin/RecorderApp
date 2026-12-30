@@ -22,10 +22,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.eva.datastore.domain.models.TranscriptionSettings
+import com.eva.feature_recorder.R
 import com.eva.recorder.domain.models.RecorderState
 import com.eva.transcribe_models.domain.models.STTModel
 import com.eva.designsystem.R as UiR
-import com.eva.feature_recorder.R
 
 @Composable
 internal fun AssociatedRecorderActions(
@@ -72,7 +72,7 @@ internal fun AssociatedRecorderActions(
         ) {
             Icon(
                 painter = painterResource(UiR.drawable.ic_speech_to_text),
-                contentDescription = "Transcriptions",
+                contentDescription = stringResource(UiR.string.app_settings_transcriptions),
                 modifier = Modifier.size(ToggleButtonDefaults.IconSize),
             )
             Spacer(modifier = Modifier.width(ToggleButtonDefaults.IconSpacing))

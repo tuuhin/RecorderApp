@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">Recortar capa</string>
     <string name="audio_artwork_crop_hint">Arraste e pinça para escolher a área quadrada</string>
     <string name="audio_artwork_crop_apply">Usar</string>
+    <string name="bookmark_action_export_description">Exportar favoritos</string>
+    <string name="player_action_reduce_speed">Diminuir velocidade</string>
+    <string name="player_action_increase_speed">Aumentar velocidade</string>
 </resources>

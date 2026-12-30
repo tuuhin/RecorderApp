@@ -13,4 +13,5 @@
     <string name="toast_incoming_call">ইনকামিং কল</string>
     <string name="bookmarks_saved">বুকমার্ক যোগ করা হয়েছে</string>
     <string name="bookmarks_too_fast_warning">বুকমার্কগুলোর মধ্যে ১ সেকেন্ডের ব্যবধান থাকতে হবে</string>
+    <string name="recorder_foreground_start_failed">রেকর্ডিং বিজ্ঞপ্তি দেখানো যায়নি, রেকর্ডিং শুরু করা হয়নি</string>
 </resources>

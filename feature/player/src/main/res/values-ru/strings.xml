@@ -76,4 +76,7 @@
     <string name="audio_artwork_crop_title">Обрезать обложку</string>
     <string name="audio_artwork_crop_hint">Перетащите и сожмите, чтобы выбрать квадратную область</string>
     <string name="audio_artwork_crop_apply">Использовать</string>
+    <string name="bookmark_action_export_description">Экспортировать закладки</string>
+    <string name="player_action_reduce_speed">Уменьшить скорость</string>
+    <string name="player_action_increase_speed">Увеличить скорость</string>
 </resources>

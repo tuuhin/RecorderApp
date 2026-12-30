@@ -39,4 +39,5 @@
     <string name="recordings_remove_favourite_failed">즐겨찾기에서 제거됨</string>
     <string name="sharing_bookmarks">북마크 공유 중</string>
     <string name="appearance_screen_title">모양</string>
+    <string name="sheet_close_action">닫기</string>
 </resources>

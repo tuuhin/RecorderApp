@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">Präfix</string>
     <string name="recordings_settings_transcriptions_title">Live-Transkriptionen</string>
     <string name="recordings_settings_transcriptions_desc">Echtzeit-Transkriptionen verwalten</string>
-    <string name="delete_stt_model_dialog_text">Möchtest du die Übersetzungsdatei wirklich löschen? Dadurch werden Echtzeit-Transkriptionen verhindert</string>
+    <string name="delete_stt_model_dialog_text">Möchtest du das Transkriptionsmodell wirklich löschen? Dadurch werden Echtzeit-Transkriptionen verhindert</string>
     <string name="recording_settings_features_title">Funktionen</string>
     <string name="recording_settings_features_text">Liste zusätzlicher Funktionen für deine Aufnahmen</string>
     <string name="stt_models_list_title">Transkriptionsmodelle</string>
@@ -92,6 +92,13 @@
     <string name="stt_model_locale_label">"Sprache: "</string>
     <string name="stt_model_size_label">"Größe: "</string>
     <string name="app_language_sheet_text">Legt die Standardsprache für die App fest</string>
+    <string name="export_item_prefix_icon_description">Präfix für bearbeitetes Element festlegen</string>
+    <string name="artist_name_icon_description">Künstlernamen aktualisieren</string>
+    <string name="stt_addon_downloadable_description">Add-on herunterladbar</string>
+    <string name="stt_addon_delete_description">Add-on löschen</string>
+    <string name="stt_model_selected_description">Modell ausgewählt</string>
+    <string name="stt_model_downloadable_description">Modell herunterladbar</string>
+    <string name="stt_model_already_present_description">Modell bereits vorhanden</string>
     <string name="stt_model_download_action">Herunterladen</string>
     <string name="stt_model_update_action">Modell aktualisieren</string>
     <string name="stt_model_delete_action">Modell löschen</string>

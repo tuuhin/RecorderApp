@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">Awalan</string>
     <string name="recordings_settings_transcriptions_title">Transkripsi langsung</string>
     <string name="recordings_settings_transcriptions_desc">Kelola transkripsi waktu nyata</string>
-    <string name="delete_stt_model_dialog_text">Apakah Anda yakin ingin menghapus file terjemahan? Penghapusan ini akan mencegah transkripsi waktu nyata</string>
+    <string name="delete_stt_model_dialog_text">Apakah Anda yakin ingin menghapus model transkripsi? Penghapusan ini akan mencegah transkripsi waktu nyata</string>
     <string name="recording_settings_features_title">Fitur</string>
     <string name="recording_settings_features_text">Daftar fitur tambahan untuk rekaman Anda</string>
     <string name="app_settings_extra_option_about">Tentang</string>
@@ -92,6 +92,13 @@
     <string name="stt_model_locale_label">"Lokal: "</string>
     <string name="stt_model_size_label">"Ukuran: "</string>
     <string name="app_language_sheet_text">Memilih bahasa default untuk aplikasi</string>
+    <string name="export_item_prefix_icon_description">Atur awalan item yang diedit</string>
+    <string name="artist_name_icon_description">Perbarui nama artis</string>
+    <string name="stt_addon_downloadable_description">Add-on dapat diunduh</string>
+    <string name="stt_addon_delete_description">Hapus add-on</string>
+    <string name="stt_model_selected_description">Model dipilih</string>
+    <string name="stt_model_downloadable_description">Model dapat diunduh</string>
+    <string name="stt_model_already_present_description">Model sudah ada</string>
     <string name="stt_model_download_action">Unduh</string>
     <string name="stt_model_update_action">Perbarui model</string>
     <string name="stt_model_delete_action">Hapus model</string>

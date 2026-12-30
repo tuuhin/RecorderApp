@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recordings_add_to_favourite_success">Preferiti aggiunti</string>
+    <string name="recordings_remove_favourite_failed">Preferiti rimossi</string>
+    <string name="recording_delete_request_success">Registrazioni eliminate correttamente</string>
+    <string name="recording_delete_request_failed">Eliminazione non riuscita</string>
+    <string name="rename_recording_success">Registrazione rinominata correttamente</string>
+    <string name="restore_recordings_success">Registrazioni selezionate ripristinate</string>
+    <string name="recording_restore_request_failed">Ripristino non riuscito</string>
+    <string name="recording_trash_request_success">Registrazioni spostate nel cestino</string>
+    <string name="recording_trash_request_failed">Impossibile spostare le registrazioni nel cestino</string>
+    <string name="metadata_modify_permission_denied">Non hai accesso per modificare i metadati del file</string>
+    <string name="categories_create_success">Categoria creata correttamente</string>
+    <string name="categories_updated">Registrazioni spostate nella categoria %s.</string>
+    <string name="categories_deleted">Categorie eliminate</string>
+</resources>

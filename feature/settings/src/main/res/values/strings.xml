@@ -61,7 +61,7 @@
     <string name="rename_export_item_label">Prefix</string>
     <string name="recordings_settings_transcriptions_title">Live transcriptions</string>
     <string name="recordings_settings_transcriptions_desc">Manage real time transcriptions</string>
-    <string name="delete_stt_model_dialog_text">Are you sure you want to delete translation file. Deleting this you would prevent from real time transcriptions</string>
+    <string name="delete_stt_model_dialog_text">Are you sure you want to delete the transcription model? Deleting it will disable real-time transcription.</string>
     <string name="recording_settings_features_title">Features</string>
     <string name="recording_settings_features_text">List of additional features for your recordings</string>
     <string name="app_settings_extra_option_about">About</string>
@@ -101,6 +101,13 @@
     <string name="stt_model_locale_label">"Locale: "</string>
     <string name="stt_model_size_label">"Size: "</string>
     <string name="app_language_sheet_text">Selects default language for the app</string>
+    <string name="export_item_prefix_icon_description">Set edit item prefix</string>
+    <string name="artist_name_icon_description">Update artist name</string>
+    <string name="stt_addon_downloadable_description">Add-on downloadable</string>
+    <string name="stt_addon_delete_description">Delete add-on</string>
+    <string name="stt_model_selected_description">Model selected</string>
+    <string name="stt_model_downloadable_description">Model downloadable</string>
+    <string name="stt_model_already_present_description">Model already present</string>
     <string name="stt_model_download_action">Download</string>
     <string name="stt_model_update_action">Update model</string>
     <string name="stt_model_delete_action">Delete model</string>

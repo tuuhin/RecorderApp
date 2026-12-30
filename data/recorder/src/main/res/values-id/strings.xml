@@ -13,4 +13,5 @@
     <string name="toast_incoming_call">Panggilan masuk</string>
     <string name="bookmarks_saved">Bookmark Ditambahkan</string>
     <string name="bookmarks_too_fast_warning">Bookmark harus berjarak 1 detik</string>
+    <string name="recorder_foreground_start_failed">Tidak dapat menampilkan notifikasi perekaman, rekaman tidak dimulai</string>
 </resources>

@@ -12,4 +12,5 @@
     <string name="toast_incoming_call">مكالمة واردة</string>
     <string name="bookmarks_saved">تمت إضافة الإشارات المرجعية</string>
     <string name="bookmarks_too_fast_warning">يجب أن تكون الإشارات المرجعية بفاصل ثانية واحدة</string>
+    <string name="recorder_foreground_start_failed">تعذّر عرض إشعار التسجيل، لم يتم بدء التسجيل</string>
 </resources>

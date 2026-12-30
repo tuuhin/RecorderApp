@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="recorder_action_pause">หยุดชั่วคราว</string>
+    <string name="recorder_action_resume">ดำเนินการต่อ</string>
+    <string name="recorder_action_stop">หยุด</string>
+    <string name="recorder_action_cancel">ยกเลิก</string>
+    <string name="recorder_notification_text_running">กำลังอัดเสียง</string>
+    <string name="recorder_notification_text_paused">หยุดอัดเสียงชั่วคราว</string>
+    <string name="recorder_recording_completed">อัดเสียงเสร็จสิ้น</string>
+    <string name="recorder_recording_completed_text">บันทึกไปยังพื้นที่จัดเก็บภายนอกแล้ว</string>
+    <string name="recorder_recording_completed_text_2">แตะเพื่อเล่น</string>
+    <string name="toast_recording_bluetooth">กำลังใช้ไมโครโฟนบลูทูธ</string>
+    <string name="toast_incoming_call">สายเรียกเข้า</string>
+    <string name="bookmarks_saved">เพิ่มบุ๊กมาร์กแล้ว</string>
+    <string name="bookmarks_too_fast_warning">บุ๊กมาร์กแต่ละรายการต้องห่างกันอย่างน้อย 1 วินาที</string>
+    <string name="recorder_foreground_start_failed">ไม่สามารถแสดงการแจ้งเตือนการอัดเสียงได้ จึงไม่เริ่มการอัดเสียง</string>
+</resources>

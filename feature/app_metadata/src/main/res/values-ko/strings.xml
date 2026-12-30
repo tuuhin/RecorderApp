@@ -41,4 +41,5 @@
     <string name="licenses_open_source_title">오픈소스 라이브러리</string>
     <string name="app_metadata_sponsors">프로젝트 후원하기</string>
 
+    <string name="app_metadata_github_profile_image">GitHub 프로필 이미지</string>
 </resources>

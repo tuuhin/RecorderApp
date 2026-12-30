@@ -29,6 +29,6 @@
     <string name="action_get_started">শুরু করুন</string>
     <string name="action_skip">এড়িয়ে যান</string>
     <string name="action_previous">আগের</string>
-    <string name="action_continue">শুরু করুন</string>
+    <string name="action_continue">চালিয়ে যান</string>
     <string name="onboarding_page_welcome_message">%s এ স্বাগত</string>
 </resources>

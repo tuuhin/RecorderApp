@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">Autorizzazioni</string>
+    <string name="onboarding_page_title_permissions_text">Elenco delle autorizzazioni necessarie per usare l\'app senza problemi. Ce ne sono altre che non sono importanti</string>
+    <string name="onboarding_page_permission_mic">Registra audio</string>
+    <string name="onboarding_page_permission_mic_desc">Autorizzazione per registrare l\'audio</string>
+    <string name="onboarding_page_permission_notification">Mostra notifiche</string>
+    <string name="onboarding_page_permission_notification_desc">Mostra la registrazione e la riproduzione in corso dell\'audio</string>
+    <string name="onboarding_page_permission_media">Leggi file audio</string>
+    <string name="onboarding_page_permission_media_desc">Leggi i file audio sul dispositivo</string>
+    <string name="onboarding_page_permission_all_granted">Tutte le autorizzazioni necessarie sono state concesse</string>
+    <string name="onboarding_page_feature_title">Registra, riproduci, modifica e organizza</string>
+    <string name="onboarding_page_feature_desc">Cattura, perfeziona e tieni ogni nota al suo posto.</string>
+    <string name="onboarding_page_welcome_page_text">Tutto per registrare, trascrivere e rifinire le tue note audio, direttamente sul tuo dispositivo.</string>
+    <string name="onboarding_feature_record">Registra audio di alta qualità all\'istante</string>
+    <string name="onboarding_feature_codecs">Codec FLAC e WAV senza perdita</string>
+    <string name="onboarding_feature_play">Riproduci con tutti i controlli</string>
+    <string name="onboarding_feature_edit">Taglia e ritaglia con precisione</string>
+    <string name="onboarding_feature_organize">Organizza con categorie e segnalibri</string>
+    <string name="onboarding_page_smart_title">Funzioni intelligenti, sul tuo dispositivo</string>
+    <string name="onboarding_smart_transcribe">Trascrizione vocale privata</string>
+    <string name="onboarding_smart_live">Trascrizione dal vivo</string>
+    <string name="onboarding_smart_enhance">Miglioramento vocale</string>
+    <string name="onboarding_page_smart_desc">Trascrivi, aggiungi sottotitoli e pulisci l\'audio: tutto resta sul tuo dispositivo.</string>
+    <string name="onboarding_page_permission_denied_text">Alcune autorizzazioni sono state rifiutate. Puoi attivarle in qualsiasi momento nelle Impostazioni.</string>
+    <string name="onboarding_page_consent_title">Aiuta a migliorare RecorderApp</string>
+    <string name="onboarding_page_consent_desc">Facoltativo. Condividi dati anonimi di utilizzo e prestazioni per aiutarci a correggere i problemi e migliorare l\'app. Puoi cambiare scelta in qualsiasi momento nelle impostazioni sulla privacy.</string>
+    <string name="onboarding_page_consent_checkbox">Condividi dati anonimi di utilizzo</string>
+    <string name="action_get_started">Inizia</string>
+    <string name="action_skip">Salta</string>
+    <string name="action_previous">Precedente</string>
+    <string name="action_continue">Continua</string>
+    <string name="onboarding_page_welcome_message">Benvenuto in %s</string>
+</resources>

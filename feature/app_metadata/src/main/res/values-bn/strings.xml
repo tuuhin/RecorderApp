@@ -41,4 +41,5 @@
     <string name="licenses_open_source_title">ওপেন সোর্স লাইব্রেরি</string>
     <string name="app_metadata_sponsors">প্রকল্প স্পনসর করুন</string>
 
+    <string name="app_metadata_github_profile_image">GitHub প্রোফাইল ছবি</string>
 </resources>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">%d seleccionadas</string>
+    <plurals name="selected_recording_count">
+        <item quantity="one">%d seleccionada</item>
+        <item quantity="other">%d seleccionadas</item>
+    </plurals>
     <string name="cancel_selection">Cerrar acción</string>
     <string name="select_all_action">Seleccionar todo</string>
     <string name="deselect_recordings_action">Deseleccionar todo</string>

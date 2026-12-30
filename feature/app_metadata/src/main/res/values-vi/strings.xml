@@ -41,4 +41,5 @@
     <string name="licenses_open_source_title">Thư viện mã nguồn mở</string>
     <string name="app_metadata_sponsors">Tài trợ dự án</string>
 
+    <string name="app_metadata_github_profile_image">Ảnh hồ sơ GitHub</string>
 </resources>

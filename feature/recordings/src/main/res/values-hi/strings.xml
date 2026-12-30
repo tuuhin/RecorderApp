@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">%d चयनित</string>
+    <plurals name="selected_recording_count">
+        <item quantity="one">%d चयनित</item>
+        <item quantity="other">%d चयनित</item>
+    </plurals>
     <string name="cancel_selection">चयन रद्द करें</string>
     <string name="select_all_action">सभी चुनें</string>
     <string name="deselect_recordings_action">सभी का चयन रद्द करें</string>

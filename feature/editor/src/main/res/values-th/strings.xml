@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_editor_title">แก้ไข</string>
+    <string name="action_save">บันทึก</string>
+    <string name="action_export">ส่งออก</string>
+    <string name="action_cut">ตัด</string>
+    <string name="tooltip_text_editor_cut">ลบช่วงที่เลือก</string>
+    <string name="action_crop">ครอบตัด</string>
+    <string name="tooltip_text_editor_crop">ลบช่วงที่ไม่ได้เลือก</string>
+    <string name="export_bottom_sheet_text">แปลงข้อมูลเสร็จสิ้น กรุณาส่งออกไฟล์เพื่อบันทึกไปยังพื้นที่จัดเก็บ</string>
+    <string name="transform_bottom_sheet_text">พร้อมแปลงข้อมูลแล้ว</string>
+    <string name="transforming_media_bottom_sheet_text">กำลังแปลงสื่อ</string>
+    <string name="action_transform">แปลงข้อมูล</string>
+    <string name="action_transforming">กำลังแปลงข้อมูล</string>
+    <string name="action_undo">เลิกทำ</string>
+    <string name="action_redo">ทำซ้ำ</string>
+    <string name="action_exit">ออก</string>
+    <string name="editor_screen_exiting_warning_dialog_title">ยกเลิกการแก้ไข</string>
+    <string name="editor_screen_exiting_warning_dialog_desc">การออกจากหน้าแก้ไขจะยกเลิกการแก้ไขที่กำลังทำอยู่</string>
+    <string name="editor_action_cut_description">การตัด</string>
+    <string name="editor_action_crop_description">การครอบตัด</string>
+    <string name="editor_subtract_second_description">ลบ 1 วินาที</string>
+    <string name="editor_add_second_description">เพิ่ม 1 วินาที</string>
+    <string name="editor_undo_description">เลิกทำ</string>
+    <string name="editor_redo_description">ทำซ้ำ</string>
+    <string name="editor_transformation_description">การแปลงข้อมูล</string>
+    <string name="editor_success_description">สำเร็จ</string>
+    <string name="transform_sheet_subtitle">แปลงและส่งออกการแก้ไขของคุณ</string>
+</resources>

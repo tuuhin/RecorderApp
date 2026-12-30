@@ -92,6 +92,13 @@
     <string name="stt_model_locale_label">"Dil: "</string>
     <string name="stt_model_size_label">"Boyut: "</string>
     <string name="app_language_sheet_text">Uygulama için varsayılan dili seçer</string>
+    <string name="export_item_prefix_icon_description">Düzenlenen öğe ön ekini ayarla</string>
+    <string name="artist_name_icon_description">Sanatçı adını güncelle</string>
+    <string name="stt_addon_downloadable_description">Eklenti indirilebilir</string>
+    <string name="stt_addon_delete_description">Eklentiyi sil</string>
+    <string name="stt_model_selected_description">Model seçildi</string>
+    <string name="stt_model_downloadable_description">Model indirilebilir</string>
+    <string name="stt_model_already_present_description">Model zaten mevcut</string>
     <string name="stt_model_download_action">İndir</string>
     <string name="stt_model_update_action">Modeli güncelle</string>
     <string name="stt_model_delete_action">Modeli sil</string>

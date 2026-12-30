@@ -150,7 +150,7 @@ internal class RecorderFileProviderImpl(
         val namingStrategy = when (settings.format) {
             AudioFileNamingFormat.DATE_TIME -> {
                 LocalDateTime.now().toKotlinLocalDateTime()
-                    .format(LocalTimeFormats.RECORDING_RECORD_TIME_FORMAT)
+                    .format(LocalTimeFormats.FILE_NAME_DATE_TIME_FORMAT)
                     .trim()
             }
 

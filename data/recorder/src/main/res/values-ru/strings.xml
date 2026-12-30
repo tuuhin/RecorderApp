@@ -12,4 +12,5 @@
     <string name="recorder_action_resume">Продолжить</string>
     <string name="recorder_action_stop">Остановить</string>
     <string name="recorder_action_cancel">Отмена</string>
+    <string name="recorder_foreground_start_failed">Не удалось показать уведомление о записи, запись не была начата</string>
 </resources>

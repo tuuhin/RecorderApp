@@ -41,4 +41,5 @@
     <string name="licenses_open_source_title">مكتبات مفتوحة المصدر</string>
     <string name="app_metadata_sponsors">رعاية المشروع</string>
 
+    <string name="app_metadata_github_profile_image">صورة الملف الشخصي على GitHub</string>
 </resources>

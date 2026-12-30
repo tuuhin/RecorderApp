@@ -41,8 +41,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.designsystem.R as UiR
 import com.eva.feature_settings.R
+import com.eva.designsystem.R as UiR
 
 @Composable
 internal fun ExportItemPrefixSelector(
@@ -71,7 +71,7 @@ internal fun ExportItemPrefixSelector(
         leadingContent = {
             Icon(
                 painter = painterResource(UiR.drawable.ic_export),
-                contentDescription = "Set edit item prefix",
+                contentDescription = stringResource(R.string.export_item_prefix_icon_description),
             )
         },
         supportingContent = {

@@ -39,4 +39,5 @@
     <string name="recordings_remove_favourite_failed">Favorilerden kaldırıldı</string>
     <string name="sharing_bookmarks">Yer işaretleri paylaşılıyor</string>
     <string name="appearance_screen_title">Görünüm</string>
+    <string name="sheet_close_action">Kapat</string>
 </resources>

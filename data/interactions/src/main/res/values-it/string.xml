@@ -1,0 +1,9 @@
+<resources>
+    <string name="share_audio_extra_subject">Condivisione di file audio registrati</string>
+    <string name="share_intent_choose_title">Seleziona un\'applicazione per condividere i file</string>
+    <string name="sharing_bookmarks">Condivisione dei segnalibri</string>
+    <string name="app_shortcuts_recordings">Registrazioni</string>
+    <string name="app_shortcuts_recordings_text">Mostra tutte le registrazioni dell\'app</string>
+    <string name="app_shortcuts_open_last_played">Ultimo elemento riprodotto</string>
+    <string name="app_shortcuts_open_last_played_text">Apre l\'ultimo file audio riprodotto</string>
+</resources>

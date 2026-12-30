@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">レコーダーウィジェット</string>
     <string name="widget_recordings_title">録音</string>
     <string name="widget_no_recordings">録音なし</string>
+    <string name="widget_recordings_favourite_description">お気に入り</string>
 </resources>

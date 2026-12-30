@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">%d selected</string>
+    <plurals name="selected_recording_count">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
     <string name="cancel_selection">Close Action</string>
     <string name="select_all_action">Select All</string>
     <string name="deselect_recordings_action">Deselect All</string>

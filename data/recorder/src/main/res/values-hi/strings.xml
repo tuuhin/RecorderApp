@@ -13,4 +13,5 @@
     <string name="toast_incoming_call">आने वाली कॉल</string>
     <string name="bookmarks_saved">बुकमार्क जोड़े गए</string>
     <string name="bookmarks_too_fast_warning">बुकमार्क के बीच 1 सेकंड का अंतर होना चाहिए</string>
+    <string name="recorder_foreground_start_failed">रिकॉर्डिंग सूचना दिखाई नहीं दे सकी, रिकॉर्डिंग शुरू नहीं हुई</string>
 </resources>

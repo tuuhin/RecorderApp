@@ -45,6 +45,7 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -62,6 +63,7 @@ import com.eva.feature_recordings.R
 import com.eva.feature_recordings.util.RecordingsPreviewFakes
 import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.eva.foundation.time.LocalTimeFormats
+import com.eva.foundation.time.LocalizedDateTimeFormats
 import com.eva.recordings.domain.models.RecordedVoiceModel
 import kotlinx.datetime.format
 import com.eva.designsystem.R as UiR
@@ -84,6 +86,11 @@ internal fun RecordingCard(
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
     val isInspectionMode = LocalInspectionMode.current
+
+    val locale = LocalConfiguration.current.locales[0]
+    val recordedAtText = remember(music.recordedAt, locale) {
+        LocalizedDateTimeFormats.formatCompactDateTime(music.recordedAt, locale)
+    }
 
     val fromShape = remember { PolygonShape.rectangle(CornerRounding.dp(16.dp)) }
     val toShape = remember { PolygonShape.rectangle() }
@@ -207,7 +214,7 @@ internal fun RecordingCard(
                     )
                 }
                 Text(
-                    text = music.recordedAt.format(LocalTimeFormats.RECORDING_RECORD_TIME_FORMAT),
+                    text = recordedAtText,
                     style = MaterialTheme.typography.bodySmallEmphasized,
                     color = MaterialTheme.colorScheme.onBackground,
                 )

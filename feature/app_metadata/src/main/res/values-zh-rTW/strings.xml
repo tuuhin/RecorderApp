@@ -2,6 +2,7 @@
 <resources>
     <string name="app_metadata_about_title">關於</string>
     <string name="app_metadata_tagline">錄音、轉錄與增強——您的音訊始終留在裝置上。</string>
+    <string name="app_metadata_version_format">版本 %1$s</string>
     <string name="app_metadata_share_app">分享應用程式</string>
     <string name="app_metadata_crafted_by">開發者</string>
     <string name="app_metadata_changelog_title">新功能</string>
@@ -40,4 +41,5 @@
     <string name="licenses_open_source_title">開放原始碼程式庫</string>
     <string name="app_metadata_sponsors">贊助專案</string>
 
+    <string name="app_metadata_github_profile_image">GitHub 個人檔案圖片</string>
 </resources>

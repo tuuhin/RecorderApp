@@ -39,4 +39,5 @@
     <string name="recordings_remove_favourite_failed">पसंदीदा से हटाया गया</string>
     <string name="sharing_bookmarks">बुकमार्क साझा करना</string>
     <string name="appearance_screen_title">दिखावट</string>
+    <string name="sheet_close_action">बंद करें</string>
 </resources>

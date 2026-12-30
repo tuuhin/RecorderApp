@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_file_not_found_title">ไม่พบไฟล์เสียง</string>
+    <string name="music_file_not_found_desc">ตรวจสอบว่าไฟล์นี้มีอยู่ในพื้นที่จัดเก็บของคุณ</string>
+    <string name="audio_content_preparing">กำลังเตรียมเสียง</string>
+    <string name="move_back_to_list">กลับไปยังรายการ</string>
+</resources>

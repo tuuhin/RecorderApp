@@ -12,4 +12,5 @@
     <string name="recorder_action_resume">Reprendre</string>
     <string name="recorder_action_stop">Arrêter</string>
     <string name="recorder_action_cancel">Annuler</string>
+    <string name="recorder_foreground_start_failed">Impossible d’afficher la notification d’enregistrement, l’enregistrement n’a pas démarré</string>
 </resources>

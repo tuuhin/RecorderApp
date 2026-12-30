@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +36,7 @@ import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.artwork.state.ArtworkCropState
 import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.foundation.time.LocalTimeFormats
+import com.eva.foundation.time.LocalizedDateTimeFormats
 import com.eva.player_shared.util.PlayerPreviewFakes
 import com.eva.recordings.domain.models.AudioFileModel
 import kotlinx.datetime.format
@@ -49,6 +51,7 @@ internal fun FileMetaDataSheetContent(
     onArtworkEvent: (ArtworkEvents) -> Unit = {},
 ) {
     val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales[0]
 
     val fileSize = remember(audio.size) {
         Formatter.formatFileSize(context, audio.size)
@@ -58,8 +61,8 @@ internal fun FileMetaDataSheetContent(
         audio.durationAsLocaltime.format(LocalTimeFormats.LOCALTIME_HH_MM_SS_FORMAT)
     }
 
-    val lastModified = remember(audio.lastModified) {
-        audio.lastModified.format(LocalTimeFormats.LOCAL_DATETIME_DATE_TIME_FORMAT)
+    val lastModified = remember(audio.lastModified, locale) {
+        LocalizedDateTimeFormats.formatFullDateTime(audio.lastModified, locale)
     }
 
     val sections = buildList {

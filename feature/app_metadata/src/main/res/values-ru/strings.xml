@@ -41,4 +41,5 @@
     <string name="licenses_open_source_title">Библиотеки с открытым исходным кодом</string>
     <string name="app_metadata_sponsors">Поддержать проект</string>
 
+    <string name="app_metadata_github_profile_image">Изображение профиля GitHub</string>
 </resources>

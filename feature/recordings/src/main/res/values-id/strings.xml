@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">%d dipilih</string>
+    <plurals name="selected_recording_count">
+        <item quantity="other">%d dipilih</item>
+    </plurals>
     <string name="cancel_selection">Tutup Aksi</string>
     <string name="select_all_action">Pilih Semua</string>
     <string name="deselect_recordings_action">Batalkan Semua Pilihan</string>

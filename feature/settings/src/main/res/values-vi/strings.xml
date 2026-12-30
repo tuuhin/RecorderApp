@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">Tiền tố</string>
     <string name="recordings_settings_transcriptions_title">Phiên âm trực tiếp</string>
     <string name="recordings_settings_transcriptions_desc">Quản lý phiên âm thời gian thực</string>
-    <string name="delete_stt_model_dialog_text">Bạn có chắc muốn xóa tệp dịch? Việc xóa này sẽ ngăn phiên âm thời gian thực</string>
+    <string name="delete_stt_model_dialog_text">Bạn có chắc muốn xóa mô hình phiên âm? Việc xóa này sẽ ngăn phiên âm thời gian thực</string>
     <string name="recording_settings_features_title">Tính năng</string>
     <string name="recording_settings_features_text">Danh sách tính năng bổ sung cho bản ghi của bạn</string>
     <string name="app_settings_extra_option_about">Giới thiệu</string>
@@ -92,6 +92,13 @@
     <string name="stt_model_locale_label">"Ngôn ngữ: "</string>
     <string name="stt_model_size_label">"Kích thước: "</string>
     <string name="app_language_sheet_text">Chọn ngôn ngữ mặc định cho ứng dụng</string>
+    <string name="export_item_prefix_icon_description">Đặt tiền tố mục đã chỉnh sửa</string>
+    <string name="artist_name_icon_description">Cập nhật tên nghệ sĩ</string>
+    <string name="stt_addon_downloadable_description">Tiện ích bổ sung có thể tải xuống</string>
+    <string name="stt_addon_delete_description">Xóa tiện ích bổ sung</string>
+    <string name="stt_model_selected_description">Đã chọn mô hình</string>
+    <string name="stt_model_downloadable_description">Mô hình có thể tải xuống</string>
+    <string name="stt_model_already_present_description">Mô hình đã có sẵn</string>
     <string name="stt_model_download_action">Tải xuống</string>
     <string name="stt_model_update_action">Cập nhật mô hình</string>
     <string name="stt_model_delete_action">Xóa mô hình</string>

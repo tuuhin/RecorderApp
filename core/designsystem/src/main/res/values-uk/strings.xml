@@ -38,4 +38,5 @@
     <string name="recordings_remove_favourite_failed">Вилучено з обраного</string>
     <string name="sharing_bookmarks">Надсилання закладок</string>
     <string name="appearance_screen_title">Оформлення</string>
+    <string name="sheet_close_action">Закрити</string>
 </resources>

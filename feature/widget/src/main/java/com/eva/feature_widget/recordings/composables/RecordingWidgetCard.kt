@@ -96,11 +96,11 @@ internal fun RecordingWidgetCard(
 		}
 		if (model.isFavorite) {
 			Image(
-				provider = ImageProvider(R.drawable.ic_widget_star_filled),
-				contentDescription = "Favourite",
-				modifier = GlanceModifier.size(16.dp),
-				colorFilter = ColorFilter.tint(colorProvider = GlanceTheme.colors.primary)
-			)
+                provider = ImageProvider(R.drawable.ic_widget_star_filled),
+                contentDescription = context.getString(R.string.widget_recordings_favourite_description),
+                modifier = GlanceModifier.size(16.dp),
+                colorFilter = ColorFilter.tint(colorProvider = GlanceTheme.colors.primary),
+            )
 		}
 	}
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="categories_updated">ย้ายไฟล์อัดเสียงไปหมวดหมู่ %s แล้ว</string>
+    <string name="select_category_screen">เลือกหมวดหมู่</string>
+    <string name="categories_deleted">ลบหมวดหมู่แล้ว</string>
+    <string name="categories_create_success">สร้างหมวดหมู่สำเร็จ</string>
+</resources>

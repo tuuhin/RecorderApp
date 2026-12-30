@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">접두사</string>
     <string name="recordings_settings_transcriptions_title">실시간 전사</string>
     <string name="recordings_settings_transcriptions_desc">실시간 전사를 관리합니다</string>
-    <string name="delete_stt_model_dialog_text">번역 파일을 삭제하시겠습니까? 삭제하면 실시간 전사를 사용할 수 없습니다</string>
+    <string name="delete_stt_model_dialog_text">전사 모델을 삭제하시겠습니까? 삭제하면 실시간 전사를 사용할 수 없습니다</string>
     <string name="recording_settings_features_title">기능</string>
     <string name="recording_settings_features_text">녹음을 위한 추가 기능 목록입니다</string>
     <string name="app_settings_extra_option_about">정보</string>
@@ -92,6 +92,13 @@
     <string name="stt_model_locale_label">"로캘: "</string>
     <string name="stt_model_size_label">"크기: "</string>
     <string name="app_language_sheet_text">앱의 기본 언어를 선택합니다</string>
+    <string name="export_item_prefix_icon_description">편집 항목 접두사 설정</string>
+    <string name="artist_name_icon_description">아티스트 이름 업데이트</string>
+    <string name="stt_addon_downloadable_description">다운로드 가능한 추가 기능</string>
+    <string name="stt_addon_delete_description">추가 기능 삭제</string>
+    <string name="stt_model_selected_description">모델 선택됨</string>
+    <string name="stt_model_downloadable_description">다운로드 가능한 모델</string>
+    <string name="stt_model_already_present_description">모델이 이미 있음</string>
     <string name="stt_model_download_action">다운로드</string>
     <string name="stt_model_update_action">모델 업데이트</string>
     <string name="stt_model_delete_action">모델 삭제</string>

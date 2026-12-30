@@ -12,4 +12,5 @@
     <string name="recorder_action_resume">Fortsetzen</string>
     <string name="recorder_action_stop">Stoppen</string>
     <string name="recorder_action_cancel">Abbrechen</string>
+    <string name="recorder_foreground_start_failed">Die Aufnahmebenachrichtigung konnte nicht angezeigt werden, die Aufnahme wurde nicht gestartet</string>
 </resources>

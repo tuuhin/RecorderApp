@@ -52,7 +52,7 @@
     <string name="rename_export_item_label">البادئة</string>
     <string name="recordings_settings_transcriptions_title">النسخ المباشر</string>
     <string name="recordings_settings_transcriptions_desc">إدارة النسخ في الوقت الفعلي</string>
-    <string name="delete_stt_model_dialog_text">هل أنت متأكد من حذف ملف الترجمة؟ سيمنع الحذف النسخ في الوقت الفعلي</string>
+    <string name="delete_stt_model_dialog_text">هل أنت متأكد من حذف نموذج النسخ؟ سيمنع الحذف النسخ في الوقت الفعلي</string>
     <string name="recording_settings_features_title">الميزات</string>
     <string name="recording_settings_features_text">قائمة الميزات الإضافية لتسجيلاتك</string>
     <string name="app_settings_extra_option_about">حول</string>
@@ -92,6 +92,13 @@
     <string name="stt_model_locale_label">"اللغة: "</string>
     <string name="stt_model_size_label">"الحجم: "</string>
     <string name="app_language_sheet_text">يحدد اللغة الافتراضية للتطبيق</string>
+    <string name="export_item_prefix_icon_description">تعيين بادئة العنصر المحرّر</string>
+    <string name="artist_name_icon_description">تحديث اسم الفنان</string>
+    <string name="stt_addon_downloadable_description">إضافة قابلة للتنزيل</string>
+    <string name="stt_addon_delete_description">حذف الإضافة</string>
+    <string name="stt_model_selected_description">تم اختيار النموذج</string>
+    <string name="stt_model_downloadable_description">النموذج قابل للتنزيل</string>
+    <string name="stt_model_already_present_description">النموذج موجود بالفعل</string>
     <string name="stt_model_download_action">تنزيل</string>
     <string name="stt_model_update_action">تحديث النموذج</string>
     <string name="stt_model_delete_action">حذف النموذج</string>

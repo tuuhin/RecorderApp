@@ -203,7 +203,7 @@ fun AudioPlaybackSpeedSelectorUnconfined(
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_minus),
-                    contentDescription = "Reduce speed",
+                    contentDescription = stringResource(R.string.player_action_reduce_speed),
                     modifier = Modifier.size(24.dp),
                 )
             }
@@ -239,7 +239,7 @@ fun AudioPlaybackSpeedSelectorUnconfined(
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_plus),
-                    contentDescription = "Increase speed",
+                    contentDescription = stringResource(R.string.player_action_increase_speed),
                     modifier = Modifier.size(24.dp),
                 )
             }

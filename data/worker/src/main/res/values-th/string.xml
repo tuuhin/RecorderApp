@@ -1,0 +1,24 @@
+<resources>
+    <string name="stt_model_download_notification_text">กำลังเตรียมฟีเจอร์เสียงออฟไลน์</string>
+    <string name="stt_model_download_requested_text">ขอให้ดาวน์โหลดแล้ว</string>
+    <string name="stt_model_downloading_text">กำลังดาวน์โหลด</string>
+    <string name="stt_model_verifying_text">กำลังตรวจสอบ</string>
+    <string name="stt_model_ready_text">พร้อมบันทึก</string>
+    <string name="stt_model_saved_text">บันทึกแล้ว</string>
+    <string name="stt_model_cleanup_text">กำลังล้างข้อมูล</string>
+    <string name="stt_model_downloaded_text">ดาวน์โหลดโมเดลสำเร็จ</string>
+    <string name="stt_model_download_failed_text">เกิดข้อผิดพลาด ไม่สามารถดำเนินการได้</string>
+    <string name="speech_model_download_notification_text">กำลังดาวน์โหลดโมเดลความชัดเจนของเสียงพูด</string>
+    <string name="speech_model_downloading_text">กำลังดาวน์โหลด</string>
+    <string name="speech_model_download_cancel_action">ยกเลิก</string>
+    <string name="trash_cleanup_notification_title">กำลังล้างถังขยะ</string>
+    <string name="trash_cleanup_notification_text">กำลังลบไฟล์อัดเสียงที่หมดอายุ</string>
+    <string name="transcription_worker_notification_title">กำลังสร้างบทถอดเสียง</string>
+    <string name="transcription_worker_notification_text">กำลังถอดเสียงไฟล์อัดเสียง</string>
+    <string name="transcription_worker_cancel_action">ยกเลิก</string>
+    <string name="transcription_worker_completed_text">สร้างบทถอดเสียงสำเร็จ</string>
+    <string name="transcription_worker_failed_text">ไม่สามารถสร้างบทถอดเสียงได้</string>
+    <string name="transcription_worker_invalid_input_text">ไม่มีรหัสไฟล์อัดเสียงหรือรหัสโมเดล</string>
+    <string name="save_edit_item_work_title">กำลังบันทึกสื่อ</string>
+    <string name="save_edit_item_work_text">กำลังบันทึกสื่อที่แก้ไขแล้วลงในพื้นที่จัดเก็บ</string>
+</resources>

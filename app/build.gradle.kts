@@ -54,8 +54,9 @@ android {
                 "pt-rBR", "pt-rPT",
                 "zh-rCN", "zh-rTW",
                 "ko", "ja", "id",
-                "vi", "es-rES", "bn-rBD", "bn-rIN", "fr-rCA", "de-rCH",
+                "vi", "es-rES", "bn-rIN", "fr-rCA", "de-rCH",
                 "ar", "ar-rSA", "ar-rEG",
+                "it", "th",
             ),
         )
     }

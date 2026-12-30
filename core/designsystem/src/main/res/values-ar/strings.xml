@@ -38,4 +38,5 @@
     <string name="recordings_remove_favourite_failed">تمت الإزالة من المفضلة</string>
     <string name="sharing_bookmarks">جارٍ مشاركة الإشارات المرجعية</string>
     <string name="appearance_screen_title">المظهر</string>
+    <string name="sheet_close_action">إغلاق</string>
 </resources>

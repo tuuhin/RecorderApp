@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">%d件選択中</string>
+    <plurals name="selected_recording_count">
+        <item quantity="other">%d件選択中</item>
+    </plurals>
     <string name="cancel_selection">操作を閉じる</string>
     <string name="select_all_action">すべて選択</string>
     <string name="deselect_recordings_action">すべて選択解除</string>

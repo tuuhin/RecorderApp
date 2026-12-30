@@ -13,4 +13,5 @@
     <string name="toast_incoming_call">전화 걸려옴</string>
     <string name="bookmarks_saved">북마크가 추가되었습니다</string>
     <string name="bookmarks_too_fast_warning">북마크는 1초 이상 간격으로 추가해야 합니다</string>
+    <string name="recorder_foreground_start_failed">녹음 알림을 표시할 수 없어 녹음이 시작되지 않았습니다</string>
 </resources>

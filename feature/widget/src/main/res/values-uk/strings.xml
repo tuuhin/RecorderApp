@@ -13,4 +13,5 @@
     <string name="widget_recorder_widget">Віджет рекордера</string>
     <string name="widget_recordings_title">Записи</string>
     <string name="widget_no_recordings">Немає записів</string>
+    <string name="widget_recordings_favourite_description">Обране</string>
 </resources>

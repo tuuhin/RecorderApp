@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="selected_recording_count">已選取 %d 個項目</string>
+    <plurals name="selected_recording_count">
+        <item quantity="other">已選取 %d 個項目</item>
+    </plurals>
     <string name="cancel_selection">關閉操作</string>
     <string name="select_all_action">全選</string>
     <string name="deselect_recordings_action">取消全選</string>

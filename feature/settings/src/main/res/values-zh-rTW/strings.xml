@@ -92,6 +92,13 @@
     <string name="stt_model_locale_label">"語言區域: "</string>
     <string name="stt_model_size_label">"大小: "</string>
     <string name="app_language_sheet_text">選擇應用程式的預設語言</string>
+    <string name="export_item_prefix_icon_description">設定已編輯項目的前綴</string>
+    <string name="artist_name_icon_description">更新演出者名稱</string>
+    <string name="stt_addon_downloadable_description">附加元件可下載</string>
+    <string name="stt_addon_delete_description">刪除附加元件</string>
+    <string name="stt_model_selected_description">已選擇模型</string>
+    <string name="stt_model_downloadable_description">模型可下載</string>
+    <string name="stt_model_already_present_description">模型已存在</string>
     <string name="stt_model_download_action">下載</string>
     <string name="stt_model_update_action">更新模型</string>
     <string name="stt_model_delete_action">刪除模型</string>

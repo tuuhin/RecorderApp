@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_page_title_permissions">สิทธิ์</string>
+    <string name="onboarding_page_title_permissions_text">รายการสิทธิ์ที่จำเป็นสำหรับการใช้งานแอปอย่างราบรื่น และยังมีสิทธิ์อื่นที่ไม่สำคัญ</string>
+    <string name="onboarding_page_permission_mic">บันทึกเสียง</string>
+    <string name="onboarding_page_permission_mic_desc">อนุญาตให้บันทึกเสียงเพื่ออัดไฟล์เสียง</string>
+    <string name="onboarding_page_permission_notification">แสดงการแจ้งเตือน</string>
+    <string name="onboarding_page_permission_notification_desc">แสดงสถานะการอัดเสียงและการเล่นไฟล์เสียงที่กำลังทำอยู่</string>
+    <string name="onboarding_page_permission_media">อ่านไฟล์เสียง</string>
+    <string name="onboarding_page_permission_media_desc">อ่านไฟล์เสียงบนอุปกรณ์</string>
+    <string name="onboarding_page_permission_all_granted">ได้รับสิทธิ์ที่จำเป็นทั้งหมดแล้ว</string>
+    <string name="onboarding_page_feature_title">อัดเสียง เล่น แก้ไข และจัดระเบียบ</string>
+    <string name="onboarding_page_feature_desc">บันทึก ปรับแต่ง และเก็บทุกบันทึกเสียงให้เป็นระเบียบ</string>
+    <string name="onboarding_page_welcome_page_text">ทุกอย่างสำหรับอัดเสียง ถอดเสียง และปรับแต่งบันทึกเสียงของคุณ บนอุปกรณ์ของคุณเอง</string>
+    <string name="onboarding_feature_record">อัดเสียงคุณภาพสูงได้ทันที</string>
+    <string name="onboarding_feature_codecs">รองรับโคเดก FLAC และ WAV แบบไม่สูญหาย</string>
+    <string name="onboarding_feature_play">เล่นไฟล์เสียงพร้อมตัวควบคุมครบถ้วน</string>
+    <string name="onboarding_feature_edit">ตัดและครอบตัดได้อย่างแม่นยำ</string>
+    <string name="onboarding_feature_organize">จัดระเบียบด้วยหมวดหมู่และบุ๊กมาร์ก</string>
+    <string name="onboarding_page_smart_title">ฟีเจอร์อัจฉริยะ บนอุปกรณ์ของคุณ</string>
+    <string name="onboarding_smart_transcribe">ถอดเสียงเป็นข้อความแบบส่วนตัว</string>
+    <string name="onboarding_smart_live">ถอดเสียงสด</string>
+    <string name="onboarding_smart_enhance">ปรับปรุงเสียงพูด</string>
+    <string name="onboarding_page_smart_desc">ถอดเสียง ทำคำบรรยาย และปรับเสียงให้สะอาด โดยไฟล์เสียงอยู่บนอุปกรณ์คุณเสมอ</string>
+    <string name="onboarding_page_permission_denied_text">สิทธิ์บางรายการถูกปฏิเสธ คุณสามารถเปิดใช้งานได้ทุกเมื่อในเมนูการตั้งค่า</string>
+    <string name="onboarding_page_consent_title">ช่วยปรับปรุง RecorderApp</string>
+    <string name="onboarding_page_consent_desc">ไม่บังคับ แชร์ข้อมูลการใช้งานและประสิทธิภาพแบบไม่ระบุตัวตนเพื่อให้เราแก้ไขปัญหาและพัฒนาแอปให้ดีขึ้น คุณสามารถเปลี่ยนได้ทุกเมื่อในการตั้งค่าความเป็นส่วนตัว</string>
+    <string name="onboarding_page_consent_checkbox">แชร์ข้อมูลการใช้งานแบบไม่ระบุตัวตน</string>
+    <string name="action_get_started">เริ่มต้นใช้งาน</string>
+    <string name="action_skip">ข้าม</string>
+    <string name="action_previous">ก่อนหน้า</string>
+    <string name="action_continue">ต่อไป</string>
+    <string name="onboarding_page_welcome_message">ยินดีต้อนรับสู่ %s</string>
+</resources>
