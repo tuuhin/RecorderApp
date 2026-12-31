@@ -1,4 +1,4 @@
-package com.eva.feature_appearance.composables.picker
+package com.eva.colorpicker
 
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Spacer

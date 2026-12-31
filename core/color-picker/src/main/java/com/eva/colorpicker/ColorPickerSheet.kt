@@ -1,4 +1,4 @@
-package com.eva.feature_appearance.composables.picker
+package com.eva.colorpicker
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.sp
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.feature_appearance.R
+import com.eva.colorpicker.R
 import com.eva.fontsprovider.common.LocalAppExternalFonts
 import com.materialkolor.hct.Hct
 import kotlin.math.roundToInt
@@ -54,9 +54,11 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun SeedColorPickerSheet(
+fun ColorPickerSheet(
     showSheet: Boolean,
     initialColor: Color,
+    title: String,
+    subtitle: String? = null,
     onDismissRequest: () -> Unit,
     onColorPicked: (Color) -> Unit,
     sheetState: SheetState = rememberBottomSheetState(
@@ -74,8 +76,10 @@ internal fun SeedColorPickerSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
     ) {
-        SeedColorPickerContent(
+        ColorPickerContent(
             state = state,
+            title = title,
+            subtitle = subtitle,
             contentPadding = contentPadding,
             onColorPicked = { color ->
                 scope.launch { sheetState.hide() }
@@ -90,8 +94,10 @@ internal fun SeedColorPickerSheet(
 }
 
 @Composable
-internal fun SeedColorPickerContent(
+private fun ColorPickerContent(
     state: HctPickerState,
+    title: String,
+    subtitle: String?,
     onDismissRequest: () -> Unit,
     onColorPicked: (Color) -> Unit,
     modifier: Modifier = Modifier,
@@ -102,8 +108,8 @@ internal fun SeedColorPickerContent(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         SheetTitleBar(
-            title = stringResource(R.string.appearance_picker_title),
-            subtitle = stringResource(R.string.appearance_picker_desc),
+            title = title,
+            subtitle = subtitle,
             onDismiss = onDismissRequest,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -148,7 +154,7 @@ internal fun SeedColorPickerContent(
                         ),
                         modifier = Modifier.weight(1f),
                     ) {
-                        Text(text = stringResource(R.string.appearance_picker_cancel))
+                        Text(text = stringResource(R.string.color_picker_cancel))
                     }
                     Button(
                         onClick = { onColorPicked(state.color) },
@@ -164,7 +170,7 @@ internal fun SeedColorPickerContent(
                         modifier = Modifier.weight(1f),
                     ) {
                         Text(
-                            text = stringResource(R.string.appearance_picker_done),
+                            text = stringResource(R.string.color_picker_done),
                             style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight),
                         )
                     }
@@ -233,10 +239,12 @@ private fun PickerHeader(
 
 @PreviewLightDark
 @Composable
-private fun SeedColorPickerContentPreview() = RecorderAppTheme {
+private fun ColorPickerContentPreview() = RecorderAppTheme {
     Surface {
-        SeedColorPickerContent(
+        ColorPickerContent(
             state = rememberHctPickerState(Color.Red),
+            title = "Color picker",
+            subtitle = null,
             onColorPicked = {},
             onDismissRequest = {},
             contentPadding = PaddingValues(20.dp),

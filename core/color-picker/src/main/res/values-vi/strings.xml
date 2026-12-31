@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_hue">Sắc độ</string>
+    <string name="color_picker_chroma">Độ bão hòa</string>
+    <string name="color_picker_tone">Tông</string>
+    <string name="color_picker_hue_range">0 – 360</string>
+    <string name="color_picker_chroma_range">0 – 120</string>
+    <string name="color_picker_tone_range">0 – 100</string>
+    <string name="color_picker_tones">Các tông</string>
+    <string name="color_picker_tone_stop">Tông %1$d</string>
+    <string name="color_picker_tones_chroma">Ở độ bão hòa %1$d</string>
+    <string name="color_picker_tone_top">Tông %1$d</string>
+    <string name="color_picker_chroma_span">Độ bão hòa đến %1$d</string>
+    <string name="color_picker_cancel">Hủy</string>
+    <string name="color_picker_done">Xong</string>
+</resources>

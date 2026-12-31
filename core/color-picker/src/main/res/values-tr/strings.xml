@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_hue">Renk tonu</string>
+    <string name="color_picker_chroma">Kroma</string>
+    <string name="color_picker_tone">Ton</string>
+    <string name="color_picker_hue_range">0 – 360</string>
+    <string name="color_picker_chroma_range">0 – 120</string>
+    <string name="color_picker_tone_range">0 – 100</string>
+    <string name="color_picker_tones">Tonlar</string>
+    <string name="color_picker_tone_stop">Ton %1$d</string>
+    <string name="color_picker_tones_chroma">Kroma %1$d değerinde</string>
+    <string name="color_picker_tone_top">Ton %1$d</string>
+    <string name="color_picker_chroma_span">Kroma %1$d değerine</string>
+    <string name="color_picker_cancel">İptal</string>
+    <string name="color_picker_done">Bitti</string>
+</resources>

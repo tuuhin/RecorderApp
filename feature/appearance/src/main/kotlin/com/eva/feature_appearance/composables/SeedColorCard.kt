@@ -32,9 +32,9 @@ import androidx.compose.ui.unit.dp
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_appearance.R
 import com.eva.feature_appearance.composables.image.SeedColorImageSheet
-import com.eva.feature_appearance.composables.picker.SeedColorPickerSheet
 import com.eva.feature_appearance.models.AppSeedColors
 import com.eva.designsystem.R as UiR
+import com.eva.colorpicker.ColorPickerSheet
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,9 +48,11 @@ internal fun SeedColorCard(
     var showPicker by rememberSaveable { mutableStateOf(false) }
     var showImageSheet by rememberSaveable { mutableStateOf(false) }
 
-    SeedColorPickerSheet(
+    ColorPickerSheet(
         showSheet = showPicker,
         initialColor = seedColor,
+        title = stringResource(R.string.appearance_picker_title),
+        subtitle = stringResource(R.string.appearance_picker_desc),
         onDismissRequest = { showPicker = false },
         onColorPicked = { color ->
             showPicker = false

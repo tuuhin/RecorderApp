@@ -1,4 +1,4 @@
-package com.eva.feature_appearance.composables.picker
+package com.eva.colorpicker
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,7 +29,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.feature_appearance.R
+import com.eva.colorpicker.R
 import kotlin.math.roundToInt
 
 @Composable
@@ -113,16 +113,16 @@ private fun ChannelTile(
 
 internal val HctChannel.labelRes: Int
     get() = when (this) {
-        HctChannel.HUE -> R.string.appearance_picker_hue
-        HctChannel.CHROMA -> R.string.appearance_picker_chroma
-        HctChannel.TONE -> R.string.appearance_picker_tone
+        HctChannel.HUE -> R.string.color_picker_hue
+        HctChannel.CHROMA -> R.string.color_picker_chroma
+        HctChannel.TONE -> R.string.color_picker_tone
     }
 
 private val HctChannel.rangeRes: Int
     get() = when (this) {
-        HctChannel.HUE -> R.string.appearance_picker_hue_range
-        HctChannel.CHROMA -> R.string.appearance_picker_chroma_range
-        HctChannel.TONE -> R.string.appearance_picker_tone_range
+        HctChannel.HUE -> R.string.color_picker_hue_range
+        HctChannel.CHROMA -> R.string.color_picker_chroma_range
+        HctChannel.TONE -> R.string.color_picker_tone_range
     }
 
 @PreviewLightDark

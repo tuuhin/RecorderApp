@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_hue">色相</string>
+    <string name="color_picker_chroma">彩度</string>
+    <string name="color_picker_tone">色調</string>
+    <string name="color_picker_hue_range">0 – 360</string>
+    <string name="color_picker_chroma_range">0 – 120</string>
+    <string name="color_picker_tone_range">0 – 100</string>
+    <string name="color_picker_tones">色調</string>
+    <string name="color_picker_tone_stop">色調 %1$d</string>
+    <string name="color_picker_tones_chroma">彩度 %1$d 時</string>
+    <string name="color_picker_tone_top">色調 %1$d</string>
+    <string name="color_picker_chroma_span">彩度至 %1$d</string>
+    <string name="color_picker_cancel">取消</string>
+    <string name="color_picker_done">完成</string>
+</resources>

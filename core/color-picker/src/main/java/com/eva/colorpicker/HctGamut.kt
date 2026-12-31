@@ -1,4 +1,4 @@
-package com.eva.feature_appearance.composables.picker
+package com.eva.colorpicker
 
 import com.materialkolor.hct.Hct
 import kotlin.math.min

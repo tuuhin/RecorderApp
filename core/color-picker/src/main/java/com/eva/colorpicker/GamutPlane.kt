@@ -1,4 +1,4 @@
-package com.eva.feature_appearance.composables.picker
+package com.eva.colorpicker
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.eva.feature_appearance.R
+import com.eva.colorpicker.R
 import com.materialkolor.hct.Hct
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -165,19 +165,19 @@ internal fun GamutPlane(
         }
 
         PlaneLabel(
-            text = stringResource(R.string.appearance_picker_tone_top, TONE_TOP),
+            text = stringResource(R.string.color_picker_tone_top, TONE_TOP),
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .padding(8.dp),
         )
         PlaneLabel(
-            text = stringResource(R.string.appearance_picker_tone_top, 0),
+            text = stringResource(R.string.color_picker_tone_top, 0),
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .padding(8.dp),
         )
         PlaneLabel(
-            text = stringResource(R.string.appearance_picker_chroma_span, picture?.span?.roundToInt() ?: 0),
+            text = stringResource(R.string.color_picker_chroma_span, picture?.span?.roundToInt() ?: 0),
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(8.dp),

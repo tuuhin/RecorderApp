@@ -1,4 +1,4 @@
-package com.eva.feature_appearance.composables.picker
+package com.eva.colorpicker
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,7 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.eva.feature_appearance.R
+import com.eva.colorpicker.R
 import com.materialkolor.hct.Hct
 import kotlin.math.abs
 
@@ -46,13 +46,13 @@ internal fun ToneStops(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = stringResource(R.string.appearance_picker_tones),
+                text = stringResource(R.string.color_picker_tones),
                 style = MaterialTheme.typography.bodyMediumEmphasized,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
                 text = stringResource(
-                    R.string.appearance_picker_tones_chroma,
+                    R.string.color_picker_tones_chroma,
                     state.chroma.toInt(),
                 ),
                 style = MaterialTheme.typography.labelLargeEmphasized,
@@ -72,7 +72,7 @@ internal fun ToneStops(
                 }
 
                 val isSelected = abs(state.tone - tone) < 5
-                val description = stringResource(R.string.appearance_picker_tone_stop, tone)
+                val description = stringResource(R.string.color_picker_tone_stop, tone)
 
                 Surface(
                     color = color,
