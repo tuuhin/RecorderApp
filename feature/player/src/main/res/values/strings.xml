@@ -76,9 +76,6 @@
     <string name="audio_artwork_change">Change</string>
     <string name="audio_artwork_remove">Remove artwork</string>
     <string name="audio_artwork_loading">Loading artwork</string>
-    <string name="audio_artwork_crop_title">Crop artwork</string>
-    <string name="audio_artwork_crop_hint">Drag and pinch to choose the square area</string>
-    <string name="audio_artwork_crop_apply">Use</string>
     <string name="bookmark_action_export_description">Export bookmarks</string>
     <string name="player_action_reduce_speed">Reduce speed</string>
     <string name="player_action_increase_speed">Increase speed</string>
