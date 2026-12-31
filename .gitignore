@@ -20,3 +20,6 @@ app/keystore.properties
 .idea/*
 .scratch/*
 enhanced/*
+# custom agents
+.opencode/agents/project-planner.md
+.opencode/agents/project-researcher.md

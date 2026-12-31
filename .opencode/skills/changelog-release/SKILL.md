@@ -1,6 +1,6 @@
 ---
 name: changelog-release
-description: Update RecorderApp's CHANGELOG.md and in-app ChangelogUIModel from the `main`...`dev` diff, and draft a GitHub release markdown file in `.scratch/` when `dev` has a newer versionName and versionCode than `main`. Use when preparing release notes, writing changelog entries, drafting a GitHub release body, or syncing the in-app "What's New" screen for a new version. Local edits only — never commits, tags, pushes, or publishes releases.
+description: Update RecorderApp's CHANGELOG.md and in-app ChangelogUIModel from the `main`...`dev` diff, and draft a GitHub release markdown file under `.scratch/releases/` when `dev` has a newer versionName and versionCode than `main`. Use when preparing release notes, writing changelog entries, drafting a GitHub release body, or syncing the in-app "What's New" screen for a new version. Local edits only — never commits, tags, pushes, or publishes releases.
 ---
 
 # Changelog and GitHub release draft
@@ -180,10 +180,10 @@ Rules:
 ## 5. Draft the GitHub release Markdown
 
 Create:
-`.scratch/RecorderApp-<NAME_DEV>-github-release.md`
+`.scratch/releases/RecorderApp-<NAME_DEV>-github-release.md`
 
 Use `<NAME_DEV>` without a leading `v` (example:
-`.scratch/RecorderApp-1.6.3-github-release.md`). Match the project's GitHub release template
+`.scratch/releases/RecorderApp-1.6.3-github-release.md`). Match the project's GitHub release template
 exactly:
 
 ```markdown
@@ -240,7 +240,7 @@ git status --short
 git diff --stat
 git diff -- CHANGELOG.md \
   feature/app_metadata/src/main/java/com/eva/feature_app_metadata/models/ChangelogUIModel.kt
-ls -l .scratch/RecorderApp-"$NAME_DEV"-github-release.md
+ls -l .scratch/releases/RecorderApp-"$NAME_DEV"-github-release.md
 ```
 
 Confirm:
@@ -259,7 +259,7 @@ Then report to the user, concisely, and **always point to the generated files**:
 - Commit count and files changed from `$BASE..dev`.
 - A summary of the user-facing changes written for the release.
 - **Output files** using repo-relative paths (make the release draft a clickable Markdown link):
-    - `.scratch/RecorderApp-<NAME_DEV>-github-release.md` — GitHub release draft
+    - `.scratch/releases/RecorderApp-<NAME_DEV>-github-release.md` — GitHub release draft
     - `CHANGELOG.md` — added/updated `<NAME_DEV>` section
     - `feature/app_metadata/src/main/java/com/eva/feature_app_metadata/models/ChangelogUIModel.kt`
       — added/updated `v<digits>` entries and `currentData`

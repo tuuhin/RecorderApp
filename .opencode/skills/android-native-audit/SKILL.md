@@ -62,9 +62,9 @@ does **not** restrict what the app packages.
 
 ```bash
 .opencode/skills/android-native-audit/scripts/native_size_report.sh
-.opencode/skills/android-native-audit/scripts/native_size_report.sh --out .scratch/native-report.md
+.opencode/skills/android-native-audit/scripts/native_size_report.sh --out .scratch/reports/native/native-report.md
 .opencode/skills/android-native-audit/scripts/native_size_report.sh --baseline .opencode/skills/android-native-audit/references/baseline.tsv
-.opencode/skills/android-native-audit/scripts/native_size_report.sh --build --out .scratch/native-report.md
+.opencode/skills/android-native-audit/scripts/native_size_report.sh --build --out .scratch/reports/native/native-report.md
 ```
 
 The script reads existing intermediates only. `--build` runs `mergeReleaseNativeLibs` per native
@@ -130,7 +130,7 @@ pattern from `android-jni-security`.
 
 ### 5. Report and recommend
 
-Write to `.scratch/native-report.md` (gitignored) unless the user asks for a tracked path. Structure:
+Write to `.scratch/reports/native/native-report.md` (gitignored) unless the user asks for a tracked path. Structure:
 
 1. **Headline** — APK size, native bytes and share, ABI count, in-repo lib totals, worst offender.
 2. **Size table** — module / library / ABI / stripped / pre-strip / exports / 16 KB, straight from the script.
