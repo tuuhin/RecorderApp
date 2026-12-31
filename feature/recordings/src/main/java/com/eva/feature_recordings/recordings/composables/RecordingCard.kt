@@ -3,12 +3,12 @@ package com.eva.feature_recordings.recordings.composables
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -53,6 +53,8 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -100,14 +102,28 @@ internal fun RecordingCard(
         music.owner ?: resources.getString(R.string.other_app_subtitle)
     }
 
-    val cardColor = if (!isSelected) MaterialTheme.colorScheme.surfaceContainerLow
-    else MaterialTheme.colorScheme.surfaceContainerHighest
+    val cardColor by animateColorAsState(
+        targetValue = if (!isSelected) MaterialTheme.colorScheme.surfaceContainerLow
+        else MaterialTheme.colorScheme.surfaceContainerHighest,
+        animationSpec = if (isSelected) motionScheme.defaultEffectsSpec()
+        else motionScheme.fastEffectsSpec(),
+        label = "Recording card color",
+    )
 
     Surface(
         color = cardColor,
         contentColor = contentColorFor(cardColor),
         shape = shape,
         modifier = modifier
+            .sharedBoundsWrapper(
+                key = SharedElementTransitionKeys.recordSharedEntryContainer(music.id),
+                enter = fadeIn(animationSpec = motionScheme.defaultEffectsSpec()),
+                exit = fadeOut(animationSpec = motionScheme.fastEffectsSpec()),
+                placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
+                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
+                fromShape = fromShape,
+                toShape = toShape,
+            )
             .recordingCardCombinedClick(
                 isSelectable = isSelectable,
                 onItemClick = onItemClick,
@@ -118,20 +134,12 @@ internal fun RecordingCard(
                 },
                 clipShape = shape,
                 interactionSource = interactionSource,
-            )
-            .sharedBoundsWrapper(
-                key = SharedElementTransitionKeys.recordSharedEntryContainer(music.id),
-                placeHolderSize = SharedTransitionScope.PlaceholderSize.AnimatedSize,
-                resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
-                fromShape = fromShape,
-                toShape = toShape,
             ),
     ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-
                 .fillMaxWidth()
                 .padding(all = dimensionResource(id = UiR.dimen.card_padding)),
         ) {
@@ -140,9 +148,11 @@ internal fun RecordingCard(
                 label = "Radio Button Selection",
                 contentAlignment = Alignment.Center,
                 transitionSpec = {
-                    scaleIn(motionScheme.defaultEffectsSpec()) togetherWith
-                        scaleOut(motionScheme.slowEffectsSpec()) + fadeOut()
+                    scaleIn(animationSpec = motionScheme.defaultSpatialSpec(), initialScale = 0.8f) +
+                        fadeIn(animationSpec = motionScheme.defaultEffectsSpec()) togetherWith
+                        fadeOut(animationSpec = motionScheme.fastEffectsSpec())
                 },
+                modifier = Modifier.size(40.dp),
             ) { showSelectOption ->
                 if (showSelectOption) RadioButton(
                     selected = isSelected,
@@ -167,57 +177,85 @@ internal fun RecordingCard(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(
-                    text = music.displayName,
-                    style = MaterialTheme.typography.titleMediumEmphasized,
-                    color = MaterialTheme.colorScheme.primary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.sharedBoundsWrapper(
-                        key = SharedElementTransitionKeys.recordSharedEntryTitle(music.id),
-                    ),
-                )
-                Text(
-                    text = music.durationAsLocaltime.format(LocalTimeFormats.NOTIFICATION_TIMER_TIME_FORMAT),
-                    style = MaterialTheme.typography.bodyMediumEmphasized,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontFamily = LocalAppExternalFonts.current.splineSansMono,
-                )
-                AnimatedVisibility(
-                    visible = isSelectable && otherAppText != null,
-                    enter = slideInVertically(),
-                    exit = slideOutVertically(),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    otherAppText?.let { text ->
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = text,
-                            style = MaterialTheme.typography.labelMediumEmphasized,
-                            color = MaterialTheme.colorScheme.tertiary,
+                            text = music.displayName,
+                            style = MaterialTheme.typography.titleMediumEmphasized,
+                            color = MaterialTheme.colorScheme.primary,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.sharedBoundsWrapper(
+                                key = SharedElementTransitionKeys.recordSharedEntryTitle(music.id),
+                            ),
+                        )
+                        AnimatedVisibility(
+                            visible = isSelectable && otherAppText != null,
+                            enter = fadeIn(animationSpec = motionScheme.defaultEffectsSpec()) +
+                                expandVertically(
+                                    animationSpec = motionScheme.defaultSpatialSpec(),
+                                    expandFrom = Alignment.Top,
+                                ),
+                            exit = fadeOut(animationSpec = motionScheme.fastEffectsSpec()) +
+                                shrinkVertically(
+                                    animationSpec = motionScheme.fastSpatialSpec(),
+                                    shrinkTowards = Alignment.Top,
+                                ),
+                        ) {
+                            otherAppText?.let { text ->
+                                Text(
+                                    text = text,
+                                    style = MaterialTheme.typography.labelMediumEmphasized,
+                                    color = MaterialTheme.colorScheme.tertiary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+                    }
+                    AnimatedVisibility(
+                        visible = music.isFavorite,
+                        enter = scaleIn(
+                            animationSpec = motionScheme.defaultSpatialSpec(),
+                            initialScale = 0.6f,
+                        ) + fadeIn(animationSpec = motionScheme.defaultEffectsSpec()),
+                        exit = fadeOut(animationSpec = motionScheme.fastEffectsSpec()),
+                    ) {
+                        Icon(
+                            painter = painterResource(UiR.drawable.ic_star_filled),
+                            contentDescription = stringResource(UiR.string.menu_option_favourite),
+                            tint = MaterialTheme.colorScheme.secondary,
+                            modifier = Modifier.size(20.dp),
                         )
                     }
                 }
-            }
-            Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                AnimatedVisibility(
-                    visible = music.isFavorite,
-                    enter = scaleIn() + fadeIn(),
-                    exit = scaleOut() + fadeOut(),
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.Bottom,
                 ) {
-                    Icon(
-                        painter = painterResource(UiR.drawable.ic_star_filled),
-                        contentDescription = stringResource(UiR.string.menu_option_favourite),
-                        tint = MaterialTheme.colorScheme.secondary,
-                        modifier = Modifier.size(20.dp),
+                    Text(
+                        text = music.durationAsLocaltime.format(LocalTimeFormats.NOTIFICATION_TIMER_TIME_FORMAT),
+                        style = MaterialTheme.typography.bodyMediumEmphasized,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.SemiBold,
+                        fontFamily = LocalAppExternalFonts.current.splineSansMono,
+                        maxLines = 1,
+                    )
+                    Text(
+                        text = recordedAtText,
+                        style = MaterialTheme.typography.bodySmallEmphasized,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
                     )
                 }
-                Text(
-                    text = recordedAtText,
-                    style = MaterialTheme.typography.bodySmallEmphasized,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
             }
         }
     }
