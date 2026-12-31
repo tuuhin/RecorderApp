@@ -22,6 +22,13 @@ sealed interface PlayerNavDestinations : NavKey {
         @SerialName("uri") val mediaURI: String? = null,
     ) : PlayerNavDestinations
 
+    // artwork collage loads the file model and applies artwork on its own route
+    @Serializable
+    data class ArtworkCollageRoute(
+        @SerialName("audioId") val audioId: Long,
+        @SerialName("uri") val mediaURI: String? = null,
+    ) : PlayerNavDestinations
+
     // transcriptions are stored per recording so the audio id is enough
     @Serializable
     data class TranscriptionsRoute(

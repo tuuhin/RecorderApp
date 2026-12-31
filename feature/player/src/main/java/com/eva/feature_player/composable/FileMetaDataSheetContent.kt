@@ -30,10 +30,8 @@ import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_player.R
-import com.eva.feature_player.artwork.composables.ArtworkCropDialog
 import com.eva.feature_player.artwork.composables.ArtworkMetadataItem
 import com.eva.feature_player.artwork.events.ArtworkEvents
-import com.eva.feature_player.artwork.state.ArtworkCropState
 import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.foundation.time.LocalTimeFormats
 import com.eva.foundation.time.LocalizedDateTimeFormats
@@ -49,6 +47,7 @@ internal fun FileMetaDataSheetContent(
     contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
     artworkState: ArtworkUIState = ArtworkUIState(),
     onArtworkEvent: (ArtworkEvents) -> Unit = {},
+    onEditArtwork: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
@@ -153,18 +152,6 @@ internal fun FileMetaDataSheetContent(
         }
     }
 
-    val cropState = artworkState.cropState
-    if (cropState is ArtworkCropState.Cropping) {
-        ArtworkCropDialog(
-            sourceUri = cropState.sourceUri,
-            isProcessing = cropState.isProcessing,
-            onDismiss = { onArtworkEvent(ArtworkEvents.OnCancelArtworkUpdate) },
-            onConfirm = { rect ->
-                onArtworkEvent(ArtworkEvents.OnConfirmArtwork(audio = audio, cropRect = rect))
-            },
-        )
-    }
-
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -208,13 +195,10 @@ internal fun FileMetaDataSheetContent(
                 ArtworkMetadataItem(
                     bitmap = artworkState.thumbnail?.bitmap,
                     isLoading = artworkState.isLoading,
-                    isUpdating = artworkState.isUpdating,
-                    isProcessing = artworkState.cropState.isBusy,
+                    isApplying = artworkState.isApplying,
                     errorMessage = artworkState.errorMessage,
                     shapes = ListItemDefaults.segmentedShapes(0, 1),
-                    onArtworkPicked = { uri ->
-                        onArtworkEvent(ArtworkEvents.OnArtworkPicked(uri.toString()))
-                    },
+                    onEditArtwork = onEditArtwork,
                     onRemoveArtwork = {
                         onArtworkEvent(ArtworkEvents.OnRemoveArtwork(audio))
                     },

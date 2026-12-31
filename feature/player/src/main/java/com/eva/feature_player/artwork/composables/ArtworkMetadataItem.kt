@@ -3,10 +3,6 @@ package com.eva.feature_player.artwork.composables
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -29,10 +25,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
@@ -53,35 +45,23 @@ import com.eva.designsystem.R as UiR
 @Composable
 internal fun ArtworkMetadataItem(
     bitmap: ImageBitmap?,
-    onArtworkPicked: (Uri) -> Unit,
+    onEditArtwork: () -> Unit,
     onRemoveArtwork: () -> Unit,
     modifier: Modifier = Modifier,
     isLoading: Boolean = false,
-    isUpdating: Boolean = false,
-    isProcessing: Boolean = false,
+    isApplying: Boolean = false,
     errorMessage: String? = null,
     shapes: ListItemShapes = ListItemDefaults.shapes(),
     colors: ListItemColors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
 ) {
 
-    val currentOnArtWorkPicked by rememberUpdatedState(onArtworkPicked)
-
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
-        onResult = { uri -> if (uri != null) currentOnArtWorkPicked(uri) },
-    )
-
     val hasArtwork = bitmap != null
-    val isBusy = isLoading || isUpdating || isProcessing
+    val isBusy = isLoading || isApplying
 
-    val processingState by remember(isBusy) {
-        derivedStateOf {
-            when {
-                isBusy -> ArtWorkLeadingIconState.IsLoadingBitmap
-                bitmap != null -> ArtWorkLeadingIconState.HasBitmap(bitmap)
-                else -> ArtWorkLeadingIconState.NoBitmap
-            }
-        }
+    val processingState = when {
+        isBusy -> ArtWorkLeadingIconState.IsLoadingBitmap
+        bitmap != null -> ArtWorkLeadingIconState.HasBitmap(bitmap)
+        else -> ArtWorkLeadingIconState.NoBitmap
     }
 
     ListItem(
@@ -96,7 +76,7 @@ internal fun ArtworkMetadataItem(
                 ) {
                     Crossfade(
                         targetState = processingState,
-                        animationSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
+                        modifier = Modifier.fillMaxSize(),
                     ) { state ->
                         when (state) {
                             is ArtWorkLeadingIconState.HasBitmap -> Image(
@@ -134,22 +114,22 @@ internal fun ArtworkMetadataItem(
             SplitButtonLayout(
                 leadingButton = {
                     SplitButtonDefaults.LeadingButton(
-                        onClick = {
-                            launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                        },
+                        onClick = onEditArtwork,
                         enabled = !isBusy,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer,
                             contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                         ),
                     ) {
-                        Text(text = stringResource(if (hasArtwork) R.string.audio_artwork_change else R.string.audio_artwork_add))
+                        Text(
+                            text = stringResource(if (hasArtwork) R.string.audio_artwork_change else R.string.audio_artwork_add),
+                        )
                     }
                 },
                 trailingButton = {
                     SplitButtonDefaults.TrailingButton(
                         onClick = onRemoveArtwork,
-                        enabled = hasArtwork,
+                        enabled = hasArtwork && !isBusy,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.errorContainer,
                             contentColor = MaterialTheme.colorScheme.onErrorContainer,
@@ -203,11 +183,10 @@ private fun ArtworkMetadataItemWithArtworkPreview(
         ArtworkMetadataItem(
             bitmap = thumbnail,
             isLoading = false,
-            isUpdating = false,
-            isProcessing = false,
+            isApplying = false,
             errorMessage = null,
             shapes = ListItemDefaults.segmentedShapes(0, 1),
-            onArtworkPicked = {},
+            onEditArtwork = {},
             onRemoveArtwork = {},
             modifier = Modifier.fillMaxWidth(),
         )

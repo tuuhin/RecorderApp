@@ -41,6 +41,8 @@ import com.eva.player_shared.PlayerMetadataViewmodel
 import com.eva.player_shared.PlayerVisualizerViewmodel
 import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
 import com.eva.player_shared.factory.PlayerVisualizerViewmodelFactory
+import com.eva.player_shared.state.ContentLoadState
+import com.eva.recordings.domain.models.AudioFileModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.merge
 
@@ -121,6 +123,23 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                 playerViewModel.onUpdateArtwork(artworkState.thumbnail?.bytes)
             }
 
+            // keep track of the last route
+            val currentRoute = backStack.lastOrNull()
+
+
+            LaunchedEffect(currentRoute, contentState) {
+                when (val state = contentState) {
+                    is ContentLoadState.Content -> {
+                        val currentAudio = state.data
+                        if (currentRoute !is PlayerNavDestinations.AudioPlayerRoute) return@LaunchedEffect
+                        // if its player route then reload the thumbnail
+                        artworkViewModel.onEvent(ArtworkEvents.OnLoadArtwork(currentAudio, force = true))
+                    }
+
+                    else -> return@LaunchedEffect
+                }
+            }
+
             val lifeCycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
 
             CompositionLocalProvider(
@@ -138,6 +157,9 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                     isAppActionsEnabled = route.appActionsEnabled,
                     artworkState = artworkState,
                     onArtworkEvent = artworkViewModel::onEvent,
+                    onEditArtwork = dropUnlessResumed {
+                        backStack.add(PlayerNavDestinations.ArtworkCollageRoute(route.audioId, route.mediaURI))
+                    },
                     onFileEvent = metaDataViewmodel::onFileEvent,
                     onPlayerEvents = playerViewModel::onPlayerEvents,
                     onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,
