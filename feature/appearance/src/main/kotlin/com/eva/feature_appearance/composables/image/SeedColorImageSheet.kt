@@ -62,12 +62,12 @@ import coil3.compose.AsyncImagePreviewHandler
 import coil3.compose.LocalAsyncImagePreviewHandler
 import coil3.compose.LocalPlatformContext
 import coil3.request.ImageRequest
+import com.eva.colorpicker.BaseColorPreset
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_appearance.R
 import com.eva.feature_appearance.composables.AppColorSwatchOptions
-import com.eva.feature_appearance.models.AppSeedColors
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
 
@@ -325,7 +325,7 @@ private fun SeedColorImageSheetEmptyPreview() = RecorderAppTheme {
     CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
         Surface {
             SeedColorImageSheetContent(
-                selectedColor = AppSeedColors.teal,
+                selectedColor = BaseColorPreset.teal,
                 contentPadding = PaddingValues(20.dp),
                 onColorPicked = {},
                 onDismissRequest = {},
@@ -344,7 +344,7 @@ private fun SeedColorImageSheetColorsPreview() = RecorderAppTheme {
     CompositionLocalProvider(LocalAsyncImagePreviewHandler provides previewHandler) {
         Surface {
             SeedColorImageSheetContent(
-                selectedColor = AppSeedColors.teal,
+                selectedColor = BaseColorPreset.teal,
                 contentPadding = PaddingValues(20.dp),
                 onColorPicked = {},
                 onDismissRequest = {},
