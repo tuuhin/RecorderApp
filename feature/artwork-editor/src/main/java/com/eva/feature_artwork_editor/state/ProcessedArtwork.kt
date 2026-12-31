@@ -1,8 +1,8 @@
-package com.eva.feature_player.artwork.state
+package com.eva.feature_artwork_editor.state
 
 import com.eva.audio_tagger.domain.models.AudioArtworkData
 
-internal data class ProcessedArtwork(
+data class ProcessedArtwork(
     val artwork: AudioArtworkData,
     val thumbnail: ArtworkThumbnail,
 )
