@@ -73,9 +73,6 @@
     <string name="audio_artwork_change">變更</string>
     <string name="audio_artwork_remove">移除封面</string>
     <string name="audio_artwork_loading">正在載入封面</string>
-    <string name="audio_artwork_crop_title">裁剪封面</string>
-    <string name="audio_artwork_crop_hint">拖曳並捏合以選擇方形區域</string>
-    <string name="audio_artwork_crop_apply">使用</string>
     <string name="bookmark_action_export_description">匯出書籤</string>
     <string name="player_action_reduce_speed">降低速度</string>
     <string name="player_action_increase_speed">提高速度</string>

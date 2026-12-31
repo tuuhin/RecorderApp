@@ -31,12 +31,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.colorpicker.BaseColorPreset
 import com.eva.designsystem.composables.AppSheetDefaults
 import com.eva.designsystem.composables.SheetTitleBar
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.theme.UIPaletteStyle
 import com.eva.feature_appearance.R
-import com.eva.feature_appearance.models.AppSeedColors
 import kotlinx.coroutines.launch
 import com.eva.designsystem.R as UiR
 
@@ -169,13 +169,13 @@ private fun PaletteStyleListItemPreview() = RecorderAppTheme {
     ) {
         PaletteStyleListItem(
             style = UIPaletteStyle.EXPRESSIVE,
-            seedColor = AppSeedColors.teal,
+            seedColor = BaseColorPreset.teal,
             isDark = false,
             onClick = {},
         )
         PaletteStyleListItem(
             style = UIPaletteStyle.MONOCHROME,
-            seedColor = AppSeedColors.lavender,
+            seedColor = BaseColorPreset.lavender,
             isDark = true,
             onClick = {},
         )

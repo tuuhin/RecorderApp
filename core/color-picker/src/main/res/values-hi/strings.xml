@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_hue">ह्यू</string>
+    <string name="color_picker_chroma">क्रोमा</string>
+    <string name="color_picker_tone">टोन</string>
+    <string name="color_picker_hue_range">0 – 360</string>
+    <string name="color_picker_chroma_range">0 – 120</string>
+    <string name="color_picker_tone_range">0 – 100</string>
+    <string name="color_picker_tones">टोन</string>
+    <string name="color_picker_tone_stop">टोन %1$d</string>
+    <string name="color_picker_tones_chroma">क्रोमा %1$d पर</string>
+    <string name="color_picker_tone_top">टोन %1$d</string>
+    <string name="color_picker_chroma_span">क्रोमा %1$d तक</string>
+    <string name="color_picker_cancel">रद्द करें</string>
+    <string name="color_picker_done">पूर्ण</string>
+</resources>

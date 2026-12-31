@@ -35,6 +35,7 @@ internal fun FileMetadataDetailsSheet(
     artworkState: ArtworkUIState = ArtworkUIState(),
     onLoadArtwork: () -> Unit = {},
     onArtworkEvent: (ArtworkEvents) -> Unit = {},
+    onEditArtwork: () -> Unit = {},
 ) {
     val scope = rememberCoroutineScope()
 
@@ -60,6 +61,7 @@ internal fun FileMetadataDetailsSheet(
             contentPadding = contentPadding,
             artworkState = artworkState,
             onArtworkEvent = onArtworkEvent,
+            onEditArtwork = onEditArtwork,
         )
     }
 }

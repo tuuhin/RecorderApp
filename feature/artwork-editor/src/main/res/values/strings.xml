@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="artwork_collage_title">Create Artwork</string>
+    <string name="artwork_collage_hint">Add up to 4 photos. Tap to select a photo, drag it to move, and pinch to zoom.</string>
+    <string name="artwork_collage_pick_image">Pick image</string>
+    <string name="artwork_collage_photo_count">%1$d of %2$d photos</string>
+    <string name="artwork_collage_max_photos_exceeded">Only %1$d images are allowed</string>
+    <string name="artwork_collage_layers">Layers</string>
+    <string name="artwork_collage_layer_order_hint">Top layers appear in front.</string>
+    <string name="artwork_collage_photo_number">Photo %1$d</string>
+    <string name="artwork_collage_delete_photo">Delete</string>
+    <string name="artwork_collage_background">Solid background</string>
+    <string name="artwork_collage_custom_color">Custom color</string>
+    <string name="artwork_collage_color_picker_title">Background color</string>
+    <string name="artwork_collage_color_picker_desc">Choose a solid background color</string>
+    <string name="artwork_collage_move_forward">Move photo %1$d forward</string>
+    <string name="artwork_collage_move_backward">Move photo %1$d backward</string>
+    <string name="artwork_collage_empty_canvas">Tap to add up to four photos</string>
+    <string name="action_apply">Apply</string>
+</resources>

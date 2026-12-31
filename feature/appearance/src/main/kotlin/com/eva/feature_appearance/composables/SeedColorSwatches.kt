@@ -25,8 +25,8 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.colorpicker.BaseColorPreset
 import com.eva.designsystem.theme.RecorderAppTheme
-import com.eva.feature_appearance.models.AppSeedColors
 import kotlinx.collections.immutable.ImmutableList
 import com.eva.designsystem.R as UiR
 
@@ -105,8 +105,8 @@ internal fun AppColorSwatchOptions(
 private fun SeedColorSwatchesPreview() = RecorderAppTheme {
     Surface {
         SeedColorSwatches(
-            colors = AppSeedColors.presets,
-            selectedColor = AppSeedColors.teal,
+            colors = BaseColorPreset.presets,
+            selectedColor = BaseColorPreset.teal,
             onColorSelected = {},
             modifier = Modifier.fillMaxWidth(),
         )

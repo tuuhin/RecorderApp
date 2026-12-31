@@ -73,9 +73,6 @@
     <string name="audio_artwork_change">Змінити</string>
     <string name="audio_artwork_remove">Видалити обкладинку</string>
     <string name="audio_artwork_loading">Завантаження обкладинки</string>
-    <string name="audio_artwork_crop_title">Обрізати обкладинку</string>
-    <string name="audio_artwork_crop_hint">Перетягніть і стисніть, щоб вибрати квадратну область</string>
-    <string name="audio_artwork_crop_apply">Використати</string>
     <string name="bookmark_action_export_description">Експортувати закладки</string>
     <string name="player_action_reduce_speed">Зменшити швидкість</string>
     <string name="player_action_increase_speed">Збільшити швидкість</string>

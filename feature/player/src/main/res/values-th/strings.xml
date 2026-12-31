@@ -73,9 +73,6 @@
     <string name="audio_artwork_change">เปลี่ยน</string>
     <string name="audio_artwork_remove">ลบภาพปก</string>
     <string name="audio_artwork_loading">กำลังโหลดภาพปก</string>
-    <string name="audio_artwork_crop_title">ครอบตัดภาพปก</string>
-    <string name="audio_artwork_crop_hint">ลากและบีบนิ้วเพื่อเลือกพื้นที่สี่เหลี่ยมจัตุรัส</string>
-    <string name="audio_artwork_crop_apply">ใช้</string>
     <string name="bookmark_action_export_description">ส่งออกบุ๊กมาร์ก</string>
     <string name="player_action_reduce_speed">ลดความเร็ว</string>
     <string name="player_action_increase_speed">เพิ่มความเร็ว</string>

@@ -21,6 +21,7 @@ dependencies {
 
     implementation(project(":core:analytics:common"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:color-picker"))
     implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
     implementation(project(":data:datastore"))

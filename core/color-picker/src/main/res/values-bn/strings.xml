@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_hue">হিউ</string>
+    <string name="color_picker_chroma">ক্রোমা</string>
+    <string name="color_picker_tone">টোন</string>
+    <string name="color_picker_hue_range">0 – 360</string>
+    <string name="color_picker_chroma_range">0 – 120</string>
+    <string name="color_picker_tone_range">0 – 100</string>
+    <string name="color_picker_tones">টোনসমূহ</string>
+    <string name="color_picker_tone_stop">টোন %1$d</string>
+    <string name="color_picker_tones_chroma">ক্রোমা %1$d-এ</string>
+    <string name="color_picker_tone_top">টোন %1$d</string>
+    <string name="color_picker_chroma_span">ক্রোমা %1$d পর্যন্ত</string>
+    <string name="color_picker_cancel">বাতিল করুন</string>
+    <string name="color_picker_done">সম্পন্ন</string>
+</resources>

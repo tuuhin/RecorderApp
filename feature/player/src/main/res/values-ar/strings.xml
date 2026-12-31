@@ -73,9 +73,6 @@
     <string name="audio_artwork_change">تغيير</string>
     <string name="audio_artwork_remove">إزالة الغلاف</string>
     <string name="audio_artwork_loading">جارٍ تحميل الغلاف</string>
-    <string name="audio_artwork_crop_title">قص الغلاف</string>
-    <string name="audio_artwork_crop_hint">اسحب وقرّب لاختيار المنطقة المربعة</string>
-    <string name="audio_artwork_crop_apply">استخدام</string>
     <string name="bookmark_action_export_description">تصدير الإشارات المرجعية</string>
     <string name="player_action_reduce_speed">تقليل السرعة</string>
     <string name="player_action_increase_speed">زيادة السرعة</string>

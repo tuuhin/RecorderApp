@@ -8,10 +8,10 @@ import com.eva.analytics.base.AnalyticsEvent
 import com.eva.analytics.base.domain.AnalyticsManager
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
+import com.eva.feature_artwork_editor.state.ArtworkCollageConfig
 import com.eva.feature_player.artwork.events.ArtworkEvents
 import com.eva.feature_player.artwork.events.ArtworkPermissionEvent
 import com.eva.feature_player.artwork.manager.ArtworkManager
-import com.eva.feature_player.artwork.state.ArtworkCropState
 import com.eva.feature_player.artwork.state.ArtworkUIState
 import com.eva.recordings.domain.models.AudioFileModel
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -44,17 +44,15 @@ internal class PlayerArtworkViewModel @Inject constructor(
 
     fun onEvent(event: ArtworkEvents) {
         when (event) {
-            is ArtworkEvents.OnLoadArtwork -> loadArtwork(event.audio)
-            is ArtworkEvents.OnArtworkPicked -> onArtworkPicked(event.sourceUri)
-            is ArtworkEvents.OnConfirmArtwork -> onCropConfirmed(event.audio, event.cropRect)
-            ArtworkEvents.OnCancelArtworkUpdate -> onCancelArtworkUpdate()
+            is ArtworkEvents.OnLoadArtwork -> loadArtwork(event.audio, event.force)
+            is ArtworkEvents.OnConfirmCollage -> onCollageConfirmed(event.audio, event.config)
             is ArtworkEvents.OnRemoveArtwork -> onRemoveArtwork(event.audio)
             is ArtworkEvents.OnWritePermissionResult -> onWritePermissionResult(event.isGranted)
         }
     }
 
-    private fun loadArtwork(audio: AudioFileModel) = viewModelScope.launch {
-        if (artworkState.value.isBusy || loadedForUri == audio.fileUri) return@launch
+    private fun loadArtwork(audio: AudioFileModel, force: Boolean) = viewModelScope.launch {
+        if (artworkState.value.isBusy || (!force && loadedForUri == audio.fileUri)) return@launch
 
         artworkState.update { state -> state.copy(isLoading = true, errorMessage = null) }
         val result = artworkManager.loadThumbnail(audio)
@@ -71,60 +69,28 @@ internal class PlayerArtworkViewModel @Inject constructor(
         )
     }
 
-    private fun onArtworkPicked(sourceUri: String) {
-        if (artworkState.value.isUpdatingOrBusy) return
+    private fun onCollageConfirmed(audio: AudioFileModel, config: ArtworkCollageConfig) = viewModelScope.launch {
+        if (artworkState.value.isApplying) return@launch
+        artworkState.update { it.copy(isApplying = true, errorMessage = null) }
 
-        artworkState.update { state ->
-            state.copy(
-                cropState = ArtworkCropState.Cropping(sourceUri = sourceUri),
-                errorMessage = null,
-            )
-        }
-    }
-
-    private fun onCropConfirmed(audio: AudioFileModel, cropRect: ArtworkCropRect) =
-        viewModelScope.launch {
-            val cropState = artworkState.value.cropState as? ArtworkCropState.Cropping
-                ?: return@launch
-            if (cropState.isProcessing || artworkState.value.isUpdating) return@launch
-
-            artworkState.update { state ->
-                val updatedCrop = (state.cropState as? ArtworkCropState.Cropping)
-                    ?.copy(isProcessing = true) ?: state.cropState
-                state.copy(cropState = updatedCrop, isUpdating = true, errorMessage = null)
-            }
-
-            val result = artworkManager.applyArtwork(audio, cropState.sourceUri, cropRect)
-            result.fold(
-                onSuccess = { thumbnail ->
-                    loadedForUri = audio.fileUri
-                    artworkState.update {
-                        it.copy(
-                            thumbnail = thumbnail,
-                            cropState = ArtworkCropState.Idle,
-                            isLoading = false,
-                            isUpdating = false,
-                            errorMessage = null,
-                        )
-                    }
-                    analyticsManager.track(event = AnalyticsEvent.RecordingArtworkUpdated)
-                    uiEvent.emit(UIEvents.ShowSnackBar("Artwork updated"))
-                },
-                onFailure = { error -> handleArtworkUpdateFailure(audio, error) },
-            )
-        }
-
-    private fun onCancelArtworkUpdate() {
-        if (artworkState.value.isBusy) return
-        artworkState.update { state ->
-            state.copy(cropState = ArtworkCropState.Idle, errorMessage = null)
-        }
+        val result = artworkManager.applyCollageArtwork(audio, config)
+        result.fold(
+            onSuccess = { thumbnail ->
+                loadedForUri = audio.fileUri
+                artworkState.update {
+                    it.copy(thumbnail = thumbnail, isLoading = false, isApplying = false, errorMessage = null)
+                }
+                analyticsManager.track(event = AnalyticsEvent.RecordingArtworkUpdated)
+                uiEvent.emit(UIEvents.PopScreen)
+            },
+            onFailure = { error -> handleArtworkUpdateFailure(audio, error) },
+        )
     }
 
     private fun onRemoveArtwork(audio: AudioFileModel) = viewModelScope.launch {
-        if (artworkState.value.isUpdatingOrBusy) return@launch
+        if (artworkState.value.isApplying) return@launch
 
-        artworkState.update { it.copy(isUpdating = true, errorMessage = null) }
+        artworkState.update { it.copy(isApplying = true, errorMessage = null) }
         val result = artworkManager.removeArtwork(audio)
         result.fold(
             onSuccess = {
@@ -137,19 +103,15 @@ internal class PlayerArtworkViewModel @Inject constructor(
         )
     }
 
-    private fun onWritePermissionResult(isGranted: Boolean) {
-        if (isGranted) return
+    private fun onWritePermissionResult(isGranted: Boolean) = viewModelScope.launch {
+        if (isGranted) return@launch
         val message = "Don't have permission to modify this recording"
-        artworkState.update { it.copy(isUpdating = false, errorMessage = message) }
-        viewModelScope.launch { uiEvent.emit(UIEvents.ShowSnackBar(message)) }
+        artworkState.update { it.copy(isApplying = false, errorMessage = message) }
+        uiEvent.emit(UIEvents.ShowSnackBar(message))
     }
 
     private suspend fun handleArtworkUpdateFailure(audio: AudioFileModel, error: Throwable) {
-        artworkState.update { state ->
-            val cropState = if (state.cropState !is ArtworkCropState.Cropping) state.cropState
-            else state.cropState.copy(isProcessing = false)
-            state.copy(cropState = cropState, isUpdating = false)
-        }
+        artworkState.update { state -> state.copy(isApplying = false) }
         if (error is SecurityException) {
             val event = createArtworkPermissionEvent(audio, error)
             if (event != null) {
@@ -167,9 +129,11 @@ internal class PlayerArtworkViewModel @Inject constructor(
         audio: AudioFileModel,
         error: SecurityException,
     ): ArtworkPermissionEvent.RequestAccess? {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && audio.isMediaStoreFile) {
+        // no intent sender
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && audio.isMediaStoreFile)
             return ArtworkPermissionEvent.RequestAccess(audio = audio, null)
-        }
+
+        // with intent sender
         val recoverable = error as? RecoverableSecurityException ?: return null
         val pendingIntent = recoverable.userAction.actionIntent
         val request = IntentSenderRequest.Builder(pendingIntent).build()

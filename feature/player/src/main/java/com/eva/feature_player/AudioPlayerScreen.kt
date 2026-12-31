@@ -63,6 +63,7 @@ internal fun AudioPlayerScreen(
     isAppActionsEnabled: Boolean = true,
     artworkState: ArtworkUIState = ArtworkUIState(),
     onArtworkEvent: (ArtworkEvents) -> Unit = {},
+    onEditArtwork: () -> Unit = {},
     onBookmarkEvent: (BookMarkEvents) -> Unit = {},
     onFileEvent: (UserAudioAction) -> Unit = {},
     speechEnhancerState: SpeechEnhancerUIState = SpeechEnhancerUIState(),
@@ -91,6 +92,7 @@ internal fun AudioPlayerScreen(
             artworkState = artworkState,
             onLoadArtwork = { onArtworkEvent(ArtworkEvents.OnLoadArtwork(loadState.data)) },
             onArtworkEvent = onArtworkEvent,
+            onEditArtwork = onEditArtwork,
         )
 
         SpeechEnhancementSheet(

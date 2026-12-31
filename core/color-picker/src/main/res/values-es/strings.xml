@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_hue">Matiz</string>
+    <string name="color_picker_chroma">Croma</string>
+    <string name="color_picker_tone">Tono</string>
+    <string name="color_picker_hue_range">0 – 360</string>
+    <string name="color_picker_chroma_range">0 – 120</string>
+    <string name="color_picker_tone_range">0 – 100</string>
+    <string name="color_picker_tones">Tonos</string>
+    <string name="color_picker_tone_stop">Tono %1$d</string>
+    <string name="color_picker_tones_chroma">Con croma %1$d</string>
+    <string name="color_picker_tone_top">Tono %1$d</string>
+    <string name="color_picker_chroma_span">Croma hasta %1$d</string>
+    <string name="color_picker_cancel">Cancelar</string>
+    <string name="color_picker_done">Listo</string>
+</resources>

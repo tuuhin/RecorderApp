@@ -29,11 +29,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.colorpicker.BaseColorPreset
+import com.eva.colorpicker.ColorPickerSheet
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_appearance.R
 import com.eva.feature_appearance.composables.image.SeedColorImageSheet
-import com.eva.feature_appearance.composables.picker.SeedColorPickerSheet
-import com.eva.feature_appearance.models.AppSeedColors
 import com.eva.designsystem.R as UiR
 
 
@@ -48,9 +48,11 @@ internal fun SeedColorCard(
     var showPicker by rememberSaveable { mutableStateOf(false) }
     var showImageSheet by rememberSaveable { mutableStateOf(false) }
 
-    SeedColorPickerSheet(
+    ColorPickerSheet(
         showSheet = showPicker,
         initialColor = seedColor,
+        title = stringResource(R.string.appearance_picker_title),
+        subtitle = stringResource(R.string.appearance_picker_desc),
         onDismissRequest = { showPicker = false },
         onColorPicked = { color ->
             showPicker = false
@@ -94,7 +96,7 @@ internal fun SeedColorCard(
             Spacer(modifier = Modifier.height(16.dp))
 
             SeedColorSwatches(
-                colors = AppSeedColors.presets,
+                colors = BaseColorPreset.presets,
                 selectedColor = seedColor,
                 onColorSelected = onSeedColorChange,
             )
@@ -158,7 +160,7 @@ internal fun SeedColorCard(
 private fun SeedColorCardPreview() = RecorderAppTheme {
     Surface {
         SeedColorCard(
-            seedColor = AppSeedColors.teal,
+            seedColor = BaseColorPreset.teal,
             onSeedColorChange = {},
             onImagePickError = {},
         )

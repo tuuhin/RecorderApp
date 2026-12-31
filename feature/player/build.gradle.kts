@@ -35,6 +35,7 @@ dependencies {
     implementation(project(":data:speech-enhancements"))
 
     // feature
+    implementation(project(":feature:artwork-editor"))
     implementation(project(":feature:player-shared"))
     // ui test for the player
     androidTestImplementation(libs.androidx.ui.test.junit4)

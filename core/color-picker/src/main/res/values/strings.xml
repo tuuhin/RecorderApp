@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_hue">Hue</string>
+    <string name="color_picker_chroma">Chroma</string>
+    <string name="color_picker_tone">Tone</string>
+    <string name="color_picker_hue_range">0 – 360</string>
+    <string name="color_picker_chroma_range">0 – 120</string>
+    <string name="color_picker_tone_range">0 – 100</string>
+    <string name="color_picker_tones">Tones</string>
+    <string name="color_picker_tone_stop">Tone %1$d</string>
+    <string name="color_picker_tones_chroma">At chroma %1$d</string>
+    <string name="color_picker_tone_top">Tone %1$d</string>
+    <string name="color_picker_chroma_span">Chroma to %1$d</string>
+    <string name="color_picker_cancel">Cancel</string>
+    <string name="color_picker_done">Done</string>
+</resources>

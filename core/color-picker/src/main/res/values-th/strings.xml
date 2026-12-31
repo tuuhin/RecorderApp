@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_hue">โทนสี</string>
+    <string name="color_picker_chroma">ความอิ่มตัว</string>
+    <string name="color_picker_tone">โทน</string>
+    <string name="color_picker_hue_range">0 – 360</string>
+    <string name="color_picker_chroma_range">0 – 120</string>
+    <string name="color_picker_tone_range">0 – 100</string>
+    <string name="color_picker_tones">ช่วงโทน</string>
+    <string name="color_picker_tone_stop">โทน %1$d</string>
+    <string name="color_picker_tones_chroma">ที่ความอิ่มตัว %1$d</string>
+    <string name="color_picker_tone_top">โทน %1$d</string>
+    <string name="color_picker_chroma_span">ความอิ่มตัวถึง %1$d</string>
+    <string name="color_picker_cancel">ยกเลิก</string>
+    <string name="color_picker_done">เสร็จสิ้น</string>
+</resources>

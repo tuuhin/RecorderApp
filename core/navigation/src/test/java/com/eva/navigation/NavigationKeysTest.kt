@@ -36,6 +36,7 @@ class NavigationKeysTest {
             PlayerNavDestinations.AudioPlayerRoute(audioId = -1, appActionsEnabled = false, mediaURI = "content://a"),
         )
         roundTrip(PlayerNavDestinations.AudioEditorRoute(audioId = 5, mediaURI = "content://a"))
+        roundTrip(PlayerNavDestinations.ArtworkCollageRoute(audioId = 5, mediaURI = "content://a"))
         roundTrip(PlayerNavDestinations.TranscriptionsRoute(audioId = 2))
         roundTrip(PlayerNavDestinations.SimplePlayerRoute(mediaURI = "content://recordings/5"))
         roundTrip(AppMetadataNavDestinations.AboutRoute)
