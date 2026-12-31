@@ -39,6 +39,7 @@ internal fun ArtworkBackgroundSection(
     onSelectBackground: (Color) -> Unit,
     onSelectCustomColor: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
 
     Column(
@@ -55,12 +56,14 @@ internal fun ArtworkBackgroundSection(
                     color = preset,
                     isSelected = !isCustomBackground && selectedBackground == preset,
                     onClick = { onSelectBackground(preset) },
+                    enabled = enabled,
                 )
             }
             item {
                 AppColorSwatchOptions(
                     isSelected = isCustomBackground,
                     onClick = onSelectCustomColor,
+                    enabled = enabled,
                     color = if (!isCustomBackground) MaterialTheme.colorScheme.secondaryContainer else selectedBackground,
                     content = {
                         Icon(

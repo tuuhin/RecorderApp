@@ -68,6 +68,7 @@ internal fun ArtWorkCanvas(
     onTransformPhoto: (Int, ArtWorkCollageItem) -> Unit,
     onAddPhoto: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     selectedItemStrokeColor: Color = MaterialTheme.colorScheme.primary,
     backgroundColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     contentPadding: PaddingValues = PaddingValues.Zero,
@@ -82,7 +83,8 @@ internal fun ArtWorkCanvas(
             .padding(contentPadding)
             .aspectRatio(1f)
             .clip(shape)
-            .pointerInput(photos) {
+            .pointerInput(photos, enabled) {
+                if (!enabled) return@pointerInput
                 detectTapGestures { tap ->
                     if (photos.isEmpty()) {
                         currentOnAddPhoto()
@@ -199,7 +201,7 @@ internal fun ArtWorkCanvas(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .transformable(transformState),
+                .transformable(state = transformState, enabled = enabled),
         )
     }
 }

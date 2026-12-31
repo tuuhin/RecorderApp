@@ -22,7 +22,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,15 +33,17 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eva.colorpicker.ColorPickerSheet
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.utils.LocalSnackBarProvider
+import com.eva.designsystem.utils.UiEventsHandler
 import com.eva.feature_artwork_editor.composables.ArtWorkCanvas
 import com.eva.feature_artwork_editor.composables.ArtworkBackgroundSection
 import com.eva.feature_artwork_editor.composables.ArtworkLayersSection
 import com.eva.feature_artwork_editor.state.ARTWORK_COLLAGE_MAX_PHOTOS
 import com.eva.feature_artwork_editor.state.ArtworkCollageConfig
-import com.eva.feature_artwork_editor.state.CollageEditorEffect
 import com.eva.feature_artwork_editor.state.CollageEditorEvent
 import com.eva.feature_artwork_editor.state.CollageEditorState
 import com.eva.designsystem.R as UiR
@@ -52,14 +53,18 @@ import com.eva.designsystem.R as UiR
 fun ArtworkCollageEditorScreen(
     isApplying: Boolean,
     navigation: @Composable () -> Unit,
-    onApply: (ArtworkCollageConfig) -> Unit,
+    onUpdate: (ArtworkCollageConfig) -> Unit,
 ) {
-    val viewModel: CollageEditorViewModel = hiltViewModel()
+    // viewmodel store is bound to the current view so view gone viewmodel gone
+    // view-model is only being used to store logic states
+    val store = rememberViewModelStoreOwner()
+    val viewModel = viewModel<CollageEditorViewModel>(viewModelStoreOwner = store)
+
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val currentConfig by viewModel.currentConfig.collectAsStateWithLifecycle()
 
     ColorPickerSheet(
-        showSheet = state.showColorPicker,
+        showSheet = state.showColorPicker && !isApplying,
         initialColor = state.background,
         title = stringResource(R.string.artwork_collage_color_picker_title),
         subtitle = stringResource(R.string.artwork_collage_color_picker_desc),
@@ -67,18 +72,9 @@ fun ArtworkCollageEditorScreen(
         onColorPicked = { color -> viewModel.onEvent(CollageEditorEvent.OnColorPicked(color)) },
     )
 
+    UiEventsHandler(eventsFlow = viewModel::uiEvent)
+
     val snackBar = LocalSnackBarProvider.current
-    val maxPhotosMessage = stringResource(
-        R.string.artwork_collage_max_photos_exceeded,
-        ARTWORK_COLLAGE_MAX_PHOTOS,
-    )
-    LaunchedEffect(viewModel, maxPhotosMessage) {
-        viewModel.effects.collect { effect ->
-            when (effect) {
-                CollageEditorEffect.MaxPhotosExceeded -> snackBar.showSnackbar(maxPhotosMessage)
-            }
-        }
-    }
     val layoutDirection = LocalLayoutDirection.current
     val topAppBarScroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
@@ -89,7 +85,8 @@ fun ArtworkCollageEditorScreen(
                 navigationIcon = navigation,
                 actions = {
                     Button(
-                        onClick = { currentConfig?.let { onApply(it) } },
+                        onClick = { currentConfig?.let { onUpdate(it) } },
+                        enabled = !isApplying && currentConfig != null,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.secondary,
                             contentColor = MaterialTheme.colorScheme.onSecondary,
@@ -107,7 +104,6 @@ fun ArtworkCollageEditorScreen(
                 scrollBehavior = topAppBarScroll,
             )
         },
-
         snackbarHost = { SnackbarHost(snackBar) },
         modifier = Modifier.nestedScroll(topAppBarScroll.nestedScrollConnection),
     ) { scPadding ->
@@ -145,6 +141,7 @@ private fun ArtworkCollageEditorContent(
         modifier = Modifier.fillMaxSize(),
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(20.dp),
+        userScrollEnabled = !isApplying,
     ) {
         item {
             Text(
@@ -163,6 +160,7 @@ private fun ArtworkCollageEditorContent(
                     onEvent(CollageEditorEvent.OnTransformPhoto(index, photo))
                 },
                 onAddPhoto = launchPhotoPicker,
+                enabled = !isApplying,
                 contentPadding = PaddingValues(horizontal = dimensionResource(UiR.dimen.card_padding)),
             )
         }
@@ -184,6 +182,7 @@ private fun ArtworkCollageEditorContent(
             ArtworkBackgroundSection(
                 selectedBackground = state.background,
                 isCustomBackground = state.isCustomBackground,
+                enabled = !isApplying,
                 onSelectBackground = { onEvent(CollageEditorEvent.OnSelectBackground(it)) },
                 onSelectCustomColor = { onEvent(CollageEditorEvent.OnOpenColorPicker) },
             )

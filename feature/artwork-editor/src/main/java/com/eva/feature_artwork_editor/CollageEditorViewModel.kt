@@ -1,36 +1,32 @@
 package com.eva.feature_artwork_editor
 
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eva.designsystem.viewmodel.AppViewModel
+import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_artwork_editor.state.ARTWORK_COLLAGE_MAX_PHOTOS
 import com.eva.feature_artwork_editor.state.ArtWorkCollageItem
 import com.eva.feature_artwork_editor.state.ArtworkCollageConfig
-import com.eva.feature_artwork_editor.state.CollageEditorEffect
 import com.eva.feature_artwork_editor.state.CollageEditorEvent
 import com.eva.feature_artwork_editor.state.CollageEditorState
-import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 
-@HiltViewModel
-internal class CollageEditorViewModel @Inject constructor() : ViewModel() {
+internal class CollageEditorViewModel : AppViewModel() {
 
     private var nextPhotoId = 0L
 
     val uiState: StateFlow<CollageEditorState>
         field = MutableStateFlow(CollageEditorState())
 
-    private val _effects = MutableSharedFlow<CollageEditorEffect>(extraBufferCapacity = 1)
-    val effects: SharedFlow<CollageEditorEffect> = _effects.asSharedFlow()
+    override val uiEvent: SharedFlow<UIEvents>
+        field = MutableSharedFlow<UIEvents>()
 
     val currentConfig = uiState
         .map { state ->
@@ -83,7 +79,7 @@ internal class CollageEditorViewModel @Inject constructor() : ViewModel() {
             val photos = (state.photos + added).toImmutableList()
             state.copy(photos = photos, selectedPhotoIndex = photos.lastIndex)
         }
-        if (exceededLimit) _effects.tryEmit(CollageEditorEffect.MaxPhotosExceeded)
+        if (exceededLimit) uiEvent.tryEmit(UIEvents.ShowSnackBar("Max photos exceeded"))
     }
 
     private fun selectPhoto(index: Int) {

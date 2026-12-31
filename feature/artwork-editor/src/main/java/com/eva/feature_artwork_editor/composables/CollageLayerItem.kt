@@ -117,6 +117,7 @@ private fun CollageLayerItem(
     ListItem(
         selected = isSelected,
         onClick = onSelect,
+        enabled = !isApplying,
         leadingContent = {
             IconButton(
                 onClick = onRemoveLayer,

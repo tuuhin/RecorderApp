@@ -13,7 +13,3 @@ internal sealed interface CollageEditorEvent {
     data object OnOpenColorPicker : CollageEditorEvent
     data object OnDismissColorPicker : CollageEditorEvent
 }
-
-internal sealed interface CollageEditorEffect {
-    data object MaxPhotosExceeded : CollageEditorEffect
-}
