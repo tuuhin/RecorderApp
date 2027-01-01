@@ -22,12 +22,16 @@ android {
     val measureApiUrl = System.getenv("MEASURE_API_URL")
         ?: secrets.getProperty("MEASURE_API_URL")
         ?: ""
+    val revenueCatApiKey = System.getenv("REVENUECAT_API_KEY")
+        ?: secrets.getProperty("REVENUECAT_API_KEY")
+        ?: ""
 
     defaultConfig {
         buildConfigField("String", "TELEMETRYDECK_APP_ID", telemetryDeckAppId.toBuildConfigString())
         buildConfigField("String", "TELEMETRYDECK_NAMESPACE", telemetryDeckNamespace.toBuildConfigString())
         buildConfigField("String", "MEASURE_API_KEY", measureApiKey.toBuildConfigString())
         buildConfigField("String", "MEASURE_API_URL", measureApiUrl.toBuildConfigString())
+        buildConfigField("String", "REVENUECAT_API_KEY", revenueCatApiKey.toBuildConfigString())
         manifestPlaceholders["MEASURE_API_KEY"] = measureApiKey
         manifestPlaceholders["MEASURE_API_URL"] = measureApiUrl
     }

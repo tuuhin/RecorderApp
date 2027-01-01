@@ -56,6 +56,7 @@ navigationeventCompose = "1.2.0"
 savedstateCompose = "1.5.0"
 telemetryDeck = "7.4.1"
 measure = "0.24.1"
+revenueCat = "11.12.1"
 
 [libraries]
 #core
@@ -179,6 +180,8 @@ coil-network-ktor3 = { module = "io.coil-kt.coil3:coil-network-ktor3", version.r
 telemetrydeck-kotlin-sdk = { module = "com.telemetrydeck:kotlin-sdk", version.ref = "telemetryDeck" }
 #monitoring
 measure-android = { module = "sh.measure:measure-android", version.ref = "measure" }
+#billing
+revenuecat-purchases = { module = "com.revenuecat.purchases:purchases", version.ref = "revenueCat" }
 
 [bundles]
 navigation3 = ["androidx-navigation3-runtime", "androidx-navigation3-ui"]
