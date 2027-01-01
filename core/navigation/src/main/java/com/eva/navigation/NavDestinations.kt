@@ -30,6 +30,12 @@ sealed interface NavDestinations : NavKey {
     data object AppearanceSettings : NavDestinations
 
     @Serializable
+    data object ProPaywall : NavDestinations
+
+    @Serializable
+    data class ProFeatureExplainerRoute(val feature: ProFeature) : NavDestinations
+
+    @Serializable
     data class CreateOrUpdateCategory(val categoryId: Long? = null) : NavDestinations
 
     @Serializable

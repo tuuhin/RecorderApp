@@ -88,6 +88,7 @@ include(":feature:player-simple")
 include(":feature:onboarding")
 include(":feature:app_metadata")
 include(":feature:appearance")
+include(":feature:billing")
 // testing commons
 include(":testing:runtime")
 // benchmarking commons
