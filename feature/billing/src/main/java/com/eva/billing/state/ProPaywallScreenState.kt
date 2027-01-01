@@ -14,7 +14,6 @@ internal data class ProPaywallScreenState(
     val hasLoadedProducts: Boolean = false,
     val isPurchasing: Boolean = false,
     val isRestoring: Boolean = false,
-    val message: ProPaywallMessage? = null,
 ) {
     val selectedProduct: ProProduct?
         get() = products.firstOrNull { it.id == selectedProductId } ?: products.firstOrNull()

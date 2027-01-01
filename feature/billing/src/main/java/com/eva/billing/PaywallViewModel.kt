@@ -53,6 +53,8 @@ internal class PaywallViewModel @Inject constructor(
     override val uiEvent: SharedFlow<UIEvents>
         field = MutableSharedFlow<UIEvents>()
 
+    val messages: SharedFlow<ProPaywallMessage>
+        field = MutableSharedFlow<ProPaywallMessage>()
 
     private fun onCheckProStatus() = viewModelScope.launch {
         billingManager.proStatus
@@ -65,7 +67,7 @@ internal class PaywallViewModel @Inject constructor(
     fun onProductSelected(productId: String) {
         val state = _uiState.value
         if (state.isBusy || state.products.none { it.id == productId }) return
-        _uiState.update { it.copy(selectedProductId = productId, message = null) }
+        _uiState.update { it.copy(selectedProductId = productId) }
     }
 
     fun onPurchase(activity: Activity) = viewModelScope.launch {
@@ -73,7 +75,7 @@ internal class PaywallViewModel @Inject constructor(
         val product = state.selectedProduct ?: return@launch
         if (!state.isBillingAvailable || state.isBusy || state.proStatus != ProStatus.LOCKED) return@launch
 
-        _uiState.update { it.copy(isPurchasing = true, message = null) }
+        _uiState.update { it.copy(isPurchasing = true) }
 
         val message = when (val outcome = billingManager.purchase(activity, product)) {
             PurchaseOutcome.Purchased -> ProPaywallMessage.Purchased
@@ -82,14 +84,15 @@ internal class PaywallViewModel @Inject constructor(
             is PurchaseOutcome.Failed -> ProPaywallMessage.Failed(outcome.error)
         }
 
-        _uiState.update { it.copy(isPurchasing = false, message = message) }
+        _uiState.update { it.copy(isPurchasing = false) }
+        message?.let { messages.emit(it) }
     }
 
     fun onRestore() = viewModelScope.launch {
         val state = _uiState.value
         if (!state.isBillingAvailable || state.isBusy) return@launch
 
-        _uiState.update { it.copy(isRestoring = true, message = null) }
+        _uiState.update { it.copy(isRestoring = true) }
         val message = when (val outcome = billingManager.restore()) {
             is RestoreOutcome.Restored -> when (outcome.proStatus) {
                 ProStatus.UNLOCKED -> ProPaywallMessage.RestoreSuccess
@@ -98,7 +101,8 @@ internal class PaywallViewModel @Inject constructor(
 
             is RestoreOutcome.Failed -> ProPaywallMessage.Failed(outcome.error)
         }
-        _uiState.update { it.copy(isRestoring = false, message = message) }
+        _uiState.update { it.copy(isRestoring = false) }
+        messages.emit(message)
     }
 
     fun onRetryLoadProducts() {

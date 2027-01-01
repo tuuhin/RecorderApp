@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -23,6 +24,7 @@ import com.eva.billing.composables.ProPaywallLoadingContent
 import com.eva.billing.composables.ProPaywallLockedContent
 import com.eva.billing.domain.models.ProStatus
 import com.eva.billing.state.ProPaywallScreenState
+import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.features.billing.R
 import com.eva.foundation.appinfo.ApplicationInfo
 import com.eva.designsystem.R as UiR
@@ -39,6 +41,7 @@ internal fun ProPaywallScreen(
 ) {
     val uriHandler = LocalUriHandler.current
     val layoutDirection = LocalLayoutDirection.current
+    val snackBarProvider = LocalSnackBarProvider.current
 
     val onSponsor: () -> Unit = {
         runCatching { uriHandler.openUri(ApplicationInfo.GITHUB_SPONSORS_LINK) }
@@ -58,6 +61,7 @@ internal fun ProPaywallScreen(
                 scrollBehavior = scrollBehavior,
             )
         },
+        snackbarHost = { SnackbarHost(hostState = snackBarProvider) },
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
     ) { scPadding ->
         Box(
