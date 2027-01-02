@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">افتح جميع ميزات Pro بعملية شراء لمرة واحدة.</string>
+    <string name="pro_paywall_feature_artwork_title">محرر الأغلفة والكولاج</string>
+    <string name="pro_paywall_feature_artwork_desc">أضف أغلفة مخصصة وأنشئ كولاج لتسجيلاتك.</string>
+    <string name="pro_paywall_feature_themes_title">منتقي الألوان المخصص وألوان الصور</string>
+    <string name="pro_paywall_feature_themes_desc">اختر أي لون أساس مخصص أو أنشئ لوحة ألوان من صورتك الخاصة.</string>
+    <string name="pro_paywall_product_loading">جارٍ تحميل السعر…</string>
+    <string name="pro_paywall_products_empty">تعذّر تحميل منتج Pro. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="pro_paywall_retry">إعادة المحاولة</string>
+    <string name="pro_paywall_unlock_button">فتح Pro</string>
+    <string name="pro_paywall_unlock_button_price">فتح Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">جارٍ فتح Pro…</string>
+    <string name="pro_paywall_restore_button">استعادة المشتريات</string>
+    <string name="pro_paywall_restoring">جارٍ الاستعادة…</string>
+    <string name="pro_paywall_one_time_note">شراء لمرة واحدة — وليس اشتراكًا</string>
+    <string name="pro_paywall_checking">جارٍ التحقق من عملية الشراء…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro مفعّل</string>
+    <string name="pro_paywall_active_message">شكرًا لدعمك التطبيق.</string>
+
+    <string name="pro_message_purchase_success">اكتمل الشراء. أصبح Pro مفعّلًا الآن.</string>
+    <string name="pro_message_restore_success">استُعيدت المشتريات. Pro مفعّل.</string>
+    <string name="pro_message_restore_none">لم يتم العثور على مشتريات سابقة.</string>
+    <string name="pro_message_pending">الشراء قيد الانتظار. سيفعّل Pro عند اكتمال الدفع.</string>
+    <string name="pro_error_network">خطأ في الشبكة. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="pro_error_store">المتجر غير متاح حاليًا. حاول مرة أخرى لاحقًا.</string>
+    <string name="pro_error_purchase_not_allowed">الشراء غير مسموح على هذا الجهاز.</string>
+    <string name="pro_error_product_unavailable">هذا المنتج غير متاح حاليًا.</string>
+    <string name="pro_error_already_owned">تمتلك Pro بالفعل. جرّب استعادة المشتريات.</string>
+    <string name="pro_error_not_available">الفوترة غير متاحة حاليًا.</string>
+    <string name="pro_error_unknown">حدث خطأ ما. حاول مرة أخرى.</string>
+
+    <string name="pro_foss_title">مجاني ومفتوح المصدر</string>
+    <string name="pro_foss_message">جميع الميزات مفتوحة في هذه النسخة مفتوحة المصدر. إذا كنت ترغب في دعم المشروع، يمكنك رعايته على GitHub.</string>
+    <string name="pro_foss_sponsor">الرعاية على GitHub</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">استعادة المشتريات</string>
+    <string name="pro_status_restoring">جارٍ الاستعادة…</string>
+    <string name="pro_status_restore_hint">اشتريت Pro من قبل؟ استعد عملية الشراء على هذا الجهاز.</string>
+    <string name="pro_status_not_available">الفوترة غير متاحة في هذه النسخة.</string>
+    <string name="pro_status_inactive_title">Pro غير مفعّل على هذا الجهاز</string>
+    <string name="pro_status_inactive_message">إذا اشتريت Pro من قبل، فاستعد عملية الشراء. وإلا، فاحصل على Pro لفتح الميزات.</string>
+    <string name="pro_status_get_pro">احصل على Pro</string>
+    <string name="pro_status_checking">جارٍ التحقق من عملية الشراء…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">منتقي الألوان المخصص وألوان الصور</string>
+    <string name="pro_explainer_desc_appearance">تجاوز الإعدادات المسبقة مع منتقي ألوان مخصص ولوحات ألوان مستخرجة من صورك الخاصة.</string>
+    <string name="pro_explainer_bullet_appearance_1">اختر أي لون أساس باستخدام منتقي الألوان</string>
+    <string name="pro_explainer_bullet_appearance_2">أنشئ لوحة ألوان من صورة في معرضك</string>
+    <string name="pro_explainer_bullet_appearance_3">يعمل مع وضع المظهر وأنماط لوحة الألوان</string>
+    <string name="pro_explainer_title_artwork">محرر الأغلفة والكولاج</string>
+    <string name="pro_explainer_desc_artwork">امنح تسجيلاتك مظهرًا مميزًا بأغلفة مخصصة وكولاج.</string>
+    <string name="pro_explainer_bullet_artwork_1">عيّن غلافًا مخصصًا لأي تسجيل</string>
+    <string name="pro_explainer_bullet_artwork_2">اجمع عدة صور في كولاج واحد</string>
+    <string name="pro_explainer_bullet_artwork_3">أزل الغلاف في أي وقت</string>
+    <string name="pro_explainer_unlock">فتح Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro والدعم</string>
+    <string name="pro_settings_active">Pro مفعّل</string>
+    <string name="pro_settings_locked">افتح الأغلفة والألوان المخصصة والمزيد</string>
+    <string name="pro_support_title">ادعم المشروع</string>
+    <string name="pro_support_desc">الرعاية على GitHub</string>
+    <string name="pro_appearance_color_hint">منتقي الألوان المخصص وألوان الصور من ميزات Pro.</string>
+</resources>

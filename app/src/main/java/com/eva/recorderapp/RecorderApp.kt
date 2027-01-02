@@ -12,6 +12,7 @@ import coil3.SingletonImageLoader
 import coil3.request.CachePolicy
 import coil3.request.crossfade
 import coil3.util.DebugLogger
+import com.eva.billing.domain.BillingManager
 import com.eva.feature_widget.data.WidgetPreviewManager
 import com.eva.interactions.domain.AppShortcutFacade
 import com.eva.notifications.domain.NotificationChannelFactory
@@ -45,10 +46,12 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
     @Inject
     lateinit var telemetryConsentManager: TelemetryConsentManager
 
+    @Inject
+    lateinit var billingManager: BillingManager
+
+
     override val workManagerConfiguration: Configuration
-        get() = Configuration.Builder()
-            .setWorkerFactory(workerFactory)
-            .build()
+        get() = Configuration.Builder().setWorkerFactory(workerFactory).build()
 
     override fun newImageLoader(context: PlatformContext): ImageLoader {
         val builder = ImageLoader.Builder(context)
@@ -84,13 +87,19 @@ class RecorderApp : Application(), Configuration.Provider, SingletonImageLoader.
         widgetPreviewManager.publish()
 
         syncTelemetryConsent()
+        initializeBilling()
     }
 
-    private fun syncTelemetryConsent() {
-        if (!telemetryConsentManager.isTelemetryAvailable) return
-        applicationScope.launch {
-            telemetryConsentManager.applySavedConsent()
-        }
+    private fun initializeBilling() = applicationScope.launch {
+        // prepare billing sdks and refresh user billing status
+        billingManager.initialize()
+        billingManager.refreshStatus()
+    }
+
+    private fun syncTelemetryConsent() = applicationScope.launch {
+        // read telemetry status and apply it so that telemetry manager can be enabled if allowed
+        if (!telemetryConsentManager.isTelemetryAvailable) return@launch
+        telemetryConsentManager.applySavedConsent()
     }
 
     private fun enableComposeStackTrace() {

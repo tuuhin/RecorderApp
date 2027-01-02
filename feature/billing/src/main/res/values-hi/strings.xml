@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">एक बार की खरीदारी से सभी Pro फ़ीचर अनलॉक करें।</string>
+    <string name="pro_paywall_feature_artwork_title">आर्टवर्क एडिटर और कोलाज</string>
+    <string name="pro_paywall_feature_artwork_desc">अपनी रिकॉर्डिंग के लिए कस्टम आर्टवर्क जोड़ें और कोलाज बनाएँ।</string>
+    <string name="pro_paywall_feature_themes_title">कस्टम रंग चयनकर्ता और छवि के रंग</string>
+    <string name="pro_paywall_feature_themes_desc">कोई भी कस्टम सीड रंग चुनें या अपनी ही छवि से रंग पैलेट बनाएँ।</string>
+    <string name="pro_paywall_product_loading">कीमत लोड हो रही है…</string>
+    <string name="pro_paywall_products_empty">Pro उत्पाद लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।</string>
+    <string name="pro_paywall_retry">पुनः प्रयास करें</string>
+    <string name="pro_paywall_unlock_button">Pro अनलॉक करें</string>
+    <string name="pro_paywall_unlock_button_price">Pro अनलॉक करें · %1$s</string>
+    <string name="pro_paywall_unlocking">अनलॉक हो रहा है…</string>
+    <string name="pro_paywall_restore_button">खरीदारी पुनर्स्थापित करें</string>
+    <string name="pro_paywall_restoring">पुनर्स्थापित हो रहा है…</string>
+    <string name="pro_paywall_one_time_note">एक बार की खरीदारी — सदस्यता नहीं</string>
+    <string name="pro_paywall_checking">आपकी खरीदारी की जाँच हो रही है…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro सक्रिय है</string>
+    <string name="pro_paywall_active_message">ऐप का समर्थन करने के लिए धन्यवाद।</string>
+
+    <string name="pro_message_purchase_success">खरीदारी पूर्ण हुई। Pro अब सक्रिय है।</string>
+    <string name="pro_message_restore_success">खरीदारी पुनर्स्थापित हुई। Pro सक्रिय है।</string>
+    <string name="pro_message_restore_none">कोई पिछली खरीदारी नहीं मिली।</string>
+    <string name="pro_message_pending">खरीदारी लंबित है। भुगतान पूरा होते ही Pro सक्रिय होगा।</string>
+    <string name="pro_error_network">नेटवर्क त्रुटि। अपना कनेक्शन जाँचें और फिर से प्रयास करें।</string>
+    <string name="pro_error_store">स्टोर अभी उपलब्ध नहीं है। बाद में फिर से प्रयास करें।</string>
+    <string name="pro_error_purchase_not_allowed">इस डिवाइस पर खरीदारी की अनुमति नहीं है।</string>
+    <string name="pro_error_product_unavailable">यह उत्पाद अभी उपलब्ध नहीं है।</string>
+    <string name="pro_error_already_owned">आपके पास पहले से Pro है। खरीदारी पुनर्स्थापित करने का प्रयास करें।</string>
+    <string name="pro_error_not_available">बिलिंग अभी उपलब्ध नहीं है।</string>
+    <string name="pro_error_unknown">कुछ गड़बड़ हुई। फिर से प्रयास करें।</string>
+
+    <string name="pro_foss_title">मुफ़्त और ओपन सोर्स</string>
+    <string name="pro_foss_message">इस ओपन-सोर्स संस्करण में सभी फ़ीचर अनलॉक हैं। यदि आप प्रोजेक्ट का समर्थन करना चाहते हैं, तो आप GitHub पर इसे स्पॉन्सर कर सकते हैं।</string>
+    <string name="pro_foss_sponsor">GitHub पर स्पॉन्सर करें</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="pro_status_restoring">पुनर्स्थापित हो रहा है…</string>
+    <string name="pro_status_restore_hint">पहले Pro खरीदा था? इस डिवाइस पर अपनी खरीदारी पुनर्स्थापित करें।</string>
+    <string name="pro_status_not_available">इस संस्करण में बिलिंग उपलब्ध नहीं है।</string>
+    <string name="pro_status_inactive_title">इस डिवाइस पर Pro सक्रिय नहीं है</string>
+    <string name="pro_status_inactive_message">यदि आपने पहले Pro खरीदा है, तो खरीदारी पुनर्स्थापित करें। अन्यथा फ़ीचर अनलॉक करने के लिए Pro प्राप्त करें।</string>
+    <string name="pro_status_get_pro">Pro प्राप्त करें</string>
+    <string name="pro_status_checking">आपकी खरीदारी की जाँच हो रही है…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">कस्टम रंग चयनकर्ता और छवि के रंग</string>
+    <string name="pro_explainer_desc_appearance">कस्टम रंग चयनकर्ता और अपनी छवियों से निकाले गए रंग पैलेट के साथ बिल्ट-इन प्रीसेट्स से आगे जाएँ।</string>
+    <string name="pro_explainer_bullet_appearance_1">रंग चयनकर्ता से कोई भी सीड रंग चुनें</string>
+    <string name="pro_explainer_bullet_appearance_2">अपनी गैलरी की छवि से रंग पैलेट बनाएँ</string>
+    <string name="pro_explainer_bullet_appearance_3">थीम मोड और पैलेट स्टाइल के साथ काम करता है</string>
+    <string name="pro_explainer_title_artwork">आर्टवर्क एडिटर और कोलाज</string>
+    <string name="pro_explainer_desc_artwork">कस्टम आर्टवर्क और कोलाज से अपनी रिकॉर्डिंग को पहचानने योग्य रूप दें।</string>
+    <string name="pro_explainer_bullet_artwork_1">किसी भी रिकॉर्डिंग के लिए कस्टम आर्टवर्क सेट करें</string>
+    <string name="pro_explainer_bullet_artwork_2">कई छवियों को एक कोलाज में जोड़ें</string>
+    <string name="pro_explainer_bullet_artwork_3">जब चाहें आर्टवर्क हटाएँ</string>
+    <string name="pro_explainer_unlock">Pro अनलॉक करें</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro और सहयोग</string>
+    <string name="pro_settings_active">Pro सक्रिय है</string>
+    <string name="pro_settings_locked">आर्टवर्क, कस्टम रंग और बहुत कुछ अनलॉक करें</string>
+    <string name="pro_support_title">प्रोजेक्ट का समर्थन करें</string>
+    <string name="pro_support_desc">GitHub पर स्पॉन्सर करें</string>
+    <string name="pro_appearance_color_hint">कस्टम रंग चयनकर्ता और छवि के रंग Pro फ़ीचर हैं।</string>
+</resources>

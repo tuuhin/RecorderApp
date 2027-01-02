@@ -23,3 +23,6 @@ enhanced/*
 # custom agents
 .opencode/agents/project-planner.md
 .opencode/agents/project-researcher.md
+# installed agent skills
+.agents/
+skills-lock.json

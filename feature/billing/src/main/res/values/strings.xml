@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">Unlock every Pro feature with a one-time purchase.</string>
+    <string name="pro_paywall_feature_artwork_title">Artwork editor &amp; collage</string>
+    <string name="pro_paywall_feature_artwork_desc">Add custom artwork and build collages for your recordings.</string>
+    <string name="pro_paywall_feature_themes_title">Custom color picker &amp; image colors</string>
+    <string name="pro_paywall_feature_themes_desc">Pick any custom seed color or generate a palette from your own image.</string>
+    <string name="pro_paywall_product_loading">Loading price…</string>
+    <string name="pro_paywall_products_empty">Could\'t load the Pro product. Check your connection and try again.</string>
+    <string name="pro_paywall_retry">Retry</string>
+    <string name="pro_paywall_unlock_button">Unlock Pro</string>
+    <string name="pro_paywall_unlock_button_price">Unlock Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">Unlocking…</string>
+    <string name="pro_paywall_restore_button">Restore purchases</string>
+    <string name="pro_paywall_restoring">Restoring…</string>
+    <string name="pro_paywall_one_time_note">One-time purchase — not a subscription</string>
+    <string name="pro_paywall_checking">Checking your purchase…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro is active</string>
+    <string name="pro_paywall_active_message">Thank you for supporting the app.</string>
+
+    <string name="pro_message_purchase_success">Purchase complete. Pro is now active.</string>
+    <string name="pro_message_restore_success">Purchases restored. Pro is active.</string>
+    <string name="pro_message_restore_none">No previous purchases found.</string>
+    <string name="pro_message_pending">Purchase pending. Pro will activate once the payment completes.</string>
+    <string name="pro_error_network">Network error. Check your connection and try again.</string>
+    <string name="pro_error_store">The store is unavailable right now. Try again later.</string>
+    <string name="pro_error_purchase_not_allowed">Purchases are not allowed on this device.</string>
+    <string name="pro_error_product_unavailable">This product isn\'t available right now.</string>
+    <string name="pro_error_already_owned">You already own Pro. Try restoring purchases.</string>
+    <string name="pro_error_not_available">Billing isn\'t available right now.</string>
+    <string name="pro_error_unknown">Something went wrong. Try again.</string>
+
+    <string name="pro_foss_title">Free &amp; open source</string>
+    <string name="pro_foss_message">Every feature is unlocked in this open-source edition. If you\'d like to support the project, you can sponsor it on GitHub.</string>
+    <string name="pro_foss_sponsor">Sponsor on GitHub</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">Restore purchases</string>
+    <string name="pro_status_restoring">Restoring…</string>
+    <string name="pro_status_restore_hint">Bought Pro before? Restore your purchase on this device.</string>
+    <string name="pro_status_not_available">Billing isn\'t available in this edition.</string>
+    <string name="pro_status_inactive_title">Pro isn\'t active on this device</string>
+    <string name="pro_status_inactive_message">If you purchased Pro before, restore your purchase. Otherwise, get Pro to unlock the features.</string>
+    <string name="pro_status_get_pro">Get Pro</string>
+    <string name="pro_status_checking">Checking your purchase…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">Custom color picker &amp; image colors</string>
+    <string name="pro_explainer_desc_appearance">Go beyond the built-in presets with a custom color picker and palettes extracted from your own images.</string>
+    <string name="pro_explainer_bullet_appearance_1">Pick any seed color with the color picker</string>
+    <string name="pro_explainer_bullet_appearance_2">Generate a palette from an image in your gallery</string>
+    <string name="pro_explainer_bullet_appearance_3">Works with theme mode and palette styles</string>
+    <string name="pro_explainer_title_artwork">Artwork editor &amp; collage</string>
+    <string name="pro_explainer_desc_artwork">Give your recordings a recognizable look with custom artwork and collages.</string>
+    <string name="pro_explainer_bullet_artwork_1">Set custom artwork for any recording</string>
+    <string name="pro_explainer_bullet_artwork_2">Combine multiple images in a collage</string>
+    <string name="pro_explainer_bullet_artwork_3">Remove artwork whenever you want</string>
+    <string name="pro_explainer_unlock">Unlock Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro &amp; support</string>
+    <string name="pro_settings_active">Pro is active</string>
+    <string name="pro_settings_locked">Unlock artwork, custom colors and more</string>
+    <string name="pro_support_title">Support the project</string>
+    <string name="pro_support_desc">Sponsor on GitHub</string>
+    <string name="pro_appearance_color_hint">Custom color picker and image colors are Pro features.</string>
+</resources>

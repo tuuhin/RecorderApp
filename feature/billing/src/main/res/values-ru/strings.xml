@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">Разблокируйте все функции Pro с помощью разовой покупки.</string>
+    <string name="pro_paywall_feature_artwork_title">Редактор обложек и коллаж</string>
+    <string name="pro_paywall_feature_artwork_desc">Добавляйте собственные обложки и создавайте коллажи для ваших записей.</string>
+    <string name="pro_paywall_feature_themes_title">Выбор своего цвета и цвета изображений</string>
+    <string name="pro_paywall_feature_themes_desc">Выберите любой исходный цвет или создайте палитру из собственного изображения.</string>
+    <string name="pro_paywall_product_loading">Загрузка цены…</string>
+    <string name="pro_paywall_products_empty">Не удалось загрузить продукт Pro. Проверьте подключение и повторите попытку.</string>
+    <string name="pro_paywall_retry">Повторить</string>
+    <string name="pro_paywall_unlock_button">Разблокировать Pro</string>
+    <string name="pro_paywall_unlock_button_price">Разблокировать Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">Разблокировка…</string>
+    <string name="pro_paywall_restore_button">Восстановить покупки</string>
+    <string name="pro_paywall_restoring">Восстановление…</string>
+    <string name="pro_paywall_one_time_note">Разовая покупка — не подписка</string>
+    <string name="pro_paywall_checking">Проверка вашей покупки…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro активен</string>
+    <string name="pro_paywall_active_message">Спасибо за поддержку приложения.</string>
+
+    <string name="pro_message_purchase_success">Покупка завершена. Pro теперь активен.</string>
+    <string name="pro_message_restore_success">Покупки восстановлены. Pro активен.</string>
+    <string name="pro_message_restore_none">Предыдущие покупки не найдены.</string>
+    <string name="pro_message_pending">Покупка ожидает подтверждения. Pro активируется после завершения оплаты.</string>
+    <string name="pro_error_network">Ошибка сети. Проверьте подключение и повторите попытку.</string>
+    <string name="pro_error_store">Магазин сейчас недоступен. Попробуйте позже.</string>
+    <string name="pro_error_purchase_not_allowed">Покупки на этом устройстве запрещены.</string>
+    <string name="pro_error_product_unavailable">Этот продукт сейчас недоступен.</string>
+    <string name="pro_error_already_owned">У вас уже есть Pro. Попробуйте восстановить покупки.</string>
+    <string name="pro_error_not_available">Оплата сейчас недоступна.</string>
+    <string name="pro_error_unknown">Что-то пошло не так. Повторите попытку.</string>
+
+    <string name="pro_foss_title">Бесплатно и с открытым исходным кодом</string>
+    <string name="pro_foss_message">В этой версии с открытым исходным кодом все функции разблокированы. Если вы хотите поддержать проект, можете спонсировать его на GitHub.</string>
+    <string name="pro_foss_sponsor">Поддержать на GitHub</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">Восстановить покупки</string>
+    <string name="pro_status_restoring">Восстановление…</string>
+    <string name="pro_status_restore_hint">Покупали Pro раньше? Восстановите покупку на этом устройстве.</string>
+    <string name="pro_status_not_available">Оплата недоступна в этой версии.</string>
+    <string name="pro_status_inactive_title">Pro не активен на этом устройстве</string>
+    <string name="pro_status_inactive_message">Если вы уже покупали Pro, восстановите покупку. Иначе получите Pro, чтобы открыть функции.</string>
+    <string name="pro_status_get_pro">Получить Pro</string>
+    <string name="pro_status_checking">Проверка вашей покупки…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">Выбор своего цвета и цвета изображений</string>
+    <string name="pro_explainer_desc_appearance">Выйдите за пределы встроенных предустановок с выбором собственного цвета и палитрами, извлечёнными из ваших изображений.</string>
+    <string name="pro_explainer_bullet_appearance_1">Выберите любой исходный цвет с помощью палитры</string>
+    <string name="pro_explainer_bullet_appearance_2">Создайте палитру из изображения в вашей галерее</string>
+    <string name="pro_explainer_bullet_appearance_3">Работает с режимом темы и стилями палитры</string>
+    <string name="pro_explainer_title_artwork">Редактор обложек и коллаж</string>
+    <string name="pro_explainer_desc_artwork">Придайте записям узнаваемый вид с помощью собственных обложек и коллажей.</string>
+    <string name="pro_explainer_bullet_artwork_1">Установите собственную обложку для любой записи</string>
+    <string name="pro_explainer_bullet_artwork_2">Объедините несколько изображений в один коллаж</string>
+    <string name="pro_explainer_bullet_artwork_3">Удаляйте обложку в любое время</string>
+    <string name="pro_explainer_unlock">Разблокировать Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro и поддержка</string>
+    <string name="pro_settings_active">Pro активен</string>
+    <string name="pro_settings_locked">Разблокируйте обложки, собственные цвета и многое другое</string>
+    <string name="pro_support_title">Поддержать проект</string>
+    <string name="pro_support_desc">Поддержать на GitHub</string>
+    <string name="pro_appearance_color_hint">Выбор собственного цвета и цвета изображений — функции Pro.</string>
+</resources>

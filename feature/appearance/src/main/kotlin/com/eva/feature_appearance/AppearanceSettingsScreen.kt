@@ -32,6 +32,7 @@ internal fun AppearanceSettingsScreen(
     onEvent: (AppearanceSettingsEvent) -> Unit,
     navigation: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    isColorOptionsLocked: Boolean = false,
 ) {
     val layoutDirection = LocalLayoutDirection.current
     val snackBarProvider = LocalSnackBarProvider.current
@@ -57,6 +58,7 @@ internal fun AppearanceSettingsScreen(
         AppearanceSettingsContent(
             settings = settings,
             onEvent = onEvent,
+            isCustomColorLocked = isColorOptionsLocked,
             contentPadding = PaddingValues(
                 start = scPadding.calculateStartPadding(layoutDirection) + dimensionResource(R.dimen.sc_padding),
                 end = scPadding.calculateEndPadding(layoutDirection) + dimensionResource(R.dimen.sc_padding),

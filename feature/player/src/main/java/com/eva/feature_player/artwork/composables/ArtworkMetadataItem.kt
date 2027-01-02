@@ -5,7 +5,9 @@ import android.graphics.Color
 import android.graphics.Paint
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -37,6 +39,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.createBitmap
+import com.eva.billing.composables.ProFeatureMarker
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_player.R
 import com.eva.designsystem.R as UiR
@@ -48,6 +51,7 @@ internal fun ArtworkMetadataItem(
     onEditArtwork: () -> Unit,
     onRemoveArtwork: () -> Unit,
     modifier: Modifier = Modifier,
+    isProLocked: Boolean = false,
     isLoading: Boolean = false,
     isApplying: Boolean = false,
     errorMessage: String? = null,
@@ -95,20 +99,34 @@ internal fun ArtworkMetadataItem(
                                 )
                         }
                     }
+                    if (isProLocked) {
+                        Icon(
+                            painter = painterResource(UiR.drawable.ic_lock),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                 }
             }
         },
         supportingContent = {
-            Text(
-                text = when {
-                    errorMessage != null -> errorMessage
-                    isLoading -> stringResource(R.string.audio_artwork_loading)
-                    hasArtwork -> stringResource(R.string.audio_artwork_set)
-                    else -> stringResource(R.string.audio_artwork_not_set)
-                },
-                color = if (errorMessage != null) MaterialTheme.colorScheme.error
-                else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = when {
+                        errorMessage != null -> errorMessage
+                        isLoading -> stringResource(R.string.audio_artwork_loading)
+                        hasArtwork -> stringResource(R.string.audio_artwork_set)
+                        else -> stringResource(R.string.audio_artwork_not_set)
+                    },
+                    color = if (errorMessage != null) MaterialTheme.colorScheme.error
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                ProFeatureMarker(isVisible = isProLocked)
+            }
         },
         trailingContent = {
             SplitButtonLayout(
@@ -185,6 +203,7 @@ private fun ArtworkMetadataItemWithArtworkPreview(
             isLoading = false,
             isApplying = false,
             errorMessage = null,
+            isProLocked = true,
             shapes = ListItemDefaults.segmentedShapes(0, 1),
             onEditArtwork = {},
             onRemoveArtwork = {},

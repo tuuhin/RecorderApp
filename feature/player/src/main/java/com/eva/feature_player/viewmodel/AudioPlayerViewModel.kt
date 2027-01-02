@@ -4,10 +4,15 @@ import androidx.lifecycle.viewModelScope
 import com.eva.analytics.base.AnalyticsEvent
 import com.eva.analytics.base.AnalyticsProperty
 import com.eva.analytics.base.domain.AnalyticsManager
+import com.eva.billing.domain.BillingManager
+import com.eva.billing.domain.awaitResolvedStatus
+import com.eva.billing.domain.models.ProStatus
+import com.eva.billing.naivgation.NavigateToProEvent
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_player.state.ControllerEvents
 import com.eva.feature_player.state.PlayerEvents
+import com.eva.navigation.ProFeature
 import com.eva.player.domain.AudioFilePlayer
 import com.eva.player.domain.model.PlayerMetaData
 import com.eva.player.domain.model.PlayerPlayBackSpeed
@@ -24,11 +29,13 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -41,6 +48,7 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
     private val fileProvider: PlayerFileProvider,
     private val player: AudioFilePlayer,
     private val analyticsManager: AnalyticsManager,
+    private val billingManager: BillingManager,
 ) : AppViewModel() {
 
     private val _trackController = PlayerTrackUIState()
@@ -83,10 +91,22 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
             initialValue = false,
         )
 
+    val isArtworkLocked: StateFlow<Boolean> = billingManager.proStatus
+        .map { status -> billingManager.isBillingAvailable && status == ProStatus.LOCKED }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Lazily,
+            initialValue = billingManager.isBillingAvailable && billingManager.proStatus.value == ProStatus.LOCKED,
+        )
+
+    val proNavEvent: SharedFlow<NavigateToProEvent<Unit>>
+        field = MutableSharedFlow<NavigateToProEvent<Unit>>(extraBufferCapacity = 1)
+
     override val uiEvent: SharedFlow<UIEvents>
         field = MutableSharedFlow<UIEvents>()
 
     private var _controllerSetUp: Job? = null
+    private var _isArtworkGatePending = false
 
     fun onControllerEvents(event: ControllerEvents) {
         when (event) {
@@ -194,6 +214,21 @@ internal class AudioPlayerViewModel @AssistedInject constructor(
     fun onUpdateArtwork(artworkData: ByteArray?) {
         this.artworkData = artworkData
         player.setMediaItemArtwork(artworkData)
+    }
+
+    fun onEditArtwork() = viewModelScope.launch {
+        if (_isArtworkGatePending) return@launch
+        try {
+            val status = if (!billingManager.isBillingAvailable) ProStatus.UNLOCKED
+            else billingManager.awaitResolvedStatus()
+
+            val event = if (billingManager.isBillingAvailable && status == ProStatus.LOCKED)
+                NavigateToProEvent.OpenFeatureExplainer(ProFeature.ARTWORK)
+            else NavigateToProEvent.OpenProFeature(Unit)
+            proNavEvent.emit(event)
+        } finally {
+            _isArtworkGatePending = false
+        }
     }
 
     private fun setControllerIfReady() {

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">Buka semua fitur Pro dengan pembelian sekali bayar.</string>
+    <string name="pro_paywall_feature_artwork_title">Editor sampul &amp; kolase</string>
+    <string name="pro_paywall_feature_artwork_desc">Tambahkan sampul kustom dan buat kolase untuk rekaman Anda.</string>
+    <string name="pro_paywall_feature_themes_title">Pemilih warna kustom &amp; warna gambar</string>
+    <string name="pro_paywall_feature_themes_desc">Pilih warna dasar kustom apa pun atau buat palet dari gambar Anda sendiri.</string>
+    <string name="pro_paywall_product_loading">Memuat harga…</string>
+    <string name="pro_paywall_products_empty">Tidak dapat memuat produk Pro. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="pro_paywall_retry">Coba lagi</string>
+    <string name="pro_paywall_unlock_button">Buka Pro</string>
+    <string name="pro_paywall_unlock_button_price">Buka Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">Membuka…</string>
+    <string name="pro_paywall_restore_button">Pulihkan pembelian</string>
+    <string name="pro_paywall_restoring">Memulihkan…</string>
+    <string name="pro_paywall_one_time_note">Pembelian sekali bayar — bukan langganan</string>
+    <string name="pro_paywall_checking">Memeriksa pembelian Anda…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro aktif</string>
+    <string name="pro_paywall_active_message">Terima kasih telah mendukung aplikasi ini.</string>
+
+    <string name="pro_message_purchase_success">Pembelian selesai. Pro kini aktif.</string>
+    <string name="pro_message_restore_success">Pembelian dipulihkan. Pro aktif.</string>
+    <string name="pro_message_restore_none">Tidak ada pembelian sebelumnya ditemukan.</string>
+    <string name="pro_message_pending">Pembelian tertunda. Pro akan aktif setelah pembayaran selesai.</string>
+    <string name="pro_error_network">Kesalahan jaringan. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="pro_error_store">Toko sedang tidak tersedia. Coba lagi nanti.</string>
+    <string name="pro_error_purchase_not_allowed">Pembelian tidak diizinkan di perangkat ini.</string>
+    <string name="pro_error_product_unavailable">Produk ini sedang tidak tersedia.</string>
+    <string name="pro_error_already_owned">Anda sudah memiliki Pro. Coba pulihkan pembelian.</string>
+    <string name="pro_error_not_available">Penagihan sedang tidak tersedia.</string>
+    <string name="pro_error_unknown">Terjadi kesalahan. Coba lagi.</string>
+
+    <string name="pro_foss_title">Gratis &amp; sumber terbuka</string>
+    <string name="pro_foss_message">Semua fitur terbuka di edisi sumber terbuka ini. Jika ingin mendukung proyek, Anda dapat mensponsorinya di GitHub.</string>
+    <string name="pro_foss_sponsor">Sponsori di GitHub</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">Pulihkan pembelian</string>
+    <string name="pro_status_restoring">Memulihkan…</string>
+    <string name="pro_status_restore_hint">Pernah membeli Pro? Pulihkan pembelian Anda di perangkat ini.</string>
+    <string name="pro_status_not_available">Penagihan tidak tersedia di edisi ini.</string>
+    <string name="pro_status_inactive_title">Pro tidak aktif di perangkat ini</string>
+    <string name="pro_status_inactive_message">Jika Anda pernah membeli Pro, pulihkan pembelian Anda. Jika tidak, dapatkan Pro untuk membuka fitur.</string>
+    <string name="pro_status_get_pro">Dapatkan Pro</string>
+    <string name="pro_status_checking">Memeriksa pembelian Anda…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">Pemilih warna kustom &amp; warna gambar</string>
+    <string name="pro_explainer_desc_appearance">Melampaui preset bawaan dengan pemilih warna kustom dan palet yang diekstrak dari gambar Anda sendiri.</string>
+    <string name="pro_explainer_bullet_appearance_1">Pilih warna dasar apa pun dengan pemilih warna</string>
+    <string name="pro_explainer_bullet_appearance_2">Buat palet dari gambar di galeri Anda</string>
+    <string name="pro_explainer_bullet_appearance_3">Bekerja dengan mode tema dan gaya palet</string>
+    <string name="pro_explainer_title_artwork">Editor sampul &amp; kolase</string>
+    <string name="pro_explainer_desc_artwork">Beri rekaman Anda tampilan yang mudah dikenali dengan sampul kustom dan kolase.</string>
+    <string name="pro_explainer_bullet_artwork_1">Atur sampul kustom untuk rekaman apa pun</string>
+    <string name="pro_explainer_bullet_artwork_2">Gabungkan beberapa gambar dalam satu kolase</string>
+    <string name="pro_explainer_bullet_artwork_3">Hapus sampul kapan saja</string>
+    <string name="pro_explainer_unlock">Buka Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro &amp; dukungan</string>
+    <string name="pro_settings_active">Pro aktif</string>
+    <string name="pro_settings_locked">Buka sampul, warna kustom, dan lainnya</string>
+    <string name="pro_support_title">Dukung proyek</string>
+    <string name="pro_support_desc">Sponsori di GitHub</string>
+    <string name="pro_appearance_color_hint">Pemilih warna kustom dan warna gambar adalah fitur Pro.</string>
+</resources>

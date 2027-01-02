@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">한 번의 구매로 모든 Pro 기능을 잠금 해제하세요.</string>
+    <string name="pro_paywall_feature_artwork_title">커버 편집기 및 콜라주</string>
+    <string name="pro_paywall_feature_artwork_desc">녹음에 사용자 지정 커버를 추가하고 콜라주를 만드세요.</string>
+    <string name="pro_paywall_feature_themes_title">사용자 지정 색상 선택기 및 이미지 색상</string>
+    <string name="pro_paywall_feature_themes_desc">원하는 시드 색상을 선택하거나 직접 이미지에서 팔레트를 생성하세요.</string>
+    <string name="pro_paywall_product_loading">가격 불러오는 중…</string>
+    <string name="pro_paywall_products_empty">Pro 상품을 불러올 수 없습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="pro_paywall_retry">다시 시도</string>
+    <string name="pro_paywall_unlock_button">Pro 잠금 해제</string>
+    <string name="pro_paywall_unlock_button_price">Pro 잠금 해제 · %1$s</string>
+    <string name="pro_paywall_unlocking">잠금 해제 중…</string>
+    <string name="pro_paywall_restore_button">구매 복원</string>
+    <string name="pro_paywall_restoring">복원 중…</string>
+    <string name="pro_paywall_one_time_note">일회성 구매 — 구독이 아님</string>
+    <string name="pro_paywall_checking">구매 확인 중…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro가 활성화됨</string>
+    <string name="pro_paywall_active_message">앱을 지원해 주셔서 감사합니다.</string>
+
+    <string name="pro_message_purchase_success">구매가 완료되었습니다. 이제 Pro가 활성화되었습니다.</string>
+    <string name="pro_message_restore_success">구매가 복원되었습니다. Pro가 활성화되어 있습니다.</string>
+    <string name="pro_message_restore_none">이전 구매 내역을 찾을 수 없습니다.</string>
+    <string name="pro_message_pending">구매가 대기 중입니다. 결제가 완료되면 Pro가 활성화됩니다.</string>
+    <string name="pro_error_network">네트워크 오류입니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="pro_error_store">스토어를 현재 사용할 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="pro_error_purchase_not_allowed">이 기기에서는 구매가 허용되지 않습니다.</string>
+    <string name="pro_error_product_unavailable">이 상품은 현재 사용할 수 없습니다.</string>
+    <string name="pro_error_already_owned">이미 Pro를 보유하고 있습니다. 구매 복원을 시도해 보세요.</string>
+    <string name="pro_error_not_available">결제 기능을 현재 사용할 수 없습니다.</string>
+    <string name="pro_error_unknown">문제가 발생했습니다. 다시 시도하세요.</string>
+
+    <string name="pro_foss_title">무료 및 오픈 소스</string>
+    <string name="pro_foss_message">이 오픈 소스 에디션에서는 모든 기능이 잠금 해제되어 있습니다. 프로젝트를 지원하려면 GitHub에서 후원할 수 있습니다.</string>
+    <string name="pro_foss_sponsor">GitHub에서 후원하기</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">구매 복원</string>
+    <string name="pro_status_restoring">복원 중…</string>
+    <string name="pro_status_restore_hint">이전에 Pro를 구매하셨나요? 이 기기에서 구매를 복원하세요.</string>
+    <string name="pro_status_not_available">이 에디션에서는 결제 기능을 사용할 수 없습니다.</string>
+    <string name="pro_status_inactive_title">이 기기에서 Pro가 활성화되지 않음</string>
+    <string name="pro_status_inactive_message">이전에 Pro를 구매했다면 구매를 복원하세요. 그렇지 않다면 Pro를 얻어 기능을 잠금 해제하세요.</string>
+    <string name="pro_status_get_pro">Pro 얻기</string>
+    <string name="pro_status_checking">구매 확인 중…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">사용자 지정 색상 선택기 및 이미지 색상</string>
+    <string name="pro_explainer_desc_appearance">사용자 지정 색상 선택기와 직접 이미지에서 추출한 팔레트로 기본 프리셋을 넘어서 보세요.</string>
+    <string name="pro_explainer_bullet_appearance_1">색상 선택기로 원하는 시드 색상 선택</string>
+    <string name="pro_explainer_bullet_appearance_2">갤러리의 이미지에서 팔레트 생성</string>
+    <string name="pro_explainer_bullet_appearance_3">테마 모드 및 팔레트 스타일과 함께 작동</string>
+    <string name="pro_explainer_title_artwork">커버 편집기 및 콜라주</string>
+    <string name="pro_explainer_desc_artwork">사용자 지정 커버와 콜라주로 녹음에 개성을 더하세요.</string>
+    <string name="pro_explainer_bullet_artwork_1">모든 녹음에 사용자 지정 커버 설정</string>
+    <string name="pro_explainer_bullet_artwork_2">여러 이미지를 하나의 콜라주로 결합</string>
+    <string name="pro_explainer_bullet_artwork_3">원할 때 커버 제거</string>
+    <string name="pro_explainer_unlock">Pro 잠금 해제</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro 및 지원</string>
+    <string name="pro_settings_active">Pro 활성화됨</string>
+    <string name="pro_settings_locked">커버, 사용자 지정 색상 및 더 많은 기능 잠금 해제</string>
+    <string name="pro_support_title">프로젝트 후원하기</string>
+    <string name="pro_support_desc">GitHub에서 후원하기</string>
+    <string name="pro_appearance_color_hint">사용자 지정 색상 선택기와 이미지 색상은 Pro 기능입니다.</string>
+</resources>

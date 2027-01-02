@@ -33,6 +33,7 @@ internal fun FileMetadataDetailsSheet(
     tonalElevation: Dp = BottomSheetDefaults.Elevation,
     contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
     artworkState: ArtworkUIState = ArtworkUIState(),
+    isArtworkLocked: Boolean = false,
     onLoadArtwork: () -> Unit = {},
     onArtworkEvent: (ArtworkEvents) -> Unit = {},
     onEditArtwork: () -> Unit = {},
@@ -60,6 +61,7 @@ internal fun FileMetadataDetailsSheet(
             },
             contentPadding = contentPadding,
             artworkState = artworkState,
+            isArtworkLocked = isArtworkLocked,
             onArtworkEvent = onArtworkEvent,
             onEditArtwork = onEditArtwork,
         )

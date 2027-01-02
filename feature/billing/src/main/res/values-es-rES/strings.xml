@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_error_store">La tienda no está disponible ahora mismo. Vuelve a intentarlo más tarde.</string>
+    <string name="pro_status_inactive_message">Si compraste Pro antes, restaura tu compra. De lo contrario, consigue Pro para desbloquear las funciones.</string>
+    <string name="pro_status_get_pro">Conseguir Pro</string>
+</resources>

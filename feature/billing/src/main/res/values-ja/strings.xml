@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">一度の購入で Pro のすべての機能を解除します。</string>
+    <string name="pro_paywall_feature_artwork_title">アートワーク編集とコラージュ</string>
+    <string name="pro_paywall_feature_artwork_desc">カスタムアートワークを追加し、録音のコラージュを作成します。</string>
+    <string name="pro_paywall_feature_themes_title">カスタムカラーピッカーと画像の色</string>
+    <string name="pro_paywall_feature_themes_desc">任意のシードカラーを選ぶか、自分の画像からパレットを生成します。</string>
+    <string name="pro_paywall_product_loading">価格を読み込み中…</string>
+    <string name="pro_paywall_products_empty">Pro 商品を読み込めませんでした。接続を確認して再試行してください。</string>
+    <string name="pro_paywall_retry">再試行</string>
+    <string name="pro_paywall_unlock_button">Pro を解除</string>
+    <string name="pro_paywall_unlock_button_price">Pro を解除 · %1$s</string>
+    <string name="pro_paywall_unlocking">解除中…</string>
+    <string name="pro_paywall_restore_button">購入を復元</string>
+    <string name="pro_paywall_restoring">復元中…</string>
+    <string name="pro_paywall_one_time_note">一度きりの購入 — サブスクリプションではありません</string>
+    <string name="pro_paywall_checking">購入を確認中…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro が有効です</string>
+    <string name="pro_paywall_active_message">アプリをサポートしていただきありがとうございます。</string>
+
+    <string name="pro_message_purchase_success">購入が完了しました。Pro が有効になりました。</string>
+    <string name="pro_message_restore_success">購入を復元しました。Pro が有効です。</string>
+    <string name="pro_message_restore_none">以前の購入履歴が見つかりませんでした。</string>
+    <string name="pro_message_pending">購入が保留中です。支払いが完了すると Pro が有効になります。</string>
+    <string name="pro_error_network">ネットワークエラーです。接続を確認して再試行してください。</string>
+    <string name="pro_error_store">ストアを現在利用できません。後でもう一度お試しください。</string>
+    <string name="pro_error_purchase_not_allowed">このデバイスでは購入できません。</string>
+    <string name="pro_error_product_unavailable">この商品は現在利用できません。</string>
+    <string name="pro_error_already_owned">すでに Pro をお持ちです。購入の復元をお試しください。</string>
+    <string name="pro_error_not_available">課金機能を現在利用できません。</string>
+    <string name="pro_error_unknown">エラーが発生しました。再試行してください。</string>
+
+    <string name="pro_foss_title">無料・オープンソース</string>
+    <string name="pro_foss_message">このオープンソース版ではすべての機能が解除されています。プロジェクトを支援したい場合は、GitHub でスポンサーになります。</string>
+    <string name="pro_foss_sponsor">GitHub でスポンサーになる</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">購入を復元</string>
+    <string name="pro_status_restoring">復元中…</string>
+    <string name="pro_status_restore_hint">以前 Pro を購入しましたか？このデバイスで購入を復元してください。</string>
+    <string name="pro_status_not_available">このエディションでは課金機能を利用できません。</string>
+    <string name="pro_status_inactive_title">このデバイスでは Pro が有効ではありません</string>
+    <string name="pro_status_inactive_message">以前 Pro を購入した場合は購入を復元してください。そうでない場合は Pro を取得して機能を解除してください。</string>
+    <string name="pro_status_get_pro">Pro を取得</string>
+    <string name="pro_status_checking">購入を確認中…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">カスタムカラーピッカーと画像の色</string>
+    <string name="pro_explainer_desc_appearance">カスタムカラーピッカーと自分の画像から抽出したパレットで、内蔵プリセットの先へ。</string>
+    <string name="pro_explainer_bullet_appearance_1">カラーピッカーで任意のシードカラーを選択</string>
+    <string name="pro_explainer_bullet_appearance_2">ギャラリーの画像からパレットを生成</string>
+    <string name="pro_explainer_bullet_appearance_3">テーマモードやパレットスタイルに対応</string>
+    <string name="pro_explainer_title_artwork">アートワーク編集とコラージュ</string>
+    <string name="pro_explainer_desc_artwork">カスタムアートワークとコラージュで録音に自分らしいスタイルを。</string>
+    <string name="pro_explainer_bullet_artwork_1">任意の録音にカスタムアートワークを設定</string>
+    <string name="pro_explainer_bullet_artwork_2">複数の画像をひとつのコラージュにまとめる</string>
+    <string name="pro_explainer_bullet_artwork_3">いつでもアートワークを削除</string>
+    <string name="pro_explainer_unlock">Pro を解除</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro とサポート</string>
+    <string name="pro_settings_active">Pro が有効</string>
+    <string name="pro_settings_locked">アートワーク、カスタムカラーなどを解除</string>
+    <string name="pro_support_title">プロジェクトを支援する</string>
+    <string name="pro_support_desc">GitHub でスポンサーになる</string>
+    <string name="pro_appearance_color_hint">カスタムカラーピッカーと画像の色は Pro 機能です。</string>
+</resources>

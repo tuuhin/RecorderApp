@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
+import com.eva.billing.domain.models.ProStatus
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.designsystem.utils.LocalSnackBarProvider
 import com.eva.feature_settings.R
@@ -41,6 +42,9 @@ internal fun AudioSettingsScreen(
     onNavigateToAbout: () -> Unit = {},
     onNavigateToChangelog: () -> Unit = {},
     onNavigateToAppearance: () -> Unit = {},
+    onOpenPro: () -> Unit = {},
+    isBillingAvailable: Boolean = false,
+    proStatus: ProStatus = ProStatus.UNLOCKED,
     appLanguages: ImmutableList<AppLanguage> = persistentListOf(),
     selectedLanguageTag: String? = null,
     onLanguageSelected: (String?) -> Unit = {},
@@ -85,6 +89,9 @@ internal fun AudioSettingsScreen(
                     onNavigateToSpeechEnhancement = onNavigateToSpeechEnhancement,
                     onNavigateToAbout = onNavigateToAbout,
                     onNavigateToChangelog = onNavigateToChangelog,
+                    onOpenPro = onOpenPro,
+                    isBillingAvailable = isBillingAvailable,
+                    proStatus = proStatus,
                     appLanguages = appLanguages,
                     selectedLanguageTag = selectedLanguageTag,
                     onLanguageSelected = onLanguageSelected,

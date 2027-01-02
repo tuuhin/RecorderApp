@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">Sblocca tutte le funzionalità Pro con un acquisto una tantum.</string>
+    <string name="pro_paywall_feature_artwork_title">Editor di copertine e collage</string>
+    <string name="pro_paywall_feature_artwork_desc">Aggiungi copertine personalizzate e crea collage per le tue registrazioni.</string>
+    <string name="pro_paywall_feature_themes_title">Selettore colori personalizzato e colori delle immagini</string>
+    <string name="pro_paywall_feature_themes_desc">Scegli qualsiasi colore di base personalizzato o genera una palette dalla tua immagine.</string>
+    <string name="pro_paywall_product_loading">Caricamento del prezzo…</string>
+    <string name="pro_paywall_products_empty">Impossibile caricare il prodotto Pro. Controlla la connessione e riprova.</string>
+    <string name="pro_paywall_retry">Riprova</string>
+    <string name="pro_paywall_unlock_button">Sblocca Pro</string>
+    <string name="pro_paywall_unlock_button_price">Sblocca Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">Sblocco in corso…</string>
+    <string name="pro_paywall_restore_button">Ripristina gli acquisti</string>
+    <string name="pro_paywall_restoring">Ripristino in corso…</string>
+    <string name="pro_paywall_one_time_note">Acquisto una tantum — non è un abbonamento</string>
+    <string name="pro_paywall_checking">Verifica del tuo acquisto…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro è attivo</string>
+    <string name="pro_paywall_active_message">Grazie per supportare l\'app.</string>
+
+    <string name="pro_message_purchase_success">Acquisto completato. Pro è ora attivo.</string>
+    <string name="pro_message_restore_success">Acquisti ripristinati. Pro è attivo.</string>
+    <string name="pro_message_restore_none">Nessun acquisto precedente trovato.</string>
+    <string name="pro_message_pending">Acquisto in attesa. Pro si attiverà al completamento del pagamento.</string>
+    <string name="pro_error_network">Errore di rete. Controlla la connessione e riprova.</string>
+    <string name="pro_error_store">Lo store non è disponibile al momento. Riprova più tardi.</string>
+    <string name="pro_error_purchase_not_allowed">Gli acquisti non sono consentiti su questo dispositivo.</string>
+    <string name="pro_error_product_unavailable">Questo prodotto non è disponibile al momento.</string>
+    <string name="pro_error_already_owned">Possiedi già Pro. Prova a ripristinare gli acquisti.</string>
+    <string name="pro_error_not_available">La fatturazione non è disponibile al momento.</string>
+    <string name="pro_error_unknown">Si è verificato un errore. Riprova.</string>
+
+    <string name="pro_foss_title">Gratuito e open source</string>
+    <string name="pro_foss_message">Tutte le funzionalità sono sbloccate in questa edizione open source. Se vuoi sostenere il progetto, puoi sponsorizzarlo su GitHub.</string>
+    <string name="pro_foss_sponsor">Sponsorizza su GitHub</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">Ripristina gli acquisti</string>
+    <string name="pro_status_restoring">Ripristino in corso…</string>
+    <string name="pro_status_restore_hint">Hai acquistato Pro in precedenza? Ripristina l\'acquisto su questo dispositivo.</string>
+    <string name="pro_status_not_available">La fatturazione non è disponibile in questa edizione.</string>
+    <string name="pro_status_inactive_title">Pro non è attivo su questo dispositivo</string>
+    <string name="pro_status_inactive_message">Se hai acquistato Pro in precedenza, ripristina l\'acquisto. Altrimenti ottieni Pro per sbloccare le funzionalità.</string>
+    <string name="pro_status_get_pro">Ottieni Pro</string>
+    <string name="pro_status_checking">Verifica del tuo acquisto…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">Selettore colori personalizzato e colori delle immagini</string>
+    <string name="pro_explainer_desc_appearance">Vai oltre le opzioni predefinite con un selettore di colori personalizzato e palette estratte dalle tue immagini.</string>
+    <string name="pro_explainer_bullet_appearance_1">Scegli qualsiasi colore di base con il selettore colori</string>
+    <string name="pro_explainer_bullet_appearance_2">Genera una palette da un\'immagine della tua galleria</string>
+    <string name="pro_explainer_bullet_appearance_3">Funziona con la modalità tema e gli stili di palette</string>
+    <string name="pro_explainer_title_artwork">Editor di copertine e collage</string>
+    <string name="pro_explainer_desc_artwork">Dai alle tue registrazioni un aspetto riconoscibile con copertine personalizzate e collage.</string>
+    <string name="pro_explainer_bullet_artwork_1">Imposta una copertina personalizzata per qualsiasi registrazione</string>
+    <string name="pro_explainer_bullet_artwork_2">Combina più immagini in un collage</string>
+    <string name="pro_explainer_bullet_artwork_3">Rimuovi la copertina quando vuoi</string>
+    <string name="pro_explainer_unlock">Sblocca Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro e supporto</string>
+    <string name="pro_settings_active">Pro è attivo</string>
+    <string name="pro_settings_locked">Sblocca copertine, colori personalizzati e altro</string>
+    <string name="pro_support_title">Sostieni il progetto</string>
+    <string name="pro_support_desc">Sponsorizza su GitHub</string>
+    <string name="pro_appearance_color_hint">Il selettore colori personalizzato e i colori delle immagini sono funzionalità Pro.</string>
+</resources>

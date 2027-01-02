@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">Mở khóa mọi tính năng Pro bằng một lần mua.</string>
+    <string name="pro_paywall_feature_artwork_title">Trình chỉnh sửa bìa và ghép ảnh</string>
+    <string name="pro_paywall_feature_artwork_desc">Thêm bìa tùy chỉnh và tạo ảnh ghép cho bản ghi của bạn.</string>
+    <string name="pro_paywall_feature_themes_title">Bộ chọn màu tùy chỉnh và màu từ hình ảnh</string>
+    <string name="pro_paywall_feature_themes_desc">Chọn bất kỳ màu gốc tùy chỉnh nào hoặc tạo bảng màu từ chính hình ảnh của bạn.</string>
+    <string name="pro_paywall_product_loading">Đang tải giá…</string>
+    <string name="pro_paywall_products_empty">Không thể tải sản phẩm Pro. Kiểm tra kết nối và thử lại.</string>
+    <string name="pro_paywall_retry">Thử lại</string>
+    <string name="pro_paywall_unlock_button">Mở khóa Pro</string>
+    <string name="pro_paywall_unlock_button_price">Mở khóa Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">Đang mở khóa…</string>
+    <string name="pro_paywall_restore_button">Khôi phục giao dịch mua</string>
+    <string name="pro_paywall_restoring">Đang khôi phục…</string>
+    <string name="pro_paywall_one_time_note">Mua một lần — không phải đăng ký</string>
+    <string name="pro_paywall_checking">Đang kiểm tra giao dịch mua…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro đang hoạt động</string>
+    <string name="pro_paywall_active_message">Cảm ơn bạn đã hỗ trợ ứng dụng.</string>
+
+    <string name="pro_message_purchase_success">Đã mua xong. Pro hiện đã hoạt động.</string>
+    <string name="pro_message_restore_success">Đã khôi phục giao dịch mua. Pro đang hoạt động.</string>
+    <string name="pro_message_restore_none">Không tìm thấy giao dịch mua trước đó.</string>
+    <string name="pro_message_pending">Giao dịch mua đang chờ xử lý. Pro sẽ kích hoạt khi thanh toán hoàn tất.</string>
+    <string name="pro_error_network">Lỗi mạng. Kiểm tra kết nối và thử lại.</string>
+    <string name="pro_error_store">Cửa hàng hiện không khả dụng. Thử lại sau.</string>
+    <string name="pro_error_purchase_not_allowed">Không cho phép mua trên thiết bị này.</string>
+    <string name="pro_error_product_unavailable">Sản phẩm này hiện không khả dụng.</string>
+    <string name="pro_error_already_owned">Bạn đã sở hữu Pro. Hãy thử khôi phục giao dịch mua.</string>
+    <string name="pro_error_not_available">Thanh toán hiện không khả dụng.</string>
+    <string name="pro_error_unknown">Đã xảy ra lỗi. Thử lại.</string>
+
+    <string name="pro_foss_title">Miễn phí và mã nguồn mở</string>
+    <string name="pro_foss_message">Mọi tính năng đều đã mở khóa trong phiên bản mã nguồn mở này. Nếu bạn muốn hỗ trợ dự án, có thể tài trợ trên GitHub.</string>
+    <string name="pro_foss_sponsor">Tài trợ trên GitHub</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">Khôi phục giao dịch mua</string>
+    <string name="pro_status_restoring">Đang khôi phục…</string>
+    <string name="pro_status_restore_hint">Đã mua Pro trước đây? Khôi phục giao dịch mua trên thiết bị này.</string>
+    <string name="pro_status_not_available">Thanh toán không khả dụng trong phiên bản này.</string>
+    <string name="pro_status_inactive_title">Pro chưa hoạt động trên thiết bị này</string>
+    <string name="pro_status_inactive_message">Nếu bạn đã mua Pro trước đây, hãy khôi phục giao dịch mua. Nếu không, hãy mua Pro để mở khóa tính năng.</string>
+    <string name="pro_status_get_pro">Mua Pro</string>
+    <string name="pro_status_checking">Đang kiểm tra giao dịch mua…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">Bộ chọn màu tùy chỉnh và màu từ hình ảnh</string>
+    <string name="pro_explainer_desc_appearance">Vượt xa các cài đặt sẵn với bộ chọn màu tùy chỉnh và bảng màu trích từ chính hình ảnh của bạn.</string>
+    <string name="pro_explainer_bullet_appearance_1">Chọn màu gốc bất kỳ bằng bộ chọn màu</string>
+    <string name="pro_explainer_bullet_appearance_2">Tạo bảng màu từ một hình ảnh trong thư viện của bạn</string>
+    <string name="pro_explainer_bullet_appearance_3">Hoạt động với chế độ giao diện và kiểu bảng màu</string>
+    <string name="pro_explainer_title_artwork">Trình chỉnh sửa bìa và ghép ảnh</string>
+    <string name="pro_explainer_desc_artwork">Tạo điểm nhận diện cho bản ghi với bìa tùy chỉnh và ảnh ghép.</string>
+    <string name="pro_explainer_bullet_artwork_1">Đặt bìa tùy chỉnh cho bất kỳ bản ghi nào</string>
+    <string name="pro_explainer_bullet_artwork_2">Kết hợp nhiều hình ảnh thành một ảnh ghép</string>
+    <string name="pro_explainer_bullet_artwork_3">Xóa bìa bất cứ lúc nào</string>
+    <string name="pro_explainer_unlock">Mở khóa Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro và hỗ trợ</string>
+    <string name="pro_settings_active">Pro đang hoạt động</string>
+    <string name="pro_settings_locked">Mở khóa bìa, màu tùy chỉnh và nhiều tính năng khác</string>
+    <string name="pro_support_title">Hỗ trợ dự án</string>
+    <string name="pro_support_desc">Tài trợ trên GitHub</string>
+    <string name="pro_appearance_color_hint">Bộ chọn màu tùy chỉnh và màu từ hình ảnh là tính năng Pro.</string>
+</resources>

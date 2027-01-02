@@ -6,6 +6,8 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.viewModelScope
 import com.eva.analytics.base.AnalyticsEvent
 import com.eva.analytics.base.domain.AnalyticsManager
+import com.eva.billing.domain.BillingManager
+import com.eva.billing.domain.models.ProStatus
 import com.eva.designsystem.viewmodel.AppViewModel
 import com.eva.designsystem.viewmodel.UIEvents
 import com.eva.feature_artwork_editor.state.ArtworkCollageConfig
@@ -29,10 +31,16 @@ import kotlinx.coroutines.launch
 internal class PlayerArtworkViewModel @Inject constructor(
     private val artworkManager: ArtworkManager,
     private val analyticsManager: AnalyticsManager,
+    private val billingManager: BillingManager,
 ) : AppViewModel() {
 
     val artworkState: StateFlow<ArtworkUIState>
         field = MutableStateFlow(ArtworkUIState())
+
+    val isBillingAvailable: Boolean
+        get() = billingManager.isBillingAvailable
+
+    val proStatus: StateFlow<ProStatus> = billingManager.proStatus
 
     private val _writePermissionEvent = Channel<ArtworkPermissionEvent>(Channel.CONFLATED)
     val permissionEvents = _writePermissionEvent.receiveAsFlow()

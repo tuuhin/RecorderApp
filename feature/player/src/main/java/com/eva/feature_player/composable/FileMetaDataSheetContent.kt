@@ -46,6 +46,7 @@ internal fun FileMetaDataSheetContent(
     onDismiss: () -> Unit = {},
     contentPadding: PaddingValues = AppSheetDefaults.ContentPadding,
     artworkState: ArtworkUIState = ArtworkUIState(),
+    isArtworkLocked: Boolean = false,
     onArtworkEvent: (ArtworkEvents) -> Unit = {},
     onEditArtwork: () -> Unit = {},
 ) {
@@ -197,6 +198,7 @@ internal fun FileMetaDataSheetContent(
                     isLoading = artworkState.isLoading,
                     isApplying = artworkState.isApplying,
                     errorMessage = artworkState.errorMessage,
+                    isProLocked = isArtworkLocked,
                     shapes = ListItemDefaults.segmentedShapes(0, 1),
                     onEditArtwork = onEditArtwork,
                     onRemoveArtwork = {

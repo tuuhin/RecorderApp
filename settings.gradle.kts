@@ -42,6 +42,9 @@ include(":core:secrets")
 include(":core:telemetry:common")
 include(":core:telemetry:plain")
 include(":core:telemetry:play")
+include(":core:billing:common")
+include(":core:billing:plain")
+include(":core:billing:play")
 // data layer
 include(":data:location-core")
 include(":data:location-plain")
@@ -85,6 +88,7 @@ include(":feature:player-simple")
 include(":feature:onboarding")
 include(":feature:app_metadata")
 include(":feature:appearance")
+include(":feature:billing")
 // testing commons
 include(":testing:runtime")
 // benchmarking commons
