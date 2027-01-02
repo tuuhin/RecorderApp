@@ -41,6 +41,7 @@ import com.eva.player_shared.state.ContentLoadState
 import com.eva.recordings.domain.models.AudioFileModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.merge
+import com.eva.features.billing.R as ProR
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 internal class ArtworkCollageNavEntry @Inject constructor() : NavDestinationBuilder {
@@ -91,7 +92,7 @@ internal class ArtworkCollageNavEntry @Inject constructor() : NavDestinationBuil
                     ) {
                         ContainedLoadingIndicator(modifier = Modifier.size(80.dp))
                         Spacer(modifier = Modifier.height(20.dp))
-                        Text(text = stringResource(R.string.audio_artwork_pro_loading))
+                        Text(text = stringResource(ProR.string.pro_paywall_checking))
                     }
 
                     ArtworkCollageScreenState.Locked -> ProFeatureLockedScreen(

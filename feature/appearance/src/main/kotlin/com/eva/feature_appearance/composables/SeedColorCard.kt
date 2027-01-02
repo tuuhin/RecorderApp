@@ -40,6 +40,7 @@ import com.eva.feature_appearance.R
 import com.eva.feature_appearance.composables.image.SeedColorImageSheet
 import com.eva.feature_appearance.state.AppearanceSettingsEvent
 import com.eva.designsystem.R as UiR
+import com.eva.features.billing.R as BillingR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -113,7 +114,7 @@ internal fun SeedColorCard(
                 exit = slideOutVertically(),
             ) {
                 Text(
-                    text = stringResource(R.string.appearance_seed_color_pro_hint),
+                    text = stringResource(BillingR.string.pro_appearance_color_hint),
                     style = MaterialTheme.typography.bodySmallEmphasized,
                     color = MaterialTheme.colorScheme.secondary,
                 )

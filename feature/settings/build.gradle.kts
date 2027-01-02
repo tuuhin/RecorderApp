@@ -24,8 +24,9 @@ dependencies {
     implementation(project(":core:billing:common"))
     implementation(project(":data:inapp-language"))
     implementation(project(":data:recordings"))
-	implementation(project(":data:datastore"))
+    implementation(project(":data:datastore"))
     implementation(project(":data:transcribe-model-manager"))
     implementation(project(":data:speech-enhancements"))
-	implementation(project(":data:worker"))
+    implementation(project(":data:worker"))
+    implementation(project(":feature:billing"))
 }

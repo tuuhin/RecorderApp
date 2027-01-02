@@ -58,4 +58,10 @@
     <string name="pro_explainer_bullet_artwork_3">Remove artwork whenever you want</string>
     <string name="pro_explainer_unlock">Unlock Pro</string>
     <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro &amp; support</string>
+    <string name="pro_settings_active">Pro is active</string>
+    <string name="pro_settings_locked">Unlock artwork, custom colors and more</string>
+    <string name="pro_support_title">Support the project</string>
+    <string name="pro_support_desc">Sponsor on GitHub</string>
+    <string name="pro_appearance_color_hint">Custom color picker and image colors are Pro features.</string>
 </resources>

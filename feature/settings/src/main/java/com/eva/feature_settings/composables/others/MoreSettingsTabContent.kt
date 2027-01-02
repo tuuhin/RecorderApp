@@ -48,6 +48,7 @@ import com.eva.inapp_language.AppLanguage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import com.eva.designsystem.R as UiR
+import com.eva.features.billing.R as ProR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -291,7 +292,7 @@ private fun LazyListScope.proSection(
     stickyHeader {
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = stringResource(R.string.app_settings_pro_section),
+            text = stringResource(ProR.string.pro_settings_section),
             color = MaterialTheme.colorScheme.primary,
             style = MaterialTheme.typography.titleMediumEmphasized,
             fontWeight = FontWeight.SemiBold,
@@ -300,18 +301,18 @@ private fun LazyListScope.proSection(
     }
     item {
         val title = if (isBillingAvailable) {
-            stringResource(R.string.app_settings_pro_title)
+            stringResource(ProR.string.pro_paywall_title)
         } else {
-            stringResource(R.string.app_settings_support_title)
+            stringResource(ProR.string.pro_support_title)
         }
         val supportingText = if (isBillingAvailable) {
             if (proStatus == ProStatus.UNLOCKED) {
-                stringResource(R.string.app_settings_pro_active)
+                stringResource(ProR.string.pro_settings_active)
             } else {
-                stringResource(R.string.app_settings_pro_locked)
+                stringResource(ProR.string.pro_settings_locked)
             }
         } else {
-            stringResource(R.string.app_settings_support_desc)
+            stringResource(ProR.string.pro_support_desc)
         }
         ListItem(
             leadingContent = {
