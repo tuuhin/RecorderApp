@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">একবারের ক্রয় দিয়ে সমস্ত Pro ফিচার আনলক করুন।</string>
+    <string name="pro_paywall_feature_artwork_title">আর্টওয়ার্ক এডিটর ও কোলাজ</string>
+    <string name="pro_paywall_feature_artwork_desc">আপনার রেকর্ডিংয়ের জন্য কাস্টম আর্টওয়ার্ক যোগ করুন এবং কোলাজ তৈরি করুন।</string>
+    <string name="pro_paywall_feature_themes_title">কাস্টম রঙ বাছাই ও ছবির রঙ</string>
+    <string name="pro_paywall_feature_themes_desc">যেকোনো কাস্টম সিড রঙ বাছুন অথবা আপনার নিজের ছবি থেকে একটি রঙের প্যালেট তৈরি করুন।</string>
+    <string name="pro_paywall_product_loading">দাম লোড হচ্ছে…</string>
+    <string name="pro_paywall_products_empty">Pro পণ্যটি লোড করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="pro_paywall_retry">আবার চেষ্টা করুন</string>
+    <string name="pro_paywall_unlock_button">Pro আনলক করুন</string>
+    <string name="pro_paywall_unlock_button_price">Pro আনলক করুন · %1$s</string>
+    <string name="pro_paywall_unlocking">আনলক করা হচ্ছে…</string>
+    <string name="pro_paywall_restore_button">ক্রয় পুনরুদ্ধার করুন</string>
+    <string name="pro_paywall_restoring">পুনরুদ্ধার করা হচ্ছে…</string>
+    <string name="pro_paywall_one_time_note">একবারের ক্রয় — সাবস্ক্রিপশন নয়</string>
+    <string name="pro_paywall_checking">আপনার ক্রয় যাচাই করা হচ্ছে…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro সক্রিয় আছে</string>
+    <string name="pro_paywall_active_message">অ্যাপটিকে সমর্থন করার জন্য ধন্যবাদ।</string>
+
+    <string name="pro_message_purchase_success">ক্রয় সম্পন্ন হয়েছে। এখন Pro সক্রিয়।</string>
+    <string name="pro_message_restore_success">ক্রয় পুনরুদ্ধার হয়েছে। Pro সক্রিয়।</string>
+    <string name="pro_message_restore_none">কোনো পূর্বের ক্রয় পাওয়া যায়নি।</string>
+    <string name="pro_message_pending">ক্রয় মুলতুবি আছে। পেমেন্ট সম্পন্ন হলে Pro সক্রিয় হবে।</string>
+    <string name="pro_error_network">নেটওয়ার্ক ত্রুটি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="pro_error_store">স্টোরটি এখন উপলব্ধ নয়। পরে আবার চেষ্টা করুন।</string>
+    <string name="pro_error_purchase_not_allowed">এই ডিভাইসে ক্রয় করার অনুমতি নেই।</string>
+    <string name="pro_error_product_unavailable">এই পণ্যটি এখন উপলব্ধ নয়।</string>
+    <string name="pro_error_already_owned">আপনার ইতিমধ্যেই Pro আছে। ক্রয় পুনরুদ্ধার করার চেষ্টা করুন।</string>
+    <string name="pro_error_not_available">বিলিং এখন উপলব্ধ নয়।</string>
+    <string name="pro_error_unknown">কিছু একটা ত্রুটি হয়েছে। আবার চেষ্টা করুন।</string>
+
+    <string name="pro_foss_title">বিনামূল্যে ও ওপেন সোর্স</string>
+    <string name="pro_foss_message">এই ওপেন সোর্স সংস্করণে সব ফিচার উন্মুক্ত। প্রকল্পটিকে সমর্থন করতে চাইলে আপনি GitHub-এ স্পনসর করতে পারেন।</string>
+    <string name="pro_foss_sponsor">GitHub-এ স্পনসর করুন</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">ক্রয় পুনরুদ্ধার করুন</string>
+    <string name="pro_status_restoring">পুনরুদ্ধার করা হচ্ছে…</string>
+    <string name="pro_status_restore_hint">আগে Pro কিনেছেন? এই ডিভাইসে আপনার ক্রয় পুনরুদ্ধার করুন।</string>
+    <string name="pro_status_not_available">এই সংস্করণে বিলিং উপলব্ধ নয়।</string>
+    <string name="pro_status_inactive_title">এই ডিভাইসে Pro সক্রিয় নেই</string>
+    <string name="pro_status_inactive_message">আগে Pro কিনে থাকলে ক্রয় পুনরুদ্ধার করুন। নাহলে ফিচারগুলো আনলক করতে Pro নিন।</string>
+    <string name="pro_status_get_pro">Pro নিন</string>
+    <string name="pro_status_checking">আপনার ক্রয় যাচাই করা হচ্ছে…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">কাস্টম রঙ বাছাই ও ছবির রঙ</string>
+    <string name="pro_explainer_desc_appearance">কাস্টম রঙ বাছাই এবং আপনার নিজের ছবি থেকে নেওয়া রঙের প্যালেট দিয়ে প্রিসেটের বাইরে যান।</string>
+    <string name="pro_explainer_bullet_appearance_1">রঙ বাছাইয়ের মাধ্যমে যেকোনো সিড রঙ নির্বাচন করুন</string>
+    <string name="pro_explainer_bullet_appearance_2">আপনার গ্যালারির ছবি থেকে রঙের প্যালেট তৈরি করুন</string>
+    <string name="pro_explainer_bullet_appearance_3">থিম মোড ও প্যালেট স্টাইলের সাথে কাজ করে</string>
+    <string name="pro_explainer_title_artwork">আর্টওয়ার্ক এডিটর ও কোলাজ</string>
+    <string name="pro_explainer_desc_artwork">কাস্টম আর্টওয়ার্ক ও কোলাজ দিয়ে আপনার রেকর্ডিংয়ে স্বতন্ত্র রূপ দিন।</string>
+    <string name="pro_explainer_bullet_artwork_1">যেকোনো রেকর্ডিংয়ের জন্য কাস্টম আর্টওয়ার্ক সেট করুন</string>
+    <string name="pro_explainer_bullet_artwork_2">একাধিক ছবি এক কোলাজে একত্রিত করুন</string>
+    <string name="pro_explainer_bullet_artwork_3">যেকোনো সময় আর্টওয়ার্ক সরিয়ে দিন</string>
+    <string name="pro_explainer_unlock">Pro আনলক করুন</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro ও সমর্থন</string>
+    <string name="pro_settings_active">Pro সক্রিয় আছে</string>
+    <string name="pro_settings_locked">আর্টওয়ার্ক, কাস্টম রঙ এবং আরও অনেক কিছু আনলক করুন</string>
+    <string name="pro_support_title">প্রকল্পটিকে সমর্থন করুন</string>
+    <string name="pro_support_desc">GitHub-এ স্পনসর করুন</string>
+    <string name="pro_appearance_color_hint">কাস্টম রঙ বাছাই ও ছবির রঙ Pro ফিচার।</string>
+</resources>

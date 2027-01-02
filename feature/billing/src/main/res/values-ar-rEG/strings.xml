@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_error_purchase_not_allowed">الشراء غير مسموح على هذا الموبايل.</string>
+    <string name="pro_status_restore_hint">اشتريت Pro من قبل؟ استعد عملية الشراء على هذا الموبايل.</string>
+    <string name="pro_status_inactive_title">Pro غير مفعّل على هذا الموبايل</string>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">一次買斷即可解鎖所有 Pro 功能。</string>
+    <string name="pro_paywall_feature_artwork_title">封面編輯器與拼貼</string>
+    <string name="pro_paywall_feature_artwork_desc">為錄音新增自訂封面並製作拼貼。</string>
+    <string name="pro_paywall_feature_themes_title">自訂選色器與圖片顏色</string>
+    <string name="pro_paywall_feature_themes_desc">挑選任意自訂種子色，或從自己的圖片產生調色盤。</string>
+    <string name="pro_paywall_product_loading">正在載入價格…</string>
+    <string name="pro_paywall_products_empty">無法載入 Pro 商品。請檢查連線後再試一次。</string>
+    <string name="pro_paywall_retry">重試</string>
+    <string name="pro_paywall_unlock_button">解鎖 Pro</string>
+    <string name="pro_paywall_unlock_button_price">解鎖 Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">正在解鎖…</string>
+    <string name="pro_paywall_restore_button">恢復購買</string>
+    <string name="pro_paywall_restoring">正在恢復…</string>
+    <string name="pro_paywall_one_time_note">一次性購買 — 非訂閱</string>
+    <string name="pro_paywall_checking">正在驗證您的購買…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro 已啟用</string>
+    <string name="pro_paywall_active_message">感謝您支持本應用程式。</string>
+
+    <string name="pro_message_purchase_success">購買完成，Pro 現已啟用。</string>
+    <string name="pro_message_restore_success">已恢復購買，Pro 已啟用。</string>
+    <string name="pro_message_restore_none">找不到先前的購買紀錄。</string>
+    <string name="pro_message_pending">購買處理中。付款完成後將啟用 Pro。</string>
+    <string name="pro_error_network">網路錯誤。請檢查連線後再試一次。</string>
+    <string name="pro_error_store">商店目前無法使用，請稍後再試。</string>
+    <string name="pro_error_purchase_not_allowed">此裝置不允許購買。</string>
+    <string name="pro_error_product_unavailable">此商品目前無法使用。</string>
+    <string name="pro_error_already_owned">您已擁有 Pro，請嘗試恢復購買。</string>
+    <string name="pro_error_not_available">目前無法使用帳單服務。</string>
+    <string name="pro_error_unknown">發生錯誤，請再試一次。</string>
+
+    <string name="pro_foss_title">免費且開放原始碼</string>
+    <string name="pro_foss_message">此開放原始碼版本已解鎖所有功能。若您想支持專案，可在 GitHub 上贊助。</string>
+    <string name="pro_foss_sponsor">在 GitHub 上贊助</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">恢復購買</string>
+    <string name="pro_status_restoring">正在恢復…</string>
+    <string name="pro_status_restore_hint">之前買過 Pro？在此裝置上恢復您的購買。</string>
+    <string name="pro_status_not_available">此版本不提供帳單服務。</string>
+    <string name="pro_status_inactive_title">Pro 未在此裝置上啟用</string>
+    <string name="pro_status_inactive_message">若您先前買過 Pro，請恢復購買；否則請取得 Pro 以解鎖功能。</string>
+    <string name="pro_status_get_pro">取得 Pro</string>
+    <string name="pro_status_checking">正在驗證您的購買…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">自訂選色器與圖片顏色</string>
+    <string name="pro_explainer_desc_appearance">透過自訂選色器及從您自己的圖片擷取的調色盤，超越內建預設。</string>
+    <string name="pro_explainer_bullet_appearance_1">使用選色器挑選任意種子色</string>
+    <string name="pro_explainer_bullet_appearance_2">從相簿中的圖片產生調色盤</string>
+    <string name="pro_explainer_bullet_appearance_3">相容於主題模式與調色盤樣式</string>
+    <string name="pro_explainer_title_artwork">封面編輯器與拼貼</string>
+    <string name="pro_explainer_desc_artwork">以自訂封面與拼貼讓錄音更容易辨識。</string>
+    <string name="pro_explainer_bullet_artwork_1">為任何錄音設定自訂封面</string>
+    <string name="pro_explainer_bullet_artwork_2">將多張圖片結合成一個拼貼</string>
+    <string name="pro_explainer_bullet_artwork_3">隨時移除封面</string>
+    <string name="pro_explainer_unlock">解鎖 Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro 與支援</string>
+    <string name="pro_settings_active">Pro 已啟用</string>
+    <string name="pro_settings_locked">解鎖封面、自訂顏色與更多功能</string>
+    <string name="pro_support_title">支持專案</string>
+    <string name="pro_support_desc">在 GitHub 上贊助</string>
+    <string name="pro_appearance_color_hint">自訂選色器與圖片顏色屬於 Pro 功能。</string>
+</resources>

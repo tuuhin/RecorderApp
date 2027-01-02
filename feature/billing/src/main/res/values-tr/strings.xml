@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">Tek seferlik satın alma ile tüm Pro özelliklerinin kilidini açın.</string>
+    <string name="pro_paywall_feature_artwork_title">Kapak düzenleyici ve kolaj</string>
+    <string name="pro_paywall_feature_artwork_desc">Kayıtlarınıza özel kapaklar ekleyin ve kolajlar oluşturun.</string>
+    <string name="pro_paywall_feature_themes_title">Özel renk seçici ve görsel renkleri</string>
+    <string name="pro_paywall_feature_themes_desc">İstediğiniz özel tohum rengini seçin ya da kendi görselinizden bir palet oluşturun.</string>
+    <string name="pro_paywall_product_loading">Fiyat yükleniyor…</string>
+    <string name="pro_paywall_products_empty">Pro ürünü yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="pro_paywall_retry">Tekrar dene</string>
+    <string name="pro_paywall_unlock_button">Pro\'yu aç</string>
+    <string name="pro_paywall_unlock_button_price">Pro\'yu aç · %1$s</string>
+    <string name="pro_paywall_unlocking">Açılıyor…</string>
+    <string name="pro_paywall_restore_button">Satın alımları geri yükle</string>
+    <string name="pro_paywall_restoring">Geri yükleniyor…</string>
+    <string name="pro_paywall_one_time_note">Tek seferlik satın alma — abonelik değil</string>
+    <string name="pro_paywall_checking">Satın alımınız kontrol ediliyor…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro etkin</string>
+    <string name="pro_paywall_active_message">Uygulamayı desteklediğiniz için teşekkürler.</string>
+
+    <string name="pro_message_purchase_success">Satın alma tamamlandı. Pro artık etkin.</string>
+    <string name="pro_message_restore_success">Satın alımlar geri yüklendi. Pro etkin.</string>
+    <string name="pro_message_restore_none">Önceki satın alım bulunamadı.</string>
+    <string name="pro_message_pending">Satın alma beklemede. Ödeme tamamlandığında Pro etkinleşecek.</string>
+    <string name="pro_error_network">Ağ hatası. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="pro_error_store">Mağaza şu anda kullanılamıyor. Daha sonra tekrar deneyin.</string>
+    <string name="pro_error_purchase_not_allowed">Bu cihazda satın alma yapılmasına izin verilmiyor.</string>
+    <string name="pro_error_product_unavailable">Bu ürün şu anda kullanılamıyor.</string>
+    <string name="pro_error_already_owned">Zaten Pro\'ya sahipsiniz. Satın alımları geri yüklemeyi deneyin.</string>
+    <string name="pro_error_not_available">Faturalandırma şu anda kullanılamıyor.</string>
+    <string name="pro_error_unknown">Bir sorun oluştu. Tekrar deneyin.</string>
+
+    <string name="pro_foss_title">Ücretsiz ve açık kaynak</string>
+    <string name="pro_foss_message">Bu açık kaynak sürümde tüm özellikler açık. Projeyi desteklemek isterseniz GitHub üzerinden sponsor olabilirsiniz.</string>
+    <string name="pro_foss_sponsor">GitHub\'da sponsor ol</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">Satın alımları geri yükle</string>
+    <string name="pro_status_restoring">Geri yükleniyor…</string>
+    <string name="pro_status_restore_hint">Daha önce Pro aldınız mı? Satın alımınızı bu cihazda geri yükleyin.</string>
+    <string name="pro_status_not_available">Bu sürümde faturalandırma kullanılamıyor.</string>
+    <string name="pro_status_inactive_title">Pro bu cihazda etkin değil</string>
+    <string name="pro_status_inactive_message">Daha önce Pro aldıysanız satın alımınızı geri yükleyin. Aksi halde özelliklerin kilidini açmak için Pro\'yu edinin.</string>
+    <string name="pro_status_get_pro">Pro edin</string>
+    <string name="pro_status_checking">Satın alımınız kontrol ediliyor…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">Özel renk seçici ve görsel renkleri</string>
+    <string name="pro_explainer_desc_appearance">Özel renk seçici ve kendi görsellerinizden çıkarılan paletlerle yerleşik ön ayarların ötesine geçin.</string>
+    <string name="pro_explainer_bullet_appearance_1">Renk seçiciyle istediğiniz tohum rengini seçin</string>
+    <string name="pro_explainer_bullet_appearance_2">Galerinizdeki bir görselden palet oluşturun</string>
+    <string name="pro_explainer_bullet_appearance_3">Tema modu ve palet stilleriyle çalışır</string>
+    <string name="pro_explainer_title_artwork">Kapak düzenleyici ve kolaj</string>
+    <string name="pro_explainer_desc_artwork">Özel kapaklar ve kolajlarla kayıtlarınıza tanınabilir bir görünüm kazandırın.</string>
+    <string name="pro_explainer_bullet_artwork_1">Herhangi bir kayıt için özel kapak ayarlayın</string>
+    <string name="pro_explainer_bullet_artwork_2">Birden fazla görseli tek kolajda birleştirin</string>
+    <string name="pro_explainer_bullet_artwork_3">Kapağı istediğiniz zaman kaldırın</string>
+    <string name="pro_explainer_unlock">Pro\'yu aç</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro ve destek</string>
+    <string name="pro_settings_active">Pro etkin</string>
+    <string name="pro_settings_locked">Kapaklar, özel renkler ve daha fazlasının kilidini açın</string>
+    <string name="pro_support_title">Projeyi destekle</string>
+    <string name="pro_support_desc">GitHub\'da sponsor ol</string>
+    <string name="pro_appearance_color_hint">Özel renk seçici ve görsel renkleri Pro özellikleridir.</string>
+</resources>

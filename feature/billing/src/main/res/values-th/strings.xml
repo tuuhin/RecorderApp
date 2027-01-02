@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">ปลดล็อกฟีเจอร์ Pro ทั้งหมดด้วยการซื้อครั้งเดียว</string>
+    <string name="pro_paywall_feature_artwork_title">ตัวแก้ไขภาพปกและคอลลาจ</string>
+    <string name="pro_paywall_feature_artwork_desc">เพิ่มภาพปกที่กำหนดเองและสร้างคอลลาจให้กับการอัดเสียงของคุณ</string>
+    <string name="pro_paywall_feature_themes_title">ตัวเลือกสีกำหนดเองและสีจากภาพ</string>
+    <string name="pro_paywall_feature_themes_desc">เลือกสีตั้งต้นที่กำหนดเองได้ทุกสี หรือสร้างชุดสีจากภาพของคุณเอง</string>
+    <string name="pro_paywall_product_loading">กำลังโหลดราคา…</string>
+    <string name="pro_paywall_products_empty">ไม่สามารถโหลดสินค้า Pro ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="pro_paywall_retry">ลองอีกครั้ง</string>
+    <string name="pro_paywall_unlock_button">ปลดล็อก Pro</string>
+    <string name="pro_paywall_unlock_button_price">ปลดล็อก Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">กำลังปลดล็อก…</string>
+    <string name="pro_paywall_restore_button">กู้คืนการซื้อ</string>
+    <string name="pro_paywall_restoring">กำลังกู้คืน…</string>
+    <string name="pro_paywall_one_time_note">ซื้อครั้งเดียว — ไม่ใช่การสมัครสมาชิก</string>
+    <string name="pro_paywall_checking">กำลังตรวจสอบการซื้อของคุณ…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro เปิดใช้งานอยู่</string>
+    <string name="pro_paywall_active_message">ขอบคุณที่สนับสนุนแอป</string>
+
+    <string name="pro_message_purchase_success">การซื้อเสร็จสิ้น Pro เปิดใช้งานแล้ว</string>
+    <string name="pro_message_restore_success">กู้คืนการซื้อแล้ว Pro เปิดใช้งานอยู่</string>
+    <string name="pro_message_restore_none">ไม่พบการซื้อก่อนหน้า</string>
+    <string name="pro_message_pending">การซื้อกำลังรอดำเนินการ Pro จะเปิดใช้งานเมื่อชำระเงินเสร็จสิ้น</string>
+    <string name="pro_error_network">เกิดข้อผิดพลาดของเครือข่าย ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="pro_error_store">ร้านค้าไม่พร้อมใช้งานในขณะนี้ ลองอีกครั้งภายหลัง</string>
+    <string name="pro_error_purchase_not_allowed">ไม่อนุญาตให้ซื้อบนอุปกรณ์นี้</string>
+    <string name="pro_error_product_unavailable">สินค้านี้ไม่พร้อมจำหน่ายในขณะนี้</string>
+    <string name="pro_error_already_owned">คุณมี Pro อยู่แล้ว ลองกู้คืนการซื้อ</string>
+    <string name="pro_error_not_available">ระบบการชำระเงินไม่พร้อมใช้งานในขณะนี้</string>
+    <string name="pro_error_unknown">เกิดข้อผิดพลาดบางอย่าง ลองอีกครั้ง</string>
+
+    <string name="pro_foss_title">ฟรีและโอเพนซอร์ส</string>
+    <string name="pro_foss_message">ทุกฟีเจอร์ปลดล็อกอยู่แล้วในเวอร์ชันโอเพนซอร์สนี้ หากคุณต้องการสนับสนุนโปรเจกต์ สามารถเป็นสปอนเซอร์ได้บน GitHub</string>
+    <string name="pro_foss_sponsor">เป็นสปอนเซอร์บน GitHub</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">กู้คืนการซื้อ</string>
+    <string name="pro_status_restoring">กำลังกู้คืน…</string>
+    <string name="pro_status_restore_hint">ซื้อ Pro มาก่อนหรือ? กู้คืนการซื้อของคุณบนอุปกรณ์นี้</string>
+    <string name="pro_status_not_available">ระบบการชำระเงินไม่พร้อมใช้งานในเวอร์ชันนี้</string>
+    <string name="pro_status_inactive_title">Pro ไม่ได้เปิดใช้งานบนอุปกรณ์นี้</string>
+    <string name="pro_status_inactive_message">หากคุณเคยซื้อ Pro มาก่อน ให้กู้คืนการซื้อ มิเช่นนั้นให้รับ Pro เพื่อปลดล็อกฟีเจอร์ต่างๆ</string>
+    <string name="pro_status_get_pro">รับ Pro</string>
+    <string name="pro_status_checking">กำลังตรวจสอบการซื้อของคุณ…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">ตัวเลือกสีกำหนดเองและสีจากภาพ</string>
+    <string name="pro_explainer_desc_appearance">ไปให้ไกลกว่าค่าเริ่มต้นด้วยตัวเลือกสีที่กำหนดเองและชุดสีที่สกัดจากภาพของคุณเอง</string>
+    <string name="pro_explainer_bullet_appearance_1">เลือกสีตั้งต้นได้ทุกสีด้วยตัวเลือกสี</string>
+    <string name="pro_explainer_bullet_appearance_2">สร้างชุดสีจากภาพในแกลเลอรีของคุณ</string>
+    <string name="pro_explainer_bullet_appearance_3">ทำงานร่วมกับโหมดธีมและสไตล์ชุดสี</string>
+    <string name="pro_explainer_title_artwork">ตัวแก้ไขภาพปกและคอลลาจ</string>
+    <string name="pro_explainer_desc_artwork">ให้การอัดเสียงของคุณมีเอกลักษณ์ด้วยภาพปกที่กำหนดเองและคอลลาจ</string>
+    <string name="pro_explainer_bullet_artwork_1">กำหนดภาพปกที่กำหนดเองให้กับการอัดเสียงใดก็ได้</string>
+    <string name="pro_explainer_bullet_artwork_2">รวมภาพหลายภาพไว้ในคอลลาจเดียว</string>
+    <string name="pro_explainer_bullet_artwork_3">ลบภาพปกได้ทุกเมื่อ</string>
+    <string name="pro_explainer_unlock">ปลดล็อก Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro และการสนับสนุน</string>
+    <string name="pro_settings_active">Pro เปิดใช้งานอยู่</string>
+    <string name="pro_settings_locked">ปลดล็อกภาพปก สีที่กำหนดเอง และอีกมากมาย</string>
+    <string name="pro_support_title">สนับสนุนโปรเจกต์</string>
+    <string name="pro_support_desc">เป็นสปอนเซอร์บน GitHub</string>
+    <string name="pro_appearance_color_hint">ตัวเลือกสีกำหนดเองและสีจากภาพเป็นฟีเจอร์ Pro</string>
+</resources>

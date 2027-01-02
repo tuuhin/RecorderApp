@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">一次购买即可解锁全部 Pro 功能。</string>
+    <string name="pro_paywall_feature_artwork_title">封面编辑器与拼贴</string>
+    <string name="pro_paywall_feature_artwork_desc">为录音添加自定义封面并制作拼贴。</string>
+    <string name="pro_paywall_feature_themes_title">自定义取色器与图片颜色</string>
+    <string name="pro_paywall_feature_themes_desc">自选任意种子色，或从自己的图片生成配色方案。</string>
+    <string name="pro_paywall_product_loading">正在加载价格…</string>
+    <string name="pro_paywall_products_empty">无法加载 Pro 商品。请检查网络后重试。</string>
+    <string name="pro_paywall_retry">重试</string>
+    <string name="pro_paywall_unlock_button">解锁 Pro</string>
+    <string name="pro_paywall_unlock_button_price">解锁 Pro · %1$s</string>
+    <string name="pro_paywall_unlocking">正在解锁…</string>
+    <string name="pro_paywall_restore_button">恢复购买</string>
+    <string name="pro_paywall_restoring">正在恢复…</string>
+    <string name="pro_paywall_one_time_note">一次性购买 — 非订阅</string>
+    <string name="pro_paywall_checking">正在核验您的购买…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro 已启用</string>
+    <string name="pro_paywall_active_message">感谢您支持本应用。</string>
+
+    <string name="pro_message_purchase_success">购买完成，Pro 现已启用。</string>
+    <string name="pro_message_restore_success">已恢复购买，Pro 已启用。</string>
+    <string name="pro_message_restore_none">未找到历史购买记录。</string>
+    <string name="pro_message_pending">购买待处理。付款完成后将启用 Pro。</string>
+    <string name="pro_error_network">网络错误。请检查网络后重试。</string>
+    <string name="pro_error_store">商店当前不可用，请稍后重试。</string>
+    <string name="pro_error_purchase_not_allowed">此设备不允许购买。</string>
+    <string name="pro_error_product_unavailable">该商品当前不可用。</string>
+    <string name="pro_error_already_owned">您已拥有 Pro，请尝试恢复购买。</string>
+    <string name="pro_error_not_available">当前无法使用结算服务。</string>
+    <string name="pro_error_unknown">出现了问题，请重试。</string>
+
+    <string name="pro_foss_title">免费且开源</string>
+    <string name="pro_foss_message">此开源版本已解锁全部功能。如果您想支持该项目，可以在 GitHub 上赞助。</string>
+    <string name="pro_foss_sponsor">在 GitHub 上赞助</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">恢复购买</string>
+    <string name="pro_status_restoring">正在恢复…</string>
+    <string name="pro_status_restore_hint">之前购买过 Pro？在此设备上恢复您的购买。</string>
+    <string name="pro_status_not_available">此版本不提供结算服务。</string>
+    <string name="pro_status_inactive_title">Pro 未在此设备上启用</string>
+    <string name="pro_status_inactive_message">如果您之前购买过 Pro，请恢复购买；否则请获取 Pro 以解锁功能。</string>
+    <string name="pro_status_get_pro">获取 Pro</string>
+    <string name="pro_status_checking">正在核验您的购买…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">自定义取色器与图片颜色</string>
+    <string name="pro_explainer_desc_appearance">通过自定义取色器和从您自己的图片提取的配色，突破内置预设的限制。</string>
+    <string name="pro_explainer_bullet_appearance_1">使用取色器选择任意种子色</string>
+    <string name="pro_explainer_bullet_appearance_2">从图库中的图片生成配色方案</string>
+    <string name="pro_explainer_bullet_appearance_3">兼容主题模式与配色风格</string>
+    <string name="pro_explainer_title_artwork">封面编辑器与拼贴</string>
+    <string name="pro_explainer_desc_artwork">用自定义封面和拼贴让录音更具辨识度。</string>
+    <string name="pro_explainer_bullet_artwork_1">为任意录音设置自定义封面</string>
+    <string name="pro_explainer_bullet_artwork_2">将多张图片组合成拼贴</string>
+    <string name="pro_explainer_bullet_artwork_3">随时移除封面</string>
+    <string name="pro_explainer_unlock">解锁 Pro</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro 与支持</string>
+    <string name="pro_settings_active">Pro 已启用</string>
+    <string name="pro_settings_locked">解锁封面、自定义颜色及更多功能</string>
+    <string name="pro_support_title">支持项目</string>
+    <string name="pro_support_desc">在 GitHub 上赞助</string>
+    <string name="pro_appearance_color_hint">自定义取色器与图片颜色属于 Pro 功能。</string>
+</resources>

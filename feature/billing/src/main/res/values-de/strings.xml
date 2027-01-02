@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pro_paywall_title">RecorderApp Pro</string>
+    <string name="pro_paywall_subtitle">Schalte alle Pro-Funktionen mit einem einmaligen Kauf frei.</string>
+    <string name="pro_paywall_feature_artwork_title">Bildeditor &amp; Collage</string>
+    <string name="pro_paywall_feature_artwork_desc">Füge eigene Titelbilder hinzu und erstelle Collagen für deine Aufnahmen.</string>
+    <string name="pro_paywall_feature_themes_title">Eigener Farbwähler &amp; Bildfarben</string>
+    <string name="pro_paywall_feature_themes_desc">Wähle eine beliebige benutzerdefinierte Ausgangsfarbe oder generiere eine Palette aus deinem eigenen Bild.</string>
+    <string name="pro_paywall_product_loading">Preis wird geladen…</string>
+    <string name="pro_paywall_products_empty">Das Pro-Produkt konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="pro_paywall_retry">Erneut versuchen</string>
+    <string name="pro_paywall_unlock_button">Pro freischalten</string>
+    <string name="pro_paywall_unlock_button_price">Pro freischalten · %1$s</string>
+    <string name="pro_paywall_unlocking">Wird freigeschaltet…</string>
+    <string name="pro_paywall_restore_button">Käufe wiederherstellen</string>
+    <string name="pro_paywall_restoring">Wiederherstellen…</string>
+    <string name="pro_paywall_one_time_note">Einmaliger Kauf — kein Abonnement</string>
+    <string name="pro_paywall_checking">Dein Kauf wird geprüft…</string>
+    <string name="pro_paywall_active_title">RecorderApp Pro ist aktiv</string>
+    <string name="pro_paywall_active_message">Danke, dass du die App unterstützt.</string>
+
+    <string name="pro_message_purchase_success">Kauf abgeschlossen. Pro ist jetzt aktiv.</string>
+    <string name="pro_message_restore_success">Käufe wiederhergestellt. Pro ist aktiv.</string>
+    <string name="pro_message_restore_none">Keine früheren Käufe gefunden.</string>
+    <string name="pro_message_pending">Kauf ausstehend. Pro wird aktiviert, sobald die Zahlung abgeschlossen ist.</string>
+    <string name="pro_error_network">Netzwerkfehler. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="pro_error_store">Der Store ist derzeit nicht verfügbar. Versuche es später erneut.</string>
+    <string name="pro_error_purchase_not_allowed">Käufe sind auf diesem Gerät nicht erlaubt.</string>
+    <string name="pro_error_product_unavailable">Dieses Produkt ist derzeit nicht verfügbar.</string>
+    <string name="pro_error_already_owned">Du besitzt Pro bereits. Versuche, deine Käufe wiederherzustellen.</string>
+    <string name="pro_error_not_available">Die Abrechnung ist derzeit nicht verfügbar.</string>
+    <string name="pro_error_unknown">Etwas ist schiefgelaufen. Versuche es erneut.</string>
+
+    <string name="pro_foss_title">Kostenlos &amp; Open Source</string>
+    <string name="pro_foss_message">In dieser Open-Source-Ausgabe sind alle Funktionen freigeschaltet. Wenn du das Projekt unterstützen möchtest, kannst du es auf GitHub sponsern.</string>
+    <string name="pro_foss_sponsor">Auf GitHub sponsern</string>
+
+    <string name="pro_status_title">RecorderApp Pro</string>
+    <string name="pro_status_restore">Käufe wiederherstellen</string>
+    <string name="pro_status_restoring">Wiederherstellen…</string>
+    <string name="pro_status_restore_hint">Pro früher gekauft? Stelle deinen Kauf auf diesem Gerät wieder her.</string>
+    <string name="pro_status_not_available">Die Abrechnung ist in dieser Ausgabe nicht verfügbar.</string>
+    <string name="pro_status_inactive_title">Pro ist auf diesem Gerät nicht aktiv</string>
+    <string name="pro_status_inactive_message">Wenn du Pro bereits gekauft hast, stelle deinen Kauf wieder her. Andernfalls hole dir Pro, um die Funktionen freizuschalten.</string>
+    <string name="pro_status_get_pro">Pro holen</string>
+    <string name="pro_status_checking">Dein Kauf wird geprüft…</string>
+
+    <string name="pro_explainer_subtitle">RecorderApp Pro</string>
+    <string name="pro_explainer_title_appearance">Eigener Farbwähler &amp; Bildfarben</string>
+    <string name="pro_explainer_desc_appearance">Geh über die vorgegebenen Presets hinaus mit einem eigenen Farbwähler und Paletten, die aus deinen eigenen Bildern extrahiert werden.</string>
+    <string name="pro_explainer_bullet_appearance_1">Wähle mit dem Farbwähler eine beliebige Ausgangsfarbe</string>
+    <string name="pro_explainer_bullet_appearance_2">Generiere eine Palette aus einem Bild in deiner Galerie</string>
+    <string name="pro_explainer_bullet_appearance_3">Funktioniert mit dem Designmodus und Palettenstilen</string>
+    <string name="pro_explainer_title_artwork">Bildeditor &amp; Collage</string>
+    <string name="pro_explainer_desc_artwork">Gib deinen Aufnahmen mit eigenen Titelbildern und Collagen ein wiedererkennbares Aussehen.</string>
+    <string name="pro_explainer_bullet_artwork_1">Lege für jede Aufnahme ein eigenes Titelbild fest</string>
+    <string name="pro_explainer_bullet_artwork_2">Kombiniere mehrere Bilder zu einer Collage</string>
+    <string name="pro_explainer_bullet_artwork_3">Entferne das Titelbild jederzeit</string>
+    <string name="pro_explainer_unlock">Pro freischalten</string>
+    <string name="pro_feature_marker">Pro</string>
+    <string name="pro_settings_section">Pro &amp; Support</string>
+    <string name="pro_settings_active">Pro ist aktiv</string>
+    <string name="pro_settings_locked">Titelbilder, eigene Farben und mehr freischalten</string>
+    <string name="pro_support_title">Projekt unterstützen</string>
+    <string name="pro_support_desc">Auf GitHub sponsern</string>
+    <string name="pro_appearance_color_hint">Der eigene Farbwähler und Bildfarben sind Pro-Funktionen.</string>
+</resources>
