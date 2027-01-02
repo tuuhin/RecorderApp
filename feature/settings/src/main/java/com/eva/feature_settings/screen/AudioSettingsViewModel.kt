@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.eva.analytics.base.AnalyticsEvent
 import com.eva.analytics.base.AnalyticsProperty
 import com.eva.analytics.base.domain.AnalyticsManager
+import com.eva.billing.domain.BillingManager
 import com.eva.datastore.domain.repository.RecorderAudioSettingsRepo
 import com.eva.datastore.domain.repository.RecorderFileSettingsRepo
 import com.eva.designsystem.viewmodel.AppViewModel
@@ -30,6 +31,7 @@ internal class AudioSettingsViewModel @Inject constructor(
     private val fileRepo: RecorderFileSettingsRepo,
     private val storageInfo: StorageInfoProvider,
     private val analyticsManager: AnalyticsManager,
+    private val billingManager: BillingManager,
 ) : AppViewModel() {
 
     init {
@@ -39,9 +41,19 @@ internal class AudioSettingsViewModel @Inject constructor(
     private val _storageData = MutableStateFlow(DeviceTotalStorageModel())
 
     val uiState = combine(
-        audioRepo.audioSettingsFlow, fileRepo.fileSettingsFlow, _storageData,
-        ::AudioSettingsUiState,
-    ).onStart { loadStorageData() }
+        audioRepo.audioSettingsFlow,
+        fileRepo.fileSettingsFlow,
+        _storageData,
+        billingManager.proStatus,
+    ) { audioSettings, fileSettings, storageModel, proStatus ->
+        AudioSettingsUiState(
+            audioSettings = audioSettings,
+            fileSettings = fileSettings,
+            storageModel = storageModel,
+            isBillingAvailable = billingManager.isBillingAvailable,
+            proStatus = proStatus,
+        )
+    }.onStart { loadStorageData() }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),

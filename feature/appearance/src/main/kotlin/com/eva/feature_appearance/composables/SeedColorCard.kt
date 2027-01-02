@@ -1,5 +1,8 @@
 package com.eva.feature_appearance.composables
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,21 +32,22 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.billing.composables.ProFeatureMarker
 import com.eva.colorpicker.BaseColorPreset
 import com.eva.colorpicker.ColorPickerSheet
 import com.eva.designsystem.theme.RecorderAppTheme
 import com.eva.feature_appearance.R
 import com.eva.feature_appearance.composables.image.SeedColorImageSheet
+import com.eva.feature_appearance.state.AppearanceSettingsEvent
 import com.eva.designsystem.R as UiR
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SeedColorCard(
     seedColor: Color,
-    onSeedColorChange: (Color) -> Unit,
-    onImagePickError: () -> Unit,
+    onEvent: (AppearanceSettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
+    isColorProLocked: Boolean = false,
 ) {
     var showPicker by rememberSaveable { mutableStateOf(false) }
     var showImageSheet by rememberSaveable { mutableStateOf(false) }
@@ -56,7 +60,7 @@ internal fun SeedColorCard(
         onDismissRequest = { showPicker = false },
         onColorPicked = { color ->
             showPicker = false
-            onSeedColorChange(color)
+            onEvent(AppearanceSettingsEvent.OnSeedColorChange(color))
         },
     )
 
@@ -64,8 +68,8 @@ internal fun SeedColorCard(
         showSheet = showImageSheet,
         selectedColor = seedColor,
         onDismissRequest = { showImageSheet = false },
-        onColorPicked = onSeedColorChange,
-        onImagePickError = onImagePickError,
+        onColorPicked = { onEvent(AppearanceSettingsEvent.OnSeedColorChange(it)) },
+        onImagePickError = { onEvent(AppearanceSettingsEvent.OnImageDecodeError) },
     )
 
     Surface(
@@ -74,18 +78,28 @@ internal fun SeedColorCard(
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_color_palette),
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Spacer(modifier = Modifier.size(8.dp))
-                Text(
-                    text = stringResource(R.string.appearance_seed_color_title),
-                    style = MaterialTheme.typography.titleMediumEmphasized,
-                )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_color_palette),
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(modifier = Modifier.size(8.dp))
+                    Text(
+                        text = stringResource(R.string.appearance_seed_color_title),
+                        style = MaterialTheme.typography.titleMediumEmphasized,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                ProFeatureMarker(isVisible = isColorProLocked)
             }
             Spacer(modifier = Modifier.height(4.dp))
             Text(
@@ -93,12 +107,23 @@ internal fun SeedColorCard(
                 style = MaterialTheme.typography.bodyMediumEmphasized,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            AnimatedVisibility(
+                visible = isColorProLocked,
+                enter = slideInVertically(),
+                exit = slideOutVertically(),
+            ) {
+                Text(
+                    text = stringResource(R.string.appearance_seed_color_pro_hint),
+                    style = MaterialTheme.typography.bodySmallEmphasized,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
+            }
             Spacer(modifier = Modifier.height(16.dp))
 
             SeedColorSwatches(
                 colors = BaseColorPreset.presets,
                 selectedColor = seedColor,
-                onColorSelected = onSeedColorChange,
+                onColorSelected = { onEvent(AppearanceSettingsEvent.OnSeedColorChange(it)) },
             )
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -107,7 +132,9 @@ internal fun SeedColorCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Button(
-                    onClick = { showPicker = true },
+                    onClick = {
+                        onEvent(AppearanceSettingsEvent.OnRequestCustomColorAction { showPicker = true })
+                    },
                     contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, true),
                     shapes = ButtonDefaults.shapes(
                         pressedShape = ButtonDefaults.mediumPressedShape,
@@ -131,7 +158,9 @@ internal fun SeedColorCard(
                     )
                 }
                 OutlinedButton(
-                    onClick = { showImageSheet = true },
+                    onClick = {
+                        onEvent(AppearanceSettingsEvent.OnRequestCustomColorAction { showImageSheet = true })
+                    },
                     contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight, true),
                     shapes = ButtonDefaults.shapes(
                         pressedShape = ButtonDefaults.mediumPressedShape,
@@ -161,8 +190,8 @@ private fun SeedColorCardPreview() = RecorderAppTheme {
     Surface {
         SeedColorCard(
             seedColor = BaseColorPreset.teal,
-            onSeedColorChange = {},
-            onImagePickError = {},
+            onEvent = {},
+            isColorProLocked = true,
         )
     }
 }

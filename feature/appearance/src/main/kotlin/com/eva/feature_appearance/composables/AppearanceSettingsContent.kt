@@ -57,6 +57,7 @@ internal fun AppearanceSettingsContent(
     onEvent: (AppearanceSettingsEvent) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    isCustomColorLocked: Boolean = false,
 ) {
     val context = LocalContext.current
     val isDarkMode = settings.themeMode.isDark
@@ -146,11 +147,14 @@ internal fun AppearanceSettingsContent(
                 Spacer(modifier = Modifier.height(4.dp))
                 SeedColorCard(
                     seedColor = settings.seedColor,
-                    onSeedColorChange = { onEvent(AppearanceSettingsEvent.OnSeedColorChange(it)) },
-                    onImagePickError = { onEvent(AppearanceSettingsEvent.OnImageDecodeError) },
+                    onEvent = onEvent,
+                    isColorProLocked = isCustomColorLocked,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .animateItem(),
+                        .animateItem(
+                            fadeInSpec = MaterialTheme.motionScheme.slowEffectsSpec(),
+                            fadeOutSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                        ),
                 )
             }
         }

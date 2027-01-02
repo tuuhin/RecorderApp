@@ -157,20 +157,25 @@ dependencies {
     implementation(project(":feature:onboarding"))
     implementation(project(":feature:app_metadata"))
     implementation(project(":feature:appearance"))
+    implementation(project(":feature:billing"))
     implementation(project(":core:fontsprovider:common"))
     // analytics
     implementation(project(":core:analytics:common"))
     implementation(project(":core:telemetry:common"))
+    // billing
+    implementation(project(":core:billing:common"))
     // play implementaions
     "playImplementation"(project(":core:analytics:telemetry-deck"))
     "playImplementation"(project(":core:monitoring"))
     "playImplementation"(project(":data:location-play"))
     "playImplementation"(project(":core:fontsprovider:play"))
+    "playImplementation"(project(":core:billing:play"))
     // foss implemenatations
     "fossImplementation"(project(":core:telemetry:plain"))
     "playImplementation"(project(":core:telemetry:play"))
     "fossImplementation"(project(":data:location-plain"))
     "fossImplementation"(project(":core:fontsprovider:bundled"))
+    "fossImplementation"(project(":core:billing:plain"))
     // android testing
     androidTestImplementation(libs.androidx.runner)
     androidTestImplementation(libs.androidx.junit)

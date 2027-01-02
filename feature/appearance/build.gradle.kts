@@ -24,6 +24,8 @@ dependencies {
     implementation(project(":core:color-picker"))
     implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:billing:common"))
+    implementation(project(":feature:billing"))
     implementation(project(":data:datastore"))
     implementation(libs.materialKolor.material3)
 }

@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import com.eva.billing.domain.models.ProStatus
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.composables.KeyboardArrowRightMirrorIcon
@@ -57,6 +58,9 @@ internal fun MoreSettingsTabContent(
     onNavigateToAbout: () -> Unit,
     onNavigateToChangelog: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenPro: () -> Unit = {},
+    isBillingAvailable: Boolean = false,
+    proStatus: ProStatus = ProStatus.UNLOCKED,
     containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
     appLanguages: ImmutableList<AppLanguage> = persistentListOf(),
     selectedLanguageTag: String? = null,
@@ -95,6 +99,12 @@ internal fun MoreSettingsTabContent(
             currentLanguageLabel = currentLanguageLabel,
             onOpenLanguageSheet = { openLanguageSheet = true },
             onNavigateToAppearance = onNavigateToAppearance,
+            colors = listColors,
+        )
+        proSection(
+            isBillingAvailable = isBillingAvailable,
+            proStatus = proStatus,
+            onOpenPro = onOpenPro,
             colors = listColors,
         )
         aboutSection(
@@ -268,6 +278,67 @@ private fun LazyListScope.customizationOptions(
                 ),
         ) {
             Text(text = stringResource(UiR.string.appearance_screen_title))
+        }
+    }
+}
+
+private fun LazyListScope.proSection(
+    isBillingAvailable: Boolean,
+    proStatus: ProStatus,
+    onOpenPro: () -> Unit,
+    colors: ListItemColors,
+) {
+    stickyHeader {
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            text = stringResource(R.string.app_settings_pro_section),
+            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.titleMediumEmphasized,
+            fontWeight = FontWeight.SemiBold,
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+    }
+    item {
+        val title = if (isBillingAvailable) {
+            stringResource(R.string.app_settings_pro_title)
+        } else {
+            stringResource(R.string.app_settings_support_title)
+        }
+        val supportingText = if (isBillingAvailable) {
+            if (proStatus == ProStatus.UNLOCKED) {
+                stringResource(R.string.app_settings_pro_active)
+            } else {
+                stringResource(R.string.app_settings_pro_locked)
+            }
+        } else {
+            stringResource(R.string.app_settings_support_desc)
+        }
+        ListItem(
+            leadingContent = {
+                Surface(
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = MaterialShapes.Square.toShape(),
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.size(40.dp),
+                ) {
+                    Icon(
+                        painter = painterResource(
+                            if (isBillingAvailable) UiR.drawable.ic_pro_mode
+                            else UiR.drawable.ic_github_sponsors,
+                        ),
+                        contentDescription = null,
+                        modifier = Modifier.padding(8.dp),
+                    )
+                }
+            },
+            supportingContent = { Text(text = supportingText) },
+            trailingContent = { KeyboardArrowRightMirrorIcon() },
+            colors = colors,
+            shapes = ListItemDefaults.segmentedShapes(0, 1),
+            onClick = onOpenPro,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(text = title)
         }
     }
 }
