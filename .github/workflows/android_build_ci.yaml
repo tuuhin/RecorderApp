@@ -35,7 +35,7 @@ jobs:
             -   name: 🔍 Verify FOSS variant is free of proprietary and telemetry SDKs
                 run: |
                     set -euo pipefail
-                    FORBIDDEN_DEPS='com\.google\.android\.gms|play-services|com\.google\.firebase|crashlytics|androidx\.compose\.ui:ui-text-google-fonts|com\.telemetrydeck|sh\.measure|com\.posthog'
+                    FORBIDDEN_DEPS='com\.google\.android\.gms|play-services|com\.google\.firebase|crashlytics|androidx\.compose\.ui:ui-text-google-fonts|com\.telemetrydeck|sh\.measure|com\.posthog|com\.revenuecat|com\.android\.billingclient'
                     for config in fossDebugRuntimeClasspath fossReleaseRuntimeClasspath; do
                       ./gradlew :app:dependencies --configuration "$config" --console=plain > "deps-${config}.txt"
                       if grep -Eq "$FORBIDDEN_DEPS" "deps-${config}.txt"; then
@@ -46,7 +46,7 @@ jobs:
                     done
 
                     ./gradlew :app:processFossDebugMainManifest :app:processFossReleaseMainManifest --console=plain
-                    FORBIDDEN_MANIFEST='sh\.measure|MsrBugReportActivity|MeasureInitProvider|com\.telemetrydeck|TelemetryDeckInitProvider|com\.posthog|sh\.measure\.android'
+                    FORBIDDEN_MANIFEST='sh\.measure|MsrBugReportActivity|MeasureInitProvider|com\.telemetrydeck|TelemetryDeckInitProvider|com\.posthog|sh\.measure\.android|com\.revenuecat|com\.android\.billingclient|com\.android\.vending\.BILLING'
                     while IFS= read -r manifest; do
                       if grep -Eq "$FORBIDDEN_MANIFEST" "$manifest"; then
                         echo "Found forbidden component in ${manifest}"
@@ -62,7 +62,7 @@ jobs:
                     fi
                     UNZIPPED=$(mktemp -d)
                     unzip -q "$APK" -d "$UNZIPPED"
-                    FORBIDDEN_APK='com[./]telemetrydeck|sh[./]measure|com[./]posthog|MsrBugReportActivity|MeasureInitProvider|TelemetryDeckInitProvider|sh\.measure\.android|com[./]eva[./]secrets|TELEMETRYDECK_APP_ID|TELEMETRYDECK_NAMESPACE|MEASURE_API_KEY|MEASURE_API_URL'
+                    FORBIDDEN_APK='com[./]telemetrydeck|sh[./]measure|com[./]posthog|MsrBugReportActivity|MeasureInitProvider|TelemetryDeckInitProvider|sh\.measure\.android|com[./]eva[./]secrets|TELEMETRYDECK_APP_ID|TELEMETRYDECK_NAMESPACE|MEASURE_API_KEY|MEASURE_API_URL|com[./]revenuecat|com[./]android[./]billingclient|REVENUECAT_API_KEY'
                     if grep -rlaE "$FORBIDDEN_APK" "$UNZIPPED"; then
                       echo "Found forbidden SDK or credential reference in FOSS APK"
                       exit 1
