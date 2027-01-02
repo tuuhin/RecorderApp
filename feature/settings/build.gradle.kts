@@ -21,6 +21,7 @@ dependencies {
 	implementation(project(":core:designsystem"))
 	implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
+    implementation(project(":core:billing:common"))
     implementation(project(":data:inapp-language"))
     implementation(project(":data:recordings"))
 	implementation(project(":data:datastore"))

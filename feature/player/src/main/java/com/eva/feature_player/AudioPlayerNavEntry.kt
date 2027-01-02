@@ -10,14 +10,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
+import com.eva.billing.naivgation.NavigateToProEventsHandler
 import com.eva.designsystem.animation.SharedElementTransitionKeys
 import com.eva.designsystem.animation.sharedBoundsWrapper
 import com.eva.designsystem.utils.LocalSharedTransitionVisibilityScopeProvider
@@ -42,7 +41,6 @@ import com.eva.player_shared.PlayerVisualizerViewmodel
 import com.eva.player_shared.factory.PlayerMetadataViewmodelFactory
 import com.eva.player_shared.factory.PlayerVisualizerViewmodelFactory
 import com.eva.player_shared.state.ContentLoadState
-import com.eva.recordings.domain.models.AudioFileModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.merge
 
@@ -87,6 +85,7 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
             val isPlaying by playerViewModel.isPlayerPlaying.collectAsStateWithLifecycle()
             val playerMetadata by playerViewModel.playerMetaData.collectAsStateWithLifecycle()
             val isControllerReady by playerViewModel.isControllerReady.collectAsStateWithLifecycle()
+            val isArtworkLocked by playerViewModel.isArtworkLocked.collectAsStateWithLifecycle()
 
             // bookmarks state
             val bookMarkState by bookmarkViewmodel.bookmarkState.collectAsStateWithLifecycle()
@@ -140,7 +139,17 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                 }
             }
 
-            val lifeCycleState by LocalLifecycleOwner.current.lifecycle.currentStateFlow.collectAsStateWithLifecycle()
+            NavigateToProEventsHandler(
+                eventsFlow = { playerViewModel.proNavEvent },
+                onOpenProFeature = {
+                    if (backStack.lastOrNull() != route) return@NavigateToProEventsHandler
+                    backStack.add(PlayerNavDestinations.ArtworkCollageRoute(route.audioId, route.mediaURI))
+                },
+                onOpenFeatureExplainer = { feature ->
+                    if (backStack.lastOrNull() != route) return@NavigateToProEventsHandler
+                    backStack.add(NavDestinations.ProFeatureExplainerRoute(feature))
+                },
+            )
 
             CompositionLocalProvider(
                 LocalSharedTransitionVisibilityScopeProvider provides LocalNavAnimatedContentScope.current,
@@ -156,10 +165,9 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                     bookMarkState = bookMarkState,
                     isAppActionsEnabled = route.appActionsEnabled,
                     artworkState = artworkState,
+                    isArtworkLocked = isArtworkLocked,
                     onArtworkEvent = artworkViewModel::onEvent,
-                    onEditArtwork = dropUnlessResumed {
-                        backStack.add(PlayerNavDestinations.ArtworkCollageRoute(route.audioId, route.mediaURI))
-                    },
+                    onEditArtwork = playerViewModel::onEditArtwork,
                     onFileEvent = metaDataViewmodel::onFileEvent,
                     onPlayerEvents = playerViewModel::onPlayerEvents,
                     onBookmarkEvent = bookmarkViewmodel::onBookMarkEvent,
@@ -175,10 +183,8 @@ internal class AudioPlayerNavEntry @Inject constructor() : NavDestinationBuilder
                         backStack.add(PlayerNavDestinations.TranscriptionsRoute(route.audioId))
                     },
                     onRenameItem = { audioId ->
-                        if (lifeCycleState.isAtLeast(Lifecycle.State.RESUMED)) {
-                            val dialog = NavDialogs.RenameRecordingDialog(audioId)
-                            backStack.add(dialog)
-                        }
+                        val dialog = NavDialogs.RenameRecordingDialog(audioId)
+                        backStack.add(dialog)
                     },
                     onNavigateToRecordings = {
                         backStack.add(NavDestinations.VoiceRecordings)

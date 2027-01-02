@@ -57,4 +57,5 @@
     <string name="pro_explainer_bullet_artwork_2">Combine multiple images in a collage</string>
     <string name="pro_explainer_bullet_artwork_3">Remove artwork whenever you want</string>
     <string name="pro_explainer_unlock">Unlock Pro</string>
+    <string name="pro_feature_marker">Pro</string>
 </resources>

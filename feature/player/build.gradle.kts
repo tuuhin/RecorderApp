@@ -21,6 +21,7 @@ dependencies {
     implementation(project(":core:navigation"))
     implementation(project(":core:foundation"))
     implementation(project(":core:analytics:common"))
+    implementation(project(":core:billing:common"))
 
     // coil
     implementation(libs.coil.compose)
@@ -36,6 +37,7 @@ dependencies {
 
     // feature
     implementation(project(":feature:artwork-editor"))
+    implementation(project(":feature:billing"))
     implementation(project(":feature:player-shared"))
     // ui test for the player
     androidTestImplementation(libs.androidx.ui.test.junit4)
